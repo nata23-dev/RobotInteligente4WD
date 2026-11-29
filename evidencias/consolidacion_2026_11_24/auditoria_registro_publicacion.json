@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "commits_scanned": 3,
+  "unique_blobs_scanned": 76,
+  "scope": [
+    "todas las referencias locales"
+  ],
+  "findings": [],
+  "limitations": "Detecta valores locales conocidos y rutas privadas; complementar con Gitleaks y revisión humana. No inspecciona píxeles, secretos desconocidos o dispositivos."
+}

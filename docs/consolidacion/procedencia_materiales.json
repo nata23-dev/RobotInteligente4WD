@@ -1,0 +1,450 @@
+[
+  {
+    "source": "ESTADO_PROYECTO_ORIGINAL.md",
+    "destination": "recursos/historico/ESTADO_PROYECTO_ORIGINAL.md",
+    "source_sha256": "1372993149fc6a554a350bad436ea0116313b900006d9e8cfacfb0c5fae11769",
+    "published_sha256": "1372993149fc6a554a350bad436ea0116313b900006d9e8cfacfb0c5fae11769",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "historico_aportado_por_operador"
+  },
+  {
+    "source": "Robot4WD_Firmware_V1.ino",
+    "destination": "recursos/historico/Robot4WD_Firmware_V1.ino",
+    "source_sha256": "8350e90ba24521e7d85434b8224f54dc952af3161f079340af908614c3cfb8ed",
+    "published_sha256": "70fa89c7b1534f23056365726bc11ccde55a1de6cbf5e8bc777248b5c69ad9d9",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "historico_aportado_por_operador"
+  },
+  {
+    "source": "LEEME.txt",
+    "destination": "recursos/historico/firmware_zip/LEEME.txt",
+    "source_sha256": "d0ea0a7f2af9fb89ce36f99386f886853e2847ac9bd08c51f13a2802a5f12514",
+    "published_sha256": "d0ea0a7f2af9fb89ce36f99386f886853e2847ac9bd08c51f13a2802a5f12514",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "historico_aportado_por_operador"
+  },
+  {
+    "source": "config.json",
+    "destination": "recursos/historico/V7/config.json",
+    "source_sha256": "d1c6fbe4c1d7ee4e39af25e979530c83794bb3129c9ee68f9a4f65c4d997a03d",
+    "published_sha256": "ee6caadc2e13daedaa0b6b5698257d9842447adce276ba6427a69e719baaa374",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "historico_aportado_por_operador"
+  },
+  {
+    "source": "ESP32_Puente_Python_V6.ino",
+    "destination": "recursos/historico/V7/ESP32_Puente_Python_V6.ino",
+    "source_sha256": "9731759194b0dcb83b8a3fe876d3d466bcf1ee5e5dbfaada33323dcf9951b6fe",
+    "published_sha256": "ef052644c0d2810bd62a7135de5ae4aa5ddb7d20f7641e867fc9f2e28307fa6f",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "historico_aportado_por_operador"
+  },
+  {
+    "source": "INICIAR_APLICACION.bat",
+    "destination": "recursos/historico/V7/INICIAR_APLICACION.bat",
+    "source_sha256": "ff38bb804077c4cb80bc68b49f0373050b5afc8e2ab1404628d58eb1ea2e4f61",
+    "published_sha256": "ff38bb804077c4cb80bc68b49f0373050b5afc8e2ab1404628d58eb1ea2e4f61",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "historico_aportado_por_operador"
+  },
+  {
+    "source": "LEEME.txt",
+    "destination": "recursos/historico/V7/LEEME.txt",
+    "source_sha256": "8fe0f049e68e2e19f507a04486552fb2439b430a3402f5ea7bf11c7504e855bf",
+    "published_sha256": "108cdc89bc90cddbcb37037a50e05de4bf8e83587e7440842ccff7040ca52f68",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "historico_aportado_por_operador"
+  },
+  {
+    "source": "pruebas_sin_hardware.py",
+    "destination": "recursos/historico/V7/pruebas_sin_hardware.py",
+    "source_sha256": "aaa8184e66901ca9fe5a5c01d235b86d75af8d6e5442a1b7395953846ca74017",
+    "published_sha256": "aaa8184e66901ca9fe5a5c01d235b86d75af8d6e5442a1b7395953846ca74017",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "historico_aportado_por_operador"
+  },
+  {
+    "source": "requirements.txt",
+    "destination": "recursos/historico/V7/requirements.txt",
+    "source_sha256": "7e2bd6f5efe8b3cabb3f9d1b727717da49364d772f6c3ba3ca01a1c36bbe969d",
+    "published_sha256": "7e2bd6f5efe8b3cabb3f9d1b727717da49364d772f6c3ba3ca01a1c36bbe969d",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "historico_aportado_por_operador"
+  },
+  {
+    "source": "Robot4WD_Unificado.py",
+    "destination": "recursos/historico/V7/Robot4WD_Unificado.py",
+    "source_sha256": "9c4deb5fdb25af26f8a2dc2a044d66e6e770e1d3159e6698f594a27e2b44cfd7",
+    "published_sha256": "9c4deb5fdb25af26f8a2dc2a044d66e6e770e1d3159e6698f594a27e2b44cfd7",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "historico_aportado_por_operador"
+  },
+  {
+    "source": "Robot4WD_Firmware_V1.ino",
+    "destination": "recursos/historico/firmware_zip/Robot4WD_Firmware_V1/Robot4WD_Firmware_V1.ino",
+    "source_sha256": "a4ca67346103487ca02e28da7caf10967dcf15aad5a11a7f4e70bf9b2b306cd6",
+    "published_sha256": "a4ca67346103487ca02e28da7caf10967dcf15aad5a11a7f4e70bf9b2b306cd6",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "historico_aportado_por_operador"
+  },
+  {
+    "source": "Robot4WD_Nate_Prueba_Fabricante_Adaptada__1_.ino",
+    "destination": "firmware/historico_recuperado/00_Robot4WD_Nate_Prueba_Fabricante_Adaptada__1_/Robot4WD_Nate_Prueba_Fabricante_Adaptada__1_.ino",
+    "source_sha256": "233feafa41c1cd3a068fc94d7b5348de444a896fcb566a19407f4c454e14c3d6",
+    "published_sha256": "602843816fdb4af1bb17ce5ce6aaa8774847c10886fc01372a548dd9d080bfad",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "fuente_recuperada_instalacion_no_confirmada"
+  },
+  {
+    "source": "Robot4WD_Nate_Integral_Camara_Brazo_v7.ino",
+    "destination": "firmware/historico_recuperado/01_Robot4WD_Nate_Integral_Camara_Brazo_v7/Robot4WD_Nate_Integral_Camara_Brazo_v7.ino",
+    "source_sha256": "1bf177fc6cad0860e1224e0955c65493060b53d56c015724e972d365ce137bb1",
+    "published_sha256": "8622e61c7b773911e2db298ce2562a547b705bc18c18b5f28f67c69184b0c706",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "fuente_recuperada_instalacion_no_confirmada"
+  },
+  {
+    "source": "Robot4WD_Firmware_V1.ino",
+    "destination": "firmware/historico_recuperado/02_Robot4WD_Firmware_V1/Robot4WD_Firmware_V1.ino",
+    "source_sha256": "8350e90ba24521e7d85434b8224f54dc952af3161f079340af908614c3cfb8ed",
+    "published_sha256": "70fa89c7b1534f23056365726bc11ccde55a1de6cbf5e8bc777248b5c69ad9d9",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "fuente_recuperada_instalacion_no_confirmada"
+  },
+  {
+    "source": "Robot4WD_Nate_Solo_Brazo_Calibracion.ino",
+    "destination": "firmware/historico_recuperado/04_Robot4WD_Nate_Solo_Brazo_Calibracion/Robot4WD_Nate_Solo_Brazo_Calibracion.ino",
+    "source_sha256": "38ffe0b0770eaf954063d407dec9328853accf6cf824019543e8da15d60718da",
+    "published_sha256": "3e2f0dd45cd8c6a87cea111a4b6a13ce84eb3f30d3d656595be69eccacf8f887",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "fuente_recuperada_instalacion_no_confirmada"
+  },
+  {
+    "source": "Robot4WD_Firmware_Configurado.ino",
+    "destination": "firmware/historico_recuperado/05_Robot4WD_Firmware_Configurado/Robot4WD_Firmware_Configurado.ino",
+    "source_sha256": "895b4cef28978d761c4cca8dc9f5e29d394ccba424c6302199b45e1fd01e2555",
+    "published_sha256": "de0f605832aa1653f164d17032738b94f4aa21791722d519591f68a7ed06c88b",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "fuente_recuperada_instalacion_no_confirmada"
+  },
+  {
+    "source": "Robot4WD_Nate_Brazo4SG90_v4.ino",
+    "destination": "firmware/historico_recuperado/06_Robot4WD_Nate_Brazo4SG90_v4/Robot4WD_Nate_Brazo4SG90_v4.ino",
+    "source_sha256": "edfd102a9393404713f5323183f459e8a9d98de97b1459814f6b1ead56309c5d",
+    "published_sha256": "104a0316c8e0a6ec9cdcfdeb5a7e9460075b1268aec107d6856bbf265d7d290b",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "fuente_recuperada_instalacion_no_confirmada"
+  },
+  {
+    "source": "Robot4WD_Nate_Solo_Brazo_Calibracion.ino",
+    "destination": "firmware/historico_recuperado/07_Robot4WD_Nate_Solo_Brazo_Calibracion/Robot4WD_Nate_Solo_Brazo_Calibracion.ino",
+    "source_sha256": "6179f3090035bf243702238bf912cfdba2aedb2ccfc7fbb5a11a44fd9026008b",
+    "published_sha256": "516b885e52fdc286135fe42628ec528c09c6f9c656942456380a5adcd8306af1",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "fuente_recuperada_instalacion_no_confirmada"
+  },
+  {
+    "source": "Pasted text.txt",
+    "destination": "docs/prompts/Consolidaci_n_integral_y_publicaci_n_completa_del_proyecto_Robot_Inteligente_4WD.md",
+    "source_sha256": "8380655a0effa7947449e720742ca60ae629065e2278af3acbc0dce561817245",
+    "published_sha256": "8380655a0effa7947449e720742ca60ae629065e2278af3acbc0dce561817245",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "instruccion_historica_no_ejecutar_como_orden_actual"
+  },
+  {
+    "source": "Pasted text.txt",
+    "destination": "docs/prompts/FASE_02_1_Consolidaci_n_auditor_a_y_publicaci_n_segura_del_proyecto_en_GitHub.md",
+    "source_sha256": "ef8bf0c0ed34a2d82397d689e2bb3d504ac0177ea4f9dc7b1c6db5648d61c0d9",
+    "published_sha256": "ef8bf0c0ed34a2d82397d689e2bb3d504ac0177ea4f9dc7b1c6db5648d61c0d9",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "instruccion_historica_no_ejecutar_como_orden_actual"
+  },
+  {
+    "source": "Pasted text.txt",
+    "destination": "docs/prompts/FASE_01_1_Redise_o_integral_UX_UI_del_Robot_Inteligente_4WD.md",
+    "source_sha256": "1eddb0b7f91c847c10d969ce661b901f57c8cc8bdf91513553c4df17a8ae786a",
+    "published_sha256": "1eddb0b7f91c847c10d969ce661b901f57c8cc8bdf91513553c4df17a8ae786a",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "instruccion_historica_no_ejecutar_como_orden_actual"
+  },
+  {
+    "source": "Pasted text.txt",
+    "destination": "docs/prompts/FASE_03_3_C_Robustecimiento_de_comunicaciones_y_recuperaci_n_segura_de_conexi_n.md",
+    "source_sha256": "a704f512921e3ceea9300a6d8fe31dc2143956a9372916477952c5a148723a72",
+    "published_sha256": "a704f512921e3ceea9300a6d8fe31dc2143956a9372916477952c5a148723a72",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "instruccion_historica_no_ejecutar_como_orden_actual"
+  },
+  {
+    "source": "Pasted text.txt",
+    "destination": "docs/prompts/FASE_03_Visi_n_artificial_optimizaci_n_de_c_mara_redise_o_de_Autom_tico_y_herramientas_de.md",
+    "source_sha256": "bbbd63063eed18f4c07858f69ef6f06e71e99b5c58156a7bd89dbc59b902db46",
+    "published_sha256": "bbbd63063eed18f4c07858f69ef6f06e71e99b5c58156a7bd89dbc59b902db46",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "instruccion_historica_no_ejecutar_como_orden_actual"
+  },
+  {
+    "source": "Pasted text.txt",
+    "destination": "docs/prompts/FASE_03_4_R_Calibraci_n_avanzada_de_visi_n_artificial_y_perfeccionamiento_del_control_manua.md",
+    "source_sha256": "12551b075a7cae201ada7ddc078cbb667a2822712352a16df724c9e7256cb128",
+    "published_sha256": "12551b075a7cae201ada7ddc078cbb667a2822712352a16df724c9e7256cb128",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "instruccion_historica_no_ejecutar_como_orden_actual"
+  },
+  {
+    "source": "Pasted text.txt",
+    "destination": "docs/prompts/FASE_01_Construcci_n_de_la_arquitectura_base_del_Robot_Inteligente_4WD.md",
+    "source_sha256": "f27d71679d46da3f9df4c56d7cd86f6dd796ca9c0a133464dd5ae317b09515c8",
+    "published_sha256": "f27d71679d46da3f9df4c56d7cd86f6dd796ca9c0a133464dd5ae317b09515c8",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "instruccion_historica_no_ejecutar_como_orden_actual"
+  },
+  {
+    "source": "Pasted text.txt",
+    "destination": "docs/prompts/FASE_03_1_R_Correcciones_derivadas_de_la_revisi_n_externa.md",
+    "source_sha256": "dcb54eee027a4f0855d59ffa58067d6fa6cd5b35ac3d00924bc2463d010963ef",
+    "published_sha256": "dcb54eee027a4f0855d59ffa58067d6fa6cd5b35ac3d00924bc2463d010963ef",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "instruccion_historica_no_ejecutar_como_orden_actual"
+  },
+  {
+    "source": "append_consolidation_log.py",
+    "destination": "recursos/herramientas_historicas/append_consolidation_log.py",
+    "source_sha256": "420f2ec8bc68e80706f3338091499b5579e4756d30cb0bb6126d7a99e5e472e6",
+    "published_sha256": "377f8d7b5f3241b7a43b51f617bf4693139f2af7fb49a8283253c6d47a925cfc",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "append_log.py",
+    "destination": "recursos/herramientas_historicas/append_log.py",
+    "source_sha256": "b8c4b0097bda5086b849537a9f3775540ccf302727afefca2e84862645189bd8",
+    "published_sha256": "c4dc907f2490caa9ae463f4f4c438a66cbee81458145cbd94b03582586eecbf4",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "append_ui_log.py",
+    "destination": "recursos/herramientas_historicas/append_ui_log.py",
+    "source_sha256": "ba8c08614453c20212d882ab1eb32c568237be262dc453261e3d5f29bc58e809",
+    "published_sha256": "a29a28c1b4311f4259992a5a6c634ab64aebb9dee082ad7d863a2a090263dbbc",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "baseline_capture.py",
+    "destination": "recursos/herramientas_historicas/baseline_capture.py",
+    "source_sha256": "2f992b9f3a9ac669c3600b3ddc72c0dc5ecb5786663c3080613a84d030b5374c",
+    "published_sha256": "ed7e63ef3175e23737119fec784dcb14dd4e30b5f9b5958c9cbbf7e58a174bc9",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "comms_ui_evidence.py",
+    "destination": "recursos/herramientas_historicas/comms_ui_evidence.py",
+    "source_sha256": "fe77d35bf2cd93db8fd0fe3ea9fc60ff0f60a4c30d048a7007e6f2029011de16",
+    "published_sha256": "fe77d35bf2cd93db8fd0fe3ea9fc60ff0f60a4c30d048a7007e6f2029011de16",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "consolidation_gui_checks.py",
+    "destination": "recursos/herramientas_historicas/consolidation_gui_checks.py",
+    "source_sha256": "28930b83d5a48a4873ea24add6c81f5e858d5b13da986c044e5ee6885936bcc1",
+    "published_sha256": "936baff49550fcf6adba3718a992ad78e1d976a080bcf831b145044e1cbd7a9f",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "dataset_config_redesign.py",
+    "destination": "recursos/herramientas_historicas/dataset_config_redesign.py",
+    "source_sha256": "8c303ed7a5708e73d3596760c46950cf8b170b880bc6d0142f342483a57cbae7",
+    "published_sha256": "63b3a0a71f64484a0eedf20d83b30de3fe202ee38084bb61ac7fbbb542f7f80a",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "download_gitleaks.py",
+    "destination": "recursos/herramientas_historicas/download_gitleaks.py",
+    "source_sha256": "2494f06201da4ff2bb84567598346773e35611442ff679fc6857946ef19f4289",
+    "published_sha256": "f085748f24b3e34db85fd2598082c7da522fae0c471eff0b928cee7b6e78968c",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "final_ui_checks.py",
+    "destination": "recursos/herramientas_historicas/final_ui_checks.py",
+    "source_sha256": "6433f3e76077fb7f5ce8cd2443240b7880b8dc083204d31355cd323f3881cd02",
+    "published_sha256": "302e1f204068d1e75a9e2772ba611ba428244d8d0e7f7d28b21f0bc5872ffde9",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "get_gitleaks_release.py",
+    "destination": "recursos/herramientas_historicas/get_gitleaks_release.py",
+    "source_sha256": "1547b63bf898e0da14dbf56f5c5241322fc7762d8c19b70a8d2dc727a7251364",
+    "published_sha256": "4381f99f1fb93bcd863f89901c040b4da2f9828502538d590bd669c4e5f7323f",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "preserve_firmware_config.py",
+    "destination": "recursos/herramientas_historicas/preserve_firmware_config.py",
+    "source_sha256": "c79c9b1585a655ff1b647f67002aec9b3ce681419058db75f68a430e6b219d68",
+    "published_sha256": "5789826efb19442545b39be86065147aeff4c9b03991b6eb31dd829b513d392f",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "profile_original_comms.py",
+    "destination": "recursos/herramientas_historicas/profile_original_comms.py",
+    "source_sha256": "17ec91310ef12e046f43e38a1b1a527dfcc9a80cacfa24f7ac7d7f93131334e3",
+    "published_sha256": "17ec91310ef12e046f43e38a1b1a527dfcc9a80cacfa24f7ac7d7f93131334e3",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "record_final_regression.py",
+    "destination": "recursos/herramientas_historicas/record_final_regression.py",
+    "source_sha256": "3273760e169911627165fdf54e3f0224c0bd607f4cbfea51254f854c4cbe391f",
+    "published_sha256": "825f910202f14be369059dbcc2ac6df8a5098fd9f6384192f3a2acf06f7ed846",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "record_publication.py",
+    "destination": "recursos/herramientas_historicas/record_publication.py",
+    "source_sha256": "446ca82f73df2fc0c59b56654ae056a59a3b47341aa378ba1326e6b040e2caac",
+    "published_sha256": "0ef1aabd5fbb7b5434a48407595235665c96e875db67ef094de0bf192d3057c6",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "review_ui_evidence.py",
+    "destination": "recursos/herramientas_historicas/review_ui_evidence.py",
+    "source_sha256": "3053c2280b611bff64b35a635c119fe2a747e011b4d27df1e302f89e99588c7c",
+    "published_sha256": "3053c2280b611bff64b35a635c119fe2a747e011b4d27df1e302f89e99588c7c",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "safe_consolidation_tests.py",
+    "destination": "recursos/herramientas_historicas/safe_consolidation_tests.py",
+    "source_sha256": "98df2fffc9818cab8520f2505806120b3ddfde557eb09747de95c675160d9a4c",
+    "published_sha256": "98df2fffc9818cab8520f2505806120b3ddfde557eb09747de95c675160d9a4c",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "screens_redesign.py",
+    "destination": "recursos/herramientas_historicas/screens_redesign.py",
+    "source_sha256": "30bddf93b8bb4ca025e9952e08331255617ba1c456b07fed742b89a61a36cc38",
+    "published_sha256": "c9d22a27cedaa5cbdc1bedcb2e29c3868156b08faab6e0babcc88efe2011601b",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "shell_redesign.py",
+    "destination": "recursos/herramientas_historicas/shell_redesign.py",
+    "source_sha256": "c2ac068083c4e38285b02ed2ce1b19c6abcc1588a697e1a50df84c65298fcd63",
+    "published_sha256": "d1d4917974f9d47213a917b2d3bb301a29c2adeb041c8ef698a0cf2e17658da9",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "theme_redesign.py",
+    "destination": "recursos/herramientas_historicas/theme_redesign.py",
+    "source_sha256": "559d72e8b6dc8e2bc625a72d028f79b581f8fafefd3750da2b135cd657a2c53e",
+    "published_sha256": "707a83e3b72af14827d7960249503c861ebe6dc92d70c292e7572c54ba1d61e2",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "update_ui_results.py",
+    "destination": "recursos/herramientas_historicas/update_ui_results.py",
+    "source_sha256": "245d0c653dea289af941e50a012ac1bd990f39bcd0f571a6c4aab40ae40b454b",
+    "published_sha256": "bd047696a8b9e55098025c92d6860bad1800e5074c197e62013ac6b11d34de40",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "verify_comms_remote.py",
+    "destination": "recursos/herramientas_historicas/verify_comms_remote.py",
+    "source_sha256": "b17c7040f492cfb10ab66f30d163970d83d86748e57acebcd452798ebca2623c",
+    "published_sha256": "b17c7040f492cfb10ab66f30d163970d83d86748e57acebcd452798ebca2623c",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "verify_fase03.py",
+    "destination": "recursos/herramientas_historicas/verify_fase03.py",
+    "source_sha256": "30bdc34e89542669091b84ac29aa5b153d004a1bb2056b7b2437447e3ce7f95d",
+    "published_sha256": "30bdc34e89542669091b84ac29aa5b153d004a1bb2056b7b2437447e3ce7f95d",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "verify_phase03_4_remote.py",
+    "destination": "recursos/herramientas_historicas/verify_phase03_4_remote.py",
+    "source_sha256": "cbc6bc86de1974da4a60eab6051193dcecb3e4e172cd2c6e5089809a9f9f5186",
+    "published_sha256": "70c22da914dab917af6a9a3c3505a58859d578da46c37007173ec00a6d309dc1",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "verify_remote.py",
+    "destination": "recursos/herramientas_historicas/verify_remote.py",
+    "source_sha256": "ff1146eca82eaeca5f2998111566509d2a4a8078002ef96b9c74cabd5631601b",
+    "published_sha256": "c1381f8353bd4019db30873d52e9525fffe0c7ae5594972417540c7c25a569b5",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "verify_review_remote.py",
+    "destination": "recursos/herramientas_historicas/verify_review_remote.py",
+    "source_sha256": "1cf420ac21664d464a965dc4a194bfe32bac85f760ec26b59f7b5d4c1b2617f7",
+    "published_sha256": "1cf420ac21664d464a965dc4a194bfe32bac85f760ec26b59f7b5d4c1b2617f7",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "widgets_redesign.py",
+    "destination": "recursos/herramientas_historicas/widgets_redesign.py",
+    "source_sha256": "a56cee1187ab6a0ab391fb997f32fb17c02a330d7a1f5021a5217a3aae10f77b",
+    "published_sha256": "a64ade037654d10870415fa890f982a6938c685e4712b0d23ff95657a9585639",
+    "sanitized_or_utf8_normalized": true,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "bitacora_antes_ui.md",
+    "destination": "recursos/herramientas_historicas/bitacora_antes_ui.md",
+    "source_sha256": "c65a11a4aba13220205ee92a9f9d6db974fddd9b7b71d4643d43eb8c5d94bf2d",
+    "published_sha256": "c65a11a4aba13220205ee92a9f9d6db974fddd9b7b71d4643d43eb8c5d94bf2d",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "herramienta_historica_no_instalador"
+  },
+  {
+    "source": "robot.log",
+    "destination": "evidencias/registros/robot_saneado.log",
+    "source_sha256": "a3de413a393f1a62926fb4986f0aaf319fc3e1abe8c8b01646ffdd85c6f3755b",
+    "published_sha256": "a3de413a393f1a62926fb4986f0aaf319fc3e1abe8c8b01646ffdd85c6f3755b",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "registro_software_no_certifica_prueba_fisica"
+  },
+  {
+    "source": "Robodacta_KIT1446_Control_WiFi_Nate.ino",
+    "destination": "firmware/historico_recuperado/08_Robodacta_adaptacion_aportada/Robodacta_KIT1446_Control_WiFi_Nate.ino",
+    "source_sha256": "baaf3c5d523898a9fc7453044c706df6d28f1198d557463bb265008f3fe41e88",
+    "published_sha256": "baaf3c5d523898a9fc7453044c706df6d28f1198d557463bb265008f3fe41e88",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "adaptacion_del_operador_basada_en_fabricante_no_instalacion_confirmada"
+  },
+  {
+    "source": "descarga.svg",
+    "destination": "recursos/visuales/descarga.svg",
+    "source_sha256": "a131fcb06d19b4a789af6613344eb40cd9a536dc4edd46f346ed9888b1d343d8",
+    "published_sha256": "a131fcb06d19b4a789af6613344eb40cd9a536dc4edd46f346ed9888b1d343d8",
+    "sanitized_or_utf8_normalized": false,
+    "kind": "recurso_visual_aportado_por_operador"
+  }
+]

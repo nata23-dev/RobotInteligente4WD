@@ -1,0 +1,406 @@
+{
+  "simulation_only": true,
+  "layouts": [
+    {
+      "requested": "ventana inicial",
+      "section": 0,
+      "problems": []
+    },
+    {
+      "requested": "ventana inicial",
+      "section": 1,
+      "problems": []
+    },
+    {
+      "requested": "ventana inicial",
+      "section": 2,
+      "problems": []
+    },
+    {
+      "requested": "ventana inicial",
+      "section": 3,
+      "problems": []
+    },
+    {
+      "requested": "área útil compacta 1280×650",
+      "section": 0,
+      "problems": []
+    },
+    {
+      "requested": "área útil compacta 1280×650",
+      "section": 1,
+      "problems": []
+    },
+    {
+      "requested": "área útil compacta 1280×650",
+      "section": 2,
+      "problems": []
+    },
+    {
+      "requested": "área útil compacta 1280×650",
+      "section": 3,
+      "problems": []
+    },
+    {
+      "requested": [
+        1280,
+        720
+      ],
+      "actual_client": [
+        1280,
+        720
+      ],
+      "section": 0,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1280,
+        720
+      ],
+      "actual_client": [
+        1280,
+        720
+      ],
+      "section": 1,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1280,
+        720
+      ],
+      "actual_client": [
+        1280,
+        720
+      ],
+      "section": 2,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1280,
+        720
+      ],
+      "actual_client": [
+        1280,
+        720
+      ],
+      "section": 3,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1366,
+        768
+      ],
+      "actual_client": [
+        1366,
+        768
+      ],
+      "section": 0,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1366,
+        768
+      ],
+      "actual_client": [
+        1366,
+        768
+      ],
+      "section": 1,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1366,
+        768
+      ],
+      "actual_client": [
+        1366,
+        768
+      ],
+      "section": 2,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1366,
+        768
+      ],
+      "actual_client": [
+        1366,
+        768
+      ],
+      "section": 3,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1600,
+        900
+      ],
+      "actual_client": [
+        1600,
+        900
+      ],
+      "section": 0,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1600,
+        900
+      ],
+      "actual_client": [
+        1600,
+        900
+      ],
+      "section": 1,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1600,
+        900
+      ],
+      "actual_client": [
+        1600,
+        900
+      ],
+      "section": 2,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1600,
+        900
+      ],
+      "actual_client": [
+        1600,
+        900
+      ],
+      "section": 3,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1920,
+        1080
+      ],
+      "actual_client": [
+        1920,
+        1080
+      ],
+      "section": 0,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1920,
+        1080
+      ],
+      "actual_client": [
+        1920,
+        1080
+      ],
+      "section": 1,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1920,
+        1080
+      ],
+      "actual_client": [
+        1920,
+        1080
+      ],
+      "section": 2,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1920,
+        1080
+      ],
+      "actual_client": [
+        1920,
+        1080
+      ],
+      "section": 3,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": "monitor real maximizado",
+      "section": 0,
+      "actual_client": [
+        1366,
+        697
+      ],
+      "problems": []
+    },
+    {
+      "requested": "monitor real maximizado",
+      "section": 1,
+      "actual_client": [
+        1366,
+        697
+      ],
+      "problems": []
+    },
+    {
+      "requested": "monitor real maximizado",
+      "section": 2,
+      "actual_client": [
+        1366,
+        697
+      ],
+      "problems": []
+    },
+    {
+      "requested": "monitor real maximizado",
+      "section": 3,
+      "actual_client": [
+        1366,
+        697
+      ],
+      "problems": []
+    },
+    {
+      "category": "Conectividad",
+      "problems": []
+    },
+    {
+      "category": "Hardware",
+      "problems": []
+    },
+    {
+      "category": "Calibración",
+      "problems": []
+    },
+    {
+      "category": "Visión artificial",
+      "problems": []
+    },
+    {
+      "category": "Inteligencia artificial",
+      "problems": []
+    },
+    {
+      "category": "Estaciones",
+      "problems": []
+    },
+    {
+      "category": "Mantenimiento",
+      "problems": []
+    }
+  ],
+  "screenshots": [
+    "0_automatico_1366.png",
+    "1_manual_1366.png",
+    "2_dataset_1366.png",
+    "3_configuracion_1366.png"
+  ],
+  "screen": [
+    1366,
+    768
+  ],
+  "tk_scaling": 1.3348876577408433,
+  "capture_limitations": "1600×900 y 1920×1080: comprobación geométrica. El capturador no dibuja las zonas fuera del monitor físico; no se entregan imágenes incompletas.",
+  "virtual_scaling": [
+    {
+      "percent": 125,
+      "size": [
+        1920,
+        1080
+      ],
+      "section": 0,
+      "problems": []
+    },
+    {
+      "percent": 125,
+      "size": [
+        1920,
+        1080
+      ],
+      "section": 1,
+      "problems": []
+    },
+    {
+      "percent": 125,
+      "size": [
+        1920,
+        1080
+      ],
+      "section": 2,
+      "problems": []
+    },
+    {
+      "percent": 125,
+      "size": [
+        1920,
+        1080
+      ],
+      "section": 3,
+      "problems": []
+    },
+    {
+      "percent": 150,
+      "size": [
+        1920,
+        1080
+      ],
+      "section": 0,
+      "problems": []
+    },
+    {
+      "percent": 150,
+      "size": [
+        1920,
+        1080
+      ],
+      "section": 1,
+      "problems": []
+    },
+    {
+      "percent": 150,
+      "size": [
+        1920,
+        1080
+      ],
+      "section": 2,
+      "problems": []
+    },
+    {
+      "percent": 150,
+      "size": [
+        1920,
+        1080
+      ],
+      "section": 3,
+      "problems": []
+    }
+  ],
+  "simulated_ui_stop_observed_ms": 61.999999976251274,
+  "simulated_heartbeat_ui_healthy_s": 1.0619999999762513,
+  "problem_count": 0
+}

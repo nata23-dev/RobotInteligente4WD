@@ -1,0 +1,52 @@
+{
+  "p50": 0.0,
+  "p95": 22.40000000456346,
+  "max": 32.00000000651926,
+  "last": 0.0,
+  "successes": 7,
+  "errors": 1,
+  "success_total": 7,
+  "failure_total": 1,
+  "consecutive_errors": 0,
+  "last_valid_age_s": 0.2339999999385327,
+  "last_failure": "connection",
+  "window_s": 60,
+  "error_types": {
+    "connection": 1
+  },
+  "state": "Conexión recuperada / desarmado",
+  "stop_state": "Confirmado (estado lógico)",
+  "consecutive_request_errors": 0,
+  "reconnections": 1,
+  "last_outage_s": 0.25,
+  "current_outage_s": null,
+  "recent_outages_s": [
+    0.25
+  ],
+  "events": [
+    [
+      602842.843,
+      "Conectando"
+    ],
+    [
+      602842.843,
+      "Conectado"
+    ],
+    [
+      602843.203,
+      "Conexión inestable"
+    ],
+    [
+      602843.421,
+      "Reconectando"
+    ],
+    [
+      602843.453,
+      "Conexión recuperada / desarmado"
+    ]
+  ],
+  "state_age_s": 0.2339999999385327,
+  "remote_state": "Desarmado / reposo lógico",
+  "local_authorized": false,
+  "simulation_only": true
+}

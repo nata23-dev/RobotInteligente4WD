@@ -1,0 +1,19 @@
+{
+  "head": "7c158295e1ef7b9576ef5863ccb53cbe4f21aa61",
+  "remote_head": "7c158295e1ef7b9576ef5863ccb53cbe4f21aa61",
+  "branch": "feat/fase-03-vision",
+  "main": "4bd6ba6d0953637f84c83e6d47c7f50bb6a5fc43",
+  "visibility": "PUBLIC",
+  "default_branch": "main",
+  "upstream": "origin/feat/fase-03-vision",
+  "divergence": "0\t0",
+  "worktree_clean": true,
+  "files_public_match": [
+    "docs/VALIDACION_FASE03.md",
+    "docs/COMUNICACIONES_Y_RECUPERACION.md",
+    "control/command_dispatcher.py"
+  ],
+  "reviewed_commit": "a69eb0334620dae3f18cf0e9fbee0610b2de2960",
+  "revision_commit_count": 1,
+  "private_config_unchanged": true
+}

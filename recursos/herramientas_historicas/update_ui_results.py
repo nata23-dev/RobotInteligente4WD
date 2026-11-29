@@ -1,0 +1,16 @@
+from pathlib import Path
+p=Path('docs/VALIDACION_UI_FASE01_1.md')
+s=p.read_text(encoding='utf-8').replace('61/61','62/62').replace('11 nuevas','12 nuevas').replace('35 revisiones','43 revisiones').replace('Las 35','Las 43')
+s=s.replace('ocho vistas con escalados tipográficos virtuales 125 %/150 % en geometría 1920×1080.', 'ocho vistas con escalados tipográficos virtuales 125 %/150 % en geometría 1920×1080, y ocho vistas adicionales de la ventana inicial y del área útil compacta 1280×650.')
+s=s.replace('meta persistente y contraste de texto.', 'meta persistente, contraste de texto y distribución inicial/compacta con una miniatura guardada de prueba.')
+s=s.replace('barras de desplazamiento innecesarias y contraste de texto pequeño sobre fondos suaves.', 'barras de desplazamiento innecesarias y contraste de texto pequeño sobre fondos suaves. Se añadió cobertura del tamaño inicial y de 1280×650 de área útil, compactando campos de IA y captura sin ocultar controles; la miniatura del Dataset se prepara con altura acotada para no desplazar la meta.')
+p.write_text(s,encoding='utf-8')
+p=Path('ESTADO_PROYECTO_ROBOT_INTELIGENTE.md')
+s=p.read_bytes()
+# Solo se corrige la entrada nueva de esta fase; no se toca el prefijo histórico.
+prefix=Path('.tools/bitacora_antes_ui.md').read_bytes()
+assert s.startswith(prefix)
+entry=s[len(prefix):].decode('utf-8').replace('61/61','62/62').replace('11 nuevas','12 nuevas').replace('35 revisiones','43 revisiones')
+entry=entry.replace('ocho vistas tipográficas virtuales a 125/150 %.', 'ocho vistas tipográficas virtuales a 125/150 % y ocho comprobaciones de ventana inicial/área útil compacta 1280x650, incluyendo miniatura guardada en prueba temporal.')
+p.write_bytes(prefix+entry.encode('utf-8'))
+print('Informe y entrada nueva actualizados; historial preservado')

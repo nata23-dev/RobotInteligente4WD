@@ -1,0 +1,75 @@
+ROBOT NATE - APLICACION UNIFICADA EN PYTHON V7
+===============================================
+
+OBJETIVO
+Una sola interfaz de escritorio para control de ruedas, dos servos,
+video en vivo, pruebas de OpenCV, mediciones, configuracion y preparacion de IA.
+No hay que abrir scripts distintos; todo se hace en Robot4WD_Unificado.py.
+
+IMPORTANTE: TODAVIA NO ES UN ROBOT AUTONOMO FUNCIONAL.
+La CNN y el sistema de clasificacion, agarre y entrega autonomos siguen
+pendientes. La pestaña de IA muestra el estado real del desarrollo.
+
+REQUISITOS
+- Windows con Python 3.14 (ya comprobado en tu computadora).
+- ESP32 PRINCIPAL con ESP32_Puente_Python_V6.ino cargado (una vez por USB).
+- ESP32 conectado a la misma red accesible desde la computadora.
+- Para video: ESP32-CAM con firmware de transmisión, accesible desde PC.
+- OpenCV para camara y vision preliminar.
+
+PRIMER USO
+1. Si aun tienes la V4/V5, instalar ESP32_Puente_Python_V6.ino en el
+   ESP32 principal con Arduino IDE. Seleccionar particiones con OTA si
+   piensas actualizar firmware por Wi-Fi en el futuro.
+2. Desconectar los dos servos que no soportan peso y fijar mecánicamente
+   altura y alcance. Los dos SG90 activos son garra GPIO21 y base GPIO18.
+3. Verificar alimentacion regulada de 5 V con GND comun para servos.
+   No alimentar desde 3V3 ni conectar 2 baterias 18650 directamente a SG90.
+4. Conectar Windows a Wi-Fi Robot4WD_Nate, clave CREDENCIAL_LOCAL_NO_PUBLICADA.
+5. Doble clic en INICIAR_APLICACION.bat. Si no abre, ejecutar:
+   py Robot4WD_Unificado.py
+6. Pulsar Conectar/Verificar ESP32. Debe indicar PythonBridgeV6.
+7. Probar ruedas LEVANTADAS primero. Despues probar en piso despejado.
+
+CAMARA EN LA MISMA VENTANA
+- Una sola ventana: pestaña 'Camara / OpenCV'.
+- Para instalar OpenCV: py -m pip install -r requirements.txt
+- Cambiar URL en esa pestaña usando la URL REAL de ESP32-CAM.
+- Por defecto 192.168.4.2:81/stream es SOLO EJEMPLO, no confirmado.
+- Medira resolucion real y FPS capturados. Boton Guardar captura.
+- Deteccion HSV de rojo/verde/azul es preliminar, NO una CNN de formas.
+- El firmware de ESP32-CAM debe estar en la misma red accesible por Windows.
+
+CAMBIAR MOVIMIENTO SIN NUEVO .INO
+- En Configuracion, editar los cuatro signos de cada movimiento [-1,0,1]
+  correspondientes a FL, FR, RL, RR; guardar patron.
+- Existe boton 'Intercambiar izquierda / derecha' para la inversion observada.
+- Cambiar pulsos entre 50 y 700 ms desde panel o configuracion.
+- No hay control PWM: los jumpers ENA/ENB siguen a velocidad fija.
+- Sin encoders, la distancia estimada depende del piso y la bateria.
+
+CALIBRACION
+- En pestaña Calibracion elegir movimiento y duracion.
+- Confirmar una prueba física (se mueve de verdad!).
+- Medir manualmente distancia en cm o giro del chasis en grados.
+- Registrar. Guarda mediciones.csv y los promedios en config.json.
+- Despues integrar OpenCV para correccion de trayectoria.
+
+OTA
+- Actualizacion firmware opcional desde la misma aplicacion, pero requiere
+  .bin correctamente compilado y esquema de particiones con OTA.
+- Cambios de patrones, tiempos y futura IA no requieren OTA ni USB.
+- Si la comunicacion OTA falla, la recuperacion puede requerir USB.
+
+SEGURIDAD
+- El robot corta cada impulso de ruedas como maximo a 700 ms en ESP32.
+- STOP usa un hilo independiente; no equivale a un interruptor electrico.
+- Probar primero en superficie segura y ruedas en el aire.
+- Si hay ruido, trabado o caida de alimentacion de SG90, cortar baterias.
+- El ESP32 y el PC se comunican por HTTP local, sin cifrado de transporte;
+  usar red controlada, cambiar claves para despliegue y no abrir a Internet.
+
+VERIFICACION
+- Codigo Python verificado sintacticamente; pruebas sin hardware posibles.
+- No se ha probado ni compilado el .ino en el ESP32 fisico desde esta sesion.
+- No declarar CNN ni autonomia terminadas antes de las pruebas reales.

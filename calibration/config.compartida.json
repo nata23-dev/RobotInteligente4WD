@@ -1,0 +1,236 @@
+{
+  "simulation": true,
+  "robot_url": "http://192.168.4.2",
+  "camera_url": "http://192.168.4.1:81/stream",
+  "api_key": "",
+  "timeout_s": 0.3,
+  "heartbeat_s": 0.25,
+  "controller_lease_s": 0.65,
+  "camera_retry_s": 1.5,
+  "camera_timeout_ms": 1500,
+  "frame_max_age_s": 0.8,
+  "pulse_ms": 150,
+  "pulse_min_ms": 50,
+  "pulse_max_ms": 700,
+  "patterns": {
+    "adelante": [
+      -1,
+      1,
+      -1,
+      1
+    ],
+    "atras": [
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "izquierda": [
+      1,
+      1,
+      -1,
+      -1
+    ],
+    "derecha": [
+      -1,
+      -1,
+      1,
+      1
+    ],
+    "girar_izquierda": [
+      -1,
+      -1,
+      -1,
+      -1
+    ],
+    "girar_derecha": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "diagonal_frente_izquierda": [
+      -1,
+      0,
+      0,
+      1
+    ],
+    "diagonal_frente_derecha": [
+      0,
+      1,
+      -1,
+      0
+    ],
+    "diagonal_atras_izquierda": [
+      0,
+      -1,
+      1,
+      0
+    ],
+    "diagonal_atras_derecha": [
+      1,
+      0,
+      0,
+      -1
+    ]
+  },
+  "servos": {
+    "garra": {
+      "min": 35,
+      "max": 60,
+      "home": 60,
+      "closed": 35
+    },
+    "base": {
+      "min": 35,
+      "max": 115,
+      "home": 75
+    }
+  },
+  "aruco": {
+    "dictionary": "DICT_4X4_50",
+    "cubo": 0,
+    "cilindro": 1,
+    "prisma_triangular": 2
+  },
+  "dataset_dir": "dataset",
+  "schema_version": 3,
+  "vision": {
+    "rotation": 270,
+    "flip_horizontal": false,
+    "flip_vertical": false,
+    "digital": {
+      "brightness": 0.0,
+      "contrast": 1.0,
+      "saturation": 1.0,
+      "gamma": 1.0,
+      "sharpness": 0.0
+    },
+    "hsv": {
+      "rojo": [
+        [
+          0,
+          90,
+          60,
+          10,
+          255,
+          255
+        ],
+        [
+          170,
+          90,
+          60,
+          179,
+          255,
+          255
+        ]
+      ],
+      "verde": [
+        [
+          35,
+          70,
+          50,
+          85,
+          255,
+          255
+        ]
+      ],
+      "azul": [
+        [
+          90,
+          80,
+          50,
+          135,
+          255,
+          255
+        ]
+      ]
+    },
+    "open_kernel": 3,
+    "close_kernel": 5,
+    "min_area": 80,
+    "max_area_ratio": 0.85,
+    "grip_roi": [
+      0.35,
+      0.65,
+      0.3,
+      0.3
+    ],
+    "crop_margin": 0.12,
+    "tracking_radius": 0.2,
+    "lost_frames": 4,
+    "overlays": {
+      "objects": true,
+      "target": true,
+      "axis": true,
+      "roi": true,
+      "markers": true,
+      "search": true,
+      "discarded": false,
+      "regions": false
+    },
+    "filters": {
+      "min_width": 1,
+      "min_height": 1,
+      "min_area_ratio": 0.0,
+      "aspect_min": 0.05,
+      "aspect_max": 20.0,
+      "solidity_min": 0.0,
+      "extent_min": 0.0,
+      "fill_min": 0.0,
+      "reject_border": false
+    },
+    "search_roi": {
+      "enabled": false,
+      "rect": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    "interval_meta": {
+      "rojo": [
+        {
+          "name": "Rojo bajo",
+          "enabled": true
+        },
+        {
+          "name": "Rojo alto",
+          "enabled": true
+        }
+      ],
+      "verde": [
+        {
+          "name": "Verde original",
+          "enabled": true
+        }
+      ],
+      "azul": [
+        {
+          "name": "Azul original",
+          "enabled": true
+        }
+      ]
+    },
+    "profile_name": "Original",
+    "tracking": {
+      "confirm_frames": 1,
+      "size_ratio_max": 3.0,
+      "smoothing": 0.5,
+      "max_gap_s": 0.8
+    }
+  },
+  "dataset_options": {
+    "burst_count": 10,
+    "burst_interval_s": 1.0,
+    "min_width": 320,
+    "min_height": 240,
+    "dark_mean": 45.0,
+    "bright_mean": 215.0,
+    "min_sharpness": 45.0,
+    "min_object_ratio": 0.01,
+    "similarity_distance": 4,
+    "reject_exact_duplicates": false
+  }
+}

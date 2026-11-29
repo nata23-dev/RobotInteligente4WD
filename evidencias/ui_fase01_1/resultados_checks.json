@@ -1,0 +1,32 @@
+[
+  {
+    "check": "unittest",
+    "exit_code": 0,
+    "elapsed_s": 25.25
+  },
+  {
+    "check": "compileall",
+    "exit_code": 0,
+    "elapsed_s": 0.219
+  },
+  {
+    "check": "pip_check",
+    "exit_code": 0,
+    "elapsed_s": 1.078
+  },
+  {
+    "check": "smoke_ui",
+    "exit_code": 0,
+    "elapsed_s": 3.984
+  },
+  {
+    "check": "ui_original",
+    "exit_code": 0,
+    "elapsed_s": 5.594
+  },
+  {
+    "check": "ui_redesign",
+    "exit_code": 0,
+    "elapsed_s": 17.0
+  }
+]

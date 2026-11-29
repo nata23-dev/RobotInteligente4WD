@@ -1,0 +1,75 @@
+{
+  "simulation_only": true,
+  "layouts": [
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "tab": 0,
+      "horizontal_overflow": []
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "tab": 1,
+      "horizontal_overflow": []
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "tab": 2,
+      "horizontal_overflow": []
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "tab": 3,
+      "horizontal_overflow": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "tab": 0,
+      "horizontal_overflow": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "tab": 1,
+      "horizontal_overflow": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "tab": 2,
+      "horizontal_overflow": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "tab": 3,
+      "horizontal_overflow": []
+    }
+  ],
+  "screen": [
+    1366,
+    768
+  ],
+  "manual_simulated_pulse_and_mode_stop": "OK",
+  "overflow_count": 0
+}

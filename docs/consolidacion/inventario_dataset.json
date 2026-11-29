@@ -1,0 +1,1020 @@
+{
+  "originals": 134,
+  "derived": 59,
+  "manifest_rows": 134,
+  "source": {
+    "camara_real": 134
+  },
+  "by_class": {
+    "cubo": 115,
+    "cilindro": 19
+  },
+  "by_color": {
+    "rojo": 74,
+    "azul": 59,
+    "verde": 1
+  },
+  "by_class_color": {
+    "cubo/rojo": 55,
+    "cubo/azul": 59,
+    "cubo/verde": 1,
+    "cilindro/rojo": 19
+  },
+  "sessions": {
+    "sesion_01": 134
+  },
+  "data_bytes": 9181341,
+  "files": [
+    {
+      "path": "dataset/derived/cilindro/sesion_01/09f38a07648346ff9a88ca7e65ba3574.png",
+      "bytes": 3209,
+      "sha256": "075e0128f26ba2037c5fd155d8aec06b307681242156bb8c702c82698774fc0b"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/117d5f631f63468b8e7fdd1702052ffb.png",
+      "bytes": 963,
+      "sha256": "1612e36eee19d85b0d751743a49635be2ae68062d3fa6d6bbc0544256e02d736"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/12b9e63719b94a26bb5a6e5fed77c1b5.png",
+      "bytes": 833,
+      "sha256": "3546a7f517907b346df4d71119b3c57e6e3fd76c01476a2cab4a787dda9baa77"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/17520ec04f024f0b849c101da2459816.png",
+      "bytes": 6342,
+      "sha256": "597470bf5c0fb4e54254b49226a0b4b1ecd20e7372b3f83132a6f59e28ea6328"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/4716d85da5a24b4680079156f3b53cc2.png",
+      "bytes": 1348,
+      "sha256": "0509e36eb85f9259fb0ef7fde62a76ff29c044519e68c82c8901ef777d6e4adf"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/579720486cd341b8b55b9fb0bbee4978.png",
+      "bytes": 4166,
+      "sha256": "b511914db77e6ad2fc6d82ad5c56c9326b2d1337b3a1179ba6683f1ad96a9cf7"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/5aa8fff21b494cae901dbfcb1d8278a5.png",
+      "bytes": 4325,
+      "sha256": "27cce59cf5b95b301e3342125bc788776f84b3fc23e74a399b6043bd52d2126e"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/7324ef22004c4582a08ce488becdf9c2.png",
+      "bytes": 1063,
+      "sha256": "77633fa37d5b5a2244da5b91c671ddb19e58bc669d492730cd7fc60c9aa8bba7"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/86234dea51b04f64ac9074904936916b.png",
+      "bytes": 935,
+      "sha256": "d6aa43c3751755ba21a43e1f793b2ed557fad9ec272eb34a9c22705665961e30"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/b6c33b8b01c847a58e0f6d5fc27bc566.png",
+      "bytes": 1052,
+      "sha256": "b9685aecd677e286803dfb4943c11d28b77f6b731705981b3a94a44a5033c44e"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/bb0000ad0a6c42ee86b39cb86131fd16.png",
+      "bytes": 1868,
+      "sha256": "30a48e695bd9f7ebd8c1ded51a7ab9b9d3604a8fbfca7eaa268a4795d3a45f3d"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/c2ec01a9519d4563a25212ffb2c06b3d.png",
+      "bytes": 890,
+      "sha256": "d6643f59de57d188b06154bdb62ff52e1fc6f172cb4524c190f551bd6edf5092"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/d057c20205284e958da05160a45418a2.png",
+      "bytes": 3891,
+      "sha256": "17be252012d56989eaaaa4e518bc7c467b306c6d6622e6dd8386cb1450b900b4"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/e3149ea686084c58ad7d2c77c15fa38b.png",
+      "bytes": 1492,
+      "sha256": "81f0da57792c4f8f30ae1f70139ed5a256cd93bae91a8f65269e54c2895d2db8"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/ecf21596fc8b471c816561fc3b6ff56f.png",
+      "bytes": 3013,
+      "sha256": "bc9ca93c62bce51b88cd49de18a6345918d96d4b89c413bc85120e52edb5e4be"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/f882598f9ffa40e49ec2754e301a85a6.png",
+      "bytes": 1638,
+      "sha256": "0ab1159b49322aa4f35496aa05bfe356ab04fc523e29f8fc40d1def6aff0ffed"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/fb5db6a94b154754b8d04e583341986f.png",
+      "bytes": 1084,
+      "sha256": "f9f47474841b6668e6d15891f9996e5333357d6b08eb28ec05175f8e6f96e666"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/fcd2a9155ea1443f99580c61a1e6d55a.png",
+      "bytes": 1294,
+      "sha256": "841d766bd30f836953ff759c80f8734e8bc12a0acfc6a741733beb187c4ab177"
+    },
+    {
+      "path": "dataset/derived/cilindro/sesion_01/fcd82ea185e148f2a5f9dc16ac4575fb.png",
+      "bytes": 6238,
+      "sha256": "f7b52d27d3312978e8083a7afb43c81d5273321cb46f96ec32ba67220dcb0d49"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/0925f97d9f6043a884bb2edbeeea6fcb.png",
+      "bytes": 2015,
+      "sha256": "88f30ccc633d260ac1c857033e45775d83f2e1a45ce50cc5df66f215b933adef"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/0aea67c75a7e4b2c80cfe93888b9debb.png",
+      "bytes": 1869,
+      "sha256": "fce9960098e9a55c2a7a97d16ee41d2d95b0fa65b525525399e10dbdb21d119b"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/2bb1901e2acb45738de127c8657faacb.png",
+      "bytes": 4946,
+      "sha256": "c250e447cea4d815a416a36f40129ec2771548542ddef81b56800698b0cf3b27"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/2faa402b2f2a4e188d7746221f17f490.png",
+      "bytes": 26077,
+      "sha256": "5690d7c8d1d0bb5e9a844775f8ffae96b5027261458ec64c631a82c7e04f86fc"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/3295c6dca9fc45fd90706e3eebe686fe.png",
+      "bytes": 16308,
+      "sha256": "71610ca2eb0c835ea12323549a413e3c7e11b0c707beda5526956569f2ea32ca"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/36ae935f9b8345a3924fadfb74c5ac56.png",
+      "bytes": 5221,
+      "sha256": "0449cdd62279e00c717f9bc935237ddb8f1f50b6da6a87da40878ef7d39b36f2"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/3c6591db8a5a46669ff6024c3b64a8cb.png",
+      "bytes": 3689,
+      "sha256": "3fe4c93cc162967b932d5cff7f533653b6e32836c341c47bc522e590a7fa17f0"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/430c818ddf5c4f41a8b582e838ec66d7.png",
+      "bytes": 1895,
+      "sha256": "d89d69dfe93634ed78a8dcd5972d5a43739d3291dbe4d8a646b0c9cdd5f2be88"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/4b2c28d138ad48159eb0c9a37822d946.png",
+      "bytes": 1022,
+      "sha256": "fbbcadcc8d904bf73c32214482683488db7e653c003b75bd35e111155b6aec70"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/4c2d1ec6d4004f4f8ab13ba62b305bd2.png",
+      "bytes": 4854,
+      "sha256": "2a47484fc00891dba5e6699d1bf55815757b30f71b2e9d507e65ad04cd014d9a"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/560b060958d24d06befedc86557828d6.png",
+      "bytes": 1220,
+      "sha256": "e8210fcd55a8a2cf6d642b369eb88f74342b35e6b4c069b32b834ea9d1bcbda1"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/57b05a2874684203a91212b1798bb989.png",
+      "bytes": 4598,
+      "sha256": "ce1c12df78eb726d8bd272503ad639bebc387c60080ec3ac45cc58f70beeaf14"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/5b7f0a04eb984eb6bfacbe296c98ff11.png",
+      "bytes": 11952,
+      "sha256": "0f3a74dfe2b840522dba942c0658a57bdc373078ff235a7f50b0ce2e8be01e39"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/5b8474f91bc54f82a2a108df529ec0be.png",
+      "bytes": 62403,
+      "sha256": "518433fa7774c4cb80b26b722cc53ed18a34fe5e8bc13034731d7a62e94620da"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/5ba13a26a3d547f1912bc96dd6230bff.png",
+      "bytes": 610,
+      "sha256": "81460a1732dd2602e22b2ac942d315428d74a9ffe0ace362ed69e9f3dba7d0bd"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/5efbc23fc6fb4440bf9f5f8dddbe7d23.png",
+      "bytes": 60185,
+      "sha256": "4de5a574dcd221325c5ccabcfd1df9107e3333db1e2de09c72c7c0d4e9043581"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/71d9273d96a64cca834dfc9079fd8c47.png",
+      "bytes": 16037,
+      "sha256": "a2a367fbc5177d0d87060be6fb17cf9cb9513618abe9d588e507bedc5d5431f8"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/797ef7b46e1546038e9d4e9dec780b4b.png",
+      "bytes": 1391,
+      "sha256": "215fb96dfd5d0c3a6377212205470fe86357dad894bb2fb87dfd60324f3f736c"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/7cc51cb8944a49f6905ace0093bcb0e3.png",
+      "bytes": 12241,
+      "sha256": "0d8723f2df24bfeb8d214232ce5248963b20c51291bb9412c4d70d3882355cd2"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/881481e4529248dd9bb42d0ce9ffdec3.png",
+      "bytes": 4790,
+      "sha256": "8e8792c6643e8d0655c5e664ae077f3ab46a158a908e3f0ea09bcb745cafce98"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/88b71097aa2b44a086e6f56ab52650dc.png",
+      "bytes": 8560,
+      "sha256": "ff782b62c6d4fb46cc1e82b3e6befce2a4d82fc3ac44699be526994a791a1eef"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/896ec9a0680f42a984ea3fc753705ca5.png",
+      "bytes": 959,
+      "sha256": "9d0f96ab811e8b51bbaa6ef9804c5eb54e81054ac2dc892ce06e4e5f1fb76e9f"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/8cfaa46686014da78189d5d73d4833c7.png",
+      "bytes": 3503,
+      "sha256": "86242fd5aaf2666b2b870c9948830d86a16f25d5303335486d03407bf06bc44c"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/8fd39cc290824838b78815829fab1916.png",
+      "bytes": 1142,
+      "sha256": "57f5d21e325dd31ca05769daf177eeb124987ec44f6c2747b084d4c21982b8d8"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/98d350f5f5b8438180c294daac0c8c7f.png",
+      "bytes": 407,
+      "sha256": "bea84a277c3cf96f240cdb7e0ba46d3bbaa5f823d6e9de132f4c868af1b95d51"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/9bcb5ddee62c4d5c879fa93a49932bcd.png",
+      "bytes": 740,
+      "sha256": "89e227573da2f3dba286103e698baa7a57fe209e848201c90501ea236d68cf24"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/a3f0b09377d04395a848c73c33747fb2.png",
+      "bytes": 4176,
+      "sha256": "8ad25a5faf8a845f2faba7eabfb6c682c5872561488dcca80057e6e632739657"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/a569edc46f6040b6ba88b7bfa05a4087.png",
+      "bytes": 1371,
+      "sha256": "c9d032297c0c7dcf017b2e5dadf6b438eab0e731f039ac1dcbb11ba7e1a321d1"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/a90d1563eedc44399f2764659cef1827.png",
+      "bytes": 1335,
+      "sha256": "063574e3bb65a56a72ccef3bb20c78f4b8c24e7134906604c91002a116d1c3e4"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/aa9738fd787c4c929497eb8c52a4544a.png",
+      "bytes": 1347,
+      "sha256": "caa730f5c6200abff99aaf3a5cd8e05a550ba5c190d88bf6df6bca51dbbe8b38"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/b8dbeb337c79497bb734fe8dffbca00c.png",
+      "bytes": 1222,
+      "sha256": "d2dd6e9bb65d140e5bbd159e6efc3a3ed0dc902c35d92e9a0fd9ea8e3998bc58"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/bcac636b215646909edea558087bb141.png",
+      "bytes": 4713,
+      "sha256": "838b46072c4f91cb5cd6e6268da31c758914814f381f43ec6b7c386c0d6d22ec"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/c77550a5f77644df866272465b22ea21.png",
+      "bytes": 16884,
+      "sha256": "0884e18a8164aa4eb8c7deb38aa2dc1d1e3029fe457e652b5867eb15c327e64c"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/ccb4cda7e2d9421583e154d7936f0b2f.png",
+      "bytes": 650,
+      "sha256": "913558e0ff92b4f58336a1ba821d71f6e9856b6f2164efc7df6baf55250f8118"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/cdee29adf94f4495b405f6ae3c7c96d3.png",
+      "bytes": 1926,
+      "sha256": "f6123272f07024b90eac46fb04a39a25efed3c0472f155793d13ed6a8aab5534"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/cfa41a0892ee426cba5488cc0c8f76dc.png",
+      "bytes": 2286,
+      "sha256": "875ea223f77c758fc0c6714b55ae3cf0074b424922da1a0a6a9bd07dfffa04a0"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/d0858a12fc64414cbdaae5174b4c2acc.png",
+      "bytes": 4142,
+      "sha256": "acda9c5965574584e86c7c34a2ea116cd16ece8580a716a8052aecb28853a6b3"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/d7e7c37767e842be943f62b6c837f439.png",
+      "bytes": 1439,
+      "sha256": "2382dfd095587ded5efff7ef08ce3f62026e2a1969cd987bd85a37d33702d57d"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/ea0b8eb8f72b44c984e1216292f583a6.png",
+      "bytes": 4622,
+      "sha256": "e16c298825b1b9a83973e941afe94765fa3f2ee81e47fa03e016164805a0aafd"
+    },
+    {
+      "path": "dataset/derived/cubo/sesion_01/f440f16ceb144bc6b375d6e5f7b6bb30.png",
+      "bytes": 14475,
+      "sha256": "276c5ff7dabba35828ab0b75491c806abffc239553ecb4dbc0abbc5cf5ecded5"
+    },
+    {
+      "path": "dataset/images/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/09f38a07648346ff9a88ca7e65ba3574.png",
+      "bytes": 78590,
+      "sha256": "91a4bda3e18bdae36bbf4dc599f3ddd61ce70718cc828ce0e1c643f4f2bb585b"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/117d5f631f63468b8e7fdd1702052ffb.png",
+      "bytes": 78487,
+      "sha256": "8aa37f1ccc72fa18c809e0e08bab247f638553d676f8b97dcf1b7b511f18b65f"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/12b9e63719b94a26bb5a6e5fed77c1b5.png",
+      "bytes": 77831,
+      "sha256": "c11d60a76cfdc500f731357de8cf2b57c4e2b0bb25eb601f29eba30b193e737e"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/17520ec04f024f0b849c101da2459816.png",
+      "bytes": 74557,
+      "sha256": "b599b5b09d5511e54336a5668377dbde9a8a2d0c9a4ab3fc11bc68e1a207a58f"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/4716d85da5a24b4680079156f3b53cc2.png",
+      "bytes": 78186,
+      "sha256": "81756176d7f93bf889dded9831d324fc7de8d33963f1b5e25380ef3f1732b7b0"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/579720486cd341b8b55b9fb0bbee4978.png",
+      "bytes": 78760,
+      "sha256": "be3b9b2b2f6c587c4e1dde759731a7810df8ab47289ebfcb34dd996483d874f0"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/5aa8fff21b494cae901dbfcb1d8278a5.png",
+      "bytes": 79622,
+      "sha256": "0f66c37107d0cc1066bc1241cbbdd391669fb5cd12332fd18c1b1044c4e5c6b3"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/7324ef22004c4582a08ce488becdf9c2.png",
+      "bytes": 78992,
+      "sha256": "396648c9b7a80c308d798ebd92ad47d22146a0f5d43f552b1e64968b33a30188"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/86234dea51b04f64ac9074904936916b.png",
+      "bytes": 78408,
+      "sha256": "6458e1b6b9f9838da045b970073feec9b4962cff4ba58fb1d7605e9c6dd4914a"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/b6c33b8b01c847a58e0f6d5fc27bc566.png",
+      "bytes": 78285,
+      "sha256": "6c67912e4b84ff76c974944561e0ed3ea0cc81460150f3b87fa7084c3a99ac4a"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/bb0000ad0a6c42ee86b39cb86131fd16.png",
+      "bytes": 78603,
+      "sha256": "c5a0cee64de90f66a9d50b05d2be680a9ca8bd713c9d5ee666c2860d69af7908"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/c2ec01a9519d4563a25212ffb2c06b3d.png",
+      "bytes": 78153,
+      "sha256": "ab9bc889ebef1d03f4b3aac6f258576e6a948a7b0c1b663b8535dc061921ada0"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/d057c20205284e958da05160a45418a2.png",
+      "bytes": 68128,
+      "sha256": "7c4e4a005894ef4cc4d2b1b4792601caf2c911054a9047f58111ff118f09321b"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/e3149ea686084c58ad7d2c77c15fa38b.png",
+      "bytes": 78553,
+      "sha256": "fab14878a6829d47a39a5ab0c0a3cd44ad0882722b0f632ccd84052409bcd003"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/ecf21596fc8b471c816561fc3b6ff56f.png",
+      "bytes": 80205,
+      "sha256": "61b81d210f3fae142591c3c86837ae1ab9a3990c1d4fd60e5c30186a0fbc1d46"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/f882598f9ffa40e49ec2754e301a85a6.png",
+      "bytes": 78879,
+      "sha256": "51d6fa00cd4832f18159e5b5b46c869badd8d0b943fe6058c52d3e538618d776"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/fb5db6a94b154754b8d04e583341986f.png",
+      "bytes": 78570,
+      "sha256": "33a8e5f5ab55457afe6ffdbcad2a0b5258ac2c4e3788a12a3c21a4af100d9612"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/fcd2a9155ea1443f99580c61a1e6d55a.png",
+      "bytes": 79589,
+      "sha256": "8d93db514fd981786465956199117fc2614cc228928ef2131fc5350405a8aec4"
+    },
+    {
+      "path": "dataset/images/cilindro/sesion_01/fcd82ea185e148f2a5f9dc16ac4575fb.png",
+      "bytes": 77110,
+      "sha256": "e2cbda9c833febd144cac2c8006f8969fb0b150592b31850d14909eaa217bda7"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/0925f97d9f6043a884bb2edbeeea6fcb.png",
+      "bytes": 80134,
+      "sha256": "c5e921a8ab547255ec5793ea38351c480ef50c4abfa72e4cb335c83a48ac2048"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/0a309dda488f43798f4e1a5f029a35dc.png",
+      "bytes": 57584,
+      "sha256": "60fb6a09825803d12fa8336f85d5970cfd6d4d46e21cb018bf3de1d6489892fb"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/0aea67c75a7e4b2c80cfe93888b9debb.png",
+      "bytes": 57865,
+      "sha256": "5d711e83fb7247380a78736fbc54e33679a60dc47e89f6ec44306d4135bd5419"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/10dd8bd545a548359396b38d22bce38a.png",
+      "bytes": 57178,
+      "sha256": "d0e43c5d4a1de99b06e442459c26361a171ece3fe95b29902c563740ff38e765"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/1ecb2c9a01114ce0b15f6b3d99be38b1.png",
+      "bytes": 81181,
+      "sha256": "5230ea1b18a6f07dc5e08e6a080b8e618fc7d89b68508f798dba1cdabbaff67f"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/1f8d1da83f014e3c847cae0cff552805.png",
+      "bytes": 73247,
+      "sha256": "ca7aec036afa137cb25860f61de2327dd77613059da33df5d9319fcaca121f9c"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/20bd6795fd674b0599e978138d57a023.png",
+      "bytes": 45942,
+      "sha256": "f75022544037faed5b3932e845cbcaa85ec1be114e111d51aa287fa8c200fa48"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/22213596498d44739ba0edab13dec07b.png",
+      "bytes": 71278,
+      "sha256": "9dfa5a0db31e4066cd4425490aac5e89557f64fb10f6d1170352cd98ada7d3e8"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/2376bc2a6b0a4dd0b2c86a820946a93f.png",
+      "bytes": 58039,
+      "sha256": "8cb5c89718c8d2db12b02d709564f0d54f8b5d47b04abd07d23d44db2e3835ec"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/25b3257452d343ab991e86f4ba1a33a6.png",
+      "bytes": 58253,
+      "sha256": "92221b4ddca7d4907d80b4097722cdbd7cac7778dc7c9e2fd231a274d1c725b6"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/298554ebb1af4542978953beeacd3dcb.png",
+      "bytes": 49938,
+      "sha256": "4a9b8c20ea147d067b4687df8ee7156636d66d008fc586e2b3acfeb53a7ee999"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/2bb1901e2acb45738de127c8657faacb.png",
+      "bytes": 66358,
+      "sha256": "0ffd204032037c39f98d212930bc2b5e9aa75f9a907e79b876ce6cb0e7005afd"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/2eebbfbe7a6046888b78801d3662d8b3.png",
+      "bytes": 63264,
+      "sha256": "ec3ef298ecfc776678cb4261418f1c360449aeb83d295475c94ee91743f850dc"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/2faa402b2f2a4e188d7746221f17f490.png",
+      "bytes": 70881,
+      "sha256": "d6bfe7646d6e9ef6defeb4492a099253459a7fd37c5664c71e42afd159b98243"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/30b4b75310ec4c7486fc9c26919cc76f.png",
+      "bytes": 59064,
+      "sha256": "cc029dae06819e64715ee26d86b3bd6c48ec376985f72d922d01f79b7973c929"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/324b4a14aba64d6d94f24c91c6310543.png",
+      "bytes": 70283,
+      "sha256": "7842b5fa270b36ec2710067222100bb17e8465ba1093eecf98952afde463e79d"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/3295c6dca9fc45fd90706e3eebe686fe.png",
+      "bytes": 75780,
+      "sha256": "ce57edbc1edfcb141172bae2010cb2a777795470aa742ef6261e772b6f2528fa"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/36ae935f9b8345a3924fadfb74c5ac56.png",
+      "bytes": 58657,
+      "sha256": "3cc103d8bee5cb7dfad5dee151043bb9a825280e502b8c0890691af17d33cd26"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/37b4f7da2b7d4a929b3ed2acf59295af.png",
+      "bytes": 48914,
+      "sha256": "8128a983cdc2b9c29770f3d4076adbe36fcc1502bd45252840c9f1fb6fa922ac"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/3854276d4a824037addd60be8016ed0d.png",
+      "bytes": 70250,
+      "sha256": "d615d6b2c4ecfa1519321cd10da0f5223309ca5026763a1749f7003e143b71b6"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/3b3355962b624ff6ac2c551e48f65c44.png",
+      "bytes": 60671,
+      "sha256": "d39a988ef3bc4049e16d7da75cc62213c6298377eac641e501899f4e2f4af3cc"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/3c6591db8a5a46669ff6024c3b64a8cb.png",
+      "bytes": 77137,
+      "sha256": "c94e514a9680ef21f9151aff75615c1585be743131540a4b927bd8fa3e98a4e5"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/3e5eb13521e649b88bfe2f0dbaab2659.png",
+      "bytes": 57250,
+      "sha256": "de89a6e67149ccb810f96eac7198b0f6f0f1869c76898caa961280e146baf752"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/430c818ddf5c4f41a8b582e838ec66d7.png",
+      "bytes": 60068,
+      "sha256": "7f6278e1027a6794c9f16e604c7a8435d6a802bfc47783c5b021b6b00eb3a884"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/456a8d972f7346329e1b43befdd46a5e.png",
+      "bytes": 70606,
+      "sha256": "86116ce3671eb615708e1472c37ffbf44d5c2ad064f3f56e03826a4493b8910f"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/48a43d4695dd49e28c877e437197f676.png",
+      "bytes": 51400,
+      "sha256": "03bffafcda9b8432db1a6ec5f3ac4f1b3fcc092895eb205e073451128eee6f1f"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/4b109678a9104792885787aeb432d5fe.png",
+      "bytes": 51305,
+      "sha256": "b36937b44a0f640816ef18770ec41442e0cb05af9dbb357a9fbd66085a932d7c"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/4b2c28d138ad48159eb0c9a37822d946.png",
+      "bytes": 59115,
+      "sha256": "9a958d89753b4cfd5e95748a31fa7315c5985a391655ed1324aecead76d278d1"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/4bca3a7162c6438d97b7c574a3a34ff0.png",
+      "bytes": 71233,
+      "sha256": "e5ba1da198826c6b9224296ac946b185d3b10ccb07b8c6ef5a5aa7a3176c6ae4"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/4c2d1ec6d4004f4f8ab13ba62b305bd2.png",
+      "bytes": 80544,
+      "sha256": "cdf518ac335ba065b39bc6d409eeadc63be3d71143e9b921876ea5cba1623818"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/5147081d1c5b42f8942bb64dd1b661d2.png",
+      "bytes": 44493,
+      "sha256": "54097571d60429e0bcd147bf8a30b85b9e7736cbcc389e7e1bd4f0380b6d5ac7"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/55da182ae7d24f5a957c1fc335abf4f1.png",
+      "bytes": 47115,
+      "sha256": "5058fd1ec2f1b4f463ff137a18b89724414816fc03a8b91a60f4e21b3af896d6"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/560b060958d24d06befedc86557828d6.png",
+      "bytes": 59472,
+      "sha256": "61ff82413c4a4828df34e15c9d34dfcd8e21a484b01511af94703dd696551bbd"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/57b05a2874684203a91212b1798bb989.png",
+      "bytes": 67645,
+      "sha256": "081f301f5805802e310070e480b18abafe91111d3c01673174f7d862755a8fb7"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/5b7f0a04eb984eb6bfacbe296c98ff11.png",
+      "bytes": 72302,
+      "sha256": "4a6fc7f39c3511270b41bfdd63cb2eaa24824db317272d190f0489c09127e3ad"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/5b8474f91bc54f82a2a108df529ec0be.png",
+      "bytes": 62403,
+      "sha256": "518433fa7774c4cb80b26b722cc53ed18a34fe5e8bc13034731d7a62e94620da"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/5ba13a26a3d547f1912bc96dd6230bff.png",
+      "bytes": 57803,
+      "sha256": "0009493ea54828631e3dde3b85cf7ece1d4f85fda5bf3d3236371d4a52467931"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/5efbc23fc6fb4440bf9f5f8dddbe7d23.png",
+      "bytes": 60185,
+      "sha256": "4de5a574dcd221325c5ccabcfd1df9107e3333db1e2de09c72c7c0d4e9043581"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/6606cc56f324434f84fdff387c5c9e89.png",
+      "bytes": 70292,
+      "sha256": "a8cd8c7f05fbf5679b3be8a94f9f52c6921b71bce00e519efd0985ac4ee5d98d"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/6658d9b31bc54ebb88466f4a99aabb14.png",
+      "bytes": 56939,
+      "sha256": "e25b931991fe2545619757f25926ae562370d84c0b27ebdbec1c1e0719f43768"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/665de55c20214432a73f64dd723ab054.png",
+      "bytes": 48721,
+      "sha256": "5b44dc585fc2c3dc53fbec4e17e5172690853a42d0ff3307a72b86ec39f5bd50"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/6b4037c1cad547e1b09c51300651ca38.png",
+      "bytes": 47048,
+      "sha256": "b40d543d652fbd0fc478788b20bed9a2f093f03b981e1cc7a29b4f8d35cc709e"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/6e87a82031954024a79ecede21879dbf.png",
+      "bytes": 63376,
+      "sha256": "750ae348297cc2fd452ab48a51f915e5597ab65bf1e528c08887ed85d44df21a"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/6e96804369814c3ab2233301a31ec0ad.png",
+      "bytes": 46258,
+      "sha256": "4b4faf8c9061fd4f9acdc23e5fdf271ba8ad99a8d7d2f57d8115e19965d41b81"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/705223893a324e35bdabf070b88852ab.png",
+      "bytes": 50274,
+      "sha256": "3079f2753a18b560f47549e79956c2bbfaf4e2a79be39d9b5d4b973e02951382"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/71d9273d96a64cca834dfc9079fd8c47.png",
+      "bytes": 70899,
+      "sha256": "03b15406b836fb7604f0aea9f4d2b108f3846fd058a9bcd629858c9e4e03265b"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/736fb4191386456b865bd945d3daf748.png",
+      "bytes": 62979,
+      "sha256": "1f0c281a6981de87a55f18037e5928e3cf193ead3cf748c61e58381126a60a13"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/75bba11c6d954395b109e9025194f836.png",
+      "bytes": 56731,
+      "sha256": "bc8c59bdfe821f0f3e945f75dcc7b2a7d1112e7dae3b6926bf883a6935fb08a0"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/797ef7b46e1546038e9d4e9dec780b4b.png",
+      "bytes": 80233,
+      "sha256": "fd88d1425e4aa980650e4d089d4283253773ac0bc34a52acd218b3a714af6ec8"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/7a3a9f80f6cc4ddda7a804fd7fe89028.png",
+      "bytes": 57126,
+      "sha256": "4499e219658e85cc6c07f497ae3b9d4341e963bdbe3b4bb83fc935583e83e1cd"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/7cc51cb8944a49f6905ace0093bcb0e3.png",
+      "bytes": 76968,
+      "sha256": "34503c439a7190764b88c853ac623ab691197a5cc34a4d4783b40fed7b2a4c44"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/838d5d991e4e4d7bba6eb631ade076c1.png",
+      "bytes": 55205,
+      "sha256": "729eae6d83cc44fdc9909d9915b73cb95d59d9630a705784ae7cc9e89ee6b17b"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/83e51622fe424c9b8791232dc2c07e87.png",
+      "bytes": 48517,
+      "sha256": "17e435fd6fa227616422e7b2d931d301fb3d453ce50ee0a43dd4da08e6cd6804"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/84cfc42f3ba747998d71a60f8285b716.png",
+      "bytes": 57395,
+      "sha256": "48a22906b6e98eb56c4cc150086227d9e60bdd39e4e148b38a70d87e79b15456"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/881481e4529248dd9bb42d0ce9ffdec3.png",
+      "bytes": 58166,
+      "sha256": "a34ddf4e1b422762fadb30b3df74462c17fa3a733f4fa6123a7534c6eadc899d"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/884f0ecb194d4bad81faae225686fd72.png",
+      "bytes": 56733,
+      "sha256": "c6641bcfd99692f19c04196405c91f884f62a083694616cdf7fbfccb399353fe"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/88b71097aa2b44a086e6f56ab52650dc.png",
+      "bytes": 61598,
+      "sha256": "93377d0045c40671c8e4543d7e48eecd64f093a2e3da91570d59f3241152fef7"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/896ec9a0680f42a984ea3fc753705ca5.png",
+      "bytes": 57523,
+      "sha256": "a94b8b852c30312dd81f7c682dc6fd0bbce9a2982450a95bb8cbbcdf63c672ce"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/8c8c138f9c79453ba7ddb3a1a0bfd930.png",
+      "bytes": 60881,
+      "sha256": "94ff95846c29dd73509b0c8979765c3902548de1361d4778f63d2fdedaa08a5e"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/8cfaa46686014da78189d5d73d4833c7.png",
+      "bytes": 69724,
+      "sha256": "3c97514d11d1dbc2c7020d2bfef5f5c560447af56d28f8c8dd930475a5e1116f"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/8d2bf295f1154edf89fc1f80d3b20545.png",
+      "bytes": 56800,
+      "sha256": "da9cb0673f049404430db56178e5456ab7d8d8dd9c030a5f07e985eb447d5490"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/8fd39cc290824838b78815829fab1916.png",
+      "bytes": 58960,
+      "sha256": "759a2bcd745cd136b466308d8374336f63711720fba642daca95a4adfb04b401"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/90b0bf24ca9d4efc9cbf1bf2cf481a45.png",
+      "bytes": 55637,
+      "sha256": "674a1c9b702a16ddbc613815e8f7bb21ec41ddb4360b4fc8475eb54f5e4c0109"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/92394311c0a34fff8026e0469b0bdd64.png",
+      "bytes": 56787,
+      "sha256": "51a8dfa81b08758f0d45a42fae686f13e907c16ad60a2b881f667d0733b9d604"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/965d3151e25b49d0b4619911096e7076.png",
+      "bytes": 60297,
+      "sha256": "c29bbe5f27a7fd8a6a46419b7b3fef44507f8d152da639ca30a1de8168d8acd6"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/987e7e1b79f74fd7900618dfc0a7acc9.png",
+      "bytes": 48011,
+      "sha256": "dd5228ef031b6e96e0d09d5452bdc534ececdf0250a73f19a0161f70c4f665bb"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/98cfee04f4374c5cb72e6f6cae8e2a51.png",
+      "bytes": 57724,
+      "sha256": "de1863745f6074f1467b0b3e31c9e85483f0c37522f367ac60ab1737adf3580a"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/98d350f5f5b8438180c294daac0c8c7f.png",
+      "bytes": 59146,
+      "sha256": "94727a715acf0f180969399f63e23f9e42bcdea68d2401b602ab626a691f84ec"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/99522f862b974722a47270cc96dcbbb7.png",
+      "bytes": 53424,
+      "sha256": "054c14a2cb3019a0dde933b65c9daa80e98b968fe6954cf3520fed37fb676b74"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/9bcb5ddee62c4d5c879fa93a49932bcd.png",
+      "bytes": 79984,
+      "sha256": "c2c6f587290ebcb07d20e33d708c25b5c56713f321b20ec2cd9f86622c1ef18a"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/9d3d7d9667a94af49ab3328d9a1fe449.png",
+      "bytes": 51057,
+      "sha256": "78df1e678fb351c17e4b7d32fb613d7f63a29e9b8e11283fcaee9a9d49482ebe"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/a34a5125432c4e8da5578ba227dacc0f.png",
+      "bytes": 57874,
+      "sha256": "2e979f2d40cbbd11bd62c1dbfe88aa80224ffd899ba2a4b7f63327e3d5525d6d"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/a3f0b09377d04395a848c73c33747fb2.png",
+      "bytes": 80576,
+      "sha256": "08aa2ba122a667e6da4293a2b9fb38c60ff15e442a5685f1784e40086edcaef4"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/a405fd3ec374478bb96f50511dd83ef2.png",
+      "bytes": 48669,
+      "sha256": "6edce6d22eff1193c936ee3683aa2a20a2a192fb09e121f71a120c7bd906c039"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/a415ef3c8b184921ba79795fabffcd98.png",
+      "bytes": 47732,
+      "sha256": "74d6322cbf2c4a1e8824e2d29535d96f62d309322da7dd96dccc5790fb570f9d"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/a569edc46f6040b6ba88b7bfa05a4087.png",
+      "bytes": 58812,
+      "sha256": "3ece42a96f3c5db94377beb19ac77d9fbb59b478d3a06271483b6f9e6cf063e7"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/a7d185c56b8c4312b0ce235587f53398.png",
+      "bytes": 55537,
+      "sha256": "b5231fff377fa9e353f72ed36fd39aa13f0304d09e88f16cf2783d0362b8b8ce"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/a90d1563eedc44399f2764659cef1827.png",
+      "bytes": 61006,
+      "sha256": "59bf614a5ab57835accb5cc7c437f4b45ba03f59d240aff42450ab0378b93e1e"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/a9bf2e9df9754d1d83ee840d27097db6.png",
+      "bytes": 69307,
+      "sha256": "4db780e9eaf35bfd860b50efc1e1c24c722c62fc3e24f9a26067e83bca67c67a"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/a9d8a43d8015471e8afc9f786d89f075.png",
+      "bytes": 57403,
+      "sha256": "0e5e219c5cbd5954fb330fcb6b729af344c7fe6f0a999e18cdbd7eee0dcca908"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/aa9738fd787c4c929497eb8c52a4544a.png",
+      "bytes": 80234,
+      "sha256": "91ad1f51db6177d613adb636696492040928707228f35124baca44666f845c6b"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/ad35cd4055204ae3a2b9979bb297ebe5.png",
+      "bytes": 72372,
+      "sha256": "f89483354bb0a55c37a8b7e6a6b1b5a2857ec777cdfc0eb9ae496e9313eb9e8e"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/aea06623e5cd42c4b0157fedb69750a5.png",
+      "bytes": 61420,
+      "sha256": "8123de367f4acdffc1e0e2b74a08d90fd82c5582afaec2932e448e74540c82e6"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/b369eab6f475408eb416b6816d417f58.png",
+      "bytes": 71053,
+      "sha256": "6eab82e6d7fdc6a2d9ef5b86e5aa7c8129372b9b444a302ad2f89d9cb804e9c5"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/b65ff78fda0d4f4795a691f639649a9c.png",
+      "bytes": 70046,
+      "sha256": "31c357fc8e82d428e2f1b1de23bcb61921bcf3b31bfd0190a6ee3edb69726699"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/b8dbeb337c79497bb734fe8dffbca00c.png",
+      "bytes": 64471,
+      "sha256": "15c5bd902d43d284609a1f4681dd3f3474f2ff1b3e77e7941bb93bf064eeee69"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/bc8d2085fa1440e6bacc7f8a798f1d10.png",
+      "bytes": 56973,
+      "sha256": "e37cdd7b26c28687de8d11585586cec01d57722ff193c082576275ede88e8e70"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/bcac636b215646909edea558087bb141.png",
+      "bytes": 58879,
+      "sha256": "8694140c3a010faffe99b00ed2a408e98d11b82ee6b9cc30f49e118847844482"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/beebf4123e4e4a668fe50f7f1187482b.png",
+      "bytes": 50925,
+      "sha256": "3d45793a431c6021db358ef0c639d0d87a750a2db849e396710405a0e3b45915"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/c6bf8bb9e4cf46bf99b1e6333115c965.png",
+      "bytes": 57094,
+      "sha256": "147cf339604ef0331793902de848b232f6a9403a468a8049b28ddb98f5a61072"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/c77550a5f77644df866272465b22ea21.png",
+      "bytes": 70768,
+      "sha256": "2eace2f73176d6f955dcb3c8966f180bf72cff82872e350e166bb0be672870e5"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/c9a5eef4fc564e6590a584657fa217c1.png",
+      "bytes": 57065,
+      "sha256": "7242aedb941fb6e8981c1b5136d83c261904134a23fb9af62a0ec36c434ebdf5"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/ca77a46eac0d434d92bccdf340220ba9.png",
+      "bytes": 51665,
+      "sha256": "2f46826c6bd1357b20913ce2c997f9196f618be1420597c3c8473d502a3c18fd"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/ccb4cda7e2d9421583e154d7936f0b2f.png",
+      "bytes": 59719,
+      "sha256": "6c749857590f6d8c86f9596baaef737f9ec495ddd5de4b9e8dc439926738ffa7"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/cd26f6d71ee346ce804d76b01bd38b83.png",
+      "bytes": 57135,
+      "sha256": "dfc0a7ab623a763a0bec4970fc0bccae13820da8a445eee9d40ec9907c53ece9"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/cd9c76eb932141f587150ed00141f6ac.png",
+      "bytes": 49576,
+      "sha256": "5140ebc5bbcc645bed429a8d83d6a6c0389f91b6689e78fa533f47722c1c3a35"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/cdee29adf94f4495b405f6ae3c7c96d3.png",
+      "bytes": 79564,
+      "sha256": "e2174977b0fcc4811406c2ec1cccd09d3cda0c88fee141d4cae30d29a9139a30"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/ce50569b1ef64f3ca86d54aeb24cfdd7.png",
+      "bytes": 52533,
+      "sha256": "6ef7f580569a4299a1bc892f29705a169d14e5a2ace3b47f4bc0f2d0b44dfe10"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/cfa41a0892ee426cba5488cc0c8f76dc.png",
+      "bytes": 58364,
+      "sha256": "afe3c6f01e9411c205d32e466aa17c042b3b3c9ac74f2cf6bd6d142deb0ab4e4"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/d0858a12fc64414cbdaae5174b4c2acc.png",
+      "bytes": 56240,
+      "sha256": "9336b10d1ae84725d2ac4a6f5b86d1fe50f45bce4f350be86b51a9edf41926ef"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/d7e7c37767e842be943f62b6c837f439.png",
+      "bytes": 59281,
+      "sha256": "c6487a1b98e532c7a5dcf68904bf844be1e4b1253ac2c8ec0373e17dea4aec2c"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/db27f9a979484f779ec8dbe94ecc2c69.png",
+      "bytes": 79305,
+      "sha256": "ca02734e5e827223c193cad92006aa0e9ecb39820b951583b6e6cb62e57ed0b6"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/e565c8a638d84627b334732aa25d8436.png",
+      "bytes": 76178,
+      "sha256": "fa1d5302918935df367a51f278a6c689f2509bd2162a306247c57bfca7387f9a"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/e6dab12a083a40e1b9f4c8004bb63db1.png",
+      "bytes": 57501,
+      "sha256": "9c735900e1b8936f14c789afafb703f99d0f1d94fa71bce20d85b54c2109705d"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/e8e2c04319434988bdb360ac4638a150.png",
+      "bytes": 49752,
+      "sha256": "2a76f5def32e9806613ecff70b9248dd2ac1e1dc631c6cc52a2688b8a1680b30"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/ea0b8eb8f72b44c984e1216292f583a6.png",
+      "bytes": 83268,
+      "sha256": "fda68f3bb8a0ebd5e4fde8a85df4c4b0e05e86c4ebe29eebbf587dd47bc390f4"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/ee22c1a7b55746cf81f9376d1429fecd.png",
+      "bytes": 71656,
+      "sha256": "8780d4d798a2c70eebb62ea17f7d93c574d4e6dbaaa77c0a37521e2009ebcc40"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/ee5fb20c2a254fbdaa14f1b13eb1433c.png",
+      "bytes": 48572,
+      "sha256": "f8cf6a7a9fb732abae8eb6515c234a9775592fa5e8089ed6457f2ea4196b6128"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/eeb98c93a08b48d1afcbf1e6c6e7b7c3.png",
+      "bytes": 56375,
+      "sha256": "c5aeecaed854c09961911ee1d26dfd0ab55c0c346d3ccf9273229c95b9ea94c3"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/ef7e0b565a344d5fa599eae1af640a97.png",
+      "bytes": 57923,
+      "sha256": "3b79339f1b103f66f9d5ffe33f451fd24ded75bff749b99e478790e933cf6706"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/f13c281a56fa4142a932c3592f6d912f.png",
+      "bytes": 53605,
+      "sha256": "dc1632d9e60a38661c88c246d85e2eb7a7050e1e772a30d603296a04b45e63a4"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/f440f16ceb144bc6b375d6e5f7b6bb30.png",
+      "bytes": 70387,
+      "sha256": "7939b371c4c8045ff5269ee4dac863b1131154d9e8d8492336e3d7c8e77f8521"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/f47acc45e6ca4feeb31d056aaf90c4c2.png",
+      "bytes": 57811,
+      "sha256": "0777f0ade8c516769dbd8212e94ee6ec82f18eab523fc137587e7a27d1a9da79"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/fa2dc693ccf848138e4f026402a15f82.png",
+      "bytes": 60716,
+      "sha256": "861b9a76f657d12509d8b243cfbd9a386aff2b269a71d995f5417b5c7dc10137"
+    },
+    {
+      "path": "dataset/images/cubo/sesion_01/fb46aa1240904f80ba6c3c2be2b28e2d.png",
+      "bytes": 49627,
+      "sha256": "47a84edb34f1c4f2d33c349b534f573ef8cd6934a15c84173dd594a9f9d626c4"
+    },
+    {
+      "path": "dataset/metadata/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "dataset/metadata/manifest.csv",
+      "bytes": 22749,
+      "sha256": "0b395cdab76fd149dd6528014a686bbb6a4090fa64684a0a47de9320125c4deb"
+    },
+    {
+      "path": "dataset/metadata/vision_v2.jsonl",
+      "bytes": 272999,
+      "sha256": "6ff5259c0b8f6c46b47d913e8fd11e0f89bd8112878d699a995a78a01dec83cf"
+    }
+  ],
+  "missing_links": [],
+  "invalid_images": [],
+  "pending_transaction_files": [],
+  "labels_verified": false,
+  "quality_filtered": false,
+  "read_only": true
+}

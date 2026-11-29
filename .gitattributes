@@ -5,3 +5,14 @@
 firmware/** -text
 ESTADO_PROYECTO_ROBOT_INTELIGENTE.md -text
 *.pdf binary
+# Preserve raw academic records and image/evidence bytes across Windows clones.
+dataset/images/** -text
+dataset/derived/** -text
+dataset/metadata/** -text whitespace=cr-at-eol
+# Archival snapshots retain their original whitespace as evidence.
+evidencias/** -text -whitespace
+recursos/** -text -whitespace
+docs/prompts/** -text -whitespace
+firmware/historico_recuperado/** -text -whitespace
+calibration/*.json text eol=lf
+docs/consolidacion/*.json text eol=lf

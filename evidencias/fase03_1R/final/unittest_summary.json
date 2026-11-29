@@ -1,0 +1,11 @@
+{
+  "executed": 115,
+  "passed": 113,
+  "failures": 1,
+  "errors": 1,
+  "skipped": 0,
+  "elapsed_s": 42.094,
+  "success": false,
+  "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+  "command": "python scripts/check_software.py --output <directorio de evidencias>"
+}

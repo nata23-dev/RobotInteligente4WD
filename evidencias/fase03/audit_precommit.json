@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "commits_scanned": 7,
+  "unique_blobs_scanned": 124,
+  "scope": [
+    "feat/fase-03-vision"
+  ],
+  "findings": [],
+  "limitations": "Detecta valores locales conocidos y rutas privadas; complementar con Gitleaks y revisión humana. No inspecciona píxeles, secretos desconocidos o dispositivos."
+}

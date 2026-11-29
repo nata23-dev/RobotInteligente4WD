@@ -15,6 +15,7 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parents[1]
 PRIVATE_PARTS = {
     ".venv",
+    ".venv-train",
     ".runtime",
     ".tools",
     "referencias_locales",
@@ -22,6 +23,7 @@ PRIVATE_PARTS = {
     ".pytest_cache",
     ".mypy_cache",
     ".ruff_cache",
+    ".cache",
     ".git",
 }
 SECRET_NAME = re.compile(r"password|passwd|api_?key|secret|token", re.I)
@@ -31,7 +33,12 @@ def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
 
 
-def private_path(name):
+def private_path(name, *, policy="legacy"):
+    """Legacy classification retained for callers; audits use collaborative policy.
+
+    Academic data and evidence are now publishable after content review. Local
+    credentials, installed environments, raw references and backups stay private.
+    """
     path = Path(name)
     if path.name == ".gitkeep":
         return False
@@ -58,7 +65,7 @@ def private_path(name):
         ".pfx",
         ".bin",
         ".elf",
-    ) or any(
+    ) or (policy == 'legacy' and any(
         name.startswith(p)
         for p in (
             "logs/",
@@ -68,7 +75,7 @@ def private_path(name):
             "dataset/metadata/",
             "models/",
         )
-    )
+    ))
 
 
 def known_local_values():
@@ -158,7 +165,7 @@ def audit(refs=None):
         for name in (
             git("ls-tree", "-r", "--name-only", commit).decode("utf-8").splitlines()
         ):
-            if private_path(name):
+            if private_path(name, policy='collaborative'):
                 problems.append(
                     {
                         "file": name,
@@ -181,7 +188,7 @@ def audit(refs=None):
     for entry in filter(None, index):
         meta, name = entry.split("\t", 1)
         oid = meta.split()[1]
-        if private_path(name):
+        if private_path(name, policy='collaborative'):
             problems.append(
                 {
                     "file": name,
@@ -200,7 +207,7 @@ def audit(refs=None):
         path = ROOT / name
         if path.is_file():
             inspect(path.read_bytes(), name, "árbol de trabajo")
-            if private_path(name):
+            if private_path(name, policy='collaborative'):
                 problems.append(
                     {
                         "file": name,

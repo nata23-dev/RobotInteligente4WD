@@ -1,0 +1,26 @@
+{
+  "simulation_only": true,
+  "screens": [
+    {
+      "screen": "automatico",
+      "layout": "OK",
+      "stop_visible": true
+    },
+    {
+      "screen": "manual",
+      "layout": "OK",
+      "stop_visible": true
+    },
+    {
+      "screen": "dataset",
+      "layout": "OK",
+      "stop_visible": true
+    },
+    {
+      "screen": "configuracion",
+      "layout": "OK",
+      "stop_visible": true
+    }
+  ],
+  "stop": "confirmado solo en simulador"
+}

@@ -1,0 +1,13 @@
+{
+  "dataset_files_unchanged": 197,
+  "originals": 134,
+  "derived": 59,
+  "all_sha256_unchanged": true,
+  "private_config_unchanged": true,
+  "current_firmware_unchanged": true,
+  "pending_transactions": 0,
+  "backup_zip_verified_files": 538,
+  "git_bundle_verified": true,
+  "read_only_dataset_audit": true,
+  "hardware_accessed": false
+}

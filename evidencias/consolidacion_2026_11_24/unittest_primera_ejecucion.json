@@ -1,0 +1,11 @@
+{
+  "executed": 62,
+  "passed": 61,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_s": 15.484,
+  "success": false,
+  "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+  "command": ".\\.venv\\Scripts\\python.exe .tools\\safe_consolidation_tests.py"
+}

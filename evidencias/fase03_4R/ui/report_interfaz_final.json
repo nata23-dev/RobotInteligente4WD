@@ -1,0 +1,211 @@
+{
+  "source": "fixture_prueba",
+  "layouts": [
+    {
+      "requested": [
+        1280,
+        720
+      ],
+      "actual": [
+        1280,
+        720
+      ],
+      "section": 0,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1280,
+        720
+      ],
+      "actual": [
+        1280,
+        720
+      ],
+      "section": 1,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1280,
+        720
+      ],
+      "actual": [
+        1280,
+        720
+      ],
+      "section": 2,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1280,
+        720
+      ],
+      "actual": [
+        1280,
+        720
+      ],
+      "section": 3,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1366,
+        768
+      ],
+      "actual": [
+        1366,
+        768
+      ],
+      "section": 0,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1366,
+        768
+      ],
+      "actual": [
+        1366,
+        768
+      ],
+      "section": 1,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1366,
+        768
+      ],
+      "actual": [
+        1366,
+        768
+      ],
+      "section": 2,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1366,
+        768
+      ],
+      "actual": [
+        1366,
+        768
+      ],
+      "section": 3,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1920,
+        1080
+      ],
+      "actual": [
+        1920,
+        1080
+      ],
+      "section": 0,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1920,
+        1080
+      ],
+      "actual": [
+        1920,
+        1080
+      ],
+      "section": 1,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1920,
+        1080
+      ],
+      "actual": [
+        1920,
+        1080
+      ],
+      "section": 2,
+      "problems": [],
+      "stop_visible": true
+    },
+    {
+      "requested": [
+        1920,
+        1080
+      ],
+      "actual": [
+        1920,
+        1080
+      ],
+      "section": 3,
+      "problems": [],
+      "stop_visible": true
+    }
+  ],
+  "screenshots": [
+    "automatico_fixture.png",
+    "calibrador_muestra_fixture.png",
+    "base_objetivo_local.png",
+    "dataset_cobertura_fixture.png"
+  ],
+  "calibrator_sample_count": 1,
+  "calibrator_layout": [],
+  "manual_dialog_layout": [],
+  "live_performance": [
+    {
+      "resolution": [
+        320,
+        240
+      ],
+      "wall_s": 5.015914099989459,
+      "cpu_s": 1.296875,
+      "received_observed_fps": 10.765734604608456,
+      "processed_observed_fps": 10.965100060249354,
+      "presented_observed_fps": 10.367003693326662,
+      "p50_ms": 5.920699913986027,
+      "p95_ms": 10.869279981125144,
+      "rss_min": 91377664,
+      "rss_max": 98762752,
+      "note": "Conteo observado de identidades distintas; muestreo de UI cada 50 ms, fuente sintética nominal 12 FPS."
+    },
+    {
+      "resolution": [
+        640,
+        480
+      ],
+      "wall_s": 5.044166499981657,
+      "cpu_s": 2.4375,
+      "received_observed_fps": 10.90368448388847,
+      "processed_observed_fps": 10.90368448388847,
+      "presented_observed_fps": 9.515942822302664,
+      "p50_ms": 16.7733000125736,
+      "p95_ms": 29.196460056118667,
+      "rss_min": 95301632,
+      "rss_max": 108265472,
+      "note": "Conteo observado de identidades distintas; muestreo de UI cada 50 ms, fuente sintética nominal 12 FPS."
+    }
+  ],
+  "requests": [],
+  "camera_workers": 0,
+  "monitor": [
+    1366,
+    768
+  ],
+  "limit": "Capturas de ventanas Tk reales con fixtures. 1920 se comprueba por geometría, fuera del área completa del monitor físico. Sin validación física."
+}

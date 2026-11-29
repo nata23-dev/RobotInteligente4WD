@@ -1,0 +1,56 @@
+test_change_config_rebuilds_disarmed (test_application.ApplicationTests.test_change_config_rebuilds_disarmed) ... ok
+test_change_config_rejected_when_armed (test_application.ApplicationTests.test_change_config_rejected_when_armed) ... ok
+test_close_all_workers (test_application.ApplicationTests.test_close_all_workers) ... ok
+test_start_no_network_or_arm (test_application.ApplicationTests.test_start_no_network_or_arm) ... ok
+test_latest_frame_bounded_and_close (test_camera_dataset.CameraTests.test_latest_frame_bounded_and_close) ... ok
+test_loss_reconnect_and_release (test_camera_dataset.CameraTests.test_loss_reconnect_and_release) ... ok
+test_no_url (test_camera_dataset.CameraTests.test_no_url) ... ok
+test_stale_frame (test_camera_dataset.CameraTests.test_stale_frame) ... ok
+test_aruco_distribution_available (test_camera_dataset.DatasetTests.test_aruco_distribution_available) ... ok
+test_no_filename_collision (test_camera_dataset.DatasetTests.test_no_filename_collision) ... ok
+test_original_png_and_metadata (test_camera_dataset.DatasetTests.test_original_png_and_metadata) ... ok
+test_reject_stale_and_bad_labels (test_camera_dataset.DatasetTests.test_reject_stale_and_bad_labels) ... ok
+test_absent_private_file (test_config.ConfigTests.test_absent_private_file) ... ok
+test_defaults_and_persistence (test_config.ConfigTests.test_defaults_and_persistence) ... ok
+test_invalid_pulses (test_config.ConfigTests.test_invalid_pulses) ... ok
+test_network_and_times (test_config.ConfigTests.test_network_and_times) ... ok
+test_patterns (test_config.ConfigTests.test_patterns) ... ok
+test_protocol_rejects_incorrect_fields (test_config.ConfigTests.test_protocol_rejects_incorrect_fields) ... ok
+test_public_example_and_ignore (test_config.ConfigTests.test_public_example_and_ignore) ... ok
+test_servo_hard_limits_and_home (test_config.ConfigTests.test_servo_hard_limits_and_home) ... ok
+test_unknown_fields_and_missing_patterns (test_config.ConfigTests.test_unknown_fields_and_missing_patterns) ... ok
+test_controller_failure_does_not_renew_forever (test_dispatcher.DispatcherTests.test_controller_failure_does_not_renew_forever) ... ok
+test_explicit_arm_and_serial_heartbeat (test_dispatcher.DispatcherTests.test_explicit_arm_and_serial_heartbeat) ... ok
+test_firmware_busy_no_retries (test_dispatcher.DispatcherTests.test_firmware_busy_no_retries) ... ok
+test_initial_no_commands_and_unauthorized (test_dispatcher.DispatcherTests.test_initial_no_commands_and_unauthorized) ... ok
+test_loss_invalidates_and_stop_unconfirmed (test_dispatcher.DispatcherTests.test_loss_invalidates_and_stop_unconfirmed) ... STOP no confirmado
+ok
+test_modes_are_exclusive (test_dispatcher.DispatcherTests.test_modes_are_exclusive) ... ok
+test_release_confirmation_enforced_locally (test_dispatcher.DispatcherTests.test_release_confirmation_enforced_locally) ... ok
+test_stop_cancels_pending_and_latches (test_dispatcher.DispatcherTests.test_stop_cancels_pending_and_latches) ... ok
+test_verify_does_not_arm (test_dispatcher.DispatcherTests.test_verify_does_not_arm) ... ok
+test_workers_close (test_dispatcher.DispatcherTests.test_workers_close) ... ok
+test_stop_bypasses_blocked_transport (test_dispatcher.StopRaceTests.test_stop_bypasses_blocked_transport) ... ok
+test_stop_during_arm_response (test_dispatcher.StopRaceTests.test_stop_during_arm_response) ... ok
+test_drive_form_post_auth_and_no_query (test_http.HTTPTests.test_drive_form_post_auth_and_no_query) ... ok
+test_http_error_not_retried (test_http.HTTPTests.test_http_error_not_retried) ... ok
+test_invalid_never_sent (test_http.HTTPTests.test_invalid_never_sent) ... ok
+test_public_health_and_stop (test_http.HTTPTests.test_public_health_and_stop) ... ok
+test_servo_and_release_forms (test_http.HTTPTests.test_servo_and_release_forms) ... ok
+test_auth (test_simulator.SimulatorTests.test_auth) ... ok
+test_boot (test_simulator.SimulatorTests.test_boot) ... ok
+test_challenge_session (test_simulator.SimulatorTests.test_challenge_session) ... ok
+test_heartbeat_and_expiry (test_simulator.SimulatorTests.test_heartbeat_and_expiry) ... ok
+test_increasing_sequences_and_busy_consumption (test_simulator.SimulatorTests.test_increasing_sequences_and_busy_consumption) ... ok
+test_network_failure (test_simulator.SimulatorTests.test_network_failure) ... ok
+test_no_servo_autostart (test_simulator.SimulatorTests.test_no_servo_autostart) ... ok
+test_pulse_expiry_deadtime (test_simulator.SimulatorTests.test_pulse_expiry_deadtime) ... ok
+test_release_requires_stopped_and_confirmation (test_simulator.SimulatorTests.test_release_requires_stopped_and_confirmation) ... ok
+test_servo_enable_settle_and_motion_interlocks (test_simulator.SimulatorTests.test_servo_enable_settle_and_motion_interlocks) ... ok
+test_servo_stop_freezes_goal_preserves_pwm (test_simulator.SimulatorTests.test_servo_stop_freezes_goal_preserves_pwm) ... ok
+test_stop_latches_and_invalidates (test_simulator.SimulatorTests.test_stop_latches_and_invalidates) ... ok
+
+----------------------------------------------------------------------
+Ran 50 tests in 5.758s
+
+OK

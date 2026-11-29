@@ -1,0 +1,2623 @@
+{
+  "source": "fixture_prueba_loopback",
+  "endpoint": "state",
+  "count_requested": 200,
+  "count_completed": 200,
+  "interval_s": 0.05,
+  "connect_timeout_s": 0.3,
+  "read_timeout_s": 0.3,
+  "cancelled": false,
+  "summary": {
+    "p50": 0.0,
+    "p95": 16.00000006146729,
+    "max": 32.00000000651926,
+    "last": 15.000000013969839,
+    "successes": 197,
+    "errors": 3,
+    "success_total": 197,
+    "failure_total": 3,
+    "consecutive_errors": 0,
+    "last_valid_age_s": 0.0,
+    "last_failure": "connection",
+    "window_s": 60,
+    "error_types": {
+      "connection": 3
+    }
+  },
+  "outages_s": [
+    0.0,
+    0.01600000006146729,
+    0.0
+  ],
+  "ongoing_outage_s": null,
+  "results": [
+    {
+      "query": 1,
+      "offset_s": 0.0,
+      "ok": false,
+      "elapsed_ms": 0.0,
+      "error_type": "connection",
+      "http_status": 0,
+      "remote": null
+    },
+    {
+      "query": 2,
+      "offset_s": 0.0,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 3,
+      "offset_s": 0.0,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 4,
+      "offset_s": 0.0,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 5,
+      "offset_s": 0.0,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 6,
+      "offset_s": 0.0,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 7,
+      "offset_s": 0.0,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 8,
+      "offset_s": 0.0,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 9,
+      "offset_s": 0.0,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 10,
+      "offset_s": 0.015000000013969839,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 11,
+      "offset_s": 0.015000000013969839,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 12,
+      "offset_s": 0.015000000013969839,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 13,
+      "offset_s": 0.015000000013969839,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 14,
+      "offset_s": 0.015000000013969839,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 15,
+      "offset_s": 0.015000000013969839,
+      "ok": true,
+      "elapsed_ms": 32.00000000651926,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 16,
+      "offset_s": 0.0470000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 17,
+      "offset_s": 0.0470000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 18,
+      "offset_s": 0.0470000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 19,
+      "offset_s": 0.0470000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 20,
+      "offset_s": 0.0470000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 21,
+      "offset_s": 0.0470000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 22,
+      "offset_s": 0.0470000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 23,
+      "offset_s": 0.0470000000204891,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 24,
+      "offset_s": 0.062000000034458935,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 25,
+      "offset_s": 0.062000000034458935,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 26,
+      "offset_s": 0.062000000034458935,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 27,
+      "offset_s": 0.062000000034458935,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 28,
+      "offset_s": 0.062000000034458935,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 29,
+      "offset_s": 0.062000000034458935,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 30,
+      "offset_s": 0.062000000034458935,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 31,
+      "offset_s": 0.062000000034458935,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 32,
+      "offset_s": 0.0779999999795109,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 33,
+      "offset_s": 0.09299999999348074,
+      "ok": true,
+      "elapsed_ms": 16.00000006146729,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 34,
+      "offset_s": 0.10900000005494803,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 35,
+      "offset_s": 0.125,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 36,
+      "offset_s": 0.125,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 37,
+      "offset_s": 0.125,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 38,
+      "offset_s": 0.125,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 39,
+      "offset_s": 0.125,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 40,
+      "offset_s": 0.125,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 41,
+      "offset_s": 0.125,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 42,
+      "offset_s": 0.14000000001396984,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 43,
+      "offset_s": 0.14000000001396984,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 44,
+      "offset_s": 0.14000000001396984,
+      "ok": false,
+      "elapsed_ms": 16.00000006146729,
+      "error_type": "connection",
+      "http_status": 0,
+      "remote": null
+    },
+    {
+      "query": 45,
+      "offset_s": 0.15600000007543713,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 46,
+      "offset_s": 0.15600000007543713,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 47,
+      "offset_s": 0.15600000007543713,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 48,
+      "offset_s": 0.15600000007543713,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 49,
+      "offset_s": 0.15600000007543713,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 50,
+      "offset_s": 0.15600000007543713,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 51,
+      "offset_s": 0.15600000007543713,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 52,
+      "offset_s": 0.15600000007543713,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 53,
+      "offset_s": 0.15600000007543713,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 54,
+      "offset_s": 0.1720000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 55,
+      "offset_s": 0.1720000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 56,
+      "offset_s": 0.1720000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 57,
+      "offset_s": 0.1720000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 58,
+      "offset_s": 0.1720000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 59,
+      "offset_s": 0.1720000000204891,
+      "ok": true,
+      "elapsed_ms": 30.999999959021807,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 60,
+      "offset_s": 0.2029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 61,
+      "offset_s": 0.2029999999795109,
+      "ok": true,
+      "elapsed_ms": 31.00000007543713,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 62,
+      "offset_s": 0.23400000005494803,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 63,
+      "offset_s": 0.25,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 64,
+      "offset_s": 0.26500000001396984,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 65,
+      "offset_s": 0.26500000001396984,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 66,
+      "offset_s": 0.26500000001396984,
+      "ok": true,
+      "elapsed_ms": 16.00000006146729,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 67,
+      "offset_s": 0.28100000007543713,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 68,
+      "offset_s": 0.28100000007543713,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 69,
+      "offset_s": 0.28100000007543713,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 70,
+      "offset_s": 0.28100000007543713,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 71,
+      "offset_s": 0.2970000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 72,
+      "offset_s": 0.2970000000204891,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 73,
+      "offset_s": 0.31200000003445894,
+      "ok": false,
+      "elapsed_ms": 0.0,
+      "error_type": "connection",
+      "http_status": 0,
+      "remote": null
+    },
+    {
+      "query": 74,
+      "offset_s": 0.31200000003445894,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 75,
+      "offset_s": 0.31200000003445894,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 76,
+      "offset_s": 0.31200000003445894,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 77,
+      "offset_s": 0.3279999999795109,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 78,
+      "offset_s": 0.34299999999348074,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 79,
+      "offset_s": 0.34299999999348074,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 80,
+      "offset_s": 0.34299999999348074,
+      "ok": true,
+      "elapsed_ms": 16.00000006146729,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 81,
+      "offset_s": 0.35900000005494803,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 82,
+      "offset_s": 0.35900000005494803,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 83,
+      "offset_s": 0.35900000005494803,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 84,
+      "offset_s": 0.35900000005494803,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 85,
+      "offset_s": 0.375,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 86,
+      "offset_s": 0.375,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 87,
+      "offset_s": 0.375,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 88,
+      "offset_s": 0.39000000001396984,
+      "ok": true,
+      "elapsed_ms": 16.00000006146729,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 89,
+      "offset_s": 0.40600000007543713,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 90,
+      "offset_s": 0.4220000000204891,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 91,
+      "offset_s": 0.43700000003445894,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 92,
+      "offset_s": 0.43700000003445894,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 93,
+      "offset_s": 0.43700000003445894,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 94,
+      "offset_s": 0.4529999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 95,
+      "offset_s": 0.4529999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 96,
+      "offset_s": 0.4529999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 97,
+      "offset_s": 0.4529999999795109,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 98,
+      "offset_s": 0.46799999999348074,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 99,
+      "offset_s": 0.46799999999348074,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 100,
+      "offset_s": 0.46799999999348074,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 101,
+      "offset_s": 0.46799999999348074,
+      "ok": true,
+      "elapsed_ms": 16.00000006146729,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 102,
+      "offset_s": 0.48400000005494803,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 103,
+      "offset_s": 0.48400000005494803,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 104,
+      "offset_s": 0.48400000005494803,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 105,
+      "offset_s": 0.5,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 106,
+      "offset_s": 0.5,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 107,
+      "offset_s": 0.5150000000139698,
+      "ok": true,
+      "elapsed_ms": 16.00000006146729,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 108,
+      "offset_s": 0.5310000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 109,
+      "offset_s": 0.5310000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 110,
+      "offset_s": 0.5310000000754371,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 111,
+      "offset_s": 0.5470000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 112,
+      "offset_s": 0.5470000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 113,
+      "offset_s": 0.5470000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 114,
+      "offset_s": 0.5470000000204891,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 115,
+      "offset_s": 0.5620000000344589,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 116,
+      "offset_s": 0.5620000000344589,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 117,
+      "offset_s": 0.5620000000344589,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 118,
+      "offset_s": 0.5620000000344589,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 119,
+      "offset_s": 0.5779999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 120,
+      "offset_s": 0.5779999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 121,
+      "offset_s": 0.5779999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 122,
+      "offset_s": 0.5779999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 123,
+      "offset_s": 0.5779999999795109,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 124,
+      "offset_s": 0.5929999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 125,
+      "offset_s": 0.5929999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 126,
+      "offset_s": 0.5929999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 127,
+      "offset_s": 0.5929999999934807,
+      "ok": true,
+      "elapsed_ms": 16.00000006146729,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 128,
+      "offset_s": 0.609000000054948,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 129,
+      "offset_s": 0.609000000054948,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 130,
+      "offset_s": 0.609000000054948,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 131,
+      "offset_s": 0.609000000054948,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 132,
+      "offset_s": 0.609000000054948,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 133,
+      "offset_s": 0.609000000054948,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 134,
+      "offset_s": 0.625,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 135,
+      "offset_s": 0.6400000000139698,
+      "ok": true,
+      "elapsed_ms": 16.00000006146729,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 136,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 137,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 138,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 139,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 140,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 141,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 142,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 143,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 144,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 145,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 146,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 147,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 148,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 149,
+      "offset_s": 0.6560000000754371,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 150,
+      "offset_s": 0.6720000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 151,
+      "offset_s": 0.6720000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 152,
+      "offset_s": 0.6720000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 153,
+      "offset_s": 0.6720000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 154,
+      "offset_s": 0.6720000000204891,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 155,
+      "offset_s": 0.6720000000204891,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 156,
+      "offset_s": 0.6870000000344589,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 157,
+      "offset_s": 0.6870000000344589,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 158,
+      "offset_s": 0.6870000000344589,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 159,
+      "offset_s": 0.6870000000344589,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 160,
+      "offset_s": 0.6870000000344589,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 161,
+      "offset_s": 0.6870000000344589,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 162,
+      "offset_s": 0.6870000000344589,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 163,
+      "offset_s": 0.6870000000344589,
+      "ok": true,
+      "elapsed_ms": 15.999999945051968,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 164,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 165,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 166,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 167,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 168,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 169,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 170,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 171,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 172,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 173,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 174,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 175,
+      "offset_s": 0.7029999999795109,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 176,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 177,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 178,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 179,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 180,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 181,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 182,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 183,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 184,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 185,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 186,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 187,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 188,
+      "offset_s": 0.7179999999934807,
+      "ok": true,
+      "elapsed_ms": 32.00000000651926,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 189,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 190,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 191,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 192,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 193,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 194,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 195,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 196,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 197,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 198,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 199,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 0.0,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    },
+    {
+      "query": 200,
+      "offset_s": 0.75,
+      "ok": true,
+      "elapsed_ms": 15.000000013969839,
+      "error_type": null,
+      "http_status": 0,
+      "remote": {
+        "armed": false,
+        "motor_activo": false,
+        "brazo_ocupado": false
+      }
+    }
+  ]
+}

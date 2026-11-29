@@ -1,0 +1,16 @@
+{
+  "date_local": "2026-11-24",
+  "timezone": "America/Mexico_City",
+  "repository": "https://github.com/nata23-dev/RobotInteligente4WD",
+  "owner": "nata23-dev",
+  "visibility": "PUBLIC",
+  "default_branch": "main",
+  "local_sha": "00bf0b52307e2a2706b60da98c611388cb34a445",
+  "remote_sha": "00bf0b52307e2a2706b60da98c611388cb34a445",
+  "match": true,
+  "unauthenticated_readme": "OK",
+  "published_branches": [
+    "00bf0b52307e2a2706b60da98c611388cb34a445\trefs/heads/main"
+  ],
+  "upstream": "origin/main"
+}

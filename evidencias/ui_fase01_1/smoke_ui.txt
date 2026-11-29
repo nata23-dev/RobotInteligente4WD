@@ -1,0 +1,1 @@
+GUI: cuatro pestañas, Automático principal, inicio desarmado; simulación

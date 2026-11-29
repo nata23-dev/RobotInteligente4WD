@@ -1,0 +1,14 @@
+{
+  "compileall": true,
+  "pip_check": true,
+  "smoke_ui_simulation": true,
+  "baseline_tests": 184,
+  "baseline_passed": 184,
+  "final_tests": 190,
+  "final_passed": 190,
+  "application_code_changed": false,
+  "dependencies_changed": false,
+  "installer_changed": false,
+  "firmware_reference_changed": false,
+  "physical_hardware_contacted": false
+}

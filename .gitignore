@@ -1,8 +1,13 @@
+﻿# Shared academic materials; raw secrets, environments and redundant archives stay local.
 .venv/
+.venv-train/
 .runtime/
 .tools/
 referencias_locales/
 /Robot4WD_Firmware_V1.ino
+/Robot4WD_Aplicacion_Unificada_V7.zip
+/Robot4WD_Firmware_V1.zip
+# Compressed source backups may embed credentials; reviewed sources are extracted.
 *.zip
 config.local.json
 ui.local.json
@@ -12,16 +17,6 @@ __pycache__/
 *.py[cod]
 logs/*
 !logs/.gitkeep
-dataset/images/*
-!dataset/images/.gitkeep
-dataset/metadata/*
-!dataset/metadata/.gitkeep
-dataset/derived/
-evidencias/*
-!evidencias/.gitkeep
-calibration/*.csv
-models/*
-!models/.gitkeep
 *.tmp
 .pytest_cache/
 .mypy_cache/
@@ -50,3 +45,5 @@ dist/
 .coverage
 htmlcov/
 .vscode/
+# Validation output is generated locally; reviewed evidence elsewhere is shared.
+evidencias/consolidacion_2026_11_29/ejecuciones_locales/

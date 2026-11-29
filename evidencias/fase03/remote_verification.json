@@ -1,0 +1,21 @@
+{
+  "branch": "feat/fase-03-vision",
+  "head": "bd91084c3e07cbbf6827c0ac1e66e0b11e25b2f4",
+  "remote_head": "bd91084c3e07cbbf6827c0ac1e66e0b11e25b2f4",
+  "main": "4bd6ba6d0953637f84c83e6d47c7f50bb6a5fc43",
+  "visibility": "PUBLIC",
+  "default_branch": "main",
+  "upstream": "origin/feat/fase-03-vision",
+  "divergence": "0\t0",
+  "worktree_clean": true,
+  "public_files_match": [
+    "README.md",
+    "docs/VALIDACION_FASE03.md",
+    "docs/recursos/estaciones_aruco.pdf"
+  ],
+  "private_config_unchanged": true,
+  "commit_count_new": 5,
+  "refs_published": [
+    "refs/heads/feat/fase-03-vision"
+  ]
+}

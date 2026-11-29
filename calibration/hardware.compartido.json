@@ -1,0 +1,36 @@
+{
+  "source": "firmware/Robot4WD_Firmware_V1/Robot4WD_Firmware_V1.ino",
+  "installation_verified_on_2026_11_29": false,
+  "motor_pins": {
+    "FL": [
+      26,
+      25
+    ],
+    "FR": [
+      33,
+      32
+    ],
+    "RL": [
+      13,
+      12
+    ],
+    "RR": [
+      14,
+      27
+    ]
+  },
+  "servo_pins": {
+    "garra": 21,
+    "base": 18
+  },
+  "pulse_ms": {
+    "min": 50,
+    "max": 700
+  },
+  "lease_ms": 1200,
+  "servo_step_ms": 65,
+  "servo_enable_settle_ms": 800,
+  "servo_end_settle_ms": 200,
+  "motor_deadtime_ms": 50,
+  "note": "Referencia documental; no modifica ni se carga en hardware."
+}

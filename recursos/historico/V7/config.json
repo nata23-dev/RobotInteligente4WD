@@ -1,0 +1,29 @@
+{
+  "esp32": {
+    "url": "http://192.168.4.1",
+    "api_key": "CREDENCIAL_LOCAL_NO_PUBLICADA",
+    "timeout_segundos": 3
+  },
+  "camara": {
+    "url_stream": "http://192.168.4.2:81/stream",
+    "nota": "EJEMPLO. Reemplazar cuando sepamos la IP real de la ESP32-CAM. Debe compartir la red del ESP32 y Python."
+  },
+  "duracion_impulso_ms": 150,
+  "patrones": {
+    "adelante": [-1, 1, -1, 1],
+    "atras": [1, -1, 1, -1],
+    "izquierda": [1, 1, -1, -1],
+    "derecha": [-1, -1, 1, 1],
+    "girar_izquierda": [-1, -1, -1, -1],
+    "girar_derecha": [1, 1, 1, 1],
+    "diagonal_frente_izquierda": [-1, 0, 0, 1],
+    "diagonal_frente_derecha": [0, 1, -1, 0],
+    "diagonal_atras_izquierda": [0, -1, 1, 0],
+    "diagonal_atras_derecha": [1, 0, 0, -1]
+  },
+  "servos": {
+    "garra": {"inicial": 60, "min": 35, "max": 60},
+    "base": {"inicial": 75, "min": 35, "max": 115}
+  },
+  "calibracion": {}
+}

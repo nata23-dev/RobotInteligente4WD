@@ -1,0 +1,3 @@
+# Solo para el video y la segmentacion de colores en la aplicacion.
+# El control de ruedas, servos, configuracion y calibracion usan Python estandar.
+opencv-python>=4.10,<5
