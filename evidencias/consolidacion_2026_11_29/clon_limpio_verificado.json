@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-29",
+  "source": "fresh GitHub clone; no copied venv",
+  "commit": "b566ae211517dafc890c5df4a801cdfcc612828b",
+  "branch": "feat/fase-03-vision",
+  "clone_path": "C:\\RobotInteligente4WD_Verificacion_20261129",
+  "steps": [
+    {
+      "step": "clone",
+      "exit_code": 0
+    },
+    {
+      "step": "sha",
+      "exit_code": 0
+    },
+    {
+      "step": "fsck",
+      "exit_code": 0
+    },
+    {
+      "step": "install",
+      "exit_code": 0
+    },
+    {
+      "step": "materials",
+      "exit_code": 0
+    },
+    {
+      "step": "tests",
+      "exit_code": 0
+    },
+    {
+      "step": "compileall",
+      "exit_code": 0
+    },
+    {
+      "step": "pip_check",
+      "exit_code": 0
+    },
+    {
+      "step": "smoke_ui",
+      "exit_code": 0
+    },
+    {
+      "step": "materials_after",
+      "exit_code": 0
+    },
+    {
+      "step": "status",
+      "exit_code": 0
+    }
+  ],
+  "tests": {
+    "executed": 190,
+    "passed": 190,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_s": 71.61,
+    "success": true,
+    "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+    "command": "python scripts/check_software.py --output <directorio de evidencias>"
+  },
+  "originals": 134,
+  "derived": 59,
+  "material_hashes_verified": 449,
+  "dataset_unchanged_after_tests": true,
+  "private_credentials_copied": false,
+  "simulation_template_used": true,
+  "tracked_files": 562,
+  "tracked_bytes": 15171679,
+  "git_bytes": 10488952,
+  "lfs_used": false,
+  "worktree_clean": true,
+  "elapsed_s": 122.79699999999139,
+  "python_base": "Python 3.12 x64 already installed, registered by py; fresh .venv and fresh pip dependencies"
+}

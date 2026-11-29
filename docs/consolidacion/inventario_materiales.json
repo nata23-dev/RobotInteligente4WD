@@ -1174,6 +1174,11 @@
       "sha256": "121fe9f8e976ad640f119098a55630704b6083394a915955c7c7e0f06b4ab555"
     },
     {
+      "path": "evidencias/consolidacion_2026_11_29/clon_limpio_verificado.json",
+      "bytes": 1689,
+      "sha256": "66392b62863663b8c42c9ed7a61bf2138c70c7bcaabf08c348d2b42dbfffb370"
+    },
+    {
       "path": "evidencias/consolidacion_2026_11_29/comprobaciones_prepublicacion.json",
       "bytes": 352,
       "sha256": "a7141999890b43df9de8b079ad58500d582b72888fee724f2f9c8e560e65fd92"
@@ -1187,6 +1192,16 @@
       "path": "evidencias/consolidacion_2026_11_29/integridad_prepublicacion.json",
       "bytes": 341,
       "sha256": "59aa390b11b036296995caa0aaa32fd6f54986789f0f793994c416dfa15af1f9"
+    },
+    {
+      "path": "evidencias/consolidacion_2026_11_29/pruebas_clon_190/unittest.txt",
+      "bytes": 24741,
+      "sha256": "cc195eb39e13c97f3c67aa4f425231afb62bd6239e889d6f79f1e37022066137"
+    },
+    {
+      "path": "evidencias/consolidacion_2026_11_29/pruebas_clon_190/unittest_summary.json",
+      "bytes": 303,
+      "sha256": "4fb5b858dc70474dcb3a474606eb6e92962ffd32d62a0af77cf94f4551f842b6"
     },
     {
       "path": "evidencias/consolidacion_2026_11_29/pruebas_prepublicacion_190/unittest.txt",
@@ -2249,7 +2264,7 @@
       "sha256": "a131fcb06d19b4a789af6613344eb40cd9a536dc4edd46f346ed9888b1d343d8"
     }
   ],
-  "file_count": 449,
-  "bytes": 14228283,
+  "file_count": 452,
+  "bytes": 14255016,
   "lfs_required": false
 }

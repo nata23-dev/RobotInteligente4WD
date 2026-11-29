@@ -1,4 +1,4 @@
-﻿# Robot Inteligente 4WD
+# Robot Inteligente 4WD
 
 Proyecto escolar de control y visión para un robot Mecanum con ESP32 principal, ESP32-CAM y brazo de altura fija. La aplicación de escritorio Windows permite supervisión, control manual, calibración HSV y captura/revisión de imágenes. **CNN, lógica difusa, heurística ejecutable y autonomía todavía no están implementadas ni validadas.**
 
@@ -7,6 +7,8 @@ Proyecto escolar de control y visión para un robot Mecanum con ESP32 principal,
 Consolidación comprobada el **29/11/2026**, sobre Fase 03.4-R (`d32efa3`). La rama de trabajo es `feat/fase-03-vision`. GitHub contiene código, dataset real, derivados, metadatos, configuración técnica saneada, fuentes de firmware, documentos, prompts y evidencias. `main` conserva la base estable `4bd6ba6`; no contiene necesariamente estos materiales.
 
 La bitácora vigente es [ESTADO_PROYECTO_ROBOT_INTELIGENTE.md](ESTADO_PROYECTO_ROBOT_INTELIGENTE.md). Consulte el [informe de consolidación](docs/consolidacion/CONSOLIDACION_2026_11_29.md), el [inventario del dataset](docs/consolidacion/inventario_dataset.json) y la [política de publicación](docs/consolidacion/POLITICA_PUBLICACION.md). Los resultados anteriores conservan su fecha y contexto; esta consolidación no constituye una nueva prueba física.
+
+**Clonación limpia comprobada:** instalación nueva, 190/190 pruebas, arranque simulado e integridad de 134 originales/59 derivados. [Evidencia de descarga e instalación](evidencias/consolidacion_2026_11_29/clon_limpio_verificado.json).
 
 ## Requisitos e instalación en Windows
 

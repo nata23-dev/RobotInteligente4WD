@@ -59,3 +59,14 @@ El equipo de verificación dispone de Python 3.12 registrado en `.runtime` del p
 ## Continuidad
 
 Clonar específicamente `feat/fase-03-vision`, ejecutar `INSTALAR.bat`, copiar las dos plantillas compartidas a los nombres locales en una instalación nueva y abrir con `--simulacion`. Las credenciales se introducen localmente por el mecanismo existente. El dataset puede consultarse desde la aplicación o el verificador. No activar hardware ni iniciar entrenamiento para comprobar la portabilidad. [Pasos exactos](../../README.md).
+
+
+## Resultado comprobado de la clonación limpia
+
+Se publicó el commit `b566ae211517dafc890c5df4a801cdfcc612828b` y la rama histórica `ui/fase-01-1`. Una clonación nueva desde GitHub en `C:/RobotInteligente4WD_Verificacion_20261129` recuperó el SHA esperado y pasó `git fsck --full`. Se ejecutó el instalador conservado, creando un entorno virtual nuevo e instalando dependencias; no se copiaron `.venv` ni credenciales del equipo anterior. Solo se copiaron dentro del clon las plantillas públicas a sus nombres locales de simulación.
+
+En ese clon pasaron **190/190 pruebas en 71.610 s**, compileall, pip check y `INICIAR_APLICACION.bat --smoke-ui`. El verificador antes y después de las pruebas comprobó 449 materiales y todas las imágenes: **134 originales y 59 derivados**, con los mismos hashes y metadatos. El árbol del clon quedó limpio. No se usó LFS ni se accedió al robot físico.
+
+En la primera publicación se incorporaron 450 archivos y se modificaron seis de política/documentación; el árbol publicado tenía 562 archivos, 15,171,679 bytes de contenido rastreado, y el clon ocupó 10,488,952 bytes en `.git`. Estos tamaños excluyen `.venv`, el intérprete Python instalado, logs locales y respaldos. Una actualización documental posterior incorpora este resultado y sus informes sin cambiar el código ni el dataset ya probado; después se comprueba también la descarga de esa actualización.
+
+[Resultado estructurado del clon](../../evidencias/consolidacion_2026_11_29/clon_limpio_verificado.json) y [suite del clon](../../evidencias/consolidacion_2026_11_29/pruebas_clon_190/unittest_summary.json). Los informes de prepublicación conservan sus propios resultados. Se publican estas evidencias después de ejecutarlas, no como resultados supuestos.
