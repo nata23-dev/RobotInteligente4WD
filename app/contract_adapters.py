@@ -3,9 +3,12 @@
 Permite que la UI y el resto del código existente sigan consumiendo
 ``app.models.Observation`` sin modificar ``app/models.py``. Reglas:
 
-* Sin consenso, consenso inválido, sin modelo o de otro ámbito ⇒ ``shape``,
+* Sin consenso (``None``) o sin modelo (``model is None``) ⇒ ``shape``,
   ``confidence``, ``predicted_class`` y ``destination`` nulos y
   ``classification_state = "sin_modelo"``.
+* Con modelo pero no reutilizable (``valid=False``: obsoleto, otro modelo…, o
+  de otro ámbito que la observación) ⇒ campos nulos y ``"pendiente"``: hay
+  modelo, pero hace falta un consenso nuevo (M1.1).
 * Consenso válido pero no confirmado ⇒ campos nulos y el estado real del
   ``TrackShape`` (``pendiente``, ``incierta``…).
 * Solo ``confirmada`` y válida rellena forma, clase, confianza y destino.
@@ -61,15 +64,18 @@ def observation_with_classification(
         raise TypeError("target_shape: TrackShape o None")
     if type(valid) is not bool:
         raise TypeError("valid: booleano")
-    if target_shape is None or not valid or target_shape.state == "sin_modelo":
+    # TrackShape garantiza: state == "sin_modelo" ⇔ model is None.
+    if target_shape is None or target_shape.model is None:
         return _cleared(observation, "sin_modelo")
+    if not valid:
+        return _cleared(observation, "pendiente")
     same_scope = (
         target_shape.generation == observation.generation
         and target_shape.vision_revision == observation.vision_revision
         and observation.track_id == target_shape.track_id
     )
     if not same_scope:
-        return _cleared(observation, "sin_modelo")
+        return _cleared(observation, "pendiente")
     if target_shape.state != "confirmada":
         return _cleared(observation, target_shape.state)
     return dataclasses.replace(

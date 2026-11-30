@@ -1,6 +1,8 @@
 # Contratos de integración v1 (módulo M1)
 
-**Estado:** implementado y probado con fixtures sintéticos (`CONTRACT_VERSION = 1`). Este documento es
+**Estado:** implementado y probado con fixtures sintéticos (`CONTRACT_VERSION = 1`; corrección M1.1
+del 29/11/2026: `GateReport.warnings`, claves de runtime normativas y estado `pendiente` en el
+adaptador, sin cambio de versión de los contratos). Este documento es
 **normativo** para los agentes de M2–M7a: si el código y este texto difieren, se reporta la discrepancia
 en lugar de improvisar. Cualquier ampliación o cambio de un contrato exige subir `CONTRACT_VERSION` y la
 aprobación del usuario.
@@ -204,6 +206,8 @@ código el 29/11/2026: `camara_real` (por defecto de `Frame`, usado por la cáma
   - `ack_at ≥ submitted_at`; `ex_delta ∈ [−4, 4]`; `proximity_delta ∈ [−1, 1]`.
 - **Una orden fallida nunca se reenvía.** I2: no hay segunda orden sin un `ActuationOutcome` válido de
   la anterior.
+- En `propuesta` con calibraciones pendientes, `notes` incluye obligatoriamente
+  `retroalimentacion_no_calibrada` (§5.2).
 - **Puertos (`Protocol`):**
   - `ObservationPort`: `latest_percept()`, `now()`. Es de solo lectura: el modo `sombra` no puede
     enviar ni detener.
@@ -221,13 +225,16 @@ código el 29/11/2026: `camara_real` (por defecto de `Frame`, usado por la cáma
 
 | Caso | `shape` / `predicted_class` / `confidence` / `destination` | `classification_state` |
 |---|---|---|
-| `target_shape` nulo, `valid=False` o `sin_modelo` | nulos | `sin_modelo` |
-| Otro ámbito que la observación (generación, revisión o `track_id`) | nulos | `sin_modelo` |
+| `target_shape` nulo, o su `model` es nulo (estado `sin_modelo`) | nulos | `sin_modelo` |
+| Hay modelo pero `valid=False` (obsoleto, otro modelo, otra generación…) | nulos | `pendiente` |
+| Hay modelo pero el ámbito difiere de la observación (generación, revisión o `track_id`) | nulos | `pendiente` |
 | Válido, sin confirmar (`pendiente`, `insuficiente`, `incierta`, `rechazada`) | nulos | estado del `TrackShape` |
 | Válido y `confirmada` | forma, forma, confianza media, estación | `confirmada` |
 
 `valid` debe ser el resultado de `TrackShape.is_valid_for(...)`. Como defensa adicional, el adaptador
-compara el ámbito con la observación. El destino sale **solo de la forma**
+compara el ámbito con la observación. `sin_modelo` se reserva para la ausencia real de modelo; un
+consenso no reutilizable con modelo cargado se muestra como `pendiente` (hace falta un consenso nuevo) y
+**nunca** expone forma, confianza ni destino. El destino sale **solo de la forma**
 (`destination_for_shape`): `config["aruco"]` da forma → id (cubo 0, cilindro 1, prisma 2) y
 `ai.perception.STATIONS` da id → estación ("Cubos", "Cilindros", "Prismas triangulares"). Las tablas no
 se duplican y el color HSV nunca interviene.
@@ -244,7 +251,10 @@ se duplican y el color HSV nunca interviene.
     rechaza leer `config.local.json`.
   - `save(c, path=LOCAL)`: escritura atómica con temporal más reemplazo; solo bajo llamada explícita;
     se niega a escribir `config.local.json`.
-  - `gate_report(cfg, app_config, pulse_table, runtime=None) → GateReport(blockers, allowed)`: pura.
+  - `gate_report(cfg, app_config, pulse_table, runtime=None) → GateReport(blockers, allowed,
+    warnings=())`: pura. `allowed ⇔ not blockers`; `warnings` nunca impide operar.
+  - `needs_uncalibrated_note(report)`: verdadero si alguna calibración de `CALIBRATION_WARNINGS`
+    sigue en `report.warnings`.
 - **Esquema 1:**
   - Claves exactas; las desconocidas, los tipos incorrectos (los booleanos no valen como números) y
     los valores fuera de rango dan `ValueError`.
@@ -263,18 +273,53 @@ se duplican y el color HSV nunca interviene.
   - `simulacion` o `propuesta` en simulación → solo exige una tabla de pulsos con patrones utilizables
     (`placeholder` admitida).
   - `propuesta` o `hardware` con robot real:
-    - configuración: `tabla_pulsos_placeholder_con_hardware_real`, `hardware_no_permitido`,
-      `settle_sin_calibrar`, `latencia_camara_sin_calibrar`, `reposo_visual_sin_calibrar`,
-      `x_objetivo_nulo`, `agarre_sin_calibrar`, `min_crop_px_nulo`;
-    - estado de ejecución, aportado en `runtime`: `sesion_armada`, `estado_remoto_fresco`,
-      `video_fresco_camara_real`, `sin_captura_dataset`, `sin_stop_pendiente`, `confirmacion_ui`, y
-      además `p0_contenido` en `hardware`;
-    - sin `runtime` ⇒ `estado_de_ejecucion_no_evaluado`. Una clave falsa, no booleana o desconocida
-      bloquea.
+    - bloqueos en ambos modos: `tabla_pulsos_ausente`, `tabla_pulsos_placeholder_con_hardware_real`,
+      `tabla_pulsos_sin_patrones_utilizables`, `hardware_no_permitido` y todas las claves de runtime
+      (tabla siguiente);
+    - calibraciones (`CALIBRATION_WARNINGS`): `settle_sin_calibrar`, `latencia_camara_sin_calibrar`,
+      `reposo_visual_sin_calibrar`, `x_objetivo_nulo`, `agarre_sin_calibrar`, `min_crop_px_nulo`.
+      En **`hardware` bloquean**. En **`propuesta` son `warnings`**: el nivel N5 las mide precisamente
+      en `propuesta`, con un humano aprobando cada pulso, así que exigirlas calibradas antes sería
+      circular;
+    - sin `runtime` ⇒ `estado_de_ejecucion_no_evaluado`; `runtime` que no es mapeo ⇒
+      `estado_de_ejecucion_invalido`; claves desconocidas ⇒
+      `estado_de_ejecucion_con_claves_desconocidas`; cualquier clave ausente o distinta de `True`
+      (incluidos `1` o `"si"`) bloquea con su código.
+  - `off`, `sombra` y `simulacion` (y `propuesta` en simulación) nunca producen `warnings`.
   - Entradas inválidas ⇒ `configuracion_autonomia_invalida` o
     `configuracion_aplicacion_sin_simulation`.
   - `gate_report` **no arma ni autoriza**: el Runner la vuelve a evaluar inmediatamente antes de cada
     pulso aprobado.
+
+### 5.1 Claves de runtime (normativas)
+
+M5 (Runner) y M6 (UI) **deben** aportar exactamente estas claves en `runtime`, con valor booleano
+`True` solo cuando la condición se ha comprobado en ese instante. Son obligatorias en `propuesta` y en
+`hardware` con robot real (`RUNTIME_CHECKS`):
+
+| Clave | Significa `True` | Código de bloqueo si no es `True` |
+|---|---|---|
+| `sesion_armada` | Sesión armada por el operador con autorización vigente de un solo uso | `sesion_no_armada` |
+| `estado_remoto_fresco` | Estado del ESP32 fresco y en reposo | `estado_remoto_no_fresco_o_en_movimiento` |
+| `video_fresco_camara_real` | Fotograma fresco con procedencia `camara_real` | `video_no_fresco_o_no_camara_real` |
+| `sin_captura_dataset` | No hay captura de dataset en curso | `captura_de_dataset_activa` |
+| `sin_stop_pendiente` | No hay STOP pendiente | `stop_pendiente` |
+| `confirmacion_ui` | El operador confirmó explícitamente en la UI | `sin_confirmacion_explicita_en_ui` |
+| `p0_contenido` | La rueda que gira al encender (P0) está resuelta o contenida (corte físico accesible) | `p0_no_resuelto_ni_contenido` |
+
+Desde M1.1, `p0_contenido` también es obligatoria en `propuesta` con robot real, no solo en `hardware`.
+
+### 5.2 Nota obligatoria `retroalimentacion_no_calibrada`
+
+Mientras `gate_report` devuelva en `warnings` alguna calibración (`needs_uncalibrated_note(report)`
+es verdadero), **M5 debe añadir la nota `retroalimentacion_no_calibrada`**
+(`UNCALIBRATED_FEEDBACK_NOTE`) a `notes` de **todo** `ActuationOutcome` producido en `propuesta`. Esto
+incluye drive, servo y enable, y cualquier estado. Consecuencias normativas:
+
+- Un resultado con esa nota no sirve como evidencia calibrada de efecto: sus `ex_delta` y
+  `proximity_delta` se registran para medir (N5), no para validar el comportamiento autónomo.
+- `hardware` nunca la necesita, porque con cualquier calibración pendiente está bloqueado.
+- La nota se calcula con el `GateReport` reevaluado inmediatamente antes del pulso, no con uno anterior.
 
 ## 6. Tabla de pulsos (`app/pulse_table.py`)
 

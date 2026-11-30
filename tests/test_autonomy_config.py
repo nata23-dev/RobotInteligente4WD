@@ -11,7 +11,8 @@ from unittest import mock
 from app import autonomy_config as ac
 from app.pulse_table import PulseTable
 
-ALL_RUNTIME = {k: True for k in (*ac.RUNTIME_CHECKS, *ac.RUNTIME_HARDWARE_ONLY)}
+ALL_RUNTIME = {k: True for k in ac.RUNTIME_CHECKS}
+CAL = ac.CALIBRATION_WARNINGS
 
 
 def measured_table():
@@ -237,15 +238,24 @@ class GateReportTest(unittest.TestCase):
         report = ac.gate_report(ac.defaults(), {"simulation": True}, PulseTable.placeholder())
         self.assertEqual(report, ac.GateReport(("modo_off",), False))
 
-    def test_hardware_defaults_list_all_blockers(self):
+    def test_propuesta_real_defaults_list_all_blockers_and_warnings(self):
         c = ac.defaults()
         c["mode"] = "propuesta"
         report = ac.gate_report(c, {"simulation": False}, PulseTable.placeholder())
         self.assertFalse(report.allowed)
-        for code in ("tabla_pulsos_placeholder_con_hardware_real", "hardware_no_permitido",
-                     "settle_sin_calibrar", "latencia_camara_sin_calibrar",
-                     "reposo_visual_sin_calibrar", "x_objetivo_nulo", "agarre_sin_calibrar",
-                     "min_crop_px_nulo", "estado_de_ejecucion_no_evaluado"):
+        self.assertEqual(report.blockers, ("tabla_pulsos_placeholder_con_hardware_real",
+                                           "hardware_no_permitido",
+                                           "estado_de_ejecucion_no_evaluado"))
+        self.assertEqual(report.warnings, CAL)
+
+    def test_hardware_defaults_list_all_blockers(self):
+        c = ac.defaults()
+        c.update(mode="hardware", hardware_allowed=True)
+        report = ac.gate_report(c, {"simulation": False}, PulseTable.placeholder())
+        self.assertFalse(report.allowed)
+        self.assertEqual(report.warnings, ())
+        for code in ("tabla_pulsos_placeholder_con_hardware_real", *CAL,
+                     "estado_de_ejecucion_no_evaluado"):
             self.assertIn(code, report.blockers)
 
     def test_mode_incompatible_with_simulation(self):
@@ -284,7 +294,7 @@ class GateReportTest(unittest.TestCase):
             runtime = dict(ALL_RUNTIME, **{key: False})
             with self.subTest(key=key):
                 self.assertFalse(ac.gate_report(cfg, app, table, runtime).allowed)
-        missing_p0 = {k: True for k in ac.RUNTIME_CHECKS}
+        missing_p0 = {k: True for k in ac.RUNTIME_CHECKS if k != "p0_contenido"}
         self.assertEqual(ac.gate_report(cfg, app, table, missing_p0).blockers,
                          ("p0_no_resuelto_ni_contenido",))
         self.assertIn("estado_de_ejecucion_con_claves_desconocidas",
@@ -292,11 +302,100 @@ class GateReportTest(unittest.TestCase):
         self.assertIn("sesion_no_armada",
                       ac.gate_report(cfg, app, table, dict(ALL_RUNTIME, sesion_armada=1)).blockers)
 
-    def test_propuesta_real_does_not_require_p0_flag(self):
-        cfg = calibrated("propuesta")
-        runtime = {k: True for k in ac.RUNTIME_CHECKS}
-        self.assertTrue(ac.gate_report(cfg, {"simulation": False}, measured_table(),
-                                       runtime).allowed)
+    def test_propuesta_real_requires_p0_flag(self):
+        cfg, app, table = calibrated("propuesta"), {"simulation": False}, measured_table()
+        self.assertEqual(ac.gate_report(cfg, app, table, ALL_RUNTIME), ac.GateReport((), True))
+        for runtime in ({k: True for k in ac.RUNTIME_CHECKS if k != "p0_contenido"},
+                        dict(ALL_RUNTIME, p0_contenido=False),
+                        dict(ALL_RUNTIME, p0_contenido=1)):
+            with self.subTest(runtime=runtime.get("p0_contenido")):
+                report = ac.gate_report(cfg, app, table, runtime)
+                self.assertEqual(report.blockers, ("p0_no_resuelto_ni_contenido",))
+                self.assertFalse(report.allowed)
+
+    def test_propuesta_real_uncalibrated_warns_but_does_not_block(self):
+        cfg = ac.defaults()
+        cfg.update(mode="propuesta", hardware_allowed=True)
+        report = ac.gate_report(cfg, {"simulation": False}, measured_table(), ALL_RUNTIME)
+        self.assertEqual(report, ac.GateReport((), True, CAL))
+        self.assertTrue(ac.needs_uncalibrated_note(report))
+        self.assertEqual(ac.UNCALIBRATED_FEEDBACK_NOTE, "retroalimentacion_no_calibrada")
+        # Cada calibración pendiente aparece sola en warnings, nunca en blockers.
+        cases = (
+            ("settle_sin_calibrar",
+             lambda c: c["visual_feedback"].update(settle_calibrated=False)),
+            ("latencia_camara_sin_calibrar",
+             lambda c: c["visual_feedback"].update(camera_latency_calibrated=False)),
+            ("reposo_visual_sin_calibrar",
+             lambda c: c["visual_feedback"].update(rest_calibrated=False)),
+            ("min_crop_px_nulo", lambda c: c["classifier"].update(min_crop_px=None)),
+            ("agarre_sin_calibrar", lambda c: c["grip"].update(calibrated=False)),
+        )
+        for code, fix in cases:
+            c = calibrated("propuesta")
+            fix(c)
+            with self.subTest(code=code):
+                r = ac.gate_report(c, {"simulation": False}, measured_table(), ALL_RUNTIME)
+                self.assertEqual((r.blockers, r.allowed, r.warnings), ((), True, (code,)))
+        c = calibrated("propuesta")
+        c["grip"].update(x_target=None, calibrated=False)
+        r = ac.gate_report(c, {"simulation": False}, measured_table(), ALL_RUNTIME)
+        self.assertEqual(r.warnings, ("x_objetivo_nulo", "agarre_sin_calibrar"))
+        self.assertTrue(r.allowed)
+        self.assertFalse(ac.needs_uncalibrated_note(
+            ac.gate_report(calibrated("propuesta"), {"simulation": False}, measured_table(),
+                           ALL_RUNTIME)))
+
+    def test_propuesta_real_still_blocks_on_hard_requirements(self):
+        cfg = ac.defaults()
+        cfg["mode"] = "propuesta"  # hardware_allowed False
+        app = {"simulation": False}
+        self.assertIn("hardware_no_permitido",
+                      ac.gate_report(cfg, app, measured_table(), ALL_RUNTIME).blockers)
+        cfg["hardware_allowed"] = True
+        self.assertIn("tabla_pulsos_placeholder_con_hardware_real",
+                      ac.gate_report(cfg, app, PulseTable.placeholder(), ALL_RUNTIME).blockers)
+        self.assertIn("tabla_pulsos_ausente",
+                      ac.gate_report(cfg, app, None, ALL_RUNTIME).blockers)
+        self.assertIn("estado_de_ejecucion_no_evaluado",
+                      ac.gate_report(cfg, app, measured_table()).blockers)
+        for key, code in ac.RUNTIME_CHECKS.items():
+            with self.subTest(key=key):
+                r = ac.gate_report(cfg, app, measured_table(), dict(ALL_RUNTIME, **{key: False}))
+                self.assertIn(code, r.blockers)
+                self.assertFalse(r.allowed)
+
+    def test_hardware_still_blocks_each_calibration(self):
+        fixes = {
+            "settle_sin_calibrar":
+                lambda c: c["visual_feedback"].update(settle_calibrated=False),
+            "latencia_camara_sin_calibrar":
+                lambda c: c["visual_feedback"].update(camera_latency_calibrated=False),
+            "reposo_visual_sin_calibrar":
+                lambda c: c["visual_feedback"].update(rest_calibrated=False),
+            "agarre_sin_calibrar": lambda c: c["grip"].update(calibrated=False),
+            "min_crop_px_nulo": lambda c: c["classifier"].update(min_crop_px=None),
+        }
+        for code, fix in fixes.items():
+            c = calibrated("hardware")
+            fix(c)
+            with self.subTest(code=code):
+                r = ac.gate_report(c, {"simulation": False}, measured_table(), ALL_RUNTIME)
+                self.assertEqual((r.blockers, r.allowed, r.warnings), ((code,), False, ()))
+        c = calibrated("hardware")
+        c["grip"].update(x_target=None, calibrated=False)
+        r = ac.gate_report(c, {"simulation": False}, measured_table(), ALL_RUNTIME)
+        self.assertEqual(r.blockers, ("x_objetivo_nulo", "agarre_sin_calibrar"))
+        self.assertFalse(ac.needs_uncalibrated_note(r))
+
+    def test_other_modes_have_no_warnings(self):
+        for mode, sim in (("off", True), ("sombra", False), ("simulacion", True),
+                          ("propuesta", True)):
+            c = ac.defaults()
+            c["mode"] = mode
+            with self.subTest(mode=mode, sim=sim):
+                r = ac.gate_report(c, {"simulation": sim}, PulseTable.placeholder())
+                self.assertEqual(r.warnings, ())
 
     def test_unusable_table_blocks(self):
         data = measured_table().to_jsonable()
@@ -327,6 +426,12 @@ class GateReportTest(unittest.TestCase):
             ac.GateReport(("x",), True)
         with self.assertRaises(ValueError):
             ac.GateReport((), False)
+        with self.assertRaises(ValueError):
+            ac.GateReport((), True, (1,))
+        self.assertEqual(ac.GateReport((), True).warnings, ())
+        self.assertEqual(ac.GateReport([], True, ["w"]).warnings, ("w",))
+        with self.assertRaises(TypeError):
+            ac.needs_uncalibrated_note(("settle_sin_calibrar",))
 
 
 if __name__ == "__main__":

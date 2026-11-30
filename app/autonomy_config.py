@@ -37,8 +37,10 @@ MODES = AUTONOMY_MODES
 _SECRET_KEY = re.compile(r"password|passwd|api_?key|secret|token|ssid|credential", re.I)
 _PROTECTED_NAMES = ("config.local.json", "ui.local.json", "vision_profiles.local.json")
 
-# Comprobaciones de tiempo de ejecución que el llamador (Runner/UI) aporta a
-# ``gate_report`` para modos que mueven el robot real (plan v2 §4, compuertas).
+# Comprobaciones de tiempo de ejecución (normativas) que el llamador (Runner/UI)
+# aporta a ``gate_report`` para ``propuesta`` y ``hardware`` con robot real
+# (plan v2 §4). Clave → código de bloqueo si no es exactamente ``True``.
+# M1.1: ``p0_contenido`` es obligatoria en ambos modos (antes solo en hardware).
 RUNTIME_CHECKS = {
     "sesion_armada": "sesion_no_armada",
     "estado_remoto_fresco": "estado_remoto_no_fresco_o_en_movimiento",
@@ -46,8 +48,22 @@ RUNTIME_CHECKS = {
     "sin_captura_dataset": "captura_de_dataset_activa",
     "sin_stop_pendiente": "stop_pendiente",
     "confirmacion_ui": "sin_confirmacion_explicita_en_ui",
+    "p0_contenido": "p0_no_resuelto_ni_contenido",
 }
-RUNTIME_HARDWARE_ONLY = {"p0_contenido": "p0_no_resuelto_ni_contenido"}
+# Calibraciones que en ``hardware`` bloquean y en ``propuesta`` con robot real
+# son solo advertencias: N5 las mide con ``propuesta`` (un humano aprueba cada
+# pulso), así que exigirlas antes sería circular.
+CALIBRATION_WARNINGS = (
+    "settle_sin_calibrar",
+    "latencia_camara_sin_calibrar",
+    "reposo_visual_sin_calibrar",
+    "x_objetivo_nulo",
+    "agarre_sin_calibrar",
+    "min_crop_px_nulo",
+)
+# Nota que M5 añade a TODO ActuationOutcome producido en ``propuesta`` mientras
+# alguna calibración siga en ``GateReport.warnings``.
+UNCALIBRATED_FEEDBACK_NOTE = "retroalimentacion_no_calibrada"
 
 
 def defaults() -> dict:
@@ -292,13 +308,28 @@ def save(c, path=LOCAL) -> None:
 
 @dataclass(frozen=True)
 class GateReport:
+    """``allowed`` ⇔ sin ``blockers``. ``warnings`` nunca impide operar, pero
+    obliga a rotular los resultados (ver ``needs_uncalibrated_note``)."""
+
     blockers: tuple
     allowed: bool
+    warnings: tuple = ()
 
     def __post_init__(self):
         object.__setattr__(self, "blockers", tuple(self.blockers))
+        object.__setattr__(self, "warnings", tuple(self.warnings))
+        if any(not isinstance(code, str) for code in self.blockers + self.warnings):
+            raise ValueError("GateReport: códigos de texto")
         if self.allowed != (not self.blockers):
             raise ValueError("GateReport: allowed ⇔ sin bloqueos")
+
+
+def needs_uncalibrated_note(report: GateReport) -> bool:
+    """True si alguna calibración sigue en ``warnings``: M5 debe añadir
+    ``UNCALIBRATED_FEEDBACK_NOTE`` a cada ``ActuationOutcome`` de ``propuesta``."""
+    if not isinstance(report, GateReport):
+        raise TypeError("report: GateReport")
+    return any(code in CALIBRATION_WARNINGS for code in report.warnings)
 
 
 def gate_report(cfg, app_config, pulse_table, runtime=None) -> GateReport:
@@ -307,14 +338,20 @@ def gate_report(cfg, app_config, pulse_table, runtime=None) -> GateReport:
     ``app_config``: mapeo con al menos ``simulation`` (bool), p. ej. el de
     ``app.config.load()``. ``pulse_table``: ``PulseTable`` o ``None``.
     ``runtime``: mapeo opcional ``RUNTIME_CHECKS`` → bool, aportado por el
-    Runner/UI; con robot real, su ausencia o un ``False`` bloquean (falla
-    cerrada). Función pura: no lee archivos ni toca hardware.
+    Runner/UI; con robot real, su ausencia o un valor distinto de ``True``
+    bloquean (falla cerrada). Las calibraciones de ``CALIBRATION_WARNINGS``
+    bloquean en ``hardware`` y son advertencias en ``propuesta`` con robot
+    real. Función pura: no lee archivos ni toca hardware.
     """
     blockers = []
+    warnings = []
 
     def block(code):
         if code not in blockers:
             blockers.append(code)
+
+    def report():
+        return GateReport(tuple(blockers), not blockers, tuple(warnings))
 
     try:
         cfg = validate(cfg)
@@ -333,7 +370,7 @@ def gate_report(cfg, app_config, pulse_table, runtime=None) -> GateReport:
         block("modo_hardware_con_simulacion_activa")
     if mode == "sombra":
         # Sombra solo observa (ObservationPort): no requiere calibraciones de movimiento.
-        return GateReport(tuple(blockers), not blockers)
+        return report()
 
     real = not simulation
     moves_real_robot = real and mode in ("propuesta", "hardware")
@@ -350,32 +387,27 @@ def gate_report(cfg, app_config, pulse_table, runtime=None) -> GateReport:
     if moves_real_robot:
         if not cfg["hardware_allowed"]:
             block("hardware_no_permitido")
-        visual = cfg["visual_feedback"]
-        if not visual["settle_calibrated"]:
-            block("settle_sin_calibrar")
-        if not visual["camera_latency_calibrated"]:
-            block("latencia_camara_sin_calibrar")
-        if not visual["rest_calibrated"]:
-            block("reposo_visual_sin_calibrar")
-        grip = cfg["grip"]
-        if grip["x_target"] is None:
-            block("x_objetivo_nulo")
-        if not grip["calibrated"]:
-            block("agarre_sin_calibrar")
-        if cfg["classifier"]["min_crop_px"] is None:
-            block("min_crop_px_nulo")
-        checks = dict(RUNTIME_CHECKS)
-        if mode == "hardware":
-            checks.update(RUNTIME_HARDWARE_ONLY)
+        visual, grip = cfg["visual_feedback"], cfg["grip"]
+        missing = {
+            "settle_sin_calibrar": not visual["settle_calibrated"],
+            "latencia_camara_sin_calibrar": not visual["camera_latency_calibrated"],
+            "reposo_visual_sin_calibrar": not visual["rest_calibrated"],
+            "x_objetivo_nulo": grip["x_target"] is None,
+            "agarre_sin_calibrar": not grip["calibrated"],
+            "min_crop_px_nulo": cfg["classifier"]["min_crop_px"] is None,
+        }
+        for code in CALIBRATION_WARNINGS:
+            if missing[code]:
+                # hardware: bloqueo estricto. propuesta: advertencia (N5 las mide).
+                (block if mode == "hardware" else warnings.append)(code)
         if runtime is None:
             block("estado_de_ejecucion_no_evaluado")
         elif not isinstance(runtime, Mapping):
             block("estado_de_ejecucion_invalido")
         else:
-            unknown = set(runtime) - set(RUNTIME_CHECKS) - set(RUNTIME_HARDWARE_ONLY)
-            if unknown:
+            if set(runtime) - set(RUNTIME_CHECKS):
                 block("estado_de_ejecucion_con_claves_desconocidas")
-            for key, code in checks.items():
+            for key, code in RUNTIME_CHECKS.items():
                 if runtime.get(key) is not True:
                     block(code)
-    return GateReport(tuple(blockers), not blockers)
+    return report()

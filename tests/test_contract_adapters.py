@@ -45,16 +45,30 @@ class AdapterTest(unittest.TestCase):
         assert_cleared(self, observation_with_classification(obs(), ts("sin_modelo"), True),
                        "sin_modelo")
 
-    def test_invalid_consensus_clears_even_if_confirmed(self):
-        result = observation_with_classification(obs(), ts(), False)
-        assert_cleared(self, result, "sin_modelo")
+    def test_invalid_consensus_with_model_is_pending(self):
+        # M1.1: hay modelo pero el consenso no es reutilizable ⇒ "pendiente", sin datos.
+        for state, label in (("confirmada", "cubo"), ("incierta", None),
+                             ("rechazada", "no_objetivo")):
+            with self.subTest(state=state):
+                result = observation_with_classification(obs(), ts(state, label), False)
+                assert_cleared(self, result, "pendiente")
+
+    def test_stale_consensus_is_pending(self):
+        shape = ts()
+        ok, code = shape.is_valid_for(ObservationIdentity("g1", 11, 2, 101.0, "fixture_prueba"),
+                                      7, MODEL, now=105.0, max_age_s=0.8)
+        self.assertEqual((ok, code), (False, "obsoleta"))
+        result = observation_with_classification(obs(), shape, ok)
+        assert_cleared(self, result, "pendiente")
+        self.assertEqual(result.color, "rojo")
 
     def test_foreign_scope_is_rejected_even_if_caller_says_valid(self):
         for observation in (obs(generation="g2"), obs(vision_revision=3), obs(track_id=8),
                             obs(track_id=None)):
             with self.subTest(observation=observation):
+                # M1.1: con modelo, un ámbito ajeno es consenso inválido ⇒ "pendiente".
                 result = observation_with_classification(observation, ts(), True)
-                assert_cleared(self, result, "sin_modelo")
+                assert_cleared(self, result, "pendiente")
 
     def test_valid_but_not_confirmed_keeps_state(self):
         for state in ("pendiente", "insuficiente", "incierta"):
