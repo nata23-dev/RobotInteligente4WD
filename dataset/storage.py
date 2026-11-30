@@ -86,6 +86,7 @@ def commit(root, files, guard=lambda: None):
                 "metadata/reviews.json",
                 "metadata/split_sessions.json",
                 "metadata/normalizations.jsonl",
+                "metadata/label_corrections.jsonl",
             ):
                 backup = tx / f"backup_{index}"
                 if target.exists():

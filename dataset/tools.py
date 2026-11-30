@@ -136,6 +136,19 @@ def split_sessions(root, seed=42):
         rows = [
             r for r in originals(root) if reviews[r["image"]]["review"] != "rechazada"
         ]
+        # M0b: con capa de correcciones, forma/color salen de effective_records.
+        corrections = root / "metadata/label_corrections.jsonl"
+        corrections_digest = None
+        if corrections.exists():
+            from dataset.labels import resolve
+
+            resolution = resolve(root)
+            corrections_digest = resolution.corrections_digest
+            effective = resolution.by_original()
+            for r in rows:
+                if r["image"] in effective:
+                    r["shape"] = effective[r["image"]]["shape"]
+                    r["color"] = effective[r["image"]]["color"]
         sessions = sorted({r["session"] for r in rows})
         if len(sessions) < 3:
             raise ValueError(
@@ -331,6 +344,8 @@ def split_sessions(root, seed=42):
             "summary": summary,
             "warnings": warnings,
         }
+        if corrections_digest is not None:
+            result["corrections_digest"] = corrections_digest
         commit(
             root,
             {

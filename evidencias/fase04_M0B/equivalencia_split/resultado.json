@@ -1,0 +1,23 @@
+{
+  "base_sha": "73a0ce9",
+  "sintetico": {
+    "base": "ok",
+    "nuevo": "ok",
+    "bytes_identicos": true,
+    "sha256_base": "e2ba56b6f2a9c740cf2e636b92acfebbef53f0e495eacc30bf07fb67fb5b0f71",
+    "sha256_nuevo": "e2ba56b6f2a9c740cf2e636b92acfebbef53f0e495eacc30bf07fb67fb5b0f71"
+  },
+  "copia_real": {
+    "base": "ValueError: Se requieren al menos tres sesiones reales independientes; no se dividirán ráfagas",
+    "nuevo": "ValueError: Se requieren al menos tres sesiones reales independientes; no se dividirán ráfagas",
+    "resultado_identico": true,
+    "effective_records_igual_a_review": true,
+    "originales": 250
+  },
+  "instantanea_m0_coincide": true,
+  "demo_sin_escrituras_en_copia": true,
+  "plantilla_sospechosas_filas": 46,
+  "pares_cubo_cilindro_en_plantilla": 4,
+  "dataset_worktree_intacto": true,
+  "archivos_dataset_worktree": 415
+}
