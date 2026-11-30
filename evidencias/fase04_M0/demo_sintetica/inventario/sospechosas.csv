@@ -1,0 +1,12 @@
+﻿original,reason,detail,severity,session,shape,color,review_state
+images/prisma_triangular/s2/00000000000000000000000000000013.png,iluminacion_atipica,"brillo medio 28.9 fuera de [45, 215] (umbral provisional)",media,s2,prisma_triangular,rojo,sin_revisar
+images/prisma_triangular/s2/00000000000000000000000000000013.png,forma_confundida_con_sesion,prisma_triangular: 100% de sus imágenes en s2 (1 sesión(es)); riesgo de aprender el fondo/la luz,media,s2,prisma_triangular,rojo,sin_revisar
+images/prisma_triangular/s2/00000000000000000000000000000014.png,iluminacion_atipica,"brillo medio 28.9 fuera de [45, 215] (umbral provisional)",media,s2,prisma_triangular,rojo,sin_revisar
+images/prisma_triangular/s2/00000000000000000000000000000014.png,forma_confundida_con_sesion,prisma_triangular: 100% de sus imágenes en s2 (1 sesión(es)); riesgo de aprender el fondo/la luz,media,s2,prisma_triangular,rojo,sin_revisar
+images/prisma_triangular/s2/00000000000000000000000000000015.png,iluminacion_atipica,"brillo medio 28.9 fuera de [45, 215] (umbral provisional)",media,s2,prisma_triangular,rojo,sin_revisar
+images/prisma_triangular/s2/00000000000000000000000000000015.png,forma_confundida_con_sesion,prisma_triangular: 100% de sus imágenes en s2 (1 sesión(es)); riesgo de aprender el fondo/la luz,media,s2,prisma_triangular,rojo,sin_revisar
+images/prisma_triangular/s2/00000000000000000000000000000016.png,iluminacion_atipica,"brillo medio 28.9 fuera de [45, 215] (umbral provisional)",media,s2,prisma_triangular,rojo,sin_revisar
+images/prisma_triangular/s2/00000000000000000000000000000016.png,forma_confundida_con_sesion,prisma_triangular: 100% de sus imágenes en s2 (1 sesión(es)); riesgo de aprender el fondo/la luz,media,s2,prisma_triangular,rojo,sin_revisar
+images/cubo/s1/00000000000000000000000000000018.png,duplicado_ráfaga,misma toma que images/cubo/s1/00000000000000000000000000000017.png (grupo de 2; exacto o dHash ≤ 4 con misma posición/captura consecutiva),baja,s1,cubo,rojo,sin_revisar
+images/cubo/s3/00000000000000000000000000000019.png,color_discrepante,"dominante azul (0.81) frente a etiqueta rojo (0.00); fuente: recorte_derivado; sugerencia, no verdad",alta,s3,cubo,rojo,sin_revisar
+images/no_objetivo/s1/0000000000000000000000000000001b.png,forma_confundida_con_sesion,no_objetivo: 100% de sus imágenes en s1 (1 sesión(es)); riesgo de aprender el fondo/la luz,media,s1,no_objetivo,rojo,sin_revisar

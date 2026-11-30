@@ -1,0 +1,91 @@
+# Ejecución en lectura sobre el dataset VERSIONADO del worktree M0
+(no es el dataset local del usuario; nivel: ejecutado en lectura sobre el dataset versionado)
+Fecha UTC: 2026-11-30T00:02:51+00:00
+HEAD: 73a0ce90e10ccbc6fe6ef94ccb5898c05bff2d6f (rama feat/fase-04-inventario-dataset)
+
+## Antes (subárboles de datos: dataset/images, dataset/derived, dataset/metadata)
+git status --porcelain --untracked-files=all: '' (vacío = limpio)
+git diff --quiet: exit 0
+
+## 1) inventory --dataset-root dataset --output evidencias/fase04_M0/inventario_real --contactos  (exit 0)
+Herramienta de SOLO LECTURA: no escribe, renombra ni recupera nada dentro del dataset.
+Raíz del dataset: <worktree>\dataset  (procedencia: --dataset-root)
+Instantánea inicial (SHA-256 de cada archivo de datos)…
+Analizando originales, derivados y metadatos…
+  originales analizados: 100/250
+  originales analizados: 200/250
+Instantánea final para detectar cambios concurrentes…
+Informe: evidencias\fase04_M0\inventario_real
+Originales reales: 250  por clase: {"cilindro·rojo": 50, "cubo·azul": 59, "cubo·rojo": 90, "cubo·verde": 1, "prisma_triangular·rojo": 50}
+Perfil inicial_rojo: C1 captura_incompleta
+  - solo 2 grupo(s) independiente(s) en total; se requieren 3
+  - cubo·rojo: 2 grupos independientes, falta 1
+  - cubo·rojo: sin representación en train, validation, test (diagnóstico en seco)
+  - cubo·rojo: 90 original(es) sin revisar
+  - cubo·rojo: 12 sospechosa(s) pendiente(s)
+  - cilindro·rojo: 2 grupos independientes, falta 1
+  - cilindro·rojo: sin representación en train, validation, test (diagnóstico en seco)
+  - cilindro·rojo: 50 original(es) sin revisar
+  - cilindro·rojo: 9 sospechosa(s) pendiente(s)
+  - prisma_triangular·rojo: 1 grupo independiente, faltan 2
+  - prisma_triangular·rojo: sin representación en train, validation, test (diagnóstico en seco)
+  - prisma_triangular·rojo: 50 original(es) sin revisar
+Perfil final_nueve: C1 captura_incompleta
+  - solo 2 grupo(s) independiente(s) en total; se requieren 3
+  - cubo·rojo: 2 grupos independientes, falta 1
+  - cubo·rojo: sin representación en train, validation, test (diagnóstico en seco)
+  - cubo·rojo: 90 original(es) sin revisar
+  - cubo·rojo: 12 sospechosa(s) pendiente(s)
+  - cubo·verde: 1 grupo independiente, faltan 2
+  - cubo·verde: sin representación en train, validation, test (diagnóstico en seco)
+  - cubo·verde: 1 original(es) sin revisar
+  - cubo·azul: 1 grupo independiente, faltan 2
+  - cubo·azul: sin representación en train, validation, test (diagnóstico en seco)
+  - cubo·azul: 59 original(es) sin revisar
+  - cubo·azul: 10 sospechosa(s) pendiente(s)
+Sospechosas: 94 {"color_discrepante": 15, "duplicado_ráfaga": 29, "forma_confundida_con_sesion": 50}
+
+## 2) inventory --dataset-root dataset --compare evidencias/fase04_M0/inventario_real/instantanea.json  (exit 0)
+Herramienta de SOLO LECTURA: no escribe, renombra ni recupera nada dentro del dataset.
+Raíz del dataset: <worktree>\dataset  (procedencia: --dataset-root)
+Instantánea inicial (SHA-256 de cada archivo de datos)…
+Analizando originales, derivados y metadatos…
+  originales analizados: 100/250
+  originales analizados: 200/250
+Instantánea final para detectar cambios concurrentes…
+Informe: <temporal>
+Originales reales: 250  por clase: {"cilindro·rojo": 50, "cubo·azul": 59, "cubo·rojo": 90, "cubo·verde": 1, "prisma_triangular·rojo": 50}
+Perfil inicial_rojo: C1 captura_incompleta
+  - solo 2 grupo(s) independiente(s) en total; se requieren 3
+  - cubo·rojo: 2 grupos independientes, falta 1
+  - cubo·rojo: sin representación en train, validation, test (diagnóstico en seco)
+  - cubo·rojo: 90 original(es) sin revisar
+  - cubo·rojo: 12 sospechosa(s) pendiente(s)
+  - cilindro·rojo: 2 grupos independientes, falta 1
+  - cilindro·rojo: sin representación en train, validation, test (diagnóstico en seco)
+  - cilindro·rojo: 50 original(es) sin revisar
+  - cilindro·rojo: 9 sospechosa(s) pendiente(s)
+  - prisma_triangular·rojo: 1 grupo independiente, faltan 2
+  - prisma_triangular·rojo: sin representación en train, validation, test (diagnóstico en seco)
+  - prisma_triangular·rojo: 50 original(es) sin revisar
+Perfil final_nueve: C1 captura_incompleta
+  - solo 2 grupo(s) independiente(s) en total; se requieren 3
+  - cubo·rojo: 2 grupos independientes, falta 1
+  - cubo·rojo: sin representación en train, validation, test (diagnóstico en seco)
+  - cubo·rojo: 90 original(es) sin revisar
+  - cubo·rojo: 12 sospechosa(s) pendiente(s)
+  - cubo·verde: 1 grupo independiente, faltan 2
+  - cubo·verde: sin representación en train, validation, test (diagnóstico en seco)
+  - cubo·verde: 1 original(es) sin revisar
+  - cubo·azul: 1 grupo independiente, faltan 2
+  - cubo·azul: sin representación en train, validation, test (diagnóstico en seco)
+  - cubo·azul: 59 original(es) sin revisar
+  - cubo·azul: 10 sospechosa(s) pendiente(s)
+Sospechosas: 94 {"color_discrepante": 15, "duplicado_ráfaga": 29, "forma_confundida_con_sesion": 50}
+
+## Comparación de la instantánea de (1) con el estado leído en (2)
+archivos=415 añadidos=0 ausentes=0 modificados=0 solo_mtime=0 estable_durante_inventario=True criticas=0
+
+## Después
+git status --porcelain --untracked-files=all: '' (vacío = limpio)
+git diff --quiet: exit 0

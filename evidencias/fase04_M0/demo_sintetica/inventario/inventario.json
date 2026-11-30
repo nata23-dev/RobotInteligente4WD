@@ -1,0 +1,2561 @@
+{
+  "schema_version": 1,
+  "tool": "dataset_inventory",
+  "tool_version": "1.0.0",
+  "procedencia": "Inventario de solo lectura de datos reales; no es una división ni una validación de entrenamiento.",
+  "created_utc": "2026-11-30T00:02:53.733588+00:00",
+  "umbrales_provisionales": {
+    "burst_count": 10,
+    "burst_interval_s": 1.0,
+    "min_width": 320,
+    "min_height": 240,
+    "dark_mean": 45,
+    "bright_mean": 215,
+    "min_sharpness": 45.0,
+    "min_object_ratio": 0.01,
+    "similarity_distance": 4,
+    "reject_exact_duplicates": false
+  },
+  "estado_transaccional": {
+    "journals": [
+      "metadata/transactions/demo.json"
+    ],
+    "temporales": [],
+    "consistencia": "incierta (transacción pendiente)",
+    "recuperacion_ejecutada": false
+  },
+  "raiz": {
+    "elementos_no_reconocidos": [],
+    "codigo_excluido_en_datos": [],
+    "errores_de_listado": [],
+    "dataset": "<project-root>/dataset",
+    "procedencia": "config.local.json",
+    "advertencias_resolucion": []
+  },
+  "metadatos": {
+    "manifest": {
+      "existe": true,
+      "filas": 28,
+      "encabezado": [
+        "image",
+        "shape",
+        "color",
+        "session",
+        "captured_utc",
+        "frame_id",
+        "received_monotonic",
+        "age_at_save_s",
+        "width",
+        "height",
+        "source"
+      ],
+      "hallazgos": []
+    },
+    "vision_v2": {
+      "existe": true,
+      "registros": 28,
+      "hallazgos": []
+    },
+    "reviews": {
+      "existe": true,
+      "entradas": 18,
+      "hallazgos": []
+    },
+    "normalizations": {
+      "existe": false,
+      "registros": 0,
+      "hallazgos": []
+    },
+    "split_sessions": {
+      "existe": false
+    }
+  },
+  "conteos": {
+    "originales_reales": 27,
+    "por_forma_color": {
+      "cilindro·rojo": 9,
+      "cubo·azul": 1,
+      "cubo·rojo": 12,
+      "no_objetivo·rojo": 1,
+      "prisma_triangular·rojo": 4
+    },
+    "por_sesion": {
+      "s1": {
+        "cilindro·rojo": 3,
+        "cubo·azul": 1,
+        "cubo·rojo": 5,
+        "no_objetivo·rojo": 1
+      },
+      "s2": {
+        "cilindro·rojo": 3,
+        "cubo·rojo": 3,
+        "prisma_triangular·rojo": 4
+      },
+      "s3": {
+        "cilindro·rojo": 3,
+        "cubo·rojo": 4
+      }
+    },
+    "por_revision": {
+      "sin_revisar": 9,
+      "aceptada": 18,
+      "rechazada": 0,
+      "estado_invalido": 0
+    },
+    "recortes_candidato": 27,
+    "derivados_normalizados": 0,
+    "recortes_normalizados": 0,
+    "negativos": {
+      "total": 1,
+      "por_negative_kind": {
+        "candidato_coloreado": 1
+      },
+      "por_color": {
+        "rojo": 1
+      }
+    },
+    "archivos_de_datos": 60
+  },
+  "coherencia": {
+    "filas_sin_archivo": [],
+    "huerfanos_originales": [
+      "images/cubo/s2/huerfano.png"
+    ],
+    "recortes_huerfanos": [],
+    "recortes_registrados_sin_archivo": [],
+    "normalizados_huerfanos": [],
+    "ilegibles": [
+      {
+        "ruta": "images/cubo/s1/00000000000000000000000000000001.png",
+        "motivo": "PNG corrupto o ilegible"
+      }
+    ],
+    "fuentes_no_reales": {
+      "fixture_prueba": 1
+    },
+    "dimensiones_discrepantes": [],
+    "sidecar_sin_fila_en_manifiesto": []
+  },
+  "calidad_por_clase": {
+    "cilindro·rojo": {
+      "imagenes": 9,
+      "ancho": {
+        "n": 9,
+        "min": 320.0,
+        "mediana": 320.0,
+        "max": 320.0
+      },
+      "alto": {
+        "n": 9,
+        "min": 240.0,
+        "mediana": 240.0,
+        "max": 240.0
+      },
+      "brillo_medio": {
+        "n": 9,
+        "min": 117.851,
+        "mediana": 117.872,
+        "max": 117.934
+      },
+      "contraste": {
+        "n": 9,
+        "min": 13.979,
+        "mediana": 13.996,
+        "max": 14.049
+      },
+      "nitidez_laplaciano": {
+        "n": 9,
+        "min": 2611.059,
+        "mediana": 2631.072,
+        "max": 2668.719
+      },
+      "candidato_ancho": {
+        "n": 9,
+        "min": 78.0,
+        "mediana": 78.0,
+        "max": 78.0
+      },
+      "candidato_alto": {
+        "n": 9,
+        "min": 78.0,
+        "mediana": 78.0,
+        "max": 78.0
+      },
+      "superan_umbral": {
+        "resolucion": 9,
+        "brillo_en_rango": 9,
+        "nitidez": 9
+      }
+    },
+    "cubo·azul": {
+      "imagenes": 1,
+      "ancho": {
+        "n": 1,
+        "min": 320.0,
+        "mediana": 320.0,
+        "max": 320.0
+      },
+      "alto": {
+        "n": 1,
+        "min": 240.0,
+        "mediana": 240.0,
+        "max": 240.0
+      },
+      "brillo_medio": {
+        "n": 1,
+        "min": 116.82,
+        "mediana": 116.82,
+        "max": 116.82
+      },
+      "contraste": {
+        "n": 1,
+        "min": 16.917,
+        "mediana": 16.917,
+        "max": 16.917
+      },
+      "nitidez_laplaciano": {
+        "n": 1,
+        "min": 2629.365,
+        "mediana": 2629.365,
+        "max": 2629.365
+      },
+      "candidato_ancho": {
+        "n": 1,
+        "min": 78.0,
+        "mediana": 78.0,
+        "max": 78.0
+      },
+      "candidato_alto": {
+        "n": 1,
+        "min": 78.0,
+        "mediana": 78.0,
+        "max": 78.0
+      },
+      "superan_umbral": {
+        "resolucion": 1,
+        "brillo_en_rango": 1,
+        "nitidez": 1
+      }
+    },
+    "cubo·rojo": {
+      "imagenes": 11,
+      "ancho": {
+        "n": 11,
+        "min": 320.0,
+        "mediana": 320.0,
+        "max": 320.0
+      },
+      "alto": {
+        "n": 11,
+        "min": 240.0,
+        "mediana": 240.0,
+        "max": 240.0
+      },
+      "brillo_medio": {
+        "n": 11,
+        "min": 116.742,
+        "mediana": 117.859,
+        "max": 118.001
+      },
+      "contraste": {
+        "n": 11,
+        "min": 13.989,
+        "mediana": 13.998,
+        "max": 16.929
+      },
+      "nitidez_laplaciano": {
+        "n": 11,
+        "min": 2606.662,
+        "mediana": 2631.967,
+        "max": 2649.701
+      },
+      "candidato_ancho": {
+        "n": 10,
+        "min": 78.0,
+        "mediana": 78.0,
+        "max": 78.0
+      },
+      "candidato_alto": {
+        "n": 10,
+        "min": 78.0,
+        "mediana": 78.0,
+        "max": 78.0
+      },
+      "superan_umbral": {
+        "resolucion": 11,
+        "brillo_en_rango": 11,
+        "nitidez": 11
+      }
+    },
+    "no_objetivo·rojo": {
+      "imagenes": 1,
+      "ancho": {
+        "n": 1,
+        "min": 320.0,
+        "mediana": 320.0,
+        "max": 320.0
+      },
+      "alto": {
+        "n": 1,
+        "min": 240.0,
+        "mediana": 240.0,
+        "max": 240.0
+      },
+      "brillo_medio": {
+        "n": 1,
+        "min": 117.835,
+        "mediana": 117.835,
+        "max": 117.835
+      },
+      "contraste": {
+        "n": 1,
+        "min": 13.998,
+        "mediana": 13.998,
+        "max": 13.998
+      },
+      "nitidez_laplaciano": {
+        "n": 1,
+        "min": 2623.776,
+        "mediana": 2623.776,
+        "max": 2623.776
+      },
+      "candidato_ancho": {
+        "n": 1,
+        "min": 78.0,
+        "mediana": 78.0,
+        "max": 78.0
+      },
+      "candidato_alto": {
+        "n": 1,
+        "min": 78.0,
+        "mediana": 78.0,
+        "max": 78.0
+      },
+      "superan_umbral": {
+        "resolucion": 1,
+        "brillo_en_rango": 1,
+        "nitidez": 1
+      }
+    },
+    "prisma_triangular·rojo": {
+      "imagenes": 4,
+      "ancho": {
+        "n": 4,
+        "min": 320.0,
+        "mediana": 320.0,
+        "max": 320.0
+      },
+      "alto": {
+        "n": 4,
+        "min": 240.0,
+        "mediana": 240.0,
+        "max": 240.0
+      },
+      "brillo_medio": {
+        "n": 4,
+        "min": 28.912,
+        "mediana": 28.929,
+        "max": 28.944
+      },
+      "contraste": {
+        "n": 4,
+        "min": 18.986,
+        "mediana": 19.0,
+        "max": 19.004
+      },
+      "nitidez_laplaciano": {
+        "n": 4,
+        "min": 2653.901,
+        "mediana": 2660.189,
+        "max": 2673.418
+      },
+      "candidato_ancho": {
+        "n": 4,
+        "min": 78.0,
+        "mediana": 78.0,
+        "max": 78.0
+      },
+      "candidato_alto": {
+        "n": 4,
+        "min": 78.0,
+        "mediana": 78.0,
+        "max": 78.0
+      },
+      "superan_umbral": {
+        "resolucion": 4,
+        "brillo_en_rango": 0,
+        "nitidez": 4
+      }
+    }
+  },
+  "iluminacion": {
+    "por_sesion": {
+      "s1": {
+        "imagenes": 9,
+        "brillo": {
+          "n": 9,
+          "min": 116.82,
+          "mediana": 117.859,
+          "max": 117.934
+        },
+        "contraste_mediana": 13.996,
+        "nitidez_mediana": 2631.967,
+        "razon_mediana_global": 1.0,
+        "atipica": false
+      },
+      "s2": {
+        "imagenes": 10,
+        "brillo": {
+          "n": 10,
+          "min": 28.912,
+          "mediana": 117.858,
+          "max": 118.001
+        },
+        "contraste_mediana": 14.012,
+        "nitidez_mediana": 2642.812,
+        "razon_mediana_global": 1.0,
+        "atipica": false
+      },
+      "s3": {
+        "imagenes": 7,
+        "brillo": {
+          "n": 7,
+          "min": 116.742,
+          "mediana": 117.872,
+          "max": 117.923
+        },
+        "contraste_mediana": 14.0,
+        "nitidez_mediana": 2631.568,
+        "razon_mediana_global": 1.0,
+        "atipica": false
+      }
+    },
+    "por_forma": {
+      "cilindro": {
+        "imagenes": 9,
+        "brillo": {
+          "n": 9,
+          "min": 117.851,
+          "mediana": 117.872,
+          "max": 117.934
+        },
+        "contraste_mediana": 13.996,
+        "nitidez_mediana": 2631.072
+      },
+      "cubo": {
+        "imagenes": 12,
+        "brillo": {
+          "n": 12,
+          "min": 116.742,
+          "mediana": 117.859,
+          "max": 118.001
+        },
+        "contraste_mediana": 13.999,
+        "nitidez_mediana": 2631.768
+      },
+      "no_objetivo": {
+        "imagenes": 1,
+        "brillo": {
+          "n": 1,
+          "min": 117.835,
+          "mediana": 117.835,
+          "max": 117.835
+        },
+        "contraste_mediana": 13.998,
+        "nitidez_mediana": 2623.776
+      },
+      "prisma_triangular": {
+        "imagenes": 4,
+        "brillo": {
+          "n": 4,
+          "min": 28.912,
+          "mediana": 28.929,
+          "max": 28.944
+        },
+        "contraste_mediana": 19.0,
+        "nitidez_mediana": 2660.189
+      }
+    },
+    "mediana_global_brillo": 117.861,
+    "diferencia_maxima_entre_sesiones": 0.014
+  },
+  "duplicados": {
+    "distancia_dhash": 4,
+    "grupos_exactos": 1,
+    "pares_exactos": 1,
+    "pares_similares": 0,
+    "pares_misma_sesion": 1,
+    "pares_entre_sesiones": 0,
+    "grupos_rafaga": 1,
+    "pares": [
+      {
+        "a": "images/cubo/s1/00000000000000000000000000000017.png",
+        "b": "images/cubo/s1/00000000000000000000000000000018.png",
+        "tipo": "exacto",
+        "distancia": 0,
+        "misma_sesion": true,
+        "misma_toma": true,
+        "etiquetas_distintas": false
+      }
+    ],
+    "pares_truncados": false,
+    "relacion_derivados": {
+      "originales_con_recorte": 26,
+      "originales_con_normalizado": 0
+    }
+  },
+  "diversidad": {
+    "contexto": {
+      "distance": {
+        "sin dato": 27
+      },
+      "perspective": {
+        "sin dato": 27
+      },
+      "lighting": {
+        "sin dato": 27
+      },
+      "shade": {
+        "sin dato": 27
+      }
+    },
+    "alertas": [
+      "Sesión s2 con un solo color (rojo)",
+      "Sesión s3 con un solo color (rojo)",
+      "sesion_unica_para_clase: cubo·azul solo en s1",
+      "sesion_unica_para_clase: no_objetivo·rojo solo en s1",
+      "sesion_unica_para_clase: prisma_triangular·rojo solo en s2",
+      "forma_confundida_con_sesion: no_objetivo tiene 100% de sus imágenes en s1 (1 sesión(es))",
+      "forma_confundida_con_sesion: prisma_triangular tiene 100% de sus imágenes en s2 (1 sesión(es))"
+    ],
+    "posicion_candidato_mediana": {
+      "cilindro·rojo": [
+        139.0,
+        95.0
+      ],
+      "cubo·azul": [
+        192.0,
+        185.0
+      ],
+      "cubo·rojo": [
+        143.0,
+        104.0
+      ],
+      "no_objetivo·rojo": [
+        263.0,
+        99.0
+      ],
+      "prisma_triangular·rojo": [
+        88.0,
+        105.0
+      ]
+    },
+    "nota_fondo": "El contexto de captura no registra fondo ni posición; solo se informa la posición mediana del candidato (ROI) por clase."
+  },
+  "division_en_seco": {
+    "nota": "Diagnóstico; no llama a split_sessions ni escribe split_sessions.json.",
+    "sesiones_independientes": 3,
+    "grupos_tras_unir_duplicados": {
+      "s1": [
+        "s1"
+      ],
+      "s2": [
+        "s2"
+      ],
+      "s3": [
+        "s3"
+      ]
+    },
+    "requisito_tres_grupos": true,
+    "matriz_forma_grupo": {
+      "cilindro": {
+        "s1": 3,
+        "s2": 3,
+        "s3": 3
+      },
+      "cubo": {
+        "s1": 6,
+        "s2": 3,
+        "s3": 4
+      },
+      "no_objetivo": {
+        "s1": 1,
+        "s2": 0,
+        "s3": 0
+      },
+      "prisma_triangular": {
+        "s1": 0,
+        "s2": 4,
+        "s3": 0
+      }
+    },
+    "formas_reales": {
+      "grupos": 3,
+      "grupos_por_conjunto": {
+        "test": 1,
+        "validation": 1,
+        "train": 1
+      },
+      "factible": false,
+      "metodo": "exhaustivo (6 asignaciones)",
+      "faltantes_por_conjunto": {
+        "train": [
+          "no_objetivo",
+          "prisma_triangular"
+        ],
+        "validation": [
+          "no_objetivo"
+        ],
+        "test": [
+          "prisma_triangular"
+        ]
+      }
+    },
+    "split_sessions_existente": {
+      "existe": false
+    }
+  },
+  "perfiles": {
+    "inicial_rojo": {
+      "definicion": {
+        "positivos": [
+          [
+            "cubo",
+            "rojo"
+          ],
+          [
+            "cilindro",
+            "rojo"
+          ],
+          [
+            "prisma_triangular",
+            "rojo"
+          ]
+        ],
+        "meta_por_clase": 50,
+        "negativos": {
+          "clase": "no_objetivo",
+          "colores_admitidos": [
+            "rojo",
+            "sin_color"
+          ],
+          "meta_orientativa": 45,
+          "sesiones_minimas": 3
+        },
+        "grupos_independientes_minimos": 3
+      },
+      "clases": [
+        "cubo·rojo",
+        "cilindro·rojo",
+        "prisma_triangular·rojo",
+        "no_objetivo"
+      ],
+      "nivel": "C1",
+      "nivel_nombre": "captura_incompleta",
+      "captura_completa": false,
+      "provisional": true,
+      "incumple_C2": [
+        "cubo·rojo: 3 original(es) sin revisar",
+        "cubo·rojo: 2 sospechosa(s) pendiente(s)",
+        "cubo·rojo: 1 original(es) ilegible(s)",
+        "prisma_triangular·rojo: 1 grupo independiente, faltan 2",
+        "prisma_triangular·rojo: sin representación en train, test (diagnóstico en seco)",
+        "prisma_triangular·rojo: 4 original(es) sin revisar",
+        "prisma_triangular·rojo: 4 sospechosa(s) pendiente(s)",
+        "no_objetivo: 1 grupo independiente, faltan 2",
+        "no_objetivo: sin representación en train, validation (diagnóstico en seco)",
+        "no_objetivo: 1 original(es) sin revisar",
+        "no_objetivo: 1 sospechosa(s) pendiente(s)"
+      ],
+      "incumple_C3": [
+        "cubo·rojo: 9 efectivas aceptadas, faltan 41 para la meta inicial de 50",
+        "cilindro·rojo: 9 efectivas aceptadas, faltan 41 para la meta inicial de 50",
+        "prisma_triangular·rojo: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50",
+        "no_objetivo: 1 sesión(es), faltan 2 para 3"
+      ],
+      "nivel_por_clase": {
+        "cubo·rojo": {
+          "nivel": "C1",
+          "incumple": [
+            "cubo·rojo: 3 original(es) sin revisar",
+            "cubo·rojo: 2 sospechosa(s) pendiente(s)",
+            "cubo·rojo: 1 original(es) ilegible(s)",
+            "cubo·rojo: 9 efectivas aceptadas, faltan 41 para la meta inicial de 50"
+          ]
+        },
+        "cilindro·rojo": {
+          "nivel": "C2",
+          "incumple": [
+            "cilindro·rojo: 9 efectivas aceptadas, faltan 41 para la meta inicial de 50"
+          ]
+        },
+        "prisma_triangular·rojo": {
+          "nivel": "C1",
+          "incumple": [
+            "prisma_triangular·rojo: 1 grupo independiente, faltan 2",
+            "prisma_triangular·rojo: sin representación en train, test (diagnóstico en seco)",
+            "prisma_triangular·rojo: 4 original(es) sin revisar",
+            "prisma_triangular·rojo: 4 sospechosa(s) pendiente(s)",
+            "prisma_triangular·rojo: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50"
+          ]
+        },
+        "no_objetivo": {
+          "nivel": "C1",
+          "incumple": [
+            "no_objetivo: 1 grupo independiente, faltan 2",
+            "no_objetivo: sin representación en train, validation (diagnóstico en seco)",
+            "no_objetivo: 1 original(es) sin revisar",
+            "no_objetivo: 1 sospechosa(s) pendiente(s)",
+            "no_objetivo: 1 sesión(es), faltan 2 para 3"
+          ]
+        }
+      },
+      "matriz_cobertura": {
+        "cubo·rojo": {
+          "aceptadas": 9,
+          "sin_revisar": 3,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 2,
+          "por_sesion": {
+            "s1": {
+              "aceptadas": 3,
+              "sin_revisar": 2,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 1
+            },
+            "s2": {
+              "aceptadas": 3,
+              "sin_revisar": 0,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 0
+            },
+            "s3": {
+              "aceptadas": 3,
+              "sin_revisar": 1,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 1
+            }
+          }
+        },
+        "cilindro·rojo": {
+          "aceptadas": 9,
+          "sin_revisar": 0,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 0,
+          "por_sesion": {
+            "s1": {
+              "aceptadas": 3,
+              "sin_revisar": 0,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 0
+            },
+            "s2": {
+              "aceptadas": 3,
+              "sin_revisar": 0,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 0
+            },
+            "s3": {
+              "aceptadas": 3,
+              "sin_revisar": 0,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 0
+            }
+          }
+        },
+        "prisma_triangular·rojo": {
+          "aceptadas": 0,
+          "sin_revisar": 4,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 4,
+          "por_sesion": {
+            "s2": {
+              "aceptadas": 0,
+              "sin_revisar": 4,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 4
+            }
+          }
+        },
+        "no_objetivo": {
+          "aceptadas": 0,
+          "sin_revisar": 1,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 1,
+          "por_sesion": {
+            "s1": {
+              "aceptadas": 0,
+              "sin_revisar": 1,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 1
+            }
+          }
+        }
+      },
+      "efectivas": {
+        "cubo·rojo": {
+          "crudas": 12,
+          "efectivas": 11,
+          "crudas_aceptadas": 9,
+          "efectivas_aceptadas": 9,
+          "sesiones": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "grupos_independientes": 3,
+          "sospechosas_pendientes": 2,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 1
+        },
+        "cilindro·rojo": {
+          "crudas": 9,
+          "efectivas": 9,
+          "crudas_aceptadas": 9,
+          "efectivas_aceptadas": 9,
+          "sesiones": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "grupos_independientes": 3,
+          "sospechosas_pendientes": 0,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        },
+        "prisma_triangular·rojo": {
+          "crudas": 4,
+          "efectivas": 4,
+          "crudas_aceptadas": 0,
+          "efectivas_aceptadas": 0,
+          "sesiones": [
+            "s2"
+          ],
+          "grupos_independientes": 1,
+          "sospechosas_pendientes": 4,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        },
+        "no_objetivo": {
+          "crudas": 1,
+          "efectivas": 1,
+          "crudas_aceptadas": 0,
+          "efectivas_aceptadas": 0,
+          "sesiones": [
+            "s1"
+          ],
+          "grupos_independientes": 1,
+          "sospechosas_pendientes": 1,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        }
+      },
+      "division_en_seco": {
+        "grupos": 3,
+        "grupos_por_conjunto": {
+          "test": 1,
+          "validation": 1,
+          "train": 1
+        },
+        "factible": false,
+        "metodo": "exhaustivo (6 asignaciones)",
+        "faltantes_por_conjunto": {
+          "train": [
+            "no_objetivo",
+            "prisma_triangular·rojo"
+          ],
+          "validation": [
+            "no_objetivo"
+          ],
+          "test": [
+            "prisma_triangular·rojo"
+          ]
+        }
+      },
+      "fuera_de_perfil": {
+        "cubo·azul": {
+          "imagenes": 1,
+          "etiqueta": "reservado para el perfil final"
+        }
+      },
+      "nota_fuera_de_perfil": "No cuenta como brecha ni como exceso; jamás se propone eliminarlo.",
+      "confusion_forma_sesion": {
+        "cubo": {
+          "sesiones": 3,
+          "sesion_principal": "s1",
+          "fraccion_sesion_principal": 0.417,
+          "alerta": null
+        },
+        "cilindro": {
+          "sesiones": 3,
+          "sesion_principal": "s1",
+          "fraccion_sesion_principal": 0.333,
+          "alerta": null
+        },
+        "prisma_triangular": {
+          "sesiones": 1,
+          "sesion_principal": "s2",
+          "fraccion_sesion_principal": 1.0,
+          "alerta": "depende de una sola sesión"
+        },
+        "no_objetivo": {
+          "sesiones": 1,
+          "sesion_principal": "s1",
+          "fraccion_sesion_principal": 1.0,
+          "alerta": "depende de una sola sesión"
+        }
+      },
+      "sesiones_con_una_forma": [],
+      "plan_de_captura": {
+        "cubo·rojo": {
+          "sesiones_faltantes_hasta_C2": 0,
+          "fotos_faltantes_hasta_meta": 41,
+          "fotos_faltantes_sin_contar_revision": 39,
+          "meta_por_clase": 50
+        },
+        "cilindro·rojo": {
+          "sesiones_faltantes_hasta_C2": 0,
+          "fotos_faltantes_hasta_meta": 41,
+          "fotos_faltantes_sin_contar_revision": 41,
+          "meta_por_clase": 50
+        },
+        "prisma_triangular·rojo": {
+          "sesiones_faltantes_hasta_C2": 2,
+          "fotos_faltantes_hasta_meta": 50,
+          "fotos_faltantes_sin_contar_revision": 46,
+          "meta_por_clase": 50
+        },
+        "no_objetivo": {
+          "sesiones_faltantes_hasta_C2": 2,
+          "sesiones_faltantes_meta": 2,
+          "fotos_faltantes_orientativas": 45,
+          "meta_orientativa": 45
+        }
+      },
+      "nota": "Metas definidas por el usuario como objetivos de captura; no son garantía de suficiencia estadística."
+    },
+    "final_nueve": {
+      "definicion": {
+        "positivos": "producto_cartesiano",
+        "meta_por_clase": 50,
+        "negativos": {
+          "clase": "no_objetivo",
+          "colores_admitidos": [
+            "rojo",
+            "verde",
+            "azul",
+            "sin_color"
+          ],
+          "meta_orientativa": 100,
+          "sesiones_minimas": 3
+        },
+        "grupos_independientes_minimos": 3
+      },
+      "clases": [
+        "cubo·rojo",
+        "cubo·verde",
+        "cubo·azul",
+        "cilindro·rojo",
+        "cilindro·verde",
+        "cilindro·azul",
+        "prisma_triangular·rojo",
+        "prisma_triangular·verde",
+        "prisma_triangular·azul",
+        "no_objetivo"
+      ],
+      "nivel": "C1",
+      "nivel_nombre": "captura_incompleta",
+      "captura_completa": false,
+      "provisional": true,
+      "incumple_C2": [
+        "cubo·rojo: 3 original(es) sin revisar",
+        "cubo·rojo: 2 sospechosa(s) pendiente(s)",
+        "cubo·rojo: 1 original(es) ilegible(s)",
+        "cubo·verde: clase ausente (0 grupos independientes, faltan 3)",
+        "cubo·verde: sin representación en train, validation, test (diagnóstico en seco)",
+        "cubo·azul: 1 grupo independiente, faltan 2",
+        "cubo·azul: sin representación en train, validation (diagnóstico en seco)",
+        "cubo·azul: 1 original(es) sin revisar",
+        "cilindro·verde: clase ausente (0 grupos independientes, faltan 3)",
+        "cilindro·verde: sin representación en train, validation, test (diagnóstico en seco)",
+        "cilindro·azul: clase ausente (0 grupos independientes, faltan 3)",
+        "cilindro·azul: sin representación en train, validation, test (diagnóstico en seco)",
+        "prisma_triangular·rojo: 1 grupo independiente, faltan 2",
+        "prisma_triangular·rojo: sin representación en train, test (diagnóstico en seco)",
+        "prisma_triangular·rojo: 4 original(es) sin revisar",
+        "prisma_triangular·rojo: 4 sospechosa(s) pendiente(s)",
+        "prisma_triangular·verde: clase ausente (0 grupos independientes, faltan 3)",
+        "prisma_triangular·verde: sin representación en train, validation, test (diagnóstico en seco)",
+        "prisma_triangular·azul: clase ausente (0 grupos independientes, faltan 3)",
+        "prisma_triangular·azul: sin representación en train, validation, test (diagnóstico en seco)",
+        "no_objetivo: 1 grupo independiente, faltan 2",
+        "no_objetivo: sin representación en train, validation (diagnóstico en seco)",
+        "no_objetivo: 1 original(es) sin revisar",
+        "no_objetivo: 1 sospechosa(s) pendiente(s)"
+      ],
+      "incumple_C3": [
+        "cubo·rojo: 9 efectivas aceptadas, faltan 41 para la meta inicial de 50",
+        "cubo·verde: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50",
+        "cubo·azul: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50",
+        "cilindro·rojo: 9 efectivas aceptadas, faltan 41 para la meta inicial de 50",
+        "cilindro·verde: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50",
+        "cilindro·azul: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50",
+        "prisma_triangular·rojo: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50",
+        "prisma_triangular·verde: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50",
+        "prisma_triangular·azul: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50",
+        "no_objetivo: 1 sesión(es), faltan 2 para 3"
+      ],
+      "nivel_por_clase": {
+        "cubo·rojo": {
+          "nivel": "C1",
+          "incumple": [
+            "cubo·rojo: 3 original(es) sin revisar",
+            "cubo·rojo: 2 sospechosa(s) pendiente(s)",
+            "cubo·rojo: 1 original(es) ilegible(s)",
+            "cubo·rojo: 9 efectivas aceptadas, faltan 41 para la meta inicial de 50"
+          ]
+        },
+        "cubo·verde": {
+          "nivel": "C1",
+          "incumple": [
+            "cubo·verde: clase ausente (0 grupos independientes, faltan 3)",
+            "cubo·verde: sin representación en train, validation, test (diagnóstico en seco)",
+            "cubo·verde: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50"
+          ]
+        },
+        "cubo·azul": {
+          "nivel": "C1",
+          "incumple": [
+            "cubo·azul: 1 grupo independiente, faltan 2",
+            "cubo·azul: sin representación en train, validation (diagnóstico en seco)",
+            "cubo·azul: 1 original(es) sin revisar",
+            "cubo·azul: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50"
+          ]
+        },
+        "cilindro·rojo": {
+          "nivel": "C2",
+          "incumple": [
+            "cilindro·rojo: 9 efectivas aceptadas, faltan 41 para la meta inicial de 50"
+          ]
+        },
+        "cilindro·verde": {
+          "nivel": "C1",
+          "incumple": [
+            "cilindro·verde: clase ausente (0 grupos independientes, faltan 3)",
+            "cilindro·verde: sin representación en train, validation, test (diagnóstico en seco)",
+            "cilindro·verde: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50"
+          ]
+        },
+        "cilindro·azul": {
+          "nivel": "C1",
+          "incumple": [
+            "cilindro·azul: clase ausente (0 grupos independientes, faltan 3)",
+            "cilindro·azul: sin representación en train, validation, test (diagnóstico en seco)",
+            "cilindro·azul: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50"
+          ]
+        },
+        "prisma_triangular·rojo": {
+          "nivel": "C1",
+          "incumple": [
+            "prisma_triangular·rojo: 1 grupo independiente, faltan 2",
+            "prisma_triangular·rojo: sin representación en train, test (diagnóstico en seco)",
+            "prisma_triangular·rojo: 4 original(es) sin revisar",
+            "prisma_triangular·rojo: 4 sospechosa(s) pendiente(s)",
+            "prisma_triangular·rojo: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50"
+          ]
+        },
+        "prisma_triangular·verde": {
+          "nivel": "C1",
+          "incumple": [
+            "prisma_triangular·verde: clase ausente (0 grupos independientes, faltan 3)",
+            "prisma_triangular·verde: sin representación en train, validation, test (diagnóstico en seco)",
+            "prisma_triangular·verde: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50"
+          ]
+        },
+        "prisma_triangular·azul": {
+          "nivel": "C1",
+          "incumple": [
+            "prisma_triangular·azul: clase ausente (0 grupos independientes, faltan 3)",
+            "prisma_triangular·azul: sin representación en train, validation, test (diagnóstico en seco)",
+            "prisma_triangular·azul: 0 efectivas aceptadas, faltan 50 para la meta inicial de 50"
+          ]
+        },
+        "no_objetivo": {
+          "nivel": "C1",
+          "incumple": [
+            "no_objetivo: 1 grupo independiente, faltan 2",
+            "no_objetivo: sin representación en train, validation (diagnóstico en seco)",
+            "no_objetivo: 1 original(es) sin revisar",
+            "no_objetivo: 1 sospechosa(s) pendiente(s)",
+            "no_objetivo: 1 sesión(es), faltan 2 para 3"
+          ]
+        }
+      },
+      "matriz_cobertura": {
+        "cubo·rojo": {
+          "aceptadas": 9,
+          "sin_revisar": 3,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 2,
+          "por_sesion": {
+            "s1": {
+              "aceptadas": 3,
+              "sin_revisar": 2,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 1
+            },
+            "s2": {
+              "aceptadas": 3,
+              "sin_revisar": 0,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 0
+            },
+            "s3": {
+              "aceptadas": 3,
+              "sin_revisar": 1,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 1
+            }
+          }
+        },
+        "cubo·verde": {
+          "aceptadas": 0,
+          "sin_revisar": 0,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 0,
+          "por_sesion": {}
+        },
+        "cubo·azul": {
+          "aceptadas": 0,
+          "sin_revisar": 1,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 0,
+          "por_sesion": {
+            "s1": {
+              "aceptadas": 0,
+              "sin_revisar": 1,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 0
+            }
+          }
+        },
+        "cilindro·rojo": {
+          "aceptadas": 9,
+          "sin_revisar": 0,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 0,
+          "por_sesion": {
+            "s1": {
+              "aceptadas": 3,
+              "sin_revisar": 0,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 0
+            },
+            "s2": {
+              "aceptadas": 3,
+              "sin_revisar": 0,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 0
+            },
+            "s3": {
+              "aceptadas": 3,
+              "sin_revisar": 0,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 0
+            }
+          }
+        },
+        "cilindro·verde": {
+          "aceptadas": 0,
+          "sin_revisar": 0,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 0,
+          "por_sesion": {}
+        },
+        "cilindro·azul": {
+          "aceptadas": 0,
+          "sin_revisar": 0,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 0,
+          "por_sesion": {}
+        },
+        "prisma_triangular·rojo": {
+          "aceptadas": 0,
+          "sin_revisar": 4,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 4,
+          "por_sesion": {
+            "s2": {
+              "aceptadas": 0,
+              "sin_revisar": 4,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 4
+            }
+          }
+        },
+        "prisma_triangular·verde": {
+          "aceptadas": 0,
+          "sin_revisar": 0,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 0,
+          "por_sesion": {}
+        },
+        "prisma_triangular·azul": {
+          "aceptadas": 0,
+          "sin_revisar": 0,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 0,
+          "por_sesion": {}
+        },
+        "no_objetivo": {
+          "aceptadas": 0,
+          "sin_revisar": 1,
+          "rechazadas": 0,
+          "estado_invalido": 0,
+          "sospechosas": 1,
+          "por_sesion": {
+            "s1": {
+              "aceptadas": 0,
+              "sin_revisar": 1,
+              "rechazadas": 0,
+              "estado_invalido": 0,
+              "sospechosas": 1
+            }
+          }
+        }
+      },
+      "efectivas": {
+        "cubo·rojo": {
+          "crudas": 12,
+          "efectivas": 11,
+          "crudas_aceptadas": 9,
+          "efectivas_aceptadas": 9,
+          "sesiones": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "grupos_independientes": 3,
+          "sospechosas_pendientes": 2,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 1
+        },
+        "cubo·verde": {
+          "crudas": 0,
+          "efectivas": 0,
+          "crudas_aceptadas": 0,
+          "efectivas_aceptadas": 0,
+          "sesiones": [],
+          "grupos_independientes": 0,
+          "sospechosas_pendientes": 0,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        },
+        "cubo·azul": {
+          "crudas": 1,
+          "efectivas": 1,
+          "crudas_aceptadas": 0,
+          "efectivas_aceptadas": 0,
+          "sesiones": [
+            "s1"
+          ],
+          "grupos_independientes": 1,
+          "sospechosas_pendientes": 0,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        },
+        "cilindro·rojo": {
+          "crudas": 9,
+          "efectivas": 9,
+          "crudas_aceptadas": 9,
+          "efectivas_aceptadas": 9,
+          "sesiones": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "grupos_independientes": 3,
+          "sospechosas_pendientes": 0,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        },
+        "cilindro·verde": {
+          "crudas": 0,
+          "efectivas": 0,
+          "crudas_aceptadas": 0,
+          "efectivas_aceptadas": 0,
+          "sesiones": [],
+          "grupos_independientes": 0,
+          "sospechosas_pendientes": 0,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        },
+        "cilindro·azul": {
+          "crudas": 0,
+          "efectivas": 0,
+          "crudas_aceptadas": 0,
+          "efectivas_aceptadas": 0,
+          "sesiones": [],
+          "grupos_independientes": 0,
+          "sospechosas_pendientes": 0,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        },
+        "prisma_triangular·rojo": {
+          "crudas": 4,
+          "efectivas": 4,
+          "crudas_aceptadas": 0,
+          "efectivas_aceptadas": 0,
+          "sesiones": [
+            "s2"
+          ],
+          "grupos_independientes": 1,
+          "sospechosas_pendientes": 4,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        },
+        "prisma_triangular·verde": {
+          "crudas": 0,
+          "efectivas": 0,
+          "crudas_aceptadas": 0,
+          "efectivas_aceptadas": 0,
+          "sesiones": [],
+          "grupos_independientes": 0,
+          "sospechosas_pendientes": 0,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        },
+        "prisma_triangular·azul": {
+          "crudas": 0,
+          "efectivas": 0,
+          "crudas_aceptadas": 0,
+          "efectivas_aceptadas": 0,
+          "sesiones": [],
+          "grupos_independientes": 0,
+          "sospechosas_pendientes": 0,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        },
+        "no_objetivo": {
+          "crudas": 1,
+          "efectivas": 1,
+          "crudas_aceptadas": 0,
+          "efectivas_aceptadas": 0,
+          "sesiones": [
+            "s1"
+          ],
+          "grupos_independientes": 1,
+          "sospechosas_pendientes": 1,
+          "registradas_sin_archivo": 0,
+          "ilegibles": 0
+        }
+      },
+      "division_en_seco": {
+        "grupos": 3,
+        "grupos_por_conjunto": {
+          "test": 1,
+          "validation": 1,
+          "train": 1
+        },
+        "factible": false,
+        "metodo": "exhaustivo (6 asignaciones)",
+        "faltantes_por_conjunto": {
+          "train": [
+            "cilindro·azul",
+            "cilindro·verde",
+            "cubo·azul",
+            "cubo·verde",
+            "no_objetivo",
+            "prisma_triangular·azul",
+            "prisma_triangular·rojo",
+            "prisma_triangular·verde"
+          ],
+          "validation": [
+            "cilindro·azul",
+            "cilindro·verde",
+            "cubo·azul",
+            "cubo·verde",
+            "no_objetivo",
+            "prisma_triangular·azul",
+            "prisma_triangular·verde"
+          ],
+          "test": [
+            "cilindro·azul",
+            "cilindro·verde",
+            "cubo·verde",
+            "prisma_triangular·azul",
+            "prisma_triangular·rojo",
+            "prisma_triangular·verde"
+          ]
+        }
+      },
+      "fuera_de_perfil": {},
+      "nota_fuera_de_perfil": "No cuenta como brecha ni como exceso; jamás se propone eliminarlo.",
+      "confusion_forma_sesion": {
+        "cubo": {
+          "sesiones": 3,
+          "sesion_principal": "s1",
+          "fraccion_sesion_principal": 0.462,
+          "alerta": null
+        },
+        "cilindro": {
+          "sesiones": 3,
+          "sesion_principal": "s1",
+          "fraccion_sesion_principal": 0.333,
+          "alerta": null
+        },
+        "prisma_triangular": {
+          "sesiones": 1,
+          "sesion_principal": "s2",
+          "fraccion_sesion_principal": 1.0,
+          "alerta": "depende de una sola sesión"
+        },
+        "no_objetivo": {
+          "sesiones": 1,
+          "sesion_principal": "s1",
+          "fraccion_sesion_principal": 1.0,
+          "alerta": "depende de una sola sesión"
+        }
+      },
+      "sesiones_con_una_forma": [],
+      "plan_de_captura": {
+        "cubo·rojo": {
+          "sesiones_faltantes_hasta_C2": 0,
+          "fotos_faltantes_hasta_meta": 41,
+          "fotos_faltantes_sin_contar_revision": 39,
+          "meta_por_clase": 50
+        },
+        "cubo·verde": {
+          "sesiones_faltantes_hasta_C2": 3,
+          "fotos_faltantes_hasta_meta": 50,
+          "fotos_faltantes_sin_contar_revision": 50,
+          "meta_por_clase": 50
+        },
+        "cubo·azul": {
+          "sesiones_faltantes_hasta_C2": 2,
+          "fotos_faltantes_hasta_meta": 50,
+          "fotos_faltantes_sin_contar_revision": 49,
+          "meta_por_clase": 50
+        },
+        "cilindro·rojo": {
+          "sesiones_faltantes_hasta_C2": 0,
+          "fotos_faltantes_hasta_meta": 41,
+          "fotos_faltantes_sin_contar_revision": 41,
+          "meta_por_clase": 50
+        },
+        "cilindro·verde": {
+          "sesiones_faltantes_hasta_C2": 3,
+          "fotos_faltantes_hasta_meta": 50,
+          "fotos_faltantes_sin_contar_revision": 50,
+          "meta_por_clase": 50
+        },
+        "cilindro·azul": {
+          "sesiones_faltantes_hasta_C2": 3,
+          "fotos_faltantes_hasta_meta": 50,
+          "fotos_faltantes_sin_contar_revision": 50,
+          "meta_por_clase": 50
+        },
+        "prisma_triangular·rojo": {
+          "sesiones_faltantes_hasta_C2": 2,
+          "fotos_faltantes_hasta_meta": 50,
+          "fotos_faltantes_sin_contar_revision": 46,
+          "meta_por_clase": 50
+        },
+        "prisma_triangular·verde": {
+          "sesiones_faltantes_hasta_C2": 3,
+          "fotos_faltantes_hasta_meta": 50,
+          "fotos_faltantes_sin_contar_revision": 50,
+          "meta_por_clase": 50
+        },
+        "prisma_triangular·azul": {
+          "sesiones_faltantes_hasta_C2": 3,
+          "fotos_faltantes_hasta_meta": 50,
+          "fotos_faltantes_sin_contar_revision": 50,
+          "meta_por_clase": 50
+        },
+        "no_objetivo": {
+          "sesiones_faltantes_hasta_C2": 2,
+          "sesiones_faltantes_meta": 2,
+          "fotos_faltantes_orientativas": 100,
+          "meta_orientativa": 100
+        }
+      },
+      "nota": "Metas definidas por el usuario como objetivos de captura; no son garantía de suficiencia estadística."
+    }
+  },
+  "sospechosas": {
+    "total": 11,
+    "por_razon": {
+      "color_discrepante": 1,
+      "duplicado_ráfaga": 1,
+      "forma_confundida_con_sesion": 5,
+      "iluminacion_atipica": 4
+    },
+    "originales_afectados": 7
+  },
+  "color_dominante": {
+    "coincide": 24,
+    "discrepante": 1,
+    "sin dato": 2
+  },
+  "git": {
+    "disponible": false,
+    "advertencia": "Consulta Git desactivada (--sin-git)."
+  },
+  "advertencias": [
+    "Hay 1 journal(s) en metadata/transactions/: transacción pendiente. Las cifras son PROVISIONALES. No se ejecutó recuperación; la aplicación la hará al arrancar: ábrala solo después de respaldar y decidir.",
+    "Consulta Git desactivada (--sin-git)."
+  ],
+  "alertas": [
+    "Sesión s2 con un solo color (rojo)",
+    "Sesión s3 con un solo color (rojo)",
+    "sesion_unica_para_clase: cubo·azul solo en s1",
+    "sesion_unica_para_clase: no_objetivo·rojo solo en s1",
+    "sesion_unica_para_clase: prisma_triangular·rojo solo en s2",
+    "forma_confundida_con_sesion: no_objetivo tiene 100% de sus imágenes en s1 (1 sesión(es))",
+    "forma_confundida_con_sesion: prisma_triangular tiene 100% de sus imágenes en s2 (1 sesión(es))"
+  ],
+  "criticas": [],
+  "originales": [
+    {
+      "original": "images/cubo/s1/00000000000000000000000000000001.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s1",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": false,
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s1/00000000000000000000000000000001.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s1",
+      "burst_cluster": "images/cubo/s1/00000000000000000000000000000001.png"
+    },
+    {
+      "original": "images/cubo/s1/00000000000000000000000000000002.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s1",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.78,
+      "contrast_std": 13.989,
+      "sharpness_laplacian": 2631.967,
+      "dhash": "10510418189a0a00",
+      "digest": "16a9498797d285dad920d152c8d610949885f80e25c2399fc89cd232c6d3e432",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s1/00000000000000000000000000000002.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s1",
+      "burst_cluster": "images/cubo/s1/00000000000000000000000000000002.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cubo/s1/00000000000000000000000000000003.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s1",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.903,
+      "contrast_std": 14.001,
+      "sharpness_laplacian": 2629.984,
+      "dhash": "43a3035000401020",
+      "digest": "b700742db4e313ca253ec23c870a0ca03e7763c0a878b939539713e2fc5c5a63",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s1/00000000000000000000000000000003.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s1",
+      "burst_cluster": "images/cubo/s1/00000000000000000000000000000003.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cilindro/s1/00000000000000000000000000000004.png",
+      "shape": "cilindro",
+      "color": "rojo",
+      "session": "s1",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.867,
+      "contrast_std": 13.996,
+      "sharpness_laplacian": 2643.672,
+      "dhash": "8000110019181811",
+      "digest": "17843bcd8def6bd6678e93f3dafe999a678d0b2a44cc2bf664a3fd5b775b009d",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cilindro/s1/00000000000000000000000000000004.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s1",
+      "burst_cluster": "images/cilindro/s1/00000000000000000000000000000004.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cilindro/s1/00000000000000000000000000000005.png",
+      "shape": "cilindro",
+      "color": "rojo",
+      "session": "s1",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.862,
+      "contrast_std": 13.979,
+      "sharpness_laplacian": 2611.059,
+      "dhash": "544e4c0e4c240082",
+      "digest": "b448f4ab49e21338d70d53f1edbca12b6b10aae5d62722478e2e5d9005ddc3b4",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cilindro/s1/00000000000000000000000000000005.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s1",
+      "burst_cluster": "images/cilindro/s1/00000000000000000000000000000005.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cilindro/s1/00000000000000000000000000000006.png",
+      "shape": "cilindro",
+      "color": "rojo",
+      "session": "s1",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.934,
+      "contrast_std": 14.049,
+      "sharpness_laplacian": 2668.719,
+      "dhash": "a08c0d4c00000484",
+      "digest": "db5cfeb97b38c0ffa4e27245f90e794aba6d3821cc9a099c613d88bacdd8b9c9",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cilindro/s1/00000000000000000000000000000006.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s1",
+      "burst_cluster": "images/cilindro/s1/00000000000000000000000000000006.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cubo/s2/00000000000000000000000000000007.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s2",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.897,
+      "contrast_std": 13.991,
+      "sharpness_laplacian": 2629.25,
+      "dhash": "2003232b08050000",
+      "digest": "73b4ab947f0bb6992cd3ba038840ca33368a6297ee792797d2074a21184cf12e",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s2/00000000000000000000000000000007.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s2",
+      "burst_cluster": "images/cubo/s2/00000000000000000000000000000007.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cubo/s2/00000000000000000000000000000008.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s2",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.91,
+      "contrast_std": 13.999,
+      "sharpness_laplacian": 2623.112,
+      "dhash": "1084323431012021",
+      "digest": "e0635830a64b9425cecbd78a9932e013f2d051152101672fdde834c892dcce3f",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s2/00000000000000000000000000000008.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s2",
+      "burst_cluster": "images/cubo/s2/00000000000000000000000000000008.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cubo/s2/00000000000000000000000000000009.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s2",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 118.001,
+      "contrast_std": 14.024,
+      "sharpness_laplacian": 2637.754,
+      "dhash": "283032303a811030",
+      "digest": "d1e1a0a7f5ce0a953de6a0f45b711885f8addee946f601fbaaf72bbf30300cff",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s2/00000000000000000000000000000009.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s2",
+      "burst_cluster": "images/cubo/s2/00000000000000000000000000000009.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cilindro/s2/0000000000000000000000000000000a.png",
+      "shape": "cilindro",
+      "color": "rojo",
+      "session": "s2",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.851,
+      "contrast_std": 14.001,
+      "sharpness_laplacian": 2647.869,
+      "dhash": "4003030302408000",
+      "digest": "b6fb5460b5f1fa56137289d032867cdb2239454d66ce713d3ec72d2265237456",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cilindro/s2/0000000000000000000000000000000a.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s2",
+      "burst_cluster": "images/cilindro/s2/0000000000000000000000000000000a.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cilindro/s2/0000000000000000000000000000000b.png",
+      "shape": "cilindro",
+      "color": "rojo",
+      "session": "s2",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.865,
+      "contrast_std": 13.992,
+      "sharpness_laplacian": 2631.072,
+      "dhash": "a114090410111141",
+      "digest": "f6c8ea4688259d14cc4a228fd92b5d65977b9a84587a2e5dccf35f0e888512bd",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cilindro/s2/0000000000000000000000000000000b.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s2",
+      "burst_cluster": "images/cilindro/s2/0000000000000000000000000000000b.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cilindro/s2/0000000000000000000000000000000c.png",
+      "shape": "cilindro",
+      "color": "rojo",
+      "session": "s2",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.884,
+      "contrast_std": 13.986,
+      "sharpness_laplacian": 2615.322,
+      "dhash": "042c091a18184000",
+      "digest": "bbb82e6e012ca0eaf057665b142cda364803ee793e616a7147e9d0afbc6acded",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cilindro/s2/0000000000000000000000000000000c.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s2",
+      "burst_cluster": "images/cilindro/s2/0000000000000000000000000000000c.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cubo/s3/0000000000000000000000000000000d.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s3",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.848,
+      "contrast_std": 14.015,
+      "sharpness_laplacian": 2631.973,
+      "dhash": "0480138353088500",
+      "digest": "e6962c0170459ba3af680b3a8679ddc1148cd35bdba6125c2b281b75e0eae008",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s3/0000000000000000000000000000000d.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s3",
+      "burst_cluster": "images/cubo/s3/0000000000000000000000000000000d.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cubo/s3/0000000000000000000000000000000e.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s3",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.923,
+      "contrast_std": 13.997,
+      "sharpness_laplacian": 2606.662,
+      "dhash": "2080616071401010",
+      "digest": "6054adfa9158c272b86e81d8b62c8d6fdb64b92ecb61ba667996c49b37f50a6b",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s3/0000000000000000000000000000000e.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s3",
+      "burst_cluster": "images/cubo/s3/0000000000000000000000000000000e.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cubo/s3/0000000000000000000000000000000f.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s3",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.85,
+      "contrast_std": 13.998,
+      "sharpness_laplacian": 2631.568,
+      "dhash": "008008880a000802",
+      "digest": "e36b175996760334811e9d281860fd466b8e00b70c5372a0027bf4a06c08f410",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s3/0000000000000000000000000000000f.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s3",
+      "burst_cluster": "images/cubo/s3/0000000000000000000000000000000f.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cilindro/s3/00000000000000000000000000000010.png",
+      "shape": "cilindro",
+      "color": "rojo",
+      "session": "s3",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.874,
+      "contrast_std": 14.016,
+      "sharpness_laplacian": 2611.81,
+      "dhash": "4804726125840400",
+      "digest": "6d2fb6a868ff77211e0e3deb211a2bf357cd47b475c73c577165d4997a699c4d",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cilindro/s3/00000000000000000000000000000010.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s3",
+      "burst_cluster": "images/cilindro/s3/00000000000000000000000000000010.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cilindro/s3/00000000000000000000000000000011.png",
+      "shape": "cilindro",
+      "color": "rojo",
+      "session": "s3",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.872,
+      "contrast_std": 13.995,
+      "sharpness_laplacian": 2628.024,
+      "dhash": "9a1a18180102008b",
+      "digest": "cce2e5b5e69758fac7b38d2e40b40af87d971b333dd0adde0e22c054aa24659d",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cilindro/s3/00000000000000000000000000000011.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s3",
+      "burst_cluster": "images/cilindro/s3/00000000000000000000000000000011.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cilindro/s3/00000000000000000000000000000012.png",
+      "shape": "cilindro",
+      "color": "rojo",
+      "session": "s3",
+      "review_state": "aceptada",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.884,
+      "contrast_std": 14.0,
+      "sharpness_laplacian": 2635.146,
+      "dhash": "2008a00861898111",
+      "digest": "d17a47e26516c4400c395427d78fd3c5939f580f54480d50631723b39a0eb7fb",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cilindro/s3/00000000000000000000000000000012.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s3",
+      "burst_cluster": "images/cilindro/s3/00000000000000000000000000000012.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/prisma_triangular/s2/00000000000000000000000000000013.png",
+      "shape": "prisma_triangular",
+      "color": "rojo",
+      "session": "s2",
+      "review_state": "sin_revisar",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 28.944,
+      "contrast_std": 18.986,
+      "sharpness_laplacian": 2664.684,
+      "dhash": "90c0c2c010000020",
+      "digest": "4e46ce1f19e4eda7a6beb6150265b76808dd58b20cac36300f8004e9e0cc0764",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/prisma_triangular/s2/00000000000000000000000000000013.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s2",
+      "burst_cluster": "images/prisma_triangular/s2/00000000000000000000000000000013.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/prisma_triangular/s2/00000000000000000000000000000014.png",
+      "shape": "prisma_triangular",
+      "color": "rojo",
+      "session": "s2",
+      "review_state": "sin_revisar",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 28.928,
+      "contrast_std": 18.998,
+      "sharpness_laplacian": 2655.693,
+      "dhash": "0200c2c0c8c09880",
+      "digest": "df6590ae0a3498b4e37e9f876cdc3bd858d46d99b89c4c7d588cc48b2a5cd677",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/prisma_triangular/s2/00000000000000000000000000000014.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s2",
+      "burst_cluster": "images/prisma_triangular/s2/00000000000000000000000000000014.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/prisma_triangular/s2/00000000000000000000000000000015.png",
+      "shape": "prisma_triangular",
+      "color": "rojo",
+      "session": "s2",
+      "review_state": "sin_revisar",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 28.93,
+      "contrast_std": 19.002,
+      "sharpness_laplacian": 2673.418,
+      "dhash": "0426060666028000",
+      "digest": "f708f0b2582f6a8cc1ef049f9b7261c950f68bb570536b10973e45ae3ec85787",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/prisma_triangular/s2/00000000000000000000000000000015.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s2",
+      "burst_cluster": "images/prisma_triangular/s2/00000000000000000000000000000015.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/prisma_triangular/s2/00000000000000000000000000000016.png",
+      "shape": "prisma_triangular",
+      "color": "rojo",
+      "session": "s2",
+      "review_state": "sin_revisar",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 28.912,
+      "contrast_std": 19.004,
+      "sharpness_laplacian": 2653.901,
+      "dhash": "a401109190848002",
+      "digest": "13798295b2ce21e1c808817ef55dbd1d8dc397037884c4ede6c4fbee36f807b3",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/prisma_triangular/s2/00000000000000000000000000000016.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s2",
+      "burst_cluster": "images/prisma_triangular/s2/00000000000000000000000000000016.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cubo/s1/00000000000000000000000000000017.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s1",
+      "review_state": "sin_revisar",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.859,
+      "contrast_std": 13.995,
+      "sharpness_laplacian": 2636.622,
+      "dhash": "0000860606240040",
+      "digest": "246efcd72d28d0d2f31fbb5f5c4ec55a96a82eccd5e05d95ec9f828c33ea7f6c",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s1/00000000000000000000000000000017.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s1",
+      "burst_cluster": "images/cubo/s1/00000000000000000000000000000017.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cubo/s1/00000000000000000000000000000018.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s1",
+      "review_state": "sin_revisar",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.859,
+      "contrast_std": 13.995,
+      "sharpness_laplacian": 2636.622,
+      "dhash": "0000860606240040",
+      "digest": "246efcd72d28d0d2f31fbb5f5c4ec55a96a82eccd5e05d95ec9f828c33ea7f6c",
+      "crop": null,
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s1",
+      "burst_cluster": "images/cubo/s1/00000000000000000000000000000017.png",
+      "color_dominante": {
+        "resultado": "sin dato",
+        "fuente": null,
+        "fracciones_imagen_completa": {
+          "rojo": 0.0638,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    },
+    {
+      "original": "images/cubo/s3/00000000000000000000000000000019.png",
+      "shape": "cubo",
+      "color": "rojo",
+      "session": "s3",
+      "review_state": "sin_revisar",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 116.742,
+      "contrast_std": 16.929,
+      "sharpness_laplacian": 2649.701,
+      "dhash": "0008181c9c0c0000",
+      "digest": "3c6ea3a125b116525a4762af47df5c71627b4f96adf95f45e0f91ae704e5c1d2",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s3/00000000000000000000000000000019.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s3",
+      "burst_cluster": "images/cubo/s3/00000000000000000000000000000019.png",
+      "color_dominante": {
+        "resultado": "discrepante",
+        "fuente": "recorte_derivado",
+        "dominante": "azul",
+        "fracciones": {
+          "rojo": 0.0,
+          "verde": 0.0,
+          "azul": 0.8054
+        }
+      }
+    },
+    {
+      "original": "images/cubo/s1/0000000000000000000000000000001a.png",
+      "shape": "cubo",
+      "color": "azul",
+      "session": "s1",
+      "review_state": "sin_revisar",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 116.82,
+      "contrast_std": 16.917,
+      "sharpness_laplacian": 2629.365,
+      "dhash": "041200a000460606",
+      "digest": "223554746be0a41c02b39e6430f15337475a06447ba8a792d2278d2b722447a1",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/cubo/s1/0000000000000000000000000000001a.png",
+      "negative_kind": null,
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s1",
+      "burst_cluster": "images/cubo/s1/0000000000000000000000000000001a.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "azul",
+        "fracciones": {
+          "rojo": 0.0,
+          "verde": 0.0,
+          "azul": 0.8054
+        }
+      }
+    },
+    {
+      "original": "images/no_objetivo/s1/0000000000000000000000000000001b.png",
+      "shape": "no_objetivo",
+      "color": "rojo",
+      "session": "s1",
+      "review_state": "sin_revisar",
+      "exists": true,
+      "decodable": true,
+      "width": 320,
+      "height": 240,
+      "brightness_mean": 117.835,
+      "contrast_std": 13.998,
+      "sharpness_laplacian": 2623.776,
+      "dhash": "0420218109101000",
+      "digest": "3a9cb8128053630d583c6ef5a5c51500617bef611b06c1b6a1323e40592f1490",
+      "candidate_width": 78,
+      "candidate_height": 78,
+      "crop": "derived/no_objetivo/s1/0000000000000000000000000000001b.png",
+      "negative_kind": "candidato_coloreado",
+      "context": {
+        "distance": null,
+        "perspective": null,
+        "lighting": null,
+        "shade": null
+      },
+      "group": "s1",
+      "burst_cluster": "images/no_objetivo/s1/0000000000000000000000000000001b.png",
+      "color_dominante": {
+        "resultado": "coincide",
+        "fuente": "recorte_derivado",
+        "dominante": "rojo",
+        "fracciones": {
+          "rojo": 0.8054,
+          "verde": 0.0,
+          "azul": 0.0
+        }
+      }
+    }
+  ],
+  "integridad": {
+    "archivos_en_instantanea": 60,
+    "errores_de_lectura": [],
+    "estable_durante_inventario": true
+  }
+}
