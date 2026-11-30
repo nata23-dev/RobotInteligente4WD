@@ -167,10 +167,16 @@ class RunnerSettings:
     servos: Mapping = field(repr=False)
     size_norm_far: float | None = None
     size_norm_grip: float | None = None
+    # M6 (E1): extremos de la proximidad de los marcadores, tomados de la sección
+    # ``heuristic`` (``marker_size_norm_far`` / ``marker_size_norm_deposit``).
+    # Nulos ⇒ proximidad desconocida (la difusa responde ``sin_datos``).
+    marker_size_norm_far: float | None = None
+    marker_size_norm_deposit: float | None = None
 
     @classmethod
     def from_configs(cls, autonomy: Mapping, app_config: Mapping) -> "RunnerSettings":
         limits, visual, grip = autonomy["limits"], autonomy["visual_feedback"], autonomy["grip"]
+        heuristic = autonomy.get("heuristic") or {}
         patterns = {}
         for name in CORE_PATTERNS:  # v1: solo los seis patrones básicos
             directions = list(app_config["patterns"][name])
@@ -209,6 +215,8 @@ class RunnerSettings:
             servos=types.MappingProxyType(servos),
             size_norm_far=grip["size_norm_far"],
             size_norm_grip=grip["size_norm_grip"],
+            marker_size_norm_far=_optional_size(heuristic.get("marker_size_norm_far")),
+            marker_size_norm_deposit=_optional_size(heuristic.get("marker_size_norm_deposit")),
         )
 
     @property
@@ -220,6 +228,15 @@ class RunnerSettings:
 # ---------------------------------------------------------------------------
 # Puertos restringidos
 # ---------------------------------------------------------------------------
+
+
+def _optional_size(value) -> float | None:
+    """M6 (E1): número finito positivo de la sección opaca ``heuristic`` o ``None``.
+    Un valor no numérico se trata como ausente (proximidad desconocida)."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    value = float(value)
+    return value if math.isfinite(value) and value > 0 else None
 
 
 def _failed(exc) -> Future:
@@ -690,8 +707,8 @@ class AutonomyRunner:
         marker = next((m for m in percept.markers if m.id == ident and m.valid), None)
         if marker is None:
             return None
-        # Sin calibración de proximidad para marcadores: desconocida (None).
-        return _Target(key, marker.ex, marker.size_norm, None)
+        # M6 (E1): proximidad del marcador solo con su rango configurado; si no, None.
+        return _Target(key, marker.ex, marker.size_norm, self._marker_proximity(marker.size_norm))
 
     def _proximity(self, size_norm):
         """Proximidad [0, 1] SOLO con geometría de agarre configurada; si no,
@@ -700,6 +717,17 @@ class AutonomyRunner:
         if far is None or grip is None or grip <= far:
             return None
         return min(1.0, max(0.0, (size_norm - far) / (grip - far)))
+
+    def _marker_proximity(self, size_norm):
+        """M6 (E1): ``clamp((size_norm − far) / (deposit − far), 0, 1)`` con
+        ``heuristic.marker_size_norm_far`` y ``heuristic.marker_size_norm_deposit``.
+        Cualquiera nulo o ``far ≥ deposit`` ⇒ ``None`` (desconocida, sin calibrar):
+        la difusa responde ``sin_datos`` y no hay movimiento hacia el marcador."""
+        far = self.settings.marker_size_norm_far
+        deposit = self.settings.marker_size_norm_deposit
+        if far is None or deposit is None or far >= deposit:
+            return None
+        return min(1.0, max(0.0, (size_norm - far) / (deposit - far)))
 
     def _record(self, started, decision=None, fuzzy=None, outcome=None, notes=(), stage=None):
         if self._telemetry is None or self._scope is None:

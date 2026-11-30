@@ -1,0 +1,5373 @@
+{
+ "evidencia": "simulacion",
+ "rotulo": "Evidencia de SIMULACIÓN (no física): tabla de pulsos placeholder, cámara pinhole aproximada y clasificador simulado que no mide la CNN.",
+ "advertencia": "Simulación: NO es evidencia física. Tabla de pulsos placeholder, firmware simulado, cámara pinhole y clasificador simulado (no es la CNN). Valores de geometría/planes: ejemplo_simulacion.",
+ "generado": "2026-11-30T09:01:42-06:00",
+ "escenario": "ciclo_feliz",
+ "descripcion_escenario": "Figura confirmada a la vista: alinear, aproximar, recoger, transportar a la estación de su FORMA, depositar y verificar visualmente.",
+ "forma": "prisma_triangular",
+ "color": "rojo",
+ "semilla": 0,
+ "modo": "simulacion",
+ "duracion_s": 19.27,
+ "runner": {
+  "estado": "completado",
+  "motivo_final": "heuristica_completada",
+  "envios": 41,
+  "pulsos_por_etapa": {
+   "alinear": 2,
+   "aproximar": 10,
+   "recoger": 3,
+   "transportar": 25,
+   "depositar": 1
+  },
+  "ms_por_etapa": {
+   "alinear": 200,
+   "aproximar": 1552,
+   "recoger": 0,
+   "transportar": 3137,
+   "depositar": 0
+  }
+ },
+ "mundo_simulado": {
+  "entregas": {
+   "1": "Prismas triangulares"
+  },
+  "fotogramas": 385,
+  "stops_recibidos": 1,
+  "edad_max_percepcion_al_actuar_s": 0.04400000395253301
+ },
+ "firmware_simulado": {
+  "ordenes": {
+   "arm": 1,
+   "drive": 37,
+   "enable": 1,
+   "health": 1,
+   "heartbeat": 74,
+   "servo": 3,
+   "state": 4,
+   "stop": 1
+  }
+ },
+ "valores_ejemplo_simulacion": {
+  "grip.x_target": 0.5,
+  "grip.size_norm_far": 0.16,
+  "grip.size_norm_grip": 0.3,
+  "classifier.min_crop_px": 16,
+  "heuristic.grip_plan": {
+   "abrir": 60,
+   "cerrar": 38
+  },
+  "heuristic.deposit_plan": {
+   "abrir": 60
+  },
+  "heuristic.marker_size_norm_deposit": 0.4,
+  "heuristic.marker_size_norm_far": 0.2,
+  "visual_feedback.settle_ms": 120,
+  "visual_feedback.camera_latency_ms": 60,
+  "visual_feedback.rest_epsilon": 0.005,
+  "limits.max_pulses_per_stage": 40,
+  "limits.max_ms_per_stage": 8000,
+  "limits.cycle_timeout_s": 240,
+  "heuristic.profiles.alineacion.max_ms": 200,
+  "heuristic.profiles.final.max_ms": 200,
+  "fuzzy.proximity_terms": {
+   "lejos": [
+    0.0,
+    0.0,
+    0.2,
+    0.45
+   ],
+   "media": [
+    0.2,
+    0.45,
+    0.45,
+    0.72
+   ],
+   "cerca": [
+    0.45,
+    0.72,
+    0.99,
+    1.0
+   ],
+   "en_rango": [
+    0.995,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "fuzzy.profiles.marcador.proximity_reduction": 0.5,
+  "fuzzy.negligible_fraction": 0.05,
+  "fuzzy.dead_zone": {
+   "enter": 0.14,
+   "exit": 0.2
+  },
+  "fuzzy.overshoot": {
+   "min_proximity": 0.98,
+   "min_drop": 0.05
+  }
+ },
+ "registros": [
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "reconocer",
+   "cycle": 1,
+   "started_at": 255370.937,
+   "finished_at": 255370.937,
+   "decision": {
+    "stage": "reconocer",
+    "kind": "wait",
+    "profile": null,
+    "track_id": null,
+    "marker_id": null,
+    "caps": null,
+    "servo": null,
+    "reason": "confirmando_candidato: 1 de 3 fotogramas",
+    "abort_reason": null
+   },
+   "fuzzy": null,
+   "outcome": null,
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "reconocer",
+   "cycle": 2,
+   "started_at": 255370.968,
+   "finished_at": 255370.968,
+   "decision": {
+    "stage": "reconocer",
+    "kind": "wait",
+    "profile": null,
+    "track_id": null,
+    "marker_id": null,
+    "caps": null,
+    "servo": null,
+    "reason": "confirmando_candidato: 2 de 3 fotogramas",
+    "abort_reason": null
+   },
+   "fuzzy": null,
+   "outcome": null,
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "alinear",
+   "cycle": 3,
+   "started_at": 255371.015,
+   "finished_at": 255371.406,
+   "decision": {
+    "stage": "alinear",
+    "kind": "move",
+    "profile": "alineacion",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "alinear: |ex|=0.231 > 0.150",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "izquierda",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.9117894741266471,
+       "centrado": 0.09703157846068816,
+       "der_cerca": 0.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 1.0,
+       "der": 0.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 1.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "giro_izq_respaldo",
+       "antecedents": {
+        "ex/izq_cerca": 0.9117894741266471
+       },
+       "strength": 0.3647157896506589,
+       "consequent": "girar_izquierda/muy_corta"
+      },
+      {
+       "rule_id": "lateral_izq_cerca",
+       "antecedents": {
+        "ex/izq_cerca": 0.9117894741266471
+       },
+       "strength": 0.9117894741266471,
+       "consequent": "izquierda/corta"
+      },
+      {
+       "rule_id": "lateral_izq_fino",
+       "antecedents": {
+        "signo/izq": 1.0,
+        "ex/centrado": 0.09703157846068816
+       },
+       "strength": 0.09703157846068816,
+       "consequent": "izquierda/muy_corta"
+      }
+     ],
+     "pattern_scores": {
+      "girar_izquierda": 0.3647157896506589,
+      "izquierda": 1.0088210525873353
+     },
+     "centroid_ms": 57.43689761616866,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 41.86128420194305,
+      "pico": 0.9117894741266471,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 99.0
+     },
+     "adjustments": [
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "izquierda",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255371.015,
+    "ack_at": 255371.031,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 12,
+     "vision_revision": 0,
+     "received_at": 255371.3899999999,
+     "provenance": "simulacion",
+     "content_digest": "f729fb706b84e11260f557da219ce4fa"
+    },
+    "ex_delta": 0.08022801964006579,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "alinear",
+   "cycle": 4,
+   "started_at": 255371.406,
+   "finished_at": 255371.765,
+   "decision": {
+    "stage": "alinear",
+    "kind": "move",
+    "profile": "alineacion",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "alinear: |ex|=0.150 > 0.150",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "izquierda",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.5471166575808936,
+       "centrado": 0.4981716766610171,
+       "der_cerca": 0.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 1.0,
+       "der": 0.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 1.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "giro_izq_respaldo",
+       "antecedents": {
+        "ex/izq_cerca": 0.5471166575808936
+       },
+       "strength": 0.21884666303235745,
+       "consequent": "girar_izquierda/muy_corta"
+      },
+      {
+       "rule_id": "lateral_izq_cerca",
+       "antecedents": {
+        "ex/izq_cerca": 0.5471166575808936
+       },
+       "strength": 0.5471166575808936,
+       "consequent": "izquierda/corta"
+      },
+      {
+       "rule_id": "lateral_izq_fino",
+       "antecedents": {
+        "signo/izq": 1.0,
+        "ex/centrado": 0.4981716766610171
+       },
+       "strength": 0.4981716766610171,
+       "consequent": "izquierda/muy_corta"
+      }
+     ],
+     "pattern_scores": {
+      "girar_izquierda": 0.21884666303235745,
+      "izquierda": 1.0452883342419106
+     },
+     "centroid_ms": 45.54853170458007,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 46.97018339693374,
+      "pico": 0.5471166575808936,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 99.0
+     },
+     "adjustments": [
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "izquierda",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255371.406,
+    "ack_at": 255371.406,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 19,
+     "vision_revision": 0,
+     "received_at": 255371.73999999982,
+     "provenance": "simulacion",
+     "content_digest": "330ca4d46131889abaf6384f4ef84d08"
+    },
+    "ex_delta": 0.0741279244424149,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "aproximar",
+   "cycle": 5,
+   "started_at": 255371.765,
+   "finished_at": 255372.203,
+   "decision": {
+    "stage": "aproximar",
+    "kind": "move",
+    "profile": "aproximacion",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "aproximar (aproximacion): size_norm=0.097",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 160
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.21017154647900765,
+       "centrado": 0.8688112988730915,
+       "der_cerca": 0.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 1.0,
+       "der": 0.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 1.0,
+       "final": 0.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.8688112988730915,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.8688112988730915,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.8688112988730915
+     },
+     "centroid_ms": 160.11318928153707,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 68.44224403576622,
+      "pico": 0.8688112988730915,
+      "soporte_min_ms": 101.0,
+      "soporte_max_ms": 200.0
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 160,
+    "servo": null,
+    "submitted_at": 255371.765,
+    "ack_at": 255371.765,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 28,
+     "vision_revision": 0,
+     "received_at": 255372.1899999997,
+     "provenance": "simulacion",
+     "content_digest": "a6069f14b9389018d47002cc82af5e3a"
+    },
+    "ex_delta": 0.005675472162323558,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "aproximar",
+   "cycle": 6,
+   "started_at": 255372.203,
+   "finished_at": 255372.781,
+   "decision": {
+    "stage": "aproximar",
+    "kind": "move",
+    "profile": "aproximacion",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "aproximar (aproximacion): size_norm=0.104",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 200
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.1843739457411733,
+       "centrado": 0.8971886596847093,
+       "der_cerca": 0.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 1.0,
+       "der": 0.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 1.0,
+       "final": 0.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.8971886596847093,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.8971886596847093,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.8971886596847093
+     },
+     "centroid_ms": 160.39164844693903,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 70.04256494234373,
+      "pico": 0.8971886596847093,
+      "soporte_min_ms": 101.0,
+      "soporte_max_ms": 200.0
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "refuerzo_sin_efecto",
+      "limitado_por_tope"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 200,
+    "servo": null,
+    "submitted_at": 255372.218,
+    "ack_at": 255372.218,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 39,
+     "vision_revision": 0,
+     "received_at": 255372.73999999958,
+     "provenance": "simulacion",
+     "content_digest": "5da62306b5741f044b3fda2b634e5c7a"
+    },
+    "ex_delta": 0.009297217833343835,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "aproximar",
+   "cycle": 7,
+   "started_at": 255372.781,
+   "finished_at": 255373.265,
+   "decision": {
+    "stage": "aproximar",
+    "kind": "move",
+    "profile": "aproximacion",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "aproximar (aproximacion): size_norm=0.115",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 200
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.1421138646805195,
+       "centrado": 0.9436747488514285,
+       "der_cerca": 0.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 1.0,
+       "der": 0.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 1.0,
+       "final": 0.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.9436747488514285,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.9436747488514285,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.9436747488514285
+     },
+     "centroid_ms": 160.84060439507996,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 72.57476168912572,
+      "pico": 0.9436747488514285,
+      "soporte_min_ms": 101.0,
+      "soporte_max_ms": 200.0
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "refuerzo_sin_efecto",
+      "limitado_por_tope"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 200,
+    "servo": null,
+    "submitted_at": 255372.781,
+    "ack_at": 255372.781,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 49,
+     "vision_revision": 0,
+     "received_at": 255373.23999999947,
+     "provenance": "simulacion",
+     "content_digest": "42ab75e9fbf079bd8d45ca2f17bc9e69"
+    },
+    "ex_delta": 0.015957188873739273,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "aproximar",
+   "cycle": 8,
+   "started_at": 255373.265,
+   "finished_at": 255373.765,
+   "decision": {
+    "stage": "aproximar",
+    "kind": "move",
+    "profile": "aproximacion",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "aproximar (aproximacion): size_norm=0.128",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 200
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.06958118798170464,
+       "centrado": 1.0,
+       "der_cerca": 0.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 1.0,
+       "der": 0.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 1.0,
+       "final": 0.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 1.0,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 1.0,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 1.0
+     },
+     "centroid_ms": 161.3708609271523,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 75.5,
+      "pico": 1.0,
+      "soporte_min_ms": 101.0,
+      "soporte_max_ms": 200.0
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "refuerzo_sin_efecto",
+      "limitado_por_tope"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 200,
+    "servo": null,
+    "submitted_at": 255373.265,
+    "ack_at": 255373.265,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 59,
+     "vision_revision": 0,
+     "received_at": 255373.73999999935,
+     "provenance": "simulacion",
+     "content_digest": "f32c9e0c2dc2c45d75f82cd888d47ba4"
+    },
+    "ex_delta": 0.014837879553938824,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "aproximar",
+   "cycle": 9,
+   "started_at": 255373.765,
+   "finished_at": 255374.25,
+   "decision": {
+    "stage": "aproximar",
+    "kind": "move",
+    "profile": "aproximacion",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "aproximar (aproximacion): size_norm=0.146",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 200
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.002136280918346344,
+       "centrado": 1.0,
+       "der_cerca": 0.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 1.0,
+       "der": 0.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 1.0,
+       "final": 0.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 1.0,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 1.0,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 1.0
+     },
+     "centroid_ms": 161.3708609271523,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 75.5,
+      "pico": 1.0,
+      "soporte_min_ms": 101.0,
+      "soporte_max_ms": 200.0
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "refuerzo_sin_efecto",
+      "limitado_por_tope"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 200,
+    "servo": null,
+    "submitted_at": 255373.781,
+    "ack_at": 255373.781,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 69,
+     "vision_revision": 0,
+     "received_at": 255374.23999999923,
+     "provenance": "simulacion",
+     "content_digest": "a4f4a5fcf470ca758cd07e3a0cb4a415"
+    },
+    "ex_delta": 0.028826718408554795,
+    "proximity_delta": 0.06025135013501568,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "aproximar",
+   "cycle": 10,
+   "started_at": 255374.25,
+   "finished_at": 255374.703,
+   "decision": {
+    "stage": "aproximar",
+    "kind": "move",
+    "profile": "final",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "aproximar (final): size_norm=0.168",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 157
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 1.0,
+       "der_cerca": 0.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 1.0,
+       "der": 0.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 1.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 1.0,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 1.0,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 1.0
+     },
+     "centroid_ms": 156.50945480549692,
+     "aggregated_summary": {
+      "tope_universo_ms": 193.97486498649843,
+      "tope_efectivo_ms": 193.97486498649843,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 73.22551153240316,
+      "pico": 1.0,
+      "soporte_min_ms": 97.9573068181817,
+      "soporte_max_ms": 193.97486498649843
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "sobrepaso",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 157,
+    "servo": null,
+    "submitted_at": 255374.25,
+    "ack_at": 255374.265,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 78,
+     "vision_revision": 0,
+     "received_at": 255374.68999999913,
+     "provenance": "simulacion",
+     "content_digest": "daf0312d663c1e8f0f8088e501998acb"
+    },
+    "ex_delta": 0.021922979077032247,
+    "proximity_delta": 0.1620868175187638,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "aproximar",
+   "cycle": 11,
+   "started_at": 255374.703,
+   "finished_at": 255375.109,
+   "decision": {
+    "stage": "aproximar",
+    "kind": "move",
+    "profile": "final",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "izquierda",
+      "derecha",
+      "atras"
+     ]
+    },
+    "servo": null,
+    "reason": "aproximar (final): size_norm=0.191",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 135
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 1.0,
+       "der_cerca": 0.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.9106473293848821,
+       "media": 0.08935267061511787,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 1.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 1.0,
+        "proximidad/lejos": 0.9106473293848821,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.9106473293848821,
+       "consequent": "adelante/larga"
+      },
+      {
+       "rule_id": "avance_media",
+       "antecedents": {
+        "ex/centrado": 1.0,
+        "proximidad/media": 0.08935267061511787,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.08935267061511787,
+       "consequent": "adelante/corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 1.0
+     },
+     "centroid_ms": 134.82291030652107,
+     "aggregated_summary": {
+      "tope_universo_ms": 177.76618323462205,
+      "tope_efectivo_ms": 177.76618323462205,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 68.98069911869267,
+      "pico": 0.9106473293848821,
+      "soporte_min_ms": 18.665449239635315,
+      "soporte_max_ms": 177.76618323462205
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 135,
+    "servo": null,
+    "submitted_at": 255374.703,
+    "ack_at": 255374.703,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 86,
+     "vision_revision": 0,
+     "received_at": 255375.08999999904,
+     "provenance": "simulacion",
+     "content_digest": "2f7b1249896b2dae68ae785339cd979f"
+    },
+    "ex_delta": 0.021120487937644403,
+    "proximity_delta": 0.21033446900886008,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "aproximar",
+   "cycle": 12,
+   "started_at": 255375.109,
+   "finished_at": 255375.468,
+   "decision": {
+    "stage": "aproximar",
+    "kind": "move",
+    "profile": "final",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "aproximar (final): size_norm=0.221",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 1.0,
+       "der_cerca": 0.05181910736906933,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.06930945334944183,
+       "media": 0.9306905466505582,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 1.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 1.0,
+        "proximidad/lejos": 0.06930945334944183,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.06930945334944183,
+       "consequent": "adelante/larga"
+      },
+      {
+       "rule_id": "avance_media",
+       "antecedents": {
+        "ex/centrado": 1.0,
+        "proximidad/media": 0.9306905466505582,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.9306905466505582,
+       "consequent": "adelante/corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 1.0
+     },
+     "centroid_ms": 57.49629991625002,
+     "aggregated_summary": {
+      "tope_universo_ms": 156.73273633373603,
+      "tope_efectivo_ms": 156.73273633373603,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 36.55514418833433,
+      "pico": 0.9306905466505582,
+      "soporte_min_ms": 16.456937315042282,
+      "soporte_max_ms": 156.73273633373603
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255375.109,
+    "ack_at": 255375.109,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 93,
+     "vision_revision": 0,
+     "received_at": 255375.43999999895,
+     "provenance": "simulacion",
+     "content_digest": "6d56f457fadd40b999ce10a425d8f872"
+    },
+    "ex_delta": 0.014929440935281237,
+    "proximity_delta": 0.18668161920003834,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "aproximar",
+   "cycle": 13,
+   "started_at": 255375.468,
+   "finished_at": 255375.843,
+   "decision": {
+    "stage": "aproximar",
+    "kind": "move",
+    "profile": "final",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "aproximar (final): size_norm=0.247",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.9683517772176176,
+       "der_cerca": 0.11968020252943859,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.0,
+       "media": 0.3727620153234152,
+       "cerca": 0.6272379846765849,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 1.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_cerca",
+       "antecedents": {
+        "ex/centrado": 0.9683517772176176,
+        "proximidad/cerca": 0.6272379846765849,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.6272379846765849,
+       "consequent": "adelante/muy_corta"
+      },
+      {
+       "rule_id": "avance_media",
+       "antecedents": {
+        "ex/centrado": 0.9683517772176176,
+        "proximidad/media": 0.3727620153234152,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.3727620153234152,
+       "consequent": "adelante/corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 1.0
+     },
+     "centroid_ms": 27.684506556489797,
+     "aggregated_summary": {
+      "tope_universo_ms": 138.0645744137322,
+      "tope_efectivo_ms": 138.0645744137322,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 31.056804583041817,
+      "pico": 0.6272379846765849,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 68.34196433479744
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255375.468,
+    "ack_at": 255375.468,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 101,
+     "vision_revision": 0,
+     "received_at": 255375.83999999886,
+     "provenance": "simulacion",
+     "content_digest": "376e8cf45c55b895ae800f7c0460b30b"
+    },
+    "ex_delta": 0.031231435087931914,
+    "proximity_delta": 0.21902371423635336,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "aproximar",
+   "cycle": 14,
+   "started_at": 255375.843,
+   "finished_at": 255376.203,
+   "decision": {
+    "stage": "aproximar",
+    "kind": "move",
+    "profile": "final",
+    "track_id": 1,
+    "marker_id": null,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "aproximar (final): size_norm=0.277",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.812194601777958,
+       "der_cerca": 0.26164127111094726,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.0,
+       "media": 0.0,
+       "cerca": 1.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 1.0,
+       "marcador": 0.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_cerca",
+       "antecedents": {
+        "ex/centrado": 0.812194601777958,
+        "proximidad/cerca": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.812194601777958,
+       "consequent": "adelante/muy_corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.812194601777958
+     },
+     "centroid_ms": 13.138171178769033,
+     "aggregated_summary": {
+      "tope_universo_ms": 116.16220299009687,
+      "tope_efectivo_ms": 116.16220299009687,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 20.875189385233277,
+      "pico": 0.812194601777958,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 34.26784988207858
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255375.859,
+    "ack_at": 255375.859,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 108,
+     "vision_revision": 0,
+     "received_at": 255376.18999999878,
+     "provenance": "simulacion",
+     "content_digest": "583f4f27ffed8c586be3477095a4df2a"
+    },
+    "ex_delta": 0.037965634288048555,
+    "proximity_delta": 0.16162202990096874,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "recoger",
+   "cycle": 15,
+   "started_at": 255376.203,
+   "finished_at": 255377.062,
+   "decision": {
+    "stage": "recoger",
+    "kind": "enable_servo",
+    "profile": null,
+    "track_id": null,
+    "marker_id": null,
+    "caps": null,
+    "servo": {
+     "name": "garra",
+     "degrees": 60
+    },
+    "reason": "activar_garra 60° (forma prisma_triangular confirmada)",
+    "abort_reason": null
+   },
+   "fuzzy": null,
+   "outcome": {
+    "kind": "enable",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "solo_tiempo",
+    "pattern": null,
+    "ms": null,
+    "servo": {
+     "name": "garra",
+     "degrees": 60
+    },
+    "submitted_at": 255376.203,
+    "ack_at": 255376.203,
+    "observed": null,
+    "ex_delta": null,
+    "proximity_delta": null,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "sin_retroalimentacion_de_posicion",
+     "angulo_solicitado_no_medido",
+     "agarre_no_confirmado"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "recoger",
+   "cycle": 16,
+   "started_at": 255377.062,
+   "finished_at": 255378.171,
+   "decision": {
+    "stage": "recoger",
+    "kind": "servo",
+    "profile": null,
+    "track_id": null,
+    "marker_id": null,
+    "caps": null,
+    "servo": {
+     "name": "garra",
+     "degrees": 60
+    },
+    "reason": "abrir_garra 60° (forma prisma_triangular confirmada)",
+    "abort_reason": null
+   },
+   "fuzzy": null,
+   "outcome": {
+    "kind": "servo",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "solo_tiempo",
+    "pattern": null,
+    "ms": null,
+    "servo": {
+     "name": "garra",
+     "degrees": 60
+    },
+    "submitted_at": 255377.062,
+    "ack_at": 255377.062,
+    "observed": null,
+    "ex_delta": null,
+    "proximity_delta": null,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "sin_retroalimentacion_de_posicion",
+     "angulo_solicitado_no_medido",
+     "agarre_no_confirmado",
+     "asentamiento_peor_caso_sin_referencia"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "recoger",
+   "cycle": 17,
+   "started_at": 255378.171,
+   "finished_at": 255379.14,
+   "decision": {
+    "stage": "recoger",
+    "kind": "servo",
+    "profile": null,
+    "track_id": null,
+    "marker_id": null,
+    "caps": null,
+    "servo": {
+     "name": "garra",
+     "degrees": 38
+    },
+    "reason": "cerrar_garra 38° (forma prisma_triangular confirmada)",
+    "abort_reason": null
+   },
+   "fuzzy": null,
+   "outcome": {
+    "kind": "servo",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "solo_tiempo",
+    "pattern": null,
+    "ms": null,
+    "servo": {
+     "name": "garra",
+     "degrees": 38
+    },
+    "submitted_at": 255378.171,
+    "ack_at": 255378.171,
+    "observed": null,
+    "ex_delta": null,
+    "proximity_delta": null,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "sin_retroalimentacion_de_posicion",
+     "angulo_solicitado_no_medido",
+     "agarre_no_confirmado"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 18,
+   "started_at": 255379.156,
+   "finished_at": 255379.593,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "girar_derecha",
+     "ms": 158
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.0,
+       "der_cerca": 0.02743637712592926,
+       "der_lejos": 0.9786605955687216
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "giro_der_lejos",
+       "antecedents": {
+        "ex/der_lejos": 0.9786605955687216
+       },
+       "strength": 0.9786605955687216,
+       "consequent": "girar_derecha/larga"
+      },
+      {
+       "rule_id": "giro_der_respaldo",
+       "antecedents": {
+        "ex/der_cerca": 0.02743637712592926
+       },
+       "strength": 0.010974550850371705,
+       "consequent": "girar_derecha/muy_corta"
+      },
+      {
+       "rule_id": "giro_der_transicion",
+       "antecedents": {
+        "ex/der_lejos": 0.9786605955687216,
+        "ex/der_cerca": 0.02743637712592926
+       },
+       "strength": 0.02743637712592926,
+       "consequent": "girar_derecha/corta"
+      },
+      {
+       "rule_id": "lateral_der_cerca",
+       "antecedents": {
+        "ex/der_cerca": 0.02743637712592926
+       },
+       "strength": 0.02743637712592926,
+       "consequent": "derecha/corta"
+      },
+      {
+       "rule_id": "lateral_der_respaldo",
+       "antecedents": {
+        "ex/der_lejos": 0.9786605955687216
+       },
+       "strength": 0.4893302977843608,
+       "consequent": "derecha/media"
+      }
+     ],
+     "pattern_scores": {
+      "girar_derecha": 1.0170715235450225,
+      "derecha": 0.51676667491029
+     },
+     "centroid_ms": 157.86936759907445,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 76.8034175761279,
+      "pico": 0.9786605955687216,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 200.0
+     },
+     "adjustments": []
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "girar_derecha",
+    "ms": 158,
+    "servo": null,
+    "submitted_at": 255379.156,
+    "ack_at": 255379.156,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 176,
+     "vision_revision": 0,
+     "received_at": 255379.589999998,
+     "provenance": "simulacion",
+     "content_digest": "779ffc9e071e5cc020148a301b2bc1cc"
+    },
+    "ex_delta": -0.41592855460046185,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 19,
+   "started_at": 255379.593,
+   "finished_at": 255379.968,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "derecha",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.0,
+       "der_cerca": 1.0,
+       "der_lejos": 0.054374918678806596
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "giro_der_lejos",
+       "antecedents": {
+        "ex/der_lejos": 0.054374918678806596
+       },
+       "strength": 0.054374918678806596,
+       "consequent": "girar_derecha/larga"
+      },
+      {
+       "rule_id": "giro_der_respaldo",
+       "antecedents": {
+        "ex/der_cerca": 1.0
+       },
+       "strength": 0.4,
+       "consequent": "girar_derecha/muy_corta"
+      },
+      {
+       "rule_id": "giro_der_transicion",
+       "antecedents": {
+        "ex/der_lejos": 0.054374918678806596,
+        "ex/der_cerca": 1.0
+       },
+       "strength": 0.054374918678806596,
+       "consequent": "girar_derecha/corta"
+      },
+      {
+       "rule_id": "lateral_der_cerca",
+       "antecedents": {
+        "ex/der_cerca": 1.0
+       },
+       "strength": 1.0,
+       "consequent": "derecha/corta"
+      },
+      {
+       "rule_id": "lateral_der_respaldo",
+       "antecedents": {
+        "ex/der_lejos": 0.054374918678806596
+       },
+       "strength": 0.027187459339403298,
+       "consequent": "derecha/media"
+      }
+     ],
+     "pattern_scores": {
+      "girar_derecha": 0.5087498373576133,
+      "derecha": 1.0271874593394033
+     },
+     "centroid_ms": 62.1067949324777,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 41.35437296697017,
+      "pico": 1.0,
+      "soporte_min_ms": 21.0,
+      "soporte_max_ms": 149.0
+     },
+     "adjustments": [
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "derecha",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255379.593,
+    "ack_at": 255379.593,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 183,
+     "vision_revision": 0,
+     "received_at": 255379.9399999979,
+     "provenance": "simulacion",
+     "content_digest": "4d1a6b264384e41edd8c4e213c4f3773"
+    },
+    "ex_delta": -0.04648697404824559,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 20,
+   "started_at": 255379.968,
+   "finished_at": 255380.359,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "derecha",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.0,
+       "der_cerca": 1.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "giro_der_respaldo",
+       "antecedents": {
+        "ex/der_cerca": 1.0
+       },
+       "strength": 0.4,
+       "consequent": "girar_derecha/muy_corta"
+      },
+      {
+       "rule_id": "lateral_der_cerca",
+       "antecedents": {
+        "ex/der_cerca": 1.0
+       },
+       "strength": 1.0,
+       "consequent": "derecha/corta"
+      }
+     ],
+     "pattern_scores": {
+      "girar_derecha": 0.4,
+      "derecha": 1.0
+     },
+     "centroid_ms": 60.0,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 40.0,
+      "pico": 1.0,
+      "soporte_min_ms": 21.0,
+      "soporte_max_ms": 99.0
+     },
+     "adjustments": [
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "derecha",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255379.984,
+    "ack_at": 255379.984,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 191,
+     "vision_revision": 0,
+     "received_at": 255380.3399999978,
+     "provenance": "simulacion",
+     "content_digest": "77074f2888e616d29b8e0ea2d920db12"
+    },
+    "ex_delta": -0.05609063046689222,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 21,
+   "started_at": 255380.359,
+   "finished_at": 255380.703,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "derecha",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.0,
+       "der_cerca": 1.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "giro_der_respaldo",
+       "antecedents": {
+        "ex/der_cerca": 1.0
+       },
+       "strength": 0.4,
+       "consequent": "girar_derecha/muy_corta"
+      },
+      {
+       "rule_id": "lateral_der_cerca",
+       "antecedents": {
+        "ex/der_cerca": 1.0
+       },
+       "strength": 1.0,
+       "consequent": "derecha/corta"
+      }
+     ],
+     "pattern_scores": {
+      "girar_derecha": 0.4,
+      "derecha": 1.0
+     },
+     "centroid_ms": 60.0,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 40.0,
+      "pico": 1.0,
+      "soporte_min_ms": 21.0,
+      "soporte_max_ms": 99.0
+     },
+     "adjustments": [
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "derecha",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255380.359,
+    "ack_at": 255380.359,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 198,
+     "vision_revision": 0,
+     "received_at": 255380.68999999773,
+     "provenance": "simulacion",
+     "content_digest": "37cb2fd88eb843fe4d6b2a3552a864da"
+    },
+    "ex_delta": -0.0452711489588527,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 22,
+   "started_at": 255380.703,
+   "finished_at": 255381.093,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "derecha",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.11690020034263782,
+       "der_cerca": 0.893727090597602,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.11690020034263782,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.11690020034263782,
+       "consequent": "adelante/larga"
+      },
+      {
+       "rule_id": "giro_der_respaldo",
+       "antecedents": {
+        "ex/der_cerca": 0.893727090597602
+       },
+       "strength": 0.3574908362390408,
+       "consequent": "girar_derecha/muy_corta"
+      },
+      {
+       "rule_id": "lateral_der_cerca",
+       "antecedents": {
+        "ex/der_cerca": 0.893727090597602
+       },
+       "strength": 0.893727090597602,
+       "consequent": "derecha/corta"
+      },
+      {
+       "rule_id": "lateral_der_fino",
+       "antecedents": {
+        "signo/der": 1.0,
+        "ex/centrado": 0.11690020034263782
+       },
+       "strength": 0.11690020034263782,
+       "consequent": "derecha/muy_corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.11690020034263782,
+      "girar_derecha": 0.3574908362390408,
+      "derecha": 1.0106272909402398
+     },
+     "centroid_ms": 56.896198387546704,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 42.21604882394436,
+      "pico": 0.893727090597602,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 99.0
+     },
+     "adjustments": [
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "derecha",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255380.718,
+    "ack_at": 255380.718,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 206,
+     "vision_revision": 0,
+     "received_at": 255381.08999999764,
+     "provenance": "simulacion",
+     "content_digest": "3cbee1b8ab527e86a0696f9c93d11905"
+    },
+    "ex_delta": -0.05014416317459408,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 23,
+   "started_at": 255381.093,
+   "finished_at": 255381.468,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "derecha",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.3676210162156082,
+       "der_cerca": 0.6657990761676289,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.3676210162156082,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.3676210162156082,
+       "consequent": "adelante/larga"
+      },
+      {
+       "rule_id": "giro_der_respaldo",
+       "antecedents": {
+        "ex/der_cerca": 0.6657990761676289
+       },
+       "strength": 0.2663196304670516,
+       "consequent": "girar_derecha/muy_corta"
+      },
+      {
+       "rule_id": "lateral_der_cerca",
+       "antecedents": {
+        "ex/der_cerca": 0.6657990761676289
+       },
+       "strength": 0.6657990761676289,
+       "consequent": "derecha/corta"
+      },
+      {
+       "rule_id": "lateral_der_fino",
+       "antecedents": {
+        "signo/der": 1.0,
+        "ex/centrado": 0.3676210162156082
+       },
+       "strength": 0.3676210162156082,
+       "consequent": "derecha/muy_corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.3676210162156082,
+      "girar_derecha": 0.2663196304670516,
+      "derecha": 1.033420092383237
+     },
+     "centroid_ms": 49.65125382724149,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 45.76831062407227,
+      "pico": 0.6657990761676289,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 99.0
+     },
+     "adjustments": [
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "derecha",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255381.093,
+    "ack_at": 255381.093,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 213,
+     "vision_revision": 0,
+     "received_at": 255381.43999999756,
+     "provenance": "simulacion",
+     "content_digest": "a37288ff3cf54abba612685da8d73c96"
+    },
+    "ex_delta": -0.05064563096745578,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 24,
+   "started_at": 255381.468,
+   "finished_at": 255381.89,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 158
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.6208491710528871,
+       "der_cerca": 0.4355916626791935,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.6208491710528871,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.6208491710528871,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.6208491710528871
+     },
+     "centroid_ms": 157.53881905702409,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 52.75859280264922,
+      "pico": 0.6208491710528871,
+      "soporte_min_ms": 101.0,
+      "soporte_max_ms": 200.0
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 158,
+    "servo": null,
+    "submitted_at": 255381.484,
+    "ack_at": 255381.484,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 222,
+     "vision_revision": 0,
+     "received_at": 255381.88999999745,
+     "provenance": "simulacion",
+     "content_digest": "9d1aa05b72171787b065354798b40913"
+    },
+    "ex_delta": 0.013358339899573218,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 25,
+   "started_at": 255381.89,
+   "finished_at": 255382.343,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 200
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.5540574715550209,
+       "der_cerca": 0.49631138949543546,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.5540574715550209,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.5540574715550209,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.5540574715550209
+     },
+     "centroid_ms": 156.80842822568522,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 48.00619542351654,
+      "pico": 0.5540574715550209,
+      "soporte_min_ms": 101.0,
+      "soporte_max_ms": 200.0
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "refuerzo_sin_efecto",
+      "limitado_por_tope"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 200,
+    "servo": null,
+    "submitted_at": 255381.89,
+    "ack_at": 255381.89,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 231,
+     "vision_revision": 0,
+     "received_at": 255382.33999999735,
+     "provenance": "simulacion",
+     "content_digest": "7f19a2419f8eb49995ed994e28c8850d"
+    },
+    "ex_delta": 0.01926013505630042,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 26,
+   "started_at": 255382.343,
+   "finished_at": 255382.718,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "derecha",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.4577567962735189,
+       "der_cerca": 0.5838574579331646,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.4577567962735189,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.4577567962735189,
+       "consequent": "adelante/larga"
+      },
+      {
+       "rule_id": "giro_der_respaldo",
+       "antecedents": {
+        "ex/der_cerca": 0.5838574579331646
+       },
+       "strength": 0.23354298317326583,
+       "consequent": "girar_derecha/muy_corta"
+      },
+      {
+       "rule_id": "lateral_der_cerca",
+       "antecedents": {
+        "ex/der_cerca": 0.5838574579331646
+       },
+       "strength": 0.5838574579331646,
+       "consequent": "derecha/corta"
+      },
+      {
+       "rule_id": "lateral_der_fino",
+       "antecedents": {
+        "signo/der": 1.0,
+        "ex/centrado": 0.4577567962735189
+       },
+       "strength": 0.4577567962735189,
+       "consequent": "derecha/muy_corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.4577567962735189,
+      "girar_derecha": 0.23354298317326583,
+      "derecha": 1.0416142542066835
+     },
+     "centroid_ms": 46.8435930622311,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 46.644811166461665,
+      "pico": 0.5838574579331646,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 99.0
+     },
+     "adjustments": [
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "derecha",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255382.343,
+    "ack_at": 255382.343,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 238,
+     "vision_revision": 0,
+     "received_at": 255382.68999999727,
+     "provenance": "simulacion",
+     "content_digest": "98d93956ecf76fc3853ab31ae0096da9"
+    },
+    "ex_delta": -0.0608801134523171,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 27,
+   "started_at": 255382.718,
+   "finished_at": 255383.156,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 159
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.7621573635351044,
+       "der_cerca": 0.3071296695135414,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.7621573635351044,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.7621573635351044,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.7621573635351044
+     },
+     "centroid_ms": 159.03486890083713,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 62.07375653917648,
+      "pico": 0.7621573635351044,
+      "soporte_min_ms": 101.0,
+      "soporte_max_ms": 200.0
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 159,
+    "servo": null,
+    "submitted_at": 255382.718,
+    "ack_at": 255382.718,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 247,
+     "vision_revision": 0,
+     "received_at": 255383.13999999716,
+     "provenance": "simulacion",
+     "content_digest": "6ef2741d37cb783a6b2a7bee52621fc7"
+    },
+    "ex_delta": 0.014547138073653265,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 28,
+   "started_at": 255383.156,
+   "finished_at": 255383.64,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 200
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.6894216731668381,
+       "der_cerca": 0.37325302439378355,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.6894216731668381,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.6894216731668381,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.6894216731668381
+     },
+     "centroid_ms": 158.2746844300567,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 57.40183042901132,
+      "pico": 0.6894216731668381,
+      "soporte_min_ms": 101.0,
+      "soporte_max_ms": 200.0
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "refuerzo_sin_efecto",
+      "limitado_por_tope"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 200,
+    "servo": null,
+    "submitted_at": 255383.171,
+    "ack_at": 255383.171,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 257,
+     "vision_revision": 0,
+     "received_at": 255383.63999999705,
+     "provenance": "simulacion",
+     "content_digest": "9cd16526d040e85604fb1675f66b173d"
+    },
+    "ex_delta": 0.024259264342801498,
+    "proximity_delta": 0.0,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 29,
+   "started_at": 255383.64,
+   "finished_at": 255384.109,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 200
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.5681253514528306,
+       "der_cerca": 0.483522407770154,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.5681253514528306,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.5681253514528306,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.5681253514528306
+     },
+     "centroid_ms": 156.96384886689077,
+     "aggregated_summary": {
+      "tope_universo_ms": 200.0,
+      "tope_efectivo_ms": 200.0,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 49.0250253046038,
+      "pico": 0.5681253514528306,
+      "soporte_min_ms": 101.0,
+      "soporte_max_ms": 200.0
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "refuerzo_sin_efecto",
+      "limitado_por_tope"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 200,
+    "servo": null,
+    "submitted_at": 255383.64,
+    "ack_at": 255383.64,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 266,
+     "vision_revision": 0,
+     "received_at": 255384.08999999694,
+     "provenance": "simulacion",
+     "content_digest": "59b081c64f0a6cc1a813a74db79180ea"
+    },
+    "ex_delta": 0.02793516320978781,
+    "proximity_delta": 0.030339333301969834,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 30,
+   "started_at": 255384.125,
+   "finished_at": 255384.5,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "derecha",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.4284495354038915,
+       "der_cerca": 0.6105004223600986,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.4284495354038915,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.4284495354038915,
+       "consequent": "adelante/larga"
+      },
+      {
+       "rule_id": "giro_der_respaldo",
+       "antecedents": {
+        "ex/der_cerca": 0.6105004223600986
+       },
+       "strength": 0.24420016894403945,
+       "consequent": "girar_derecha/muy_corta"
+      },
+      {
+       "rule_id": "lateral_der_cerca",
+       "antecedents": {
+        "ex/der_cerca": 0.6105004223600986
+       },
+       "strength": 0.6105004223600986,
+       "consequent": "derecha/corta"
+      },
+      {
+       "rule_id": "lateral_der_fino",
+       "antecedents": {
+        "signo/der": 1.0,
+        "ex/centrado": 0.4284495354038915
+       },
+       "strength": 0.4284495354038915,
+       "consequent": "derecha/muy_corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.4284495354038915,
+      "girar_derecha": 0.24420016894403945,
+      "derecha": 1.03894995776399
+     },
+     "centroid_ms": 47.04443188719639,
+     "aggregated_summary": {
+      "tope_universo_ms": 196.966066669803,
+      "tope_efectivo_ms": 196.966066669803,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 45.67800209696787,
+      "pico": 0.6105004223600986,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 97.4982030015525
+     },
+     "adjustments": [
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "derecha",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255384.125,
+    "ack_at": 255384.125,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 274,
+     "vision_revision": 0,
+     "received_at": 255384.48999999685,
+     "provenance": "simulacion",
+     "content_digest": "93e010e1d50ba4938a5dcb7d17c0fd32"
+    },
+    "ex_delta": -0.07141909002313279,
+    "proximity_delta": 0.00706701881709737,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 31,
+   "started_at": 255384.5,
+   "finished_at": 255384.906,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 156
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.7855449855195554,
+       "der_cerca": 0.28586819498222227,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.7855449855195554,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.7855449855195554,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.7855449855195554
+     },
+     "centroid_ms": 156.29656404970305,
+     "aggregated_summary": {
+      "tope_universo_ms": 196.25936478809328,
+      "tope_efectivo_ms": 196.25936478809328,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 62.33025121398595,
+      "pico": 0.7855449855195554,
+      "soporte_min_ms": 99.11097921798711,
+      "soporte_max_ms": 196.25936478809328
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 156,
+    "servo": null,
+    "submitted_at": 255384.5,
+    "ack_at": 255384.5,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 282,
+     "vision_revision": 0,
+     "received_at": 255384.88999999675,
+     "provenance": "simulacion",
+     "content_digest": "25faf86066769033ada8214d8b49beff"
+    },
+    "ex_delta": 0.016574726790581626,
+    "proximity_delta": 0.07317781162353751,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 32,
+   "started_at": 255384.906,
+   "finished_at": 255385.296,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 150
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.7026713515666474,
+       "der_cerca": 0.36120786221213874,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.7026713515666474,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.7026713515666474,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.7026713515666474
+     },
+     "centroid_ms": 149.65513996857572,
+     "aggregated_summary": {
+      "tope_universo_ms": 188.94158362573955,
+      "tope_efectivo_ms": 188.94158362573955,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 55.051567096789974,
+      "pico": 0.7026713515666474,
+      "soporte_min_ms": 95.41549973099848,
+      "soporte_max_ms": 188.94158362573955
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 150,
+    "servo": null,
+    "submitted_at": 255384.906,
+    "ack_at": 255384.906,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 290,
+     "vision_revision": 0,
+     "received_at": 255385.28999999666,
+     "provenance": "simulacion",
+     "content_digest": "af49221be075cff7d89abc718bf3a103"
+    },
+    "ex_delta": 0.021416064944363974,
+    "proximity_delta": 0.08256026328927232,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 33,
+   "started_at": 255385.296,
+   "finished_at": 255385.703,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 142
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.5955910268448275,
+       "der_cerca": 0.4585536119592477,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 1.0,
+       "media": 0.0,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.5955910268448275,
+        "proximidad/lejos": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.5955910268448275,
+       "consequent": "adelante/larga"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.5955910268448275
+     },
+     "centroid_ms": 142.0772901415681,
+     "aggregated_summary": {
+      "tope_universo_ms": 180.6855572968123,
+      "tope_efectivo_ms": 180.6855572968123,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 46.063039037696946,
+      "pico": 0.5955910268448275,
+      "soporte_min_ms": 91.24620643489021,
+      "soporte_max_ms": 180.6855572968123
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 142,
+    "servo": null,
+    "submitted_at": 255385.296,
+    "ack_at": 255385.296,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 298,
+     "vision_revision": 0,
+     "received_at": 255385.68999999657,
+     "provenance": "simulacion",
+     "content_digest": "a4eb9905e27a9b0d75ed2e180e410099"
+    },
+    "ex_delta": 0.02057154710551698,
+    "proximity_delta": 0.0760303149075707,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 34,
+   "started_at": 255385.703,
+   "finished_at": 255386.093,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "derecha",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.4927332913172426,
+       "der_cerca": 0.5520606442570521,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.7233010322422091,
+       "media": 0.2766989677577909,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.4927332913172426,
+        "proximidad/lejos": 0.7233010322422091,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.4927332913172426,
+       "consequent": "adelante/larga"
+      },
+      {
+       "rule_id": "avance_media",
+       "antecedents": {
+        "ex/centrado": 0.4927332913172426,
+        "proximidad/media": 0.2766989677577909,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.2766989677577909,
+       "consequent": "adelante/corta"
+      },
+      {
+       "rule_id": "giro_der_respaldo",
+       "antecedents": {
+        "ex/der_cerca": 0.5520606442570521
+       },
+       "strength": 0.22082425770282088,
+       "consequent": "girar_derecha/muy_corta"
+      },
+      {
+       "rule_id": "lateral_der_cerca",
+       "antecedents": {
+        "ex/der_cerca": 0.5520606442570521
+       },
+       "strength": 0.5520606442570521,
+       "consequent": "derecha/corta"
+      },
+      {
+       "rule_id": "lateral_der_fino",
+       "antecedents": {
+        "signo/der": 1.0,
+        "ex/centrado": 0.4927332913172426
+       },
+       "strength": 0.4927332913172426,
+       "consequent": "derecha/muy_corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.7694322590750335,
+      "girar_derecha": 0.22082425770282088,
+      "derecha": 1.0447939355742948
+     },
+     "centroid_ms": 39.57041302077921,
+     "aggregated_summary": {
+      "tope_universo_ms": 173.08252580605523,
+      "tope_efectivo_ms": 173.08252580605523,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 40.615073164895534,
+      "pico": 0.5520606442570521,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 85.67585027399734
+     },
+     "adjustments": [
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "derecha",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255385.718,
+    "ack_at": 255385.718,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 306,
+     "vision_revision": 0,
+     "received_at": 255386.08999999647,
+     "provenance": "simulacion",
+     "content_digest": "57feb0d3d3e4b69842113e104fb898fe"
+    },
+    "ex_delta": -0.09187747315161623,
+    "proximity_delta": 0.007781152965657123,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 35,
+   "started_at": 255386.093,
+   "finished_at": 255386.468,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 114
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.9521206570753238,
+       "der_cerca": 0.13443576629516021,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.6921764203795806,
+       "media": 0.3078235796204194,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.9521206570753238,
+        "proximidad/lejos": 0.6921764203795806,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.6921764203795806,
+       "consequent": "adelante/larga"
+      },
+      {
+       "rule_id": "avance_media",
+       "antecedents": {
+        "ex/centrado": 0.9521206570753238,
+        "proximidad/media": 0.3078235796204194,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.3078235796204194,
+       "consequent": "adelante/corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 1.0
+     },
+     "centroid_ms": 113.8844828848651,
+     "aggregated_summary": {
+      "tope_universo_ms": 172.30441050948951,
+      "tope_efectivo_ms": 172.30441050948951,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 67.55533907487327,
+      "pico": 0.6921764203795806,
+      "soporte_min_ms": 18.091963103496397,
+      "soporte_max_ms": 172.30441050948951
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 114,
+    "servo": null,
+    "submitted_at": 255386.093,
+    "ack_at": 255386.093,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 313,
+     "vision_revision": 0,
+     "received_at": 255386.4399999964,
+     "provenance": "simulacion",
+     "content_digest": "05be786272ec3d2d1d99d02c8ee50ab9"
+    },
+    "ex_delta": 0.011470316908102879,
+    "proximity_delta": 0.07753216486164283,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 36,
+   "started_at": 255386.484,
+   "finished_at": 255386.859,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.8947690725348093,
+       "der_cerca": 0.18657357042290057,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.3820477609330093,
+       "media": 0.6179522390669907,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.8947690725348093,
+        "proximidad/lejos": 0.3820477609330093,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.3820477609330093,
+       "consequent": "adelante/larga"
+      },
+      {
+       "rule_id": "avance_media",
+       "antecedents": {
+        "ex/centrado": 0.8947690725348093,
+        "proximidad/media": 0.6179522390669907,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.6179522390669907,
+       "consequent": "adelante/corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 1.0
+     },
+     "centroid_ms": 88.72238118248256,
+     "aggregated_summary": {
+      "tope_universo_ms": 164.55119402332522,
+      "tope_efectivo_ms": 164.55119402332522,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 56.68985112067412,
+      "pico": 0.6179522390669907,
+      "soporte_min_ms": 17.27787537244915,
+      "soporte_max_ms": 164.55119402332522
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255386.484,
+    "ack_at": 255386.484,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 321,
+     "vision_revision": 0,
+     "received_at": 255386.8399999963,
+     "provenance": "simulacion",
+     "content_digest": "c845c2969342794a67291ffe0b7465a1"
+    },
+    "ex_delta": 0.011265144826225704,
+    "proximity_delta": 0.07960723937889741,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 37,
+   "started_at": 255386.859,
+   "finished_at": 255387.203,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.8384433484036808,
+       "der_cerca": 0.23777877417847193,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.06361880341741966,
+       "media": 0.9363811965825803,
+       "cerca": 0.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_lejos",
+       "antecedents": {
+        "ex/centrado": 0.8384433484036808,
+        "proximidad/lejos": 0.06361880341741966,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.06361880341741966,
+       "consequent": "adelante/larga"
+      },
+      {
+       "rule_id": "avance_media",
+       "antecedents": {
+        "ex/centrado": 0.8384433484036808,
+        "proximidad/media": 0.9363811965825803,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.8384433484036808,
+       "consequent": "adelante/corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.9020621518211005
+     },
+     "centroid_ms": 56.890457100555224,
+     "aggregated_summary": {
+      "tope_universo_ms": 156.5904700854355,
+      "tope_efectivo_ms": 156.5904700854355,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 35.42138087756084,
+      "pico": 0.8384433484036808,
+      "soporte_min_ms": 16.441999358970726,
+      "soporte_max_ms": 156.5904700854355
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255386.859,
+    "ack_at": 255386.859,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 328,
+     "vision_revision": 0,
+     "received_at": 255387.18999999622,
+     "provenance": "simulacion",
+     "content_digest": "968d90e3d765fbc04215ae369c4e6aff"
+    },
+    "ex_delta": 0.015135097304001033,
+    "proximity_delta": 0.09342829665047653,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 38,
+   "started_at": 255387.203,
+   "finished_at": 255387.593,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.7627678618836756,
+       "der_cerca": 0.30657467101484026,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.0,
+       "media": 0.7128755711254755,
+       "cerca": 0.28712442887452455,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_cerca",
+       "antecedents": {
+        "ex/centrado": 0.7627678618836756,
+        "proximidad/cerca": 0.28712442887452455,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.28712442887452455,
+       "consequent": "adelante/muy_corta"
+      },
+      {
+       "rule_id": "avance_media",
+       "antecedents": {
+        "ex/centrado": 0.7627678618836756,
+        "proximidad/media": 0.7128755711254755,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.7128755711254755,
+       "consequent": "adelante/corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 1.0
+     },
+     "centroid_ms": 38.25705306455312,
+     "aggregated_summary": {
+      "tope_universo_ms": 147.24764042038782,
+      "tope_efectivo_ms": 147.24764042038782,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 32.566848877192896,
+      "pico": 0.7128755711254755,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 72.88758200809197
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255387.218,
+    "ack_at": 255387.218,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 336,
+     "vision_revision": 0,
+     "received_at": 255387.58999999613,
+     "provenance": "simulacion",
+     "content_digest": "ed6c0dd8c97d89f5877f9677622e0cc8"
+    },
+    "ex_delta": 0.015673204635058363,
+    "proximity_delta": 0.09452587040230742,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 39,
+   "started_at": 255387.593,
+   "finished_at": 255387.968,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.6844018387083839,
+       "der_cerca": 0.37781651026510554,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.0,
+       "media": 0.3627797548206331,
+       "cerca": 0.6372202451793669,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_cerca",
+       "antecedents": {
+        "ex/centrado": 0.6844018387083839,
+        "proximidad/cerca": 0.6372202451793669,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.6372202451793669,
+       "consequent": "adelante/muy_corta"
+      },
+      {
+       "rule_id": "avance_media",
+       "antecedents": {
+        "ex/centrado": 0.6844018387083839,
+        "proximidad/media": 0.3627797548206331,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.3627797548206331,
+       "consequent": "adelante/corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 1.0
+     },
+     "centroid_ms": 27.351240640100205,
+     "aggregated_summary": {
+      "tope_universo_ms": 137.7950533801571,
+      "tope_efectivo_ms": 137.7950533801571,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 30.96178977711511,
+      "pico": 0.6372202451793669,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 68.20855142317777
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255387.593,
+    "ack_at": 255387.593,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 343,
+     "vision_revision": 0,
+     "received_at": 255387.93999999604,
+     "provenance": "simulacion",
+     "content_digest": "cd603f22f687d6f655fc6a055e84a372"
+    },
+    "ex_delta": 0.017813325373249367,
+    "proximity_delta": 0.10767790759287943,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 40,
+   "started_at": 255387.968,
+   "finished_at": 255388.359,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.595335211842137,
+       "der_cerca": 0.45878617105260266,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.0,
+       "media": 0.0,
+       "cerca": 1.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_cerca",
+       "antecedents": {
+        "ex/centrado": 0.595335211842137,
+        "proximidad/cerca": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.595335211842137,
+       "consequent": "adelante/muy_corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.595335211842137
+     },
+     "centroid_ms": 15.421898133772313,
+     "aggregated_summary": {
+      "tope_universo_ms": 127.02726262086914,
+      "tope_efectivo_ms": 127.02726262086914,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 18.372843986312535,
+      "pico": 0.595335211842137,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 37.4730424731564
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255387.984,
+    "ack_at": 255387.984,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 351,
+     "vision_revision": 0,
+     "received_at": 255388.33999999595,
+     "provenance": "simulacion",
+     "content_digest": "a073138c8a6b4f6288c14f70708e4298"
+    },
+    "ex_delta": 0.020971563954642197,
+    "proximity_delta": 0.12350219764735493,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 41,
+   "started_at": 255388.359,
+   "finished_at": 255388.703,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "derecha",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 0.49047739206892604,
+       "der_cerca": 0.5541114617555217,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.0,
+       "media": 0.0,
+       "cerca": 1.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_cerca",
+       "antecedents": {
+        "ex/centrado": 0.49047739206892604,
+        "proximidad/cerca": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 0.49047739206892604,
+       "consequent": "adelante/muy_corta"
+      },
+      {
+       "rule_id": "giro_der_respaldo",
+       "antecedents": {
+        "ex/der_cerca": 0.5541114617555217
+       },
+       "strength": 0.2216445847022087,
+       "consequent": "girar_derecha/muy_corta"
+      },
+      {
+       "rule_id": "lateral_der_cerca",
+       "antecedents": {
+        "ex/der_cerca": 0.5541114617555217
+       },
+       "strength": 0.5541114617555217,
+       "consequent": "derecha/corta"
+      },
+      {
+       "rule_id": "lateral_der_fino",
+       "antecedents": {
+        "signo/der": 1.0,
+        "ex/centrado": 0.49047739206892604
+       },
+       "strength": 0.49047739206892604,
+       "consequent": "derecha/muy_corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 0.49047739206892604,
+      "girar_derecha": 0.2216445847022087,
+      "derecha": 1.0445888538244477
+     },
+     "centroid_ms": 26.259101667139575,
+     "aggregated_summary": {
+      "tope_universo_ms": 114.67704285613367,
+      "tope_efectivo_ms": 114.67704285613367,
+      "umbral_zona_muerta": 0.14,
+      "puntos_universo": 201.0,
+      "area": 26.899218748060107,
+      "pico": 0.5541114617555217,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 56.765136213786164
+     },
+     "adjustments": [
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "derecha",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255388.359,
+    "ack_at": 255388.359,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 358,
+     "vision_revision": 0,
+     "received_at": 255388.68999999587,
+     "provenance": "simulacion",
+     "content_digest": "8ffc146052b404e0d849451b10b92b48"
+    },
+    "ex_delta": -0.1297408283511899,
+    "proximity_delta": 0.015923484540046884,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "transportar",
+   "cycle": 42,
+   "started_at": 255388.718,
+   "finished_at": 255389.093,
+   "decision": {
+    "stage": "transportar",
+    "kind": "move",
+    "profile": "marcador",
+    "track_id": null,
+    "marker_id": 2,
+    "caps": {
+     "max_ms": 200,
+     "allowed_patterns": [
+      "adelante",
+      "girar_izquierda",
+      "girar_derecha",
+      "izquierda",
+      "derecha"
+     ]
+    },
+    "servo": null,
+    "reason": "transportar a Prismas triangulares (marcador 2, por forma prisma_triangular)",
+    "abort_reason": null
+   },
+   "fuzzy": {
+    "status": "mover",
+    "motion": {
+     "pattern": "adelante",
+     "ms": 100
+    },
+    "trace": {
+     "memberships": {
+      "ex": {
+       "izq_lejos": 0.0,
+       "izq_cerca": 0.0,
+       "centrado": 1.0,
+       "der_cerca": 0.0,
+       "der_lejos": 0.0
+      },
+      "proximidad": {
+       "lejos": 0.0,
+       "media": 0.0,
+       "cerca": 1.0,
+       "en_rango": 0.0
+      },
+      "sobrepaso": {
+       "no": 1.0,
+       "si": 0.0
+      },
+      "signo": {
+       "izq": 0.0,
+       "der": 1.0
+      },
+      "perfil": {
+       "busqueda": 0.0,
+       "reconocimiento": 0.0,
+       "alineacion": 0.0,
+       "aproximacion": 0.0,
+       "final": 0.0,
+       "marcador": 1.0
+      }
+     },
+     "fired_rules": [
+      {
+       "rule_id": "avance_cerca",
+       "antecedents": {
+        "ex/centrado": 1.0,
+        "proximidad/cerca": 1.0,
+        "sobrepaso/no": 1.0
+       },
+       "strength": 1.0,
+       "consequent": "adelante/muy_corta"
+      }
+     ],
+     "pattern_scores": {
+      "adelante": 1.0
+     },
+     "centroid_ms": 12.097270086351202,
+     "aggregated_summary": {
+      "tope_universo_ms": 113.08469440212896,
+      "tope_efectivo_ms": 113.08469440212896,
+      "umbral_zona_muerta": 0.2,
+      "puntos_universo": 201.0,
+      "area": 22.899650616431114,
+      "pico": 1.0,
+      "soporte_min_ms": 0.0,
+      "soporte_max_ms": 33.359984848628045
+     },
+     "adjustments": [
+      "histeresis_salida_zona_muerta",
+      "elevado_a_minimo_efectivo"
+     ]
+    }
+   },
+   "outcome": {
+    "kind": "drive",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "visual",
+    "pattern": "adelante",
+    "ms": 100,
+    "servo": null,
+    "submitted_at": 255388.718,
+    "ack_at": 255388.718,
+    "observed": {
+     "generation": "sim-g1",
+     "frame_id": 366,
+     "vision_revision": 0,
+     "received_at": 255389.08999999578,
+     "provenance": "simulacion",
+     "content_digest": "4ae9b856c2bb52dabea35b9a406c2d81"
+    },
+    "ex_delta": 0.012303202265004212,
+    "proximity_delta": 0.1308469440212897,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "delta_visual_estimado_no_es_medicion_fisica"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "depositar",
+   "cycle": 43,
+   "started_at": 255389.093,
+   "finished_at": 255390.062,
+   "decision": {
+    "stage": "depositar",
+    "kind": "servo",
+    "profile": null,
+    "track_id": null,
+    "marker_id": null,
+    "caps": null,
+    "servo": {
+     "name": "garra",
+     "degrees": 60
+    },
+    "reason": "depositar en Prismas triangulares: abrir_garra 60°",
+    "abort_reason": null
+   },
+   "fuzzy": null,
+   "outcome": {
+    "kind": "servo",
+    "accepted": true,
+    "status": "ok",
+    "evidence": "solo_tiempo",
+    "pattern": null,
+    "ms": null,
+    "servo": {
+     "name": "garra",
+     "degrees": 60
+    },
+    "submitted_at": 255389.093,
+    "ack_at": 255389.093,
+    "observed": null,
+    "ex_delta": null,
+    "proximity_delta": null,
+    "notes": [
+     "retroalimentacion_no_calibrada",
+     "sin_retroalimentacion_de_posicion",
+     "angulo_solicitado_no_medido",
+     "agarre_no_confirmado"
+    ]
+   },
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "verificar",
+   "cycle": 44,
+   "started_at": 255390.062,
+   "finished_at": 255390.062,
+   "decision": {
+    "stage": "verificar",
+    "kind": "wait",
+    "profile": null,
+    "track_id": null,
+    "marker_id": null,
+    "caps": null,
+    "servo": null,
+    "reason": "verificando en el sitio (visual, no física, sin movimiento): 1 de 2 seguidos; fotograma 1 de 8",
+    "abort_reason": null
+   },
+   "fuzzy": null,
+   "outcome": null,
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "completado",
+   "cycle": 45,
+   "started_at": 255390.093,
+   "finished_at": 255390.093,
+   "decision": {
+    "stage": "completado",
+    "kind": "done",
+    "profile": null,
+    "track_id": null,
+    "marker_id": null,
+    "caps": null,
+    "servo": null,
+    "reason": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+    "abort_reason": null
+   },
+   "fuzzy": null,
+   "outcome": null,
+   "notes": [],
+   "contract_version": 1
+  },
+  {
+   "mode": "simulacion",
+   "provenance": "simulacion",
+   "stage": "completado",
+   "cycle": 45,
+   "started_at": 255390.109,
+   "finished_at": 255390.109,
+   "decision": null,
+   "fuzzy": null,
+   "outcome": null,
+   "notes": [
+    "completado:heuristica_completada"
+   ],
+   "contract_version": 1
+  }
+ ]
+}

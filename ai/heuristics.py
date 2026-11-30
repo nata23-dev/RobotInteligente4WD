@@ -136,6 +136,8 @@ def default_config() -> dict:
             },
         },
         "marker_size_norm_deposit": None,
+        # M6 (E2): tamaño del marcador "lejos" para la proximidad del Runner (sin calibrar).
+        "marker_size_norm_far": None,
         "grip_plan": None,
         "deposit_plan": None,
         "transport_drop_frames": 5,
@@ -265,6 +267,14 @@ def validate_config(cfg) -> dict:
     if c["marker_size_norm_deposit"] is not None:
         value = _cfg_num(c["marker_size_norm_deposit"], 0.01, 1.5, "marker_size_norm_deposit")
         c["marker_size_norm_deposit"] = value
+    if c["marker_size_norm_far"] is not None:
+        # M6 (E2): extremo "lejos" de la proximidad del marcador (la usa el Runner, E1).
+        far = _cfg_num(c["marker_size_norm_far"], 0.01, 1.5, "marker_size_norm_far")
+        c["marker_size_norm_far"] = far
+        deposit = c["marker_size_norm_deposit"]
+        if deposit is not None and far >= deposit:
+            raise ValueError("heuristic.marker_size_norm_far debe ser menor que "
+                             "marker_size_norm_deposit")
     c["grip_plan"] = _plan(c["grip_plan"], ("abrir", "cerrar"), "grip_plan")
     c["deposit_plan"] = _plan(c["deposit_plan"], ("abrir",), "deposit_plan")
     if c["grip_plan"] is not None and c["grip_plan"]["cerrar"] >= c["grip_plan"]["abrir"]:
