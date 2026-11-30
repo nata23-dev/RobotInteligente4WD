@@ -12,10 +12,11 @@ Estos documentos provienen de las sesiones de planificación del 27–29/11/2026
 | M0 | `PROMPT_M0_INVENTARIO_DATASET.md` + `PROMPT_M0_ADENDA_PERFILES_ROJO.md` (la adenda prevalece) | `feat/fase-04-inventario-dataset` | **implementado** (31681fb), revisado por código, fusionado en `feat/fase-04-base`; ejecutado sobre la copia local del usuario |
 | M0b | `PROMPT_M0B_REVISION_ETIQUETAS.md` | `feat/fase-04-revision-etiquetas` | **implementado** (afaf651), revisado por código, fusionado en `feat/fase-04-base`; uso real pendiente |
 | M1 | `PROMPT_M1_CONTRATOS.md` (sin cambios por v3) | `feat/fase-04-contratos` | **implementado** (ef1a0ad + corrección M1.1 4dffc48), contratos v1 congelados, fusionado en `feat/fase-04-base` |
-| M3 | `PROMPT_M3_LOGICA_DIFUSA.md` | `feat/fase-06-difusa` | prompt listo; pendiente de ejecutar |
-| M4 | `PROMPT_M4_HEURISTICA_PERCEPCION_SIMULACION.md` | `feat/fase-07a-heuristica` | prompt listo; pendiente de ejecutar |
-| M5 | `PROMPT_M5_RUNNER_SEGURIDAD.md` | `feat/fase-07b-autonomia` | prompt listo; pendiente de ejecutar |
-| M2, M6, M7a | definidos en el plan v2 §5 (+ cambios v3 §4 y §6); prompt por redactar (M2 espera sesiones 04–05 y etiquetado) | — | pendiente |
+| M3 | `PROMPT_M3_LOGICA_DIFUSA.md` | `feat/fase-06-difusa` | **implementado** (a608b6d), probado por propiedades y modelo numérico; sin calibrar; fusionado en la rama de integración |
+| M4 | `PROMPT_M4_HEURISTICA_PERCEPCION_SIMULACION.md` | `feat/fase-07a-heuristica` | **implementado** (17b0759 + corrección M4.1 79e3164), probado en simulación; fusionado en la rama de integración |
+| M5 | `PROMPT_M5_RUNNER_SEGURIDAD.md` | `feat/fase-07b-autonomia` | **implementado** (8d67768), probado con simulador de firmware y dobles; fusionado en la rama de integración |
+| M6 | `PROMPT_M6_INTEGRACION.md` | `feat/fase-08a-integracion` | prompt listo; pendiente de ejecutar (la rama ya contiene los merges de M3, M4 y M5; suite 699 en verde) |
+| M2, M7a | definidos en el plan v2 §5 (+ cambios v3 §4 y §6); prompt por redactar (M2 espera sesiones 04–05 y etiquetado) | — | pendiente |
 
 Notas de lectura de los prompts: están redactados para agentes que trabajan en un worktree aislado y con datos sintéticos. El SHA base actual es `ce1fcaf` (o posterior; verifícalo). Donde un prompt dice "no leas el dataset real", la adenda M0 lo relaja solo para lectura del dataset versionado; las **pruebas siguen siendo sintéticas**. Si un agente ejecuta un módulo, actualiza esta tabla en su informe.
 
