@@ -30,6 +30,9 @@ class DatasetAdvanced:
         normal = ttk.Frame(notebook, padding=10)
         notebook.add(guide, text="Plan y contexto")
         notebook.add(normal, text="Revisar orientación / recorte")
+        from ui.dataset_review import register_review_tab  # M0b: gancho único
+
+        self.label_review = register_review_tab(notebook, self.app)
         self.coverage = tk.Text(guide, height=12, wrap="word", font=("Consolas", 10))
         self.coverage.pack(fill="both", expand=True)
         ttk.Label(

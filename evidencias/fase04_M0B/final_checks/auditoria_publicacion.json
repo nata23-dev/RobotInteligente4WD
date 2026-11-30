@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "commits_scanned": 16,
+  "unique_blobs_scanned": 865,
+  "scope": [
+    "feat/fase-04-revision-etiquetas"
+  ],
+  "findings": [],
+  "limitations": "Detecta valores locales conocidos y rutas privadas; complementar con Gitleaks y revisión humana. No inspecciona píxeles, secretos desconocidos o dispositivos."
+}
