@@ -5,7 +5,7 @@ import unittest
 from app.config import defaults
 from app.models import Command
 from control.command_dispatcher import Dispatcher
-from control.controller import Controller
+from control.controller import AutonomyBlocked, Controller
 from hardware.protocol import APIError
 from hardware.simulator import Simulator
 
@@ -87,11 +87,24 @@ class DispatcherTests(unittest.TestCase):
         self.assertFalse(self.d.safety.connected)
 
     def test_modes_are_exclusive(self):
+        # M5: start_autonomous ya no lanza NotImplementedError sino
+        # AutonomyBlocked (PermissionError). Se conserva el propósito: en modo
+        # dataset no se arma (ni manual ni autónomo) ni se inicia autonomía, y
+        # se exige además que no quede propietario, Runner ni armado remoto.
         self.arm()
         self.ctrl.change_mode('dataset')
         self.assertFalse(self.d.safety.session)
+        self.assertIsNone(self.d.safety.session_owner)
         with self.assertRaises(PermissionError): self.send('arm')
-        with self.assertRaises(NotImplementedError): self.ctrl.start_autonomous()
+        with self.assertRaises(PermissionError):
+            self.d.submit(Command('arm', owner='autonomo')).result(2)
+        with self.assertRaises(AutonomyBlocked): self.ctrl.start_autonomous()
+        with self.assertRaises(AutonomyBlocked):
+            self.ctrl.start_autonomous(lambda *a: None, lambda x: None, object())
+        with self.assertRaises(AutonomyBlocked): self.ctrl.authorize_autonomous_arm(True)
+        self.assertIsNone(self.ctrl.runner)
+        until(lambda: not self.sim.request('state')['armed'])
+        self.assertEqual([a for a, _ in self.sim.history].count('arm'), 1)
 
     def test_firmware_busy_no_retries(self):
         self.arm()

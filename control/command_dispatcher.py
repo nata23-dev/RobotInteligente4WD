@@ -8,7 +8,7 @@ import time
 from app.config import integer, pattern
 from app.models import Command
 from hardware.protocol import APIError, SEQUENCED, validate_health, validate_state
-from control.safety import Safety
+from control.safety import OWNER_AUTONOMOUS, OWNER_FOR_MODE, OWNERS, Safety
 from control.communication import (
     Communication,
     RETRY_DELAYS,
@@ -53,6 +53,13 @@ class Dispatcher:
         self.state_confirmed_at = 0.0
         self.accepted_servo_targets = {}
         self.reference_revision = 0
+        # M5: compuertas del armado autónomo. Las fija el Controller; sin ellas
+        # el armado como "autonomo" se rechaza (falla cerrada). Recibe los
+        # hechos que solo conoce el despachador y devuelve un GateReport.
+        self.autonomous_arm_gate = None
+        # M5: funciones que se ejecutan al cerrar ANTES del STOP de cierre
+        # (p. ej. cancelar el Runner sin bloquear el cierre).
+        self.close_hooks = []
 
     def invalidate_servo_references(self):
         with self.safety.lock:
@@ -321,21 +328,54 @@ class Dispatcher:
                 raise PermissionError("Detenga antes de verificar de nuevo")
             return self._verify(gen)
         if a == "arm":
+            owner = command.owner
+            autonomous = owner == OWNER_AUTONOMOUS
             with self.safety.lock:
                 if (
                     not self.safety.connected
                     or self.safety.session
-                    or self.safety.mode != "manual"
+                    or owner not in OWNERS
+                    # Manual solo en modo manual; autónomo solo en Automático.
+                    or OWNER_FOR_MODE.get(self.safety.mode) != owner
                     or time.monotonic() - self.safety.controller_at
                     > self.config["controller_lease_s"]
                     or (self.stop_thread and self.stop_thread.is_alive())
                 ):
+                    if autonomous:
+                        # Un intento fallido también agota la autorización.
+                        self.safety.cancel_arm_authorization()
                     raise PermissionError("No se permite armar en este estado")
+                if autonomous:
+                    # Un solo uso: se consume aquí, sea cual sea el resultado.
+                    self.safety.consume_arm_authorization(command.authorization)
+                elif command.authorization is not None:
+                    raise PermissionError(
+                        "La autorización de un solo uso es exclusiva del armado autónomo"
+                    )
+                gate = self.autonomous_arm_gate
+            if autonomous and gate is None:
+                raise PermissionError("Compuertas de autonomía no configuradas")
             state = self._poll(gen)
             if not self._idle(state):
                 raise PermissionError(
                     "El firmware ya está armado o en mantenimiento; detener primero"
                 )
+            if autonomous:
+                # _poll acaba de confirmar estado fresco (≤ 0,75 s) y en reposo.
+                # La compuerta se evalúa fuera del cerrojo de seguridad.
+                try:
+                    report = gate({"estado_remoto_fresco": True})
+                except Exception as exc:
+                    # Un fallo de la compuerta bloquea; nunca se trata como
+                    # error de comunicación ni habilita el armado.
+                    raise PermissionError(
+                        "Compuertas de autonomía no evaluables (%s)" % type(exc).__name__
+                    ) from None
+                if getattr(report, "allowed", False) is not True:
+                    blockers = ", ".join(getattr(report, "blockers", ()) or ("desconocido",))
+                    raise PermissionError(
+                        "Armado autónomo bloqueado por compuertas: " + blockers
+                    )
             with self.safety.lock:
                 if gen != self.safety.generation:
                     raise PermissionError("Armado cancelado")
@@ -349,8 +389,15 @@ class Dispatcher:
                     self.stop("Armado cancelado durante solicitud")
                     raise PermissionError("Armado cancelado")
                 self.safety.session = result["session"]
+                # Único punto donde se fija el propietario de la sesión.
+                self.safety.session_owner = owner
+                self.safety.session_started_at = time.monotonic()
                 self.invalidate_servo_references()
-                self.safety.status = "Armado manual explícitamente"
+                self.safety.status = (
+                    "Armado autónomo autorizado por el operador"
+                    if autonomous
+                    else "Armado manual explícitamente"
+                )
                 self.seq = 0
                 self.last_heartbeat = time.monotonic()
                 self.state_confirmed_at = 0.0
@@ -435,6 +482,7 @@ class Dispatcher:
                 now = time.monotonic()
                 with self.safety.lock:
                     session = self.safety.session
+                    owner = self.safety.session_owner
                     gen = self.safety.generation
                     healthy = (
                         now - self.safety.controller_at
@@ -445,7 +493,8 @@ class Dispatcher:
                     and healthy
                     and now - self.last_heartbeat >= self.config["heartbeat_s"]
                 ):
-                    self._execute(gen, Command("heartbeat"))
+                    # Heartbeat con el propietario de la sesión; mismo seq único.
+                    self._execute(gen, Command("heartbeat", owner=owner))
                     self.last_heartbeat = time.monotonic()
                 # Telemetría no compite con heartbeat durante autorización armada.
                 if (
@@ -523,6 +572,12 @@ class Dispatcher:
                 self.stop("Controlador sin señal de salud")
 
     def close(self):
+        # Primero se señalan los ganchos (cancelar el Runner); no deben bloquear.
+        for hook in tuple(self.close_hooks):
+            try:
+                hook()
+            except Exception as exc:
+                log.error("Gancho de cierre falló (%s)", type(exc).__name__)
         self.recovery_enabled = False
         self.recovery_suspended.set()
         with self.safety.lock:

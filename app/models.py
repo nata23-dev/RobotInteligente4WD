@@ -45,3 +45,7 @@ class Command:
     action: str
     params: dict[str, Any] = field(default_factory=dict)
     owner: str = "manual"
+    # M5: autorización de armado autónomo de un solo uso (solo con action="arm"
+    # y owner="autonomo"). Opcional: ningún llamador existente cambia. Se omite
+    # del repr para que el testigo no aparezca en registros.
+    authorization: Any = field(default=None, repr=False, compare=False)
