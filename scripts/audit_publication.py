@@ -48,9 +48,13 @@ def private_path(name, *, policy="legacy"):
         "config.local.json",
         "ui.local.json",
         "vision_profiles.local.json",
+        "autonomy.local.json",
         "secrets.h",
         "arduino_secrets.h",
     ):
+        return True
+    # M1: configuración privada de autonomía y sus variantes (respaldos, temporales).
+    if path.name.startswith("autonomy.local."):
         return True
     if path.name.startswith(".env") and path.name not in (
         ".env.example",

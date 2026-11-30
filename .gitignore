@@ -13,6 +13,9 @@ config.local.json
 ui.local.json
 vision_profiles.local.json
 config.local.*
+# M1: configuración privada de autonomía (modo, autorizaciones, calibraciones locales).
+autonomy.local.json
+autonomy.local.*
 __pycache__/
 *.py[cod]
 logs/*
