@@ -573,3 +573,63 @@ validate_phase03.py:20layouts sin problemas,10fixtures temporales/cero imágenes
 Documentación: README, docs/COMUNICACIONES_Y_RECUPERACION.md, docs/VALIDACION_FASE03.md y este registro conservando el historial. Commit separado fix: implementar recuperacion segura de comunicaciones; Gitleaks y auditor antes de publicar solo feat/fase-03-vision. PUBLIC conservado, sin force ni merge y main=4bd6ba6. Verificación de SHA/upstream/archivos públicos en evidencias/fase03_3C/remote_verification.json tras push. Ningún privado, log, dataset, respaldo o entorno se publica.
 
 Siguiente puerta: operador verifica recuperación desarmada en ambas redes, con actuadores sin energía y corte físico, sin generadores de carga simultáneos; debe recuperarse supervisión, no sesión. Si STOP/remoto desconocido, mantener bloqueo y comprobar físicamente. Sigue pendiente causa Wi-Fi y rueda al energizar, alimentación/ruedas/brazo/cámara/HSV/ROI/ArUco impreso/dataset. CNN,difusa,heurística y autonomía pendientes. No avanzar fase ni autorizar movimiento por reconectar.
+
+## 20. Fases 04–08a — Módulos M0–M6 e integración de la autonomía (27–30/11/2026)
+
+Registro M6 (30/11/2026), rama `feat/fase-08a-integracion`, worktree `C:\RobotInteligente4WD_wt\M6`. Esta sección **añade** el estado de los módulos del plan v2 + addenda v3 (`docs/plan/README.md`) sin cambiar nada de lo anterior. **No contiene ninguna afirmación física nueva**: todo lo ejecutado en M3–M6 es *probado en simulación* o *probado con fixtures*. Niveles usados: implementado · revisado por código · probado en simulación · probado con fixtures · probado físicamente · pendiente.
+
+### 20.1 Módulos
+
+| Módulo | Qué hace | Commit(s) | Nivel de evidencia |
+|---|---|---|---|
+| M0 | Inventario, perfiles de cobertura (rojo) y respaldo del dataset, solo lectura | 31681fb (merge ff98dfd) | implementado, revisado por código, probado con fixtures; ejecutado sobre la copia local del usuario |
+| M0b | Revisión no destructiva de etiquetas (capa aditiva, nunca modifica originales) | afaf651 (merge f25d9ff) | implementado, revisado por código, probado con fixtures; uso real pendiente |
+| M1 | Contratos v1 congelados (`app/contracts.py`, `app/autonomy_config.py`, `app/pulse_table.py`) | ef1a0ad + 4dffc48 (merge e820198) | implementado, revisado por código, probado con fixtures |
+| M2 | CNN de forma (cubo/cilindro/prisma_triangular/no_objetivo, grises) | — | **pendiente** (espera sesiones de captura y etiquetado); no hay modelo |
+| M3 | Lógica difusa Mamdani + centroide (`ai/fuzzy.py`, `ai/fuzzy_rules.py`) | a608b6d (merge 7863d6e) | implementado, probado por propiedades/modelo numérico; **sin calibrar** |
+| M4 | Heurística por etapas, percepción fusionada (`ai/percept.py`) y simulación (`simulation/`) | 17b0759 + 79e3164 (merge 28d043a) | implementado, probado en simulación |
+| M5 | Runner autónomo, propietario de sesión, autorización de un solo uso, compuertas (`control/autonomy.py`, `control/controller.py`) | 8d67768 (merge b54a42c) | implementado, probado con simulador de firmware y dobles |
+| M6 | Integración en la aplicación única y pestaña Automático | 18d2792 (integración) + commit de UI/documentación de esta misma entrega | implementado, probado en simulación y con fixtures; **nada físico** |
+
+### 20.2 Suites
+
+447 pruebas en `feat/fase-04-base` (M0+M0b+M1) → 699 en `feat/fase-08a-integracion` tras fusionar M3, M4 y M5 (verificadas antes de editar en M6) → **764/764 (scripts/check_software.py)** al cerrar M6 (evidencia en `evidencias/fase08a_M6/final_checks/`). No se eliminó ni debilitó ninguna prueba existente.
+
+### 20.3 Decisiones vigentes
+
+- Primera versión **solo con figuras rojas**; verde y azul después, reentrenando con la misma arquitectura. El destino se decide **por forma**, nunca por color (probado en simulación: cubo verde y azul van a "Cubos").
+- CNN independiente del color, en escala de grises, con clase `no_objetivo`.
+- Un solo despachador y un solo contador de secuencias; la sesión tiene **propietario** (`manual`/`autonomo`); el armado autónomo exige una autorización de un solo uso emitida tras confirmación explícita del operador.
+- Difusa = dirección y duración de **un** pulso; heurística = etapa. La heurística v1 **no hace barrido a ciegas**: objetivo perdido ⇒ aborta.
+- VERIFICAR es visual; cerrar la garra no confirma agarre; una orden aceptada no prueba movimiento.
+- El modo `hardware` **no se ofrece en la interfaz**; solo `off`, `sombra`, `simulacion` y `propuesta`.
+
+### 20.4 Configuración nueva
+
+- `autonomy.local.json` (privado, ignorado por git): ausente ⇒ autonomía `off`; inválido ⇒ evento de error y `off`, la aplicación abre igual. Secciones `fuzzy` (M3) y `heuristic` (M4) opacas para M1 y validadas por sus dueños.
+- `heuristic.marker_size_norm_far` (nueva en M6, `None` por defecto) para la proximidad al marcador del Runner.
+- `autonomy.local.p0.json` (privado, opcional, lo crea solo el usuario tras diagnosticar P0): única forma de que `p0_contenido` sea verdadero. Ausente ⇒ P0 abierto.
+- Tabla de pulsos: medida si existe y es válida; `placeholder` solo con la aplicación en simulación; con robot real y sin tabla ⇒ sin movimiento autónomo.
+
+### 20.5 Integración M6 (resumen)
+
+`Application.start_autonomy` construye `HeuristicMachine`, `FuzzyController` y el puerto de observación (cámara: `VisionObservationPort` con `PerceptBuilder` memoizado por fotograma y `content_digest`; simulación: mundo de M4 en tiempo real) y llama a `Controller.start_autonomous`. Correcciones de integración 3.1–3.4 y hallazgos para otros dueños (simulador de firmware, carrera de supervisión del despachador, reglas de resolución/sobrepaso de la difusa, `en_rango` de la heurística) en `docs/INTEGRACION_AUTONOMIA.md`. Ciclos completos en simulación para las tres formas y escenarios de fallo de M4 (objetivo perdido, forma incierta, clasificación errónea, cambio de generación/revisión, video congelado, STOP del operador, compuertas, rechazo del firmware, presupuesto agotado): evidencias JSON rotuladas como simulación en `evidencias/fase08a_M6/simulacion/` y capturas de la pestaña en `evidencias/fase08a_M6/ui/`.
+
+### 20.6 Limitaciones
+
+- Sin CNN: con cámara real ninguna forma se confirma ("Sin modelo CNN") y la heurística no recoge.
+- Todos los umbrales de M3/M4 y los valores de simulación (`ejemplo_simulacion`) son de diseño, **no calibrados**. La simulación usa tabla de pulsos `placeholder`, firmware simulado y una cámara sin imagen (solo detecciones).
+- Una clasificación errónea consistente lleva la figura a la estación equivocada.
+- Pausar no está disponible (sin semántica segura); Detener = STOP.
+
+### 20.7 Pendientes físicos (sin cambios; nada se marca como resuelto)
+
+- **P0:** rueda que gira al encender — abierta, sin diagnosticar. Sin P0 resuelto o contenido no hay pruebas con movimiento.
+- **P1:** tabla de pulsos medida. **P2:** `settle`, latencia de cámara y ε de reposo visual. **P3:** `x_objetivo`, `grip_roi`, HSV/ROI con montaje definitivo. **P4:** STOP bajo movimiento, caducidad de heartbeat y recuperación tras corte Wi-Fi. **P5:** geometría de agarre real (plan de garra). **P6:** método de depósito y estaciones (plan de depósito, marcadores impresos y medidos).
+
+### 20.8 Plan restante
+
+1. M2: capturas por sesión (rojo), etiquetado con M0b, entrenamiento en `.venv-train`, `ShapeProvider` real conectado en `Application.shape_provider` (ver `docs/INTEGRACION_AUTONOMIA.md` §5).
+2. Diagnóstico físico de P0 y mediciones P1–P6; después `autonomy.local.json` con valores medidos.
+3. Sombra con cámara real → propuesta con robot real (un pulso por aprobación) → solo entonces considerar `hardware`, fuera de la interfaz.
+4. Correcciones propuestas a sus dueños (H1–H4 de `docs/INTEGRACION_AUTONOMIA.md`). Integración en `main` solo con aprobación del usuario.

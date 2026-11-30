@@ -339,7 +339,11 @@ class Video(ttk.Frame):
                 self.label.place(relx=0.5, rely=0.5, anchor="center")
                 self.last = key
                 self.empty_state = None
-            self.badge.set('fixture_prueba' if f.source=='fixture_prueba' else 'Video recibido', 'primary' if f.source=='fixture_prueba' else 'success')
+            if f.source == 'simulacion':
+                # M6: esquema del mundo simulado; nunca se rotula como video recibido.
+                self.badge.set('Esquema simulado', 'warning')
+            else:
+                self.badge.set('fixture_prueba' if f.source=='fixture_prueba' else 'Video recibido', 'primary' if f.source=='fixture_prueba' else 'success')
         if f:
             text = f'{f.image.shape[1]} × {f.image.shape[0]}    {f.fps:.1f} FPS    Frame {f.id}    Edad {snap["age_s"]*1000:.0f} ms'
         else:

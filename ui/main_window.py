@@ -120,7 +120,8 @@ class MainWindow(tk.Tk):
         self.badge = Badge(top, "Modo simulación", "warning")
         self.badge.grid(row=0, column=1, padx=12)
         self.stop_button = button(
-            top, "■  STOP GLOBAL", lambda: app.dispatcher.stop(), style="Danger.TButton"
+            top, "■  STOP GLOBAL", lambda: app.emergency_stop("STOP global"),
+            style="Danger.TButton",
         )
         self.stop_button.grid(row=0, column=2, sticky="e")
         self.tabs = PageStack(main)
@@ -155,7 +156,8 @@ class MainWindow(tk.Tk):
         self.message_label.grid(row=3, column=0, sticky="ew", pady=(6, 0))
         for i in range(4):
             self.bind(f"<Alt-Key-{i+1}>", lambda e, i=i: self.navigate(i))
-        self.bind("<Escape>", lambda e: app.dispatcher.stop())
+        # STOP global: cancela el Runner autónomo (si lo hay) y envía STOP siempre.
+        self.bind("<Escape>", lambda e: app.emergency_stop("STOP global (Esc)"))
         self.protocol("WM_DELETE_WINDOW", self.close)
         self._update_navigation()
         # Resolver geometría inicial antes de aceptar los primeros frames;
@@ -208,6 +210,7 @@ class MainWindow(tk.Tk):
         selected = self.tabs.index("current")
         if selected == 0:
             self.auto.update_video(cam)
+            self.auto.refresh_autonomy()
         elif selected == 2:
             self.dataset.update_video(cam)
         elif selected == 3:
@@ -220,6 +223,10 @@ class MainWindow(tk.Tk):
                 kind, payload = self.app.events.get_nowait()
             except queue.Empty:
                 break
+            if kind == "autonomy":
+                # Registro del Runner: el panel se refresca con autonomy_status().
+                self.auto.autonomy_changed()
+                continue
             if kind == "dataset_summary":
                 self.dataset.apply_summary(payload)
                 continue

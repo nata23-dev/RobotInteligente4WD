@@ -1,5 +1,9 @@
 # Arquitectura de Fase 01
 
+## Extensión vigente — M6 integración de autonomía (30/11/2026)
+
+Las secciones históricas se conservan; donde contradicen esta, prevalece esta. La autonomía ya no lanza `NotImplementedError`: `Application.start_autonomy` integra heurística (M4), difusa (M3), percepción fusionada (M4) y Runner (M5) sobre el mismo `Controller`/`Dispatcher` (un solo despachador y un solo contador de secuencias, propietario `autonomo`, autorización de armado de un solo uso, compuertas). La interfaz ofrece `off`, `sombra`, `simulacion` y `propuesta`; `hardware` no se expone. Iniciar exige confirmación explícita; Detener, STOP GLOBAL y Esc cancelan el Runner y envían STOP. Sin `autonomy.local.json` la autonomía está en `off`; sin tabla de pulsos medida no hay movimiento autónomo con robot real. Nada de esto está probado físicamente. Detalle, lazo, real frente a simulado y hallazgos: [INTEGRACION_AUTONOMIA.md](INTEGRACION_AUTONOMIA.md).
+
 ## Extensión vigente — Fase 03
 
 La arquitectura histórica de abajo se conserva. Fase 03 agrega `VisionWorker` y un resultado acotado que contiene Frame, Observation, normalizada, imagen de análisis, máscaras y overlay. La cámara mantiene una única conexión y genera identidad por reconexión. El trabajador procesa el último frame una sola vez por identidad, descarta caducados/generaciones anteriores y carece de acceso al despachador. `ai/perception.py` hace HSV, objetos, seguimiento y ArUco; `ai/transforms.py` separa orientación y ajustes digitales. CNN/difusa/heurística/autonomía no implementadas.
@@ -23,7 +27,7 @@ El flujo autorizado es interfaz → Controller/Command → Dispatcher → HTTPBr
 - **Cámara:** un trabajador FFmpeg con timeout de apertura/lectura configurable, reconexión espaciada y un solo slot protegido para el último frame. Cada reconexión reinicia FPS. Al detener elimina el frame y espera liberación; si el backend no termina, rechaza iniciar otro trabajador.
 - **Archivos/ciclo de vida:** cola de 8 tareas para captura, CSV, configuración, exportación y apertura/cierre de cámara. Un mutex serializa estas tareas y el cierre. El cambio de configuración cancela autorizaciones, cierra transportes/cámara y crea componentes desarmados; no conserva conexión verificada.
 - **Logging:** QueueHandler y QueueListener con cola de 2000 registros y archivo rotatorio de 1 MB, tres respaldos. No se registran cabeceras, URLs, cuerpos de red ni claves.
-- **Percepción futura:** contratos `Vision`, `Classifier`, `FuzzyControl`, `Observation` y buzón de una observación. No hay trabajador de inferencia activo ni mediciones CNN en esta fase.
+- **Percepción y autonomía (actualizado en M6, 30/11/2026):** el antiguo contrato `FuzzyControl` quedó sustituido por los contratos v1 de M1 (`app/contracts.py`) y `ai.fuzzy.FuzzyController` (M3, Mamdani + centroide). El Runner autónomo (M5) corre en su propio hilo y solo actúa mediante `DispatcherMotionPort`; la percepción fusionada (`ai.percept.PerceptBuilder`, M4) se construye una vez por fotograma en `app.autonomy_integration.VisionObservationPort`. No hay trabajador de inferencia CNN (M2 pendiente): el proveedor de formas es `NoModelShapes`. Ver [INTEGRACION_AUTONOMIA.md](INTEGRACION_AUTONOMIA.md).
 
 Todas las colas tienen capacidad fija. Los frames se reemplazan; no se acumulan ni se despachan movimientos atrasados como una secuencia de reproducción. Las tareas pendientes se cancelan por generación al detener. Las operaciones ya recibidas por firmware dependen también de su sesión y secuencia.
 

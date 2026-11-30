@@ -15,7 +15,7 @@ Estos documentos provienen de las sesiones de planificación del 27–29/11/2026
 | M3 | `PROMPT_M3_LOGICA_DIFUSA.md` | `feat/fase-06-difusa` | **implementado** (a608b6d), probado por propiedades y modelo numérico; sin calibrar; fusionado en la rama de integración |
 | M4 | `PROMPT_M4_HEURISTICA_PERCEPCION_SIMULACION.md` | `feat/fase-07a-heuristica` | **implementado** (17b0759 + corrección M4.1 79e3164), probado en simulación; fusionado en la rama de integración |
 | M5 | `PROMPT_M5_RUNNER_SEGURIDAD.md` | `feat/fase-07b-autonomia` | **implementado** (8d67768), probado con simulador de firmware y dobles; fusionado en la rama de integración |
-| M6 | `PROMPT_M6_INTEGRACION.md` | `feat/fase-08a-integracion` | prompt listo; pendiente de ejecutar (la rama ya contiene los merges de M3, M4 y M5; suite 699 en verde) |
+| M6 | `PROMPT_M6_INTEGRACION.md` | `feat/fase-08a-integracion` | **implementado** (18d2792 integración + commit de UI/documentación siguiente), probado en simulación y con fixtures (suite 764); nada físico; ver `docs/INTEGRACION_AUTONOMIA.md`. Pendiente de revisión y de aprobación para integrar |
 | M2, M7a | definidos en el plan v2 §5 (+ cambios v3 §4 y §6); prompt por redactar (M2 espera sesiones 04–05 y etiquetado) | — | pendiente |
 
 Notas de lectura de los prompts: están redactados para agentes que trabajan en un worktree aislado y con datos sintéticos. El SHA base actual es `ce1fcaf` (o posterior; verifícalo). Donde un prompt dice "no leas el dataset real", la adenda M0 lo relaja solo para lectura del dataset versionado; las **pruebas siguen siendo sintéticas**. Si un agente ejecuta un módulo, actualiza esta tabla en su informe.
@@ -27,4 +27,4 @@ Ver plan v2 §6 con el cambio de v3 §6 (M0b es dueño de `dataset/labels.py`, `
 
 ## Calendario vigente
 
-**Entrega: miércoles 2/12/2026** (corrige el 30/11 de los documentos v2/v3). Base de pruebas verificada tras fusionar M0, M0b y M1: **447 pruebas en verde** en `feat/fase-04-base` (`ff98dfd`). M3, M4 y M5 son independientes entre sí (se comunican solo por los contratos v1) y pueden ejecutarse en paralelo, cada uno en su worktree.
+**Entrega: miércoles 2/12/2026** (corrige el 30/11 de los documentos v2/v3). Base de pruebas verificada tras fusionar M0, M0b y M1: **447 pruebas en verde** en `feat/fase-04-base` (`ff98dfd`). M3, M4 y M5 son independientes entre sí (se comunican solo por los contratos v1) y pueden ejecutarse en paralelo, cada uno en su worktree. Tras fusionar M3, M4 y M5: **699** en `feat/fase-08a-integracion`; tras M6: **764**.
