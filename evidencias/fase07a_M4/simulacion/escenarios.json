@@ -1,0 +1,611 @@
+{
+  "nivel_de_evidencia": "probado en simulación (NO física)",
+  "advertencia": "Evidencia de SIMULACIÓN (no física): tabla de pulsos placeholder, cámara pinhole aproximada y clasificador simulado que no mide la CNN.",
+  "tabla_pulsos": "placeholder (valores ficticios)",
+  "difusa": "doble determinista de prueba (no es M3)",
+  "clasificador": "SimulatedShapeSource (no es la CNN)",
+  "comando": "conductor tests/test_simulation_conductor.py sobre simulation.build_scenario (semillas 0-2)",
+  "fecha": "2026-11-29",
+  "ejecuciones": [
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 38,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 29,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 16.54
+    },
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 39,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 30,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 16.96
+    },
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 38,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 29,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 16.54
+    },
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "cilindro",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 39,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cilindros"
+      },
+      "ordenes_move": 30,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 16.88
+    },
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "cilindro",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 43,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cilindros"
+      },
+      "ordenes_move": 34,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 18.48
+    },
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "cilindro",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 41,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cilindros"
+      },
+      "ordenes_move": 32,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 17.68
+    },
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "prisma_triangular",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 44,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Prismas triangulares"
+      },
+      "ordenes_move": 35,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 19.08
+    },
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "prisma_triangular",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 47,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Prismas triangulares"
+      },
+      "ordenes_move": 38,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 20.28
+    },
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "prisma_triangular",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 44,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Prismas triangulares"
+      },
+      "ordenes_move": 35,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 19.22
+    },
+    {
+      "escenario": "objetivo_perdido",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "abortado",
+      "pasos": 37,
+      "motivo_final": "busqueda_agotada: sin candidatos (v1 no admite barrido a ciegas)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 3,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 4.6
+    },
+    {
+      "escenario": "objetivo_perdido",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "abortado",
+      "pasos": 36,
+      "motivo_final": "busqueda_agotada: sin candidatos (v1 no admite barrido a ciegas)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 2,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 4.1
+    },
+    {
+      "escenario": "objetivo_perdido",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "abortado",
+      "pasos": 36,
+      "motivo_final": "busqueda_agotada: sin candidatos (v1 no admite barrido a ciegas)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 2,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 4.1
+    },
+    {
+      "escenario": "distractor_rechazado",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 38,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 29,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 16.54
+    },
+    {
+      "escenario": "distractor_rechazado",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 39,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 30,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 16.96
+    },
+    {
+      "escenario": "distractor_rechazado",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 38,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 29,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 16.54
+    },
+    {
+      "escenario": "forma_incierta",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "abortado",
+      "pasos": 8,
+      "motivo_final": "reconocimiento_abandonado: incierta_estable (I4)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 0,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 0.7
+    },
+    {
+      "escenario": "forma_incierta",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "abortado",
+      "pasos": 8,
+      "motivo_final": "reconocimiento_abandonado: incierta_estable (I4)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 0,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 0.7
+    },
+    {
+      "escenario": "forma_incierta",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "abortado",
+      "pasos": 8,
+      "motivo_final": "reconocimiento_abandonado: incierta_estable (I4)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 0,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 0.7
+    },
+    {
+      "escenario": "cambio_de_generacion",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "abortado",
+      "pasos": 7,
+      "motivo_final": "cambio_de_generacion: la reconexión no reanuda el ciclo (I6)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 3,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 1.6
+    },
+    {
+      "escenario": "cambio_de_generacion",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "abortado",
+      "pasos": 6,
+      "motivo_final": "cambio_de_generacion: la reconexión no reanuda el ciclo (I6)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 2,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 1.1
+    },
+    {
+      "escenario": "cambio_de_generacion",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "abortado",
+      "pasos": 6,
+      "motivo_final": "cambio_de_generacion: la reconexión no reanuda el ciclo (I6)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 2,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 1.1
+    },
+    {
+      "escenario": "video_congelado",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "abortado",
+      "pasos": 8,
+      "motivo_final": "video_congelado: 3 fotogramas con el mismo content_digest",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 3,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 1.7
+    },
+    {
+      "escenario": "video_congelado",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "abortado",
+      "pasos": 7,
+      "motivo_final": "video_congelado: 3 fotogramas con el mismo content_digest",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 2,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 1.2
+    },
+    {
+      "escenario": "video_congelado",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "abortado",
+      "pasos": 7,
+      "motivo_final": "video_congelado: 3 fotogramas con el mismo content_digest",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 2,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 1.2
+    },
+    {
+      "escenario": "fotograma_atrasado",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 41,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 29,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 16.84
+    },
+    {
+      "escenario": "fotograma_atrasado",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 54,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 30,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 18.46
+    },
+    {
+      "escenario": "fotograma_atrasado",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 46,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 29,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 17.34
+    },
+    {
+      "escenario": "error_clasificacion",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 39,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cilindros"
+      },
+      "ordenes_move": 30,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 16.78
+    },
+    {
+      "escenario": "error_clasificacion",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 39,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cilindros"
+      },
+      "ordenes_move": 30,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 16.78
+    },
+    {
+      "escenario": "error_clasificacion",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 42,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cilindros"
+      },
+      "ordenes_move": 33,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 18.08
+    },
+    {
+      "escenario": "presupuesto_agotado",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "abortado",
+      "pasos": 8,
+      "motivo_final": "presupuesto_de_etapa_agotado: aproximar (I7)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 4,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 2.1
+    },
+    {
+      "escenario": "presupuesto_agotado",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "abortado",
+      "pasos": 7,
+      "motivo_final": "presupuesto_de_etapa_agotado: aproximar (I7)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 3,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 1.6
+    },
+    {
+      "escenario": "presupuesto_agotado",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "abortado",
+      "pasos": 7,
+      "motivo_final": "presupuesto_de_etapa_agotado: aproximar (I7)",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 3,
+      "ordenes_servo": 0,
+      "tiempo_simulado_s": 1.6
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 48,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 39,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 21.22
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 49,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 40,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 21.7
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 51,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 42,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 22.52
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "cilindro",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 50,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cilindros"
+      },
+      "ordenes_move": 41,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 21.92
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "cilindro",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 53,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cilindros"
+      },
+      "ordenes_move": 44,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 23.12
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "cilindro",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 50,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cilindros"
+      },
+      "ordenes_move": 41,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 21.92
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "prisma_triangular",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 57,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Prismas triangulares"
+      },
+      "ordenes_move": 48,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 24.92
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "prisma_triangular",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 60,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Prismas triangulares"
+      },
+      "ordenes_move": 51,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 26.22
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "prisma_triangular",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 55,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Prismas triangulares"
+      },
+      "ordenes_move": 46,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 24.12
+    },
+    {
+      "escenario": "latencia_y_perdidas",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 40,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 29,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 16.74
+    },
+    {
+      "escenario": "latencia_y_perdidas",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 42,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 30,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 17.26
+    },
+    {
+      "escenario": "latencia_y_perdidas",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 42,
+      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 31,
+      "ordenes_servo": 4,
+      "tiempo_simulado_s": 17.56
+    }
+  ]
+}
