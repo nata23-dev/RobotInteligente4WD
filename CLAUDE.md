@@ -4,7 +4,7 @@ Lee este archivo completo antes de tocar código. Responde y comenta **en españ
 
 ## Qué es el proyecto
 
-Robot móvil Mecanum 4WD (ESP32 + ESP32-CAM, brazo de 2 GDL: garra GPIO21 35–60°, base GPIO18 35–115°) que debe **buscar, detectar, clasificar (CNN), alinearse, aproximarse, recoger, transportar, depositar y verificar** figuras (cubo, cilindro, prisma triangular). Es el proyecto de la materia de Inteligencia Artificial y debe integrar de forma funcional **heurística, procesamiento de imágenes, redes neuronales y lógica difusa** en **una sola aplicación Python**. **Entrega: 30/11/2026.** Prioriza una versión funcional, segura, demostrable y justificable sobre mejoras secundarias.
+Robot móvil Mecanum 4WD (ESP32 + ESP32-CAM, brazo de 2 GDL: garra GPIO21 35–60°, base GPIO18 35–115°) que debe **buscar, detectar, clasificar (CNN), alinearse, aproximarse, recoger, transportar, depositar y verificar** figuras (cubo, cilindro, prisma triangular). Es el proyecto de la materia de Inteligencia Artificial y debe integrar de forma funcional **heurística, procesamiento de imágenes, redes neuronales y lógica difusa** en **una sola aplicación Python**. **Entrega: 2/12/2026** (antes figuraba 30/11). Prioriza una versión funcional, segura, demostrable y justificable sobre mejoras secundarias.
 
 ## Dónde está la verdad
 
@@ -42,9 +42,9 @@ Respeta STOP global, desarmado, heartbeat, watchdog, caducidad de sesiones, lím
 
 ## Forma de trabajo
 
-- **Ramas y worktrees:** una rama y un worktree por módulo (`C:\RobotInteligente4WD_wt\<M#>`); nunca dos agentes en el mismo árbol. Base: `feat/fase-03-vision`. **No integres en `main` sin aprobación del usuario.** Sin force push. Un commit por módulo/corrección, mensaje en español.
+- **Ramas y worktrees:** una rama y un worktree por módulo (`C:\RobotInteligente4WD_wt\<M#>`); nunca dos agentes en el mismo árbol. Base desde el 29/11: **`feat/fase-04-base`** (contiene M0, M0b y M1; `feat/fase-03-vision` es la rama histórica). **No integres en `main` sin aprobación del usuario.** Sin force push. Un commit por módulo/corrección, mensaje en español.
 - **Un dueño por archivo** (tabla en `docs/plan/PLAN_TECNICO_INTEGRADO_FASES_04_09.md` §6, con los cambios de v3). No edites archivos de otro módulo; si es imprescindible, decláralo en el informe.
-- **Pruebas:** `unittest` en `tests/`; intérprete del proyecto `C:\RobotInteligente4WD\.venv\Scripts\python.exe` (sin `pip install`); suite completa con `scripts/check_software.py`. Línea base documentada: 190/190 (verifícala antes de editar). No elimines ni debilites pruebas existentes.
+- **Pruebas:** `unittest` en `tests/`; intérprete del proyecto `C:\RobotInteligente4WD\.venv\Scripts\python.exe` (sin `pip install`); suite completa con `scripts/check_software.py`. Línea base: 190/190 en `feat/fase-03-vision`; 447 en `feat/fase-04-base` con M0, M0b y M1 (verifícala antes de editar). No elimines ni debilites pruebas existentes.
 - **Cada módulo** entrega: código modular, comentarios útiles en español, manejo de errores, pruebas, documentación `docs/<módulo>.md`, evidencias y un informe final con niveles de evidencia.
 - **Niveles de evidencia (distínguelos siempre):** implementado · revisado por código · probado en simulación · probado con fixtures · probado físicamente · validado definitivamente · pendiente. No afirmes haber ejecutado algo que no ejecutaste.
 - **Interfaz:** una sola aplicación; estilo claro, profesional y limpio (`ui/theme.py`); la cámara es lo principal en Automático; lo avanzado va en Configuración/Diagnóstico. No inventes información para embellecer.

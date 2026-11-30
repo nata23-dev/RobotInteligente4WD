@@ -9,13 +9,21 @@ Estos documentos provienen de las sesiones de planificación del 27–29/11/2026
 
 | Módulo | Archivo | Rama | Estado |
 |---|---|---|---|
-| M0 | `PROMPT_M0_INVENTARIO_DATASET.md` + `PROMPT_M0_ADENDA_PERFILES_ROJO.md` (la adenda prevalece) | `feat/fase-04-inventario-dataset` | pendiente de ejecutar |
-| M0b | `PROMPT_M0B_REVISION_ETIQUETAS.md` | `feat/fase-04-revision-etiquetas` | pendiente de ejecutar |
-| M1 | `PROMPT_M1_CONTRATOS.md` (sin cambios por v3) | `feat/fase-04-contratos` | pendiente de ejecutar |
-| M2–M7a | definidos en el plan v2 §5 (+ cambios v3 §4 y §6); prompt por redactar | — | pendiente |
+| M0 | `PROMPT_M0_INVENTARIO_DATASET.md` + `PROMPT_M0_ADENDA_PERFILES_ROJO.md` (la adenda prevalece) | `feat/fase-04-inventario-dataset` | **implementado** (31681fb), revisado por código, fusionado en `feat/fase-04-base`; ejecutado sobre la copia local del usuario |
+| M0b | `PROMPT_M0B_REVISION_ETIQUETAS.md` | `feat/fase-04-revision-etiquetas` | **implementado** (afaf651), revisado por código, fusionado en `feat/fase-04-base`; uso real pendiente |
+| M1 | `PROMPT_M1_CONTRATOS.md` (sin cambios por v3) | `feat/fase-04-contratos` | **implementado** (ef1a0ad + corrección M1.1 4dffc48), contratos v1 congelados, fusionado en `feat/fase-04-base` |
+| M3 | `PROMPT_M3_LOGICA_DIFUSA.md` | `feat/fase-06-difusa` | prompt listo; pendiente de ejecutar |
+| M4 | `PROMPT_M4_HEURISTICA_PERCEPCION_SIMULACION.md` | `feat/fase-07a-heuristica` | prompt listo; pendiente de ejecutar |
+| M5 | `PROMPT_M5_RUNNER_SEGURIDAD.md` | `feat/fase-07b-autonomia` | prompt listo; pendiente de ejecutar |
+| M2, M6, M7a | definidos en el plan v2 §5 (+ cambios v3 §4 y §6); prompt por redactar (M2 espera sesiones 04–05 y etiquetado) | — | pendiente |
 
 Notas de lectura de los prompts: están redactados para agentes que trabajan en un worktree aislado y con datos sintéticos. El SHA base actual es `ce1fcaf` (o posterior; verifícalo). Donde un prompt dice "no leas el dataset real", la adenda M0 lo relaja solo para lectura del dataset versionado; las **pruebas siguen siendo sintéticas**. Si un agente ejecuta un módulo, actualiza esta tabla en su informe.
 
 ## Reglas de propiedad de archivos
 
 Ver plan v2 §6 con el cambio de v3 §6 (M0b es dueño de `dataset/labels.py`, `dataset/review_tool.py`, `scripts/dataset_review.py`, `ui/dataset_review.py` y de sus pruebas; M6 no edita esos archivos de `ui/**`).
+
+
+## Calendario vigente
+
+**Entrega: miércoles 2/12/2026** (corrige el 30/11 de los documentos v2/v3). Base de pruebas verificada tras fusionar M0, M0b y M1: **447 pruebas en verde** en `feat/fase-04-base` (`ff98dfd`). M3, M4 y M5 son independientes entre sí (se comunican solo por los contratos v1) y pueden ejecutarse en paralelo, cada uno en su worktree.
