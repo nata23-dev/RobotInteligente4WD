@@ -1,8 +1,15 @@
 # Heurística, percepción fusionada y mundo simulado (módulo M4)
 
-**Estado (29/11/2026):** implementado, revisado por código y **probado en simulación y con fixtures
-sintéticos**. Nada de lo que se describe aquí está probado físicamente. El simulador **no es evidencia
-física**, y su clasificador **no mide la CNN**. Contratos v1 (`app/contracts.py`) sin cambios.
+**Estado (30/11/2026, corrección M4.1):** implementado, revisado por código y **probado en simulación y
+con fixtures sintéticos**. Nada de lo que se describe aquí está probado físicamente. El simulador **no es
+evidencia física**, y su clasificador **no mide la CNN**. Contratos v1 (`app/contracts.py`) sin cambios.
+
+**M4.1** (alineada con el Runner de M5, `origin/feat/fase-07b-autonomia:control/autonomy.py`):
+
+1. VERIFICAR es puramente visual y **sin movimiento** (se eliminó el retroceso con perfil `marcador`), §4.4.
+2. `PAUSADO` emite `ABORT` con `pausa_por_cambio_de_ambito`, §4.2.
+3. `HeuristicMachine.on_not_executed(decision, reason, now)` implementa el Protocol
+   `NotExecutedListener` de M5. La inferencia anterior queda solo como respaldo, §4.1.
 
 | Archivo | Qué contiene |
 |---|---|
@@ -69,9 +76,9 @@ stateDiagram-v2
     RECOGER --> TRANSPORTAR: garra cerrada (paso lógico, no confirma agarre)
     TRANSPORTAR --> DEPOSITAR: marcador de SU estación en rango
     DEPOSITAR --> VERIFICAR: garra abierta
-    VERIFICAR --> COMPLETADO: verificación visual (no física)
+    VERIFICAR --> COMPLETADO: verificación visual en el sitio (no física)
     VERIFICAR --> BUSCAR: cycles > 1
-    BUSCAR --> PAUSADO: cambio de generación antes de actuar
+    BUSCAR --> PAUSADO: cambio de ámbito antes de actuar (emite ABORT)
     RECONOCER --> ABORTADO
     ALINEAR --> ABORTADO
     APROXIMAR --> ABORTADO
@@ -89,7 +96,8 @@ stateDiagram-v2
 1. **Entradas:** tipos de `state`, `params`, `percept`, `last_outcome` y `now` (finito ≥ 0). Si alguno
    es inválido ⇒ `ABORT entrada_invalida`.
 2. **Etapas terminales:** `ABORTADO` ⇒ `ABORT` con el mismo motivo; `COMPLETADO` ⇒ `DONE`;
-   `PAUSADO` ⇒ `WAIT`. **Ninguna se reanuda sola**: solo `reset()` las abandona.
+   `PAUSADO` ⇒ `ABORT pausa_por_cambio_de_ambito: …` (con `Decision.stage = PAUSADO`). **Ninguna se
+   reanuda sola**: solo `reset()` las abandona.
 3. **Relojes:** si `now` retrocede ⇒ `ABORT reloj_no_monotonico`. Si el ciclo supera
    `limits.cycle_timeout_s` ⇒ `ABORT ciclo_agotado`.
 4. **Resultado de la actuación anterior** (I2), según la tabla 2.3.
@@ -142,12 +150,14 @@ Cualquier excepción dentro de `step` ⇒ `ABORT error_interno: …`. Nunca se r
 | DEPOSITAR | Plan de depósito no disponible | DEPOSITAR | `WAIT plan_de_deposito_sin_calibrar` |
 | DEPOSITAR | El marcador de destino está visible | DEPOSITAR | `SERVO garra abrir` |
 | DEPOSITAR | Resultado `ok` | VERIFICAR | (encadena) |
-| VERIFICAR | Quedan retrocesos | VERIFICAR | `MOVE marcador`, `caps(≤verify_retreat_max_ms, ("atras",))` |
-| VERIFICAR | `verify_frames` fotogramas con una figura **fuera** de la ROI y `\|ex − ex_marcador\| ≤ verify_ex_tolerance` | COMPLETADO / BUSCAR | `DONE "completado: verificación visual (no física)"` |
-| VERIFICAR | Sin verificación en `verify_timeout_s` | ABORTADO | `ABORT verificacion_visual_fallida` |
+| VERIFICAR | Fotograma no posterior a la apertura, o ya evaluado | VERIFICAR | `WAIT` (sin movimiento) |
+| VERIFICAR | Fotograma nuevo sin `verify_frames` confirmaciones seguidas | VERIFICAR | `WAIT verificando en el sitio…` (sin movimiento) |
+| VERIFICAR | `verify_frames` fotogramas seguidos con el marcador de destino visible y una figura compatible con `\|ex − ex_marcador\| ≤ verify_ex_tolerance` | COMPLETADO / BUSCAR | `DONE "completado: verificación visual en el sitio (no física, sin movimiento)…; fuera de la ROI de agarre: sí/no observado"` |
+| VERIFICAR | `verify_max_frames` evaluados o `verify_timeout_s` sin confirmar | ABORTADO | `ABORT verificacion_visual_no_confirmada: …` |
 | ALINEAR … VERIFICAR | Etapa más larga que `stage_timeout_s` | ABORTADO | `ABORT tiempo_de_etapa_agotado: <etapa>` (u otro motivo específico) |
 | Cualquiera | Objetivo invisible durante más de `limits.max_lost_frames` | BUSCAR | Pérdida; más de `max_target_losses` ⇒ `ABORT objetivo_perdido_repetido` |
 | Cualquiera | Presupuesto de la etapa agotado | ABORTADO | `ABORT presupuesto_de_etapa_agotado` (I7) |
+| BUSCAR / RECONOCER (sin actuar todavía) | Cambio de generación, revisión visual o procedencia | PAUSADO | `ABORT pausa_por_cambio_de_ambito: <cambio> …` |
 | RECONOCER … APROXIMAR | La etiqueta confirmada cambia | ABORTADO | `ABORT forma_inconsistente` |
 
 **`profile`** es siempre uno de `PROFILES`; `busqueda` no se usa porque no hay barrido (§4.3). Los
@@ -172,6 +182,8 @@ ms, servo, instantes y fotograma observado. El Runner puede repetir el último r
 | `frame_invalido` | Contador; más de `max_invalid_frames` ⇒ ABORT; si no, espera una imagen nueva |
 | `rechazada`, `video_congelado`, `timeout`, `cancelada` (o `accepted=False`) | **Siempre ABORT**. Nada se reenvía |
 | Orden pendiente sin resultado | `WAIT esperando_resultado`; tras `outcome_timeout_s` ⇒ `ABORT sin_resultado_de_actuacion` |
+| `on_not_executed(decision, reason, now)` de la orden pendiente | La libera y registra que no hubo pulso (§4.1); `sombra_sin_envio` no cuenta; el resto cuenta en `max_no_motion` |
+| Orden pendiente sin resultado ni gancho y llega un `Percept` posterior (solo `MOVE`) | **Respaldo**: se infiere "no ejecutada" (§4.1) |
 
 La heurística **solo decide**: nunca reenvía nada; el Runner ejecuta.
 
@@ -180,11 +192,11 @@ La heurística **solo decide**: nunca reenvía nada; el Runner ejecuta.
 | # | Invariante | Implementación | Prueba |
 |---|---|---|---|
 | I1 | Ninguna actuación con una percepción obsoleta o de otro ámbito | Compuerta (edad, ámbito, orden, digest) e imagen posterior a la última actuación | `InvariantsTest` (9 secuencias aleatorias × 1200 pasos), `RecognitionApproachTest`, `TerminalAndScopeTest` |
-| I2 | Ninguna segunda actuación sin el resultado de la anterior | `Pending` en el estado; `WAIT` hasta el resultado; excepción acotada en §4.1 | `InvariantsTest` (modelo independiente de "pendiente"), `OutcomeTableTest` |
+| I2 | Ninguna segunda actuación sin el resultado de la anterior | `Pending` en el estado; `WAIT` hasta el resultado o hasta `on_not_executed`; respaldo acotado en §4.1 | `InvariantsTest` (modelo independiente de "pendiente", con llamadas aleatorias al gancho), `OutcomeTableTest`, `NotExecutedTest` |
 | I3 | `RECOGER` solo con `confirmada`, etiqueta objetivo, mismo `track_id`, `is_valid_for` verdadero, ROI y alineación | `grip_ready(...)` antes de **cada** servo | `GripMatrixTest` (se quita una condición cada vez, todos los estados), I3 reimplementada en `InvariantsTest`, escenarios |
 | I4 | Presupuesto de reconocimiento agotado ⇒ abandono | `_recognition_exhausted`: `abortar` (por defecto) o `lista_negra` | `RecognitionApproachTest.test_budget_and_abandon`/`test_ms_budget` |
-| I5 | Todo `ABORT` es terminal | `ABORTADO` responde siempre `ABORT` con el mismo motivo hasta `reset()` | `InvariantsTest`, `TerminalAndScopeTest`, `ScenarioTest.test_abort_is_terminal_in_closed_loop` |
-| I6 | La reconexión no reanuda | Ámbito fijo por ciclo; cambio ⇒ `PAUSADO`/`ABORT`, y volver al ámbito anterior no reanuda | `TerminalAndScopeTest.test_generation_change`, escenario `cambio_de_generacion` |
+| I5 | Todo `ABORT` es terminal | `ABORTADO` y `PAUSADO` responden siempre `ABORT` con el mismo motivo hasta `reset()` | `InvariantsTest`, `TerminalAndScopeTest`, `ScenarioTest.test_abort_is_terminal_in_closed_loop` |
+| I6 | La reconexión no reanuda | Ámbito fijo por ciclo; cambio ⇒ `PAUSADO` (emite `ABORT`) o `ABORT`, y volver al ámbito anterior no reanuda | `TerminalAndScopeTest.test_generation_change`, escenario `cambio_de_generacion`, `ScenarioTest.test_scope_change_before_acting_pauses_with_abort` |
 | I7 | `max_ms ≤` tope de la etapa y suma ordenada por etapa `≤` presupuesto | `_stage_cap` = min(perfil, `global_max_ms`, restante de `max_ms_per_stage`), más `max_pulses_per_stage` | `InvariantsTest` (acumula `caps.max_ms` por etapa), escenario `presupuesto_agotado` |
 | I8 | El destino depende solo de la forma | `destination_for_shape(label)` ⇒ estación ⇒ marcador con esa `station` | `DestinationTest` (impostores de otra estación), `InvariantsTest` (permutación de colores ⇒ decisiones idénticas), escenarios con 3 formas × 3 colores |
 
@@ -196,37 +208,58 @@ existente, no en `ai/heuristics.py`.
 
 ## 4. Decisiones y desviaciones justificadas
 
-### 4.1 Cómo se sabe que la difusa terminó de alinear (y la excepción de I2)
+### 4.1 Órdenes no ejecutadas: `on_not_executed` y respaldo
 
-En v1, `ActuationOutcome` **no puede expresar "no hubo pulso"**: `drive` exige `pattern` y `ms`. Por
-eso, cuando la difusa responde `zona_muerta`, `en_rango`, `precision_insuficiente` o `sin_datos`, el
-Runner no tiene un contrato con el que informarlo.
+En v1, `ActuationOutcome` **no puede expresar "no hubo pulso"**: `drive` exige `pattern` y `ms`. El
+Runner de M5 lo resuelve con un gancho opcional (Protocol `NotExecutedListener`):
+`on_not_executed(decision, reason, now)`. Lo llama cuando una `Decision` de actuación no se ejecutó, con
+estos motivos: `difusa:<estado>` (`zona_muerta`, `en_rango`, `precision_insuficiente`, `sin_datos`),
+`objetivo_ausente_en_percepcion`, `sombra_sin_envio`, `propuesta_rechazada`, `propuesta_caducada` y
+`propuesta_invalidada_por_revalidacion`.
 
-- **Señal usada:** el propio `ex` del `Percept` fresco. ALINEAR termina con `|ex| ≤ ex_tolerance`.
-- **MOVE no ejecutado:** si tras un `MOVE` llega un `Percept` **posterior** a la orden, del mismo
-  ámbito y sin resultado, se interpreta como "la difusa no movió". Ocurre lo siguiente:
-  - se libera la orden pendiente;
-  - cuenta en `max_no_motion`; más de 4 seguidas ⇒ `ABORT difusa_sin_movimiento_repetido`;
-  - en ALINEAR se acepta una banda `ex_tolerance·no_motion_ex_factor` (0,30 por defecto), porque es
-    lo que significa `zona_muerta`.
-- **Alcance de la excepción:** **nunca** se aplica a servos. Si después llega el resultado de ese
-  `MOVE`, la heurística aborta (`resultado_sin_orden_pendiente`). M5 debe seguir aplicando su propia I2
-  (defensa en profundidad).
-- **Propuesta de contrato v2** (no aplicada): un `ActuationOutcome(kind="none", status="sin_movimiento",
-  fuzzy_status=…)`, o un cuarto argumento `fuzzy_status` en `decide`.
+- **`HeuristicMachine.on_not_executed`** (con lock) delega en la función pura
+  `not_executed(state, decision, reason, now, params)`:
+  - solo actúa si `decision` es la que creó la orden pendiente (misma clave: etapa, tipo, perfil,
+    objetivo, topes o servo) y `now` no es anterior a la orden. Una notificación ajena, repetida, sin
+    orden pendiente o en una etapa terminal se ignora y queda en `notes`;
+  - libera la orden, marca `released`, guarda `not_executed_reason` y lo registra en `notes`
+    (`no_ejecutada:<motivo>`). **No reenvía nada ni lee el reloj**;
+  - `sombra_sin_envio` no cuenta como fallo (en modo sombra nunca se mueve). El resto cuenta en
+    `max_no_motion`; al superarlo la máquina queda ABORTADA (`difusa_sin_movimiento_repetido` u
+    `orden_no_ejecutada_repetida`) y el siguiente `decide` devuelve `ABORT`;
+  - un servo no ejecutado no avanza el plan de garra: I3 se vuelve a comprobar antes de reemitirlo;
+  - datos inválidos (no es una `Decision` de actuación, motivo vacío, `now` no finito) ⇒ ABORTADO.
+    Nunca lanza.
+- **Fin de la alineación:** el `ex` del `Percept` fresco (`|ex| ≤ ex_tolerance`). La banda ampliada
+  `ex_tolerance·no_motion_ex_factor` (0,30) solo se acepta si la difusa dijo que ya está
+  (`difusa:zona_muerta` o `difusa:en_rango`) o, como respaldo, si se infirió sin motivo. Con
+  `precision_insuficiente`, `objetivo_ausente…` o `sombra…` no se amplía.
+- **Respaldo (comportamiento anterior, conservado):** si el gancho no se llama y llega un `Percept`
+  **posterior** a un `MOVE`, del mismo ámbito y sin resultado, se infiere
+  `inferida:percepcion_posterior_sin_resultado`. Cuenta igual en `max_no_motion` y **nunca** se
+  aplica a servos.
+- Toda nueva actuación sigue exigiendo una imagen posterior a la orden anterior. Si después llega un
+  resultado de una orden liberada, se aborta (`resultado_sin_orden_pendiente`). M5 debe seguir
+  aplicando su propia I2 (defensa en profundidad).
+- **Propuesta de contrato v2** (no aplicada): llevar el motivo dentro del contrato
+  (`ActuationOutcome(kind="none", …)`) para no depender de un gancho opcional.
 
 ### 4.2 Cambio de generación, revisión visual o procedencia
 
 El ámbito `(generation, vision_revision, provenance)` se fija con la primera percepción del ciclo.
 Cuando cambia:
 
-- **Sin ninguna actuación emitida** (BUSCAR/RECONOCER del primer ciclo) ⇒ `PAUSADO`. Es terminal y se
-  responde con `WAIT "pausado…"` hasta `reset()`: no ha pasado nada físico, pero tampoco se continúa.
+- **Sin ninguna actuación emitida** (BUSCAR/RECONOCER del primer ciclo) ⇒ `PAUSADO`. Es terminal y
+  emite `Decision(stage=PAUSADO, kind=ABORT, abort_reason="pausa_por_cambio_de_ambito: <cambio> antes
+  de actuar; requiere reset()")` en cada llamada hasta `reset()`. Antes emitía `WAIT`, pero el Runner
+  de M5 trata `WAIT` como "seguir observando" y no terminaría nunca. Con `ABORT` el Runner termina de
+  inmediato (`heuristica:pausa_por_cambio_de_ambito…`): no ha pasado nada físico, pero tampoco se
+  continúa.
 - **Con alguna actuación emitida** ⇒ `ABORT cambio_de_generacion`, `cambio_de_revision_visual` o
   `cambio_de_procedencia`.
 
-Volver al ámbito original no reanuda en ningún caso. M5 debe tratar `PAUSADO` como fin de sesión sin
-falla.
+Volver al ámbito original no reanuda en ningún caso. El prefijo `pausa_por_cambio_de_ambito` permite
+a M5/M6 distinguir esta pausa (nada se actuó) de una falla.
 
 ### 4.3 Limitación de BUSCAR: sin barrido a ciegas
 
@@ -251,13 +284,19 @@ ni `marker_id`, solo con giros en `allowed_patterns` y con un presupuesto angula
 - **ENABLE_SERVO:** la activación lleva el servo a HOME en el firmware (garra 60°). `degrees` del
   `ServoIntent` repite el ángulo de apertura del plan como referencia; el Runner valida contra
   `config["servos"]`.
-- **Verificación visual con retroceso:** con la garra abierta, la figura sigue delante de la cámara y
-  dentro de la ROI. Para verificar algo, VERIFICAR pide hasta `verify_retreat_pulses` retrocesos cortos:
-  `MOVE` con perfil `marcador` y `allowed_patterns=("atras",)`. Después exige `verify_frames`
-  fotogramas con una figura **fuera** de la ROI y alineada con el marcador de su estación. Si la difusa
-  de M3 no ejecuta `atras` con el perfil `marcador`, se verifica sin retroceso y probablemente falle
-  (`ABORT verificacion_visual_fallida`). **M3/M6 deben revisarlo**, o configurar
-  `verify_retreat_pulses=0` y aceptar una verificación más débil.
+- **Verificación visual en el sitio, sin movimiento (M4.1):** tras abrir la garra, VERIFICAR no
+  emite ninguna orden. Evalúa cada fotograma nuevo una sola vez (posterior a la apertura). Un
+  fotograma confirma si el marcador de **su** estación es visible y hay una figura compatible (no
+  confirmada como otra forma) en la zona de la estación: `|ex − ex_marcador| ≤ verify_ex_tolerance`.
+  Además registra si esa figura queda fuera de la ROI de agarre.
+  - Con `verify_frames` confirmaciones seguidas ⇒ `DONE` con un texto que dice "no física, sin
+    movimiento" e indica si se observó fuera de la ROI.
+  - Si no se confirma tras `verify_max_frames` fotogramas o `verify_timeout_s` ⇒ `ABORT
+    verificacion_visual_no_confirmada: …`. **Nunca se inventa éxito.**
+  - **Límite honesto:** sin moverse, una figura soltada justo delante y una aún sujeta pueden verse
+    igual. La verificación es débil y no prueba un depósito físico.
+  - Las claves `verify_retreat_pulses` y `verify_retreat_max_ms` desaparecen. Si aparecen en la
+    configuración, son claves desconocidas y dan `ValueError`.
 - **Presupuesto de acercamiento:** es por objetivo (se reinicia al elegir otro candidato). Lo acotan
   además `max_target_losses` y el presupuesto de la etapa RECONOCER.
 
@@ -285,7 +324,7 @@ mediciones**.
 | `grip_plan` | `null` | `{abrir, cerrar}` en 35–60°, `cerrar < abrir`: **sin calibrar** |
 | `deposit_plan` | `null` | `{abrir}` en 35–60°: **sin calibrar** |
 | `transport_drop_frames` | 5 | Fotogramas sin figura en la ROI durante el transporte |
-| `verify_retreat_pulses` / `verify_retreat_max_ms` / `verify_frames` / `verify_timeout_s` / `verify_ex_tolerance` | 1 / 150 / 2 / 10 / 0,35 | Verificación |
+| `verify_frames` / `verify_max_frames` / `verify_timeout_s` / `verify_ex_tolerance` | 2 / 8 / 10 / 0,35 | Verificación en el sitio (`verify_max_frames ≥ verify_frames`, validado) |
 
 Además se usan `limits.*` (`max_percept_age_s`, `global_max_ms`, `max_ms_per_stage`,
 `max_pulses_per_stage`, `cycle_timeout_s`, `max_lost_frames`), `visual_feedback.frozen_frames`,
@@ -351,7 +390,8 @@ los usa lleva `[ejemplo_simulacion]` en `reason`.
 - **Conductor de pruebas** (`tests/test_simulation_conductor.py`): heurística + **doble determinista
   de la difusa** (proporcional; respeta `caps` y los mínimos efectivos) + puertos simulados. Construye
   `ActuationOutcome` con evidencia `visual` del fotograma posterior tras 0,3 s de asentamiento
-  simulado. **No es el Runner de M5.**
+  simulado. Como el Runner de M5, llama a `on_not_executed` cuando la difusa no mueve o falta el
+  objetivo; `notify=False` ejercita solo el respaldo. **No es el Runner de M5.**
 
 ## 7. Qué debe cablear M6 (y lo que espera M5)
 
@@ -366,6 +406,7 @@ percept = builder.build(result.observation, provenance_from_frame_source(frame.s
                         shapes_by_track, content_digest)   # shapes: consenso de M2
 decide = HeuristicMachine(autonomy, model=modelo_cargado)   # firma decide(percept, outcome, now)
 decision = decide(percept, last_outcome, time.monotonic())
+# El Runner de M5 detecta y llama decide.on_not_executed(decision, motivo, now) por sí solo.
 decide.reset()   # única forma de salir de ABORTADO/COMPLETADO/PAUSADO (acción del operador)
 ```
 
@@ -377,20 +418,19 @@ decide.reset()   # única forma de salir de ABORTADO/COMPLETADO/PAUSADO (acción
   `ObservationPort` y `MotionPort` del Runner real. Los resultados de `SimAck` deben convertirse a
   `ActuationOutcome` con la retroalimentación visual del Runner (§3.5 del plan).
 - **Lo que espera M5:**
-  - `Decision.stage is PAUSADO` ⇒ fin de sesión sin falla;
-  - `ABORT` ⇒ STOP y fin;
+  - todo `ABORT` (también el de `PAUSADO`, `abort_reason` con el prefijo `pausa_por_cambio_de_ambito`)
+    ⇒ STOP y fin;
   - debe pasar a `decide` el `ActuationOutcome` de **cada** orden ejecutada (repetirlo es inofensivo);
-  - cuando la difusa no mueve, debe volver a llamar con un `Percept` **posterior** y sin resultado
-    nuevo (§4.1).
+  - cuando una orden no se ejecuta, debe llamar a `on_not_executed` (el Runner de `8d67768` ya lo hace)
+    y volver a llamar con un `Percept` **posterior**. Sin el gancho funciona el respaldo (§4.1).
 
 ## 8. Propuestas de ampliación de contrato (NO aplicadas; requieren `CONTRACT_VERSION = 2` y aprobación)
 
 1. **Barrido de búsqueda:** `MOVE` con `profile="busqueda"` sin `track_id`/`marker_id`, solo giros y con
    presupuesto angular.
-2. **Informar que no hubo pulso:** `ActuationOutcome(kind="none")` o `decide(..., fuzzy_status)`, para
-   eliminar la excepción de I2 de §4.1.
-3. **Perfil de retroceso** (`retroceso`) para VERIFICAR, en lugar de reutilizar `marcador` con
-   `atras`.
+2. **Informar que no hubo pulso dentro del contrato:** `ActuationOutcome(kind="none")`. Hoy lo cubre el
+   gancho opcional `on_not_executed` de M5 (§4.1); el contrato lo haría obligatorio.
+3. *(Retirada en M4.1: VERIFICAR ya no retrocede, así que no hace falta un perfil `retroceso`.)*
 
 ## 9. Riesgos residuales y pendientes físicos
 
@@ -400,8 +440,8 @@ decide.reset()   # única forma de salir de ABORTADO/COMPLETADO/PAUSADO (acción
 - **Geometría de agarre** (`size_norm_far`/`grip`), **plan de garra y de depósito**, rango de depósito
   frente al marcador y método de las estaciones: **pendientes de medición**. Hoy solo existen ejemplos
   de simulación.
-- **Verificación débil:** es visual y depende de poder retroceder (§4.4). No confirma un agarre ni un
-  depósito físico.
+- **Verificación débil:** es visual y en el sitio, sin movimiento (§4.4). No distingue una figura
+  soltada justo delante de una aún sujeta, y no confirma un agarre ni un depósito físico.
 - **Errores de la CNN:** un error consistente de forma lleva la figura a otra estación (escenario
   `error_clasificacion`).
 - **Simulación:** la geometría, la tabla, la garra y el seguimiento simulados son ficticios. Que un

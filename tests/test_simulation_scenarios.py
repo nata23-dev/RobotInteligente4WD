@@ -6,17 +6,30 @@ aproximada, clasificador simulado (no mide la CNN) y doble de la difusa.
 
 import unittest
 
-from app.contracts import SHAPES, ActionKind, BehaviorStage as S
+from app.contracts import SHAPES, ActionKind, BehaviorStage as S, FuzzyOutput
 from app.contract_adapters import destination_for_shape
 from simulation import SCENARIOS, build_scenario
-from tests.test_simulation_conductor import Conductor
+from tests.test_simulation_conductor import TRACE, Conductor, fuzzy_double
 
 SEEDS = (0, 1, 2)
 
 
-def run(name, seed=0, **kw):
+def run(name, seed=0, conductor=None, **kw):
     setup = build_scenario(name, seed=seed, **kw)
-    return setup, Conductor(setup).run()
+    return setup, Conductor(setup, **(conductor or {})).run()
+
+
+def hesitant_fuzzy(every=3):
+    """Doble de la difusa que, cada ``every`` llamadas, no mueve (precision_insuficiente)."""
+    calls = [0]
+
+    def fuzzy(inp):
+        calls[0] += 1
+        if calls[0] % every == 0:
+            return FuzzyOutput("precision_insuficiente", None, TRACE)
+        return fuzzy_double(inp)
+
+    return fuzzy
 
 
 class ScenarioTest(unittest.TestCase):
@@ -34,6 +47,9 @@ class ScenarioTest(unittest.TestCase):
                 self.assertNotEqual(obj.state, "garra")
                 self.assertNotEqual(obj.state, "depositado")
         # Toda orden que llegó a los puertos tuvo su resultado antes de la siguiente decisión.
+        # DEPOSITAR y VERIFICAR nunca ordenan movimiento (verificación en el sitio).
+        self.assertFalse([d for d in result.decisions if d.kind is ActionKind.MOVE
+                          and d.stage in (S.DEPOSITAR, S.VERIFICAR)])
         aborts = [d for d in result.decisions if d.kind is ActionKind.ABORT]
         self.assertLessEqual(len(aborts), 1)
         if aborts:
@@ -168,6 +184,41 @@ class ScenarioTest(unittest.TestCase):
                           ActionKind.ABORT)
         machine.reset()
         self.assertIs(machine.stage, S.INACTIVO)
+
+    def test_not_executed_hook_and_fallback_in_closed_loop(self):
+        # M4.1: con el gancho on_not_executed (como el Runner de M5) y, como respaldo, sin él.
+        for notify in (True, False):
+            for seed in SEEDS:
+                with self.subTest(notify=notify, seed=seed):
+                    setup, result = run("ciclo_feliz", seed=seed, conductor={
+                        "fuzzy": hesitant_fuzzy(), "notify": notify})
+                    self.assertIs(result.final, S.COMPLETADO, result.decisions[-1].reason)
+                    self.assertEqual(setup.world.deliveries(), {1: "Cubos"})
+                    self.assertIn("difusa:precision_insuficiente", result.not_executed)
+                    expected = ("no_ejecutada:difusa:precision_insuficiente" if notify else
+                                "no_ejecutada:inferida:percepcion_posterior_sin_resultado")
+                    self.assertIn(expected, result.machine.state.notes)
+                    self.assert_safe(setup, result)
+
+    def test_scope_change_before_acting_pauses_with_abort(self):
+        # M4.1: PAUSADO emite ABORT explícito; el conductor (como el Runner) se detiene.
+        for seed in SEEDS:
+            setup = build_scenario("ciclo_feliz", seed=seed)
+            setup.stage_events[S.BUSCAR] = lambda ports: ports.camera.reconnect("sim-g2")
+            result = Conductor(setup).run()
+            last = result.decisions[-1]
+            self.assertIs(result.final, S.PAUSADO)
+            self.assertEqual((last.kind, last.stage), (ActionKind.ABORT, S.PAUSADO))
+            self.assertTrue(last.abort_reason.startswith("pausa_por_cambio_de_ambito"))
+            self.assertEqual([o.kind for o in setup.ports.orders], ["stop"])
+            self.assertEqual(setup.world.object(1).state, "suelo")
+            machine = result.machine
+            for _ in range(10):
+                setup.ports.advance(0.1)
+                d = machine(setup.ports.latest_percept(), None, setup.ports.now())
+                self.assertEqual((d.kind, d.abort_reason), (ActionKind.ABORT, last.abort_reason))
+            machine.reset()
+            self.assertIs(machine.stage, S.INACTIVO)
 
     def test_every_scenario_is_tested(self):
         tested = {"ciclo_feliz", "objetivo_perdido", "distractor_rechazado", "forma_incierta",

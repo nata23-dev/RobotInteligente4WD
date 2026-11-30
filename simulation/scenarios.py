@@ -33,8 +33,7 @@ def sim_autonomy_config(heuristic=None, limits=None, classifier=None) -> dict:
                         "cycle_timeout_s": 600})
     c["limits"].update(limits or {})
     c["classifier"].update(classifier or {})
-    c["heuristic"] = {"verify_retreat_pulses": 3, "verify_retreat_max_ms": 150}
-    c["heuristic"].update(heuristic or {})
+    c["heuristic"] = dict(heuristic or {})
     return autonomy_config.validate(c, app_simulation=True)
 
 

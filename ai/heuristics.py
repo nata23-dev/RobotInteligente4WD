@@ -10,12 +10,20 @@ Reglas de oro (defensa en profundidad, ver ``docs/HEURISTICA_Y_SIMULACION.md``):
 
 * Nunca se recoge una figura cuya forma no esté confirmada (I3).
 * Nunca se ordena una segunda actuación sin el ``ActuationOutcome`` de la
-  anterior (I2). Única excepción documentada: un ``MOVE`` que el Runner no
-  ejecutó porque la difusa no movió (v1 no tiene forma de informarlo); se
-  detecta por llegar un ``Percept`` posterior a la orden sin resultado, cuenta
-  en ``max_no_motion`` y nunca aplica a servos.
+  anterior (I2). Una orden que el Runner NO ejecutó (difusa sin movimiento,
+  modo sombra, propuesta rechazada…) se informa con
+  ``HeuristicMachine.on_not_executed`` (gancho del Protocol de M5): libera la
+  orden y registra que no hubo pulso. Solo como respaldo, si el gancho no se
+  llama, un ``MOVE`` se da por no ejecutado al llegar un ``Percept`` posterior
+  sin resultado; ambos cuentan en ``max_no_motion`` y el respaldo nunca aplica
+  a servos.
 * Todo aborto es terminal hasta ``reset()`` (I5); un cambio de generación,
-  procedencia o revisión visual nunca reanuda un ciclo (I6).
+  procedencia o revisión visual nunca reanuda un ciclo (I6). ``PAUSADO``
+  (cambio de ámbito antes de actuar) emite ``ABORT`` con
+  ``pausa_por_cambio_de_ambito`` para que el Runner termine de inmediato.
+* VERIFICAR es puramente visual y sin movimiento: no confirma un depósito
+  físico; si no se confirma, termina con ``ABORT
+  verificacion_visual_no_confirmada`` (nunca se inventa éxito).
 * El destino depende solo de la forma (I8): ``destination_for_shape(label)``.
 * Con ``camara_real`` (o ``fixture_prueba``) los parámetros sin calibrar dan
   ``WAIT`` explícito; los valores de ejemplo solo existen con ``simulacion``.
@@ -131,9 +139,8 @@ def default_config() -> dict:
         "grip_plan": None,
         "deposit_plan": None,
         "transport_drop_frames": 5,
-        "verify_retreat_pulses": 1,
-        "verify_retreat_max_ms": 150,
         "verify_frames": 2,
+        "verify_max_frames": 8,
         "verify_timeout_s": 10.0,
         "verify_ex_tolerance": 0.35,
     }
@@ -149,9 +156,8 @@ _INT_KEYS = {
     "max_invalid_frames": (0, 20),
     "uncertain_stable_frames": (1, 100),
     "transport_drop_frames": (1, 100),
-    "verify_retreat_pulses": (0, 5),
-    "verify_retreat_max_ms": (PULSE_MS_MIN, PULSE_MS_MAX),
     "verify_frames": (1, 30),
+    "verify_max_frames": (1, 200),
 }
 _NUM_KEYS = {
     "search_timeout_s": (0.1, 3600.0),
@@ -224,6 +230,8 @@ def validate_config(cfg) -> dict:
         raise ValueError("heuristic.grip_ex_tolerance no puede ser menor que ex_tolerance")
     if c["realign_ex"] <= c["grip_ex_tolerance"]:
         raise ValueError("heuristic.realign_ex debe superar grip_ex_tolerance")
+    if c["verify_max_frames"] < c["verify_frames"]:
+        raise ValueError("heuristic.verify_max_frames no puede ser menor que verify_frames")
     approach = _merge(c["recognition_approach"], reference["recognition_approach"],
                       "heuristic.recognition_approach")
     if type(approach["enabled"]) is not bool:
@@ -367,6 +375,7 @@ class HeuristicState:
     target_marker: int | None = None
     blacklist: frozenset = frozenset()
     pending: Pending | None = None
+    last_decision_key: tuple | None = None  # Decision de actuación que creó ``pending``
     last_outcome_key: tuple | None = None
     last_action_at: float | None = None
     last_frame_id: int | None = None
@@ -383,10 +392,14 @@ class HeuristicState:
     realigns: int = 0
     invalid_frames: int = 0
     allow_back: bool = False
-    released: bool = False  # el último MOVE no se ejecutó (difusa sin movimiento)
+    released: bool = False  # la última orden no se ejecutó (no hubo pulso)
+    not_executed_reason: str | None = None  # motivo de esa no ejecución (gancho o respaldo)
+    not_executed_count: int = 0  # órdenes no ejecutadas informadas en el ciclo (registro)
     servo_step: int = 0
-    retreats: int = 0
     verify_ok: int = 0
+    verify_frames_seen: int = 0
+    verify_out_of_roi: int = 0
+    verify_last_frame: int | None = None
     transport_missing: int = 0
     abort_reason: str | None = None
     abort_stage: BehaviorStage | None = None
@@ -438,6 +451,29 @@ def _abort(state, reason, now=None):
     return state, decision
 
 
+PAUSE_REASON = "pausa_por_cambio_de_ambito"
+
+
+def _pause(state, scope_reason, now):
+    """Cambio de ámbito antes de actuar: PAUSADO terminal que emite ABORT explícito.
+
+    El Runner (M5) trata ``WAIT`` como "seguir observando", así que una pausa
+    con ``WAIT`` lo dejaría en bucle; con ``ABORT`` termina de inmediato. La
+    etapa sigue siendo ``PAUSADO`` (nada se actuó) y solo ``reset()`` la deja.
+    """
+    if state.stage is not S.PAUSADO:
+        state = replace(
+            state, stage=S.PAUSADO, pending=None, abort_stage=state.stage,
+            abort_reason=_text(f"{PAUSE_REASON}: {scope_reason} antes de actuar; requiere reset()"),
+            last_now=now if isinstance(now, float) else state.last_now,
+        )
+    reason = state.abort_reason or PAUSE_REASON
+    return state, Decision(
+        S.PAUSADO, ActionKind.ABORT, None, None, None, None, None,
+        _text(f"pausado (terminal hasta reset): {reason}"), abort_reason=reason,
+    )
+
+
 class _Goto:
     """Transición sin actuación; el bucle de ``step`` evalúa la nueva etapa."""
 
@@ -448,12 +484,13 @@ class _Goto:
 
 
 def _goto(state, stage, now, why, **changes):
-    state = replace(
-        state, stage=stage, stage_started_at=now, lost_frames=0, uncertain_streak=0,
-        servo_step=0, retreats=0, verify_ok=0, transport_missing=0, released=False,
-        **changes,
+    reset = dict(
+        stage=stage, stage_started_at=now, lost_frames=0, uncertain_streak=0, servo_step=0,
+        verify_ok=0, verify_frames_seen=0, verify_out_of_roi=0, verify_last_frame=None,
+        transport_missing=0, released=False, not_executed_reason=None,
     )
-    return _Goto(state, why)
+    reset.update(changes)  # los cambios explícitos prevalecen sobre los reinicios
+    return _Goto(replace(state, **reset), why)
 
 
 # ---------------------------------------------------------------------------
@@ -497,11 +534,10 @@ def _step(state, percept, last_outcome, now, params):
     if state.stage is S.COMPLETADO:
         return state, Decision(
             S.COMPLETADO, ActionKind.DONE, None, None, None, None, None,
-            "completado: verificación visual (no física); requiere reset() para otro inicio",
+            _text(f"{_done_text(state)}; requiere reset() para otro inicio"),
         )
     if state.stage is S.PAUSADO:
-        return state, _wait(state, "pausado: cambio de generación/procedencia/revisión antes de "
-                                   "actuar; requiere reset() explícito")
+        return _pause(state, "cambio_de_ambito", None)
     if state.last_now is not None and now < state.last_now:
         return _abort(state, "reloj_no_monotonico", now)
     if state.stage is S.INACTIVO:
@@ -538,8 +574,7 @@ def _step(state, percept, last_outcome, now, params):
         return out
     if state.stage is S.COMPLETADO:
         return state, Decision(
-            S.COMPLETADO, ActionKind.DONE, None, None, None, None, None,
-            "completado: entrega con verificación visual (no física)",
+            S.COMPLETADO, ActionKind.DONE, None, None, None, None, None, _text(_done_text(state)),
         )
     if state.stage is S.ABORTADO:
         return _abort(state, state.abort_reason or "abortado")
@@ -584,12 +619,16 @@ def _consume_outcome(state, percept, outcome, now, params):
             and percept.identity.scope == state.scope
             and percept.identity.received_at > pending.issued_at
         ):
-            # El Runner volvió a observar sin informar pulso: la difusa no movió.
+            # RESPALDO (el Runner no llamó a on_not_executed): volvió a observar sin
+            # informar pulso => se infiere que el MOVE no se ejecutó (difusa sin movimiento).
             no_motion = state.no_motion + 1
             if no_motion > params.h("max_no_motion"):
                 return _abort(state, "difusa_sin_movimiento_repetido: el MOVE no se ejecutó "
                                      f"{no_motion} veces seguidas", now)
-            return replace(state, pending=None, no_motion=no_motion, released=True)
+            return replace(state, pending=None, no_motion=no_motion, released=True,
+                           not_executed_reason=INFERRED_NOT_EXECUTED,
+                           not_executed_count=state.not_executed_count + 1,
+                           notes=_note(state, f"no_ejecutada:{INFERRED_NOT_EXECUTED}"))
         if now - pending.issued_at > params.h("outcome_timeout_s"):
             return _abort(state, "sin_resultado_de_actuacion: venció outcome_timeout_s", now)
         return state, _wait(state, f"esperando_resultado: falta el ActuationOutcome de la orden "
@@ -606,7 +645,8 @@ def _consume_outcome(state, percept, outcome, now, params):
                                  "topes de la Decision", now)
     elif outcome.servo != pending.servo:
         return _abort(state, "resultado_inconsistente: servo distinto al ordenado", now)
-    state = replace(state, pending=None, last_outcome_key=key, no_motion=0, released=False)
+    state = replace(state, pending=None, last_outcome_key=key, no_motion=0, released=False,
+                    not_executed_reason=None)
     status = outcome.status
     if pending.kind in ("servo", "enable"):
         if status != "ok" or not outcome.accepted:
@@ -661,9 +701,8 @@ def _gate(state, percept, now, params):
     elif identity.scope != state.scope:
         reason = _scope_change_reason(state.scope, identity.scope)
         if state.actions == 0 and state.cycle == 0:
-            # Nada se ha actuado: pausa terminal (requiere reset()), nunca continuar.
-            paused = replace(state, stage=S.PAUSADO, pending=None)
-            return paused, _wait(paused, f"pausado: {reason} antes de actuar; requiere reset()")
+            # Nada se ha actuado: pausa terminal (ABORT explícito; requiere reset()).
+            return _pause(state, reason, now)
         return _abort(state, f"{reason}: la reconexión no reanuda el ciclo (I6)", now)
     if identity.age(now) > params.max_percept_age_s:
         return state, _wait(state, "percepcion_obsoleta: edad mayor que max_percept_age_s (I1)")
@@ -730,11 +769,13 @@ def _emit_move(state, now, profile, cap, patterns, reason, track_id=None, marker
     state = replace(
         state,
         pending=Pending("drive", now, state.stage, caps=caps),
+        last_decision_key=_decision_key(decision),
         budgets=_charge(state, state.stage, cap),
         actions=state.actions + 1,
         last_action_at=now,
         allow_back=False,
         released=False,
+        not_executed_reason=None,
     )
     return state, decision
 
@@ -745,9 +786,11 @@ def _emit_servo(state, now, kind, intent, reason):
     state = replace(
         state,
         pending=Pending(pending_kind, now, state.stage, servo=intent),
+        last_decision_key=_decision_key(decision),
         actions=state.actions + 1,
         last_action_at=now,
         released=False,
+        not_executed_reason=None,
     )
     return state, decision
 
@@ -919,8 +962,9 @@ def _alinear(state, percept, now, params):
     if problem is not None:
         return problem
     tolerance = params.h("ex_tolerance")
-    if state.released:
-        # La difusa no movió (zona_muerta/en_rango): se acepta una banda algo mayor.
+    if state.released and state.not_executed_reason in SETTLED_REASONS:
+        # La difusa no movió porque ya está alineada (zona_muerta/en_rango, informado por
+        # on_not_executed) o, como respaldo, se infirió sin motivo: banda algo mayor.
         tolerance *= params.h("no_motion_ex_factor")
     if abs(target.ex) <= tolerance:
         return _goto(state, S.APROXIMAR, now, "alineado")
@@ -1117,45 +1161,138 @@ def _depositar(state, percept, now, params):
 
 
 def _verificar(state, percept, now, params):
+    """Verificación visual EN EL SITIO, sin ninguna orden de movimiento.
+
+    Tras abrir la garra se cuentan fotogramas nuevos (cada uno una sola vez).
+    Un fotograma confirma si el marcador de destino es visible y hay una figura
+    compatible en la zona de la estación (``|ex - ex_marcador| <=
+    verify_ex_tolerance``); además se registra si esa figura queda fuera de la
+    ROI de agarre. ``verify_frames`` confirmaciones seguidas => éxito VISUAL;
+    agotar ``verify_max_frames`` o ``verify_timeout_s`` => ABORT
+    ``verificacion_visual_no_confirmada``. Sin moverse, una figura soltada justo
+    delante y una aún sujeta pueden verse igual: no prueba un depósito físico.
+    """
     station, markers = _destination_markers(state, percept)
     marker = next((m for m in markers if m.id == state.target_marker), None)
     if _timeout(state, now, params.h("verify_timeout_s")):
-        return _abort(state, "verificacion_visual_fallida: no se observó la figura fuera de la "
-                             "garra junto a la estación", now)
+        return _abort(state, f"{VERIFY_FAIL}: venció verify_timeout_s sin "
+                             f"{params.h('verify_frames')} confirmaciones visuales", now)
     if not _fresh_for_action(state, percept):
-        return state, _wait(state, "esperando_imagen_nueva tras la última actuación")
-    if state.retreats < params.h("verify_retreat_pulses") and not state.released:
-        if marker is None:
-            return state, _wait(state, f"marcador_destino_no_visible: {station}")
-        cap = _stage_cap(state, params, "marcador", S.VERIFICAR,
-                         params.h("verify_retreat_max_ms"))
-        if cap is None:
-            return _budget_abort(state, now)
-        state = replace(state, retreats=state.retreats + 1)
-        return _emit_move(state, now, "marcador", cap, ["atras"],
-                          "verificar: retroceso corto para separar la garra de la figura",
-                          marker_id=marker.id)
-    if state.released:
-        # La difusa no ejecutó el retroceso: no se insiste; se verifica tal cual.
-        state = replace(state, retreats=params.h("verify_retreat_pulses"), released=False)
-    seen = marker is not None and any(
-        not t.in_grip_roi and abs(t.ex - marker.ex) <= params.h("verify_ex_tolerance")
-        for t in percept.targets
+        return state, _wait(state, "esperando_imagen_nueva tras abrir la garra")
+    frame_id = percept.identity.frame_id
+    if state.verify_last_frame is not None and frame_id <= state.verify_last_frame:
+        return state, _wait(state, "verificando: el fotograma ya se evaluó")
+    in_zone = []
+    if marker is not None:
+        tolerance = params.h("verify_ex_tolerance")
+        in_zone = [
+            t for t in percept.targets
+            if abs(t.ex - marker.ex) <= tolerance
+            and not (t.shape.state == "confirmada" and t.shape.label != state.target_label)
+        ]
+    seen = state.verify_frames_seen + 1
+    ok = state.verify_ok + 1 if in_zone else 0
+    if not in_zone:
+        out_of_roi = 0
+    elif any(not t.in_grip_roi for t in in_zone):
+        out_of_roi = state.verify_out_of_roi + 1
+    else:
+        out_of_roi = state.verify_out_of_roi
+    state = replace(state, verify_ok=ok, verify_frames_seen=seen, verify_out_of_roi=out_of_roi,
+                    verify_last_frame=frame_id)
+    if ok >= params.h("verify_frames"):
+        cycle = state.cycle + 1
+        if cycle >= params.h("cycles"):
+            return _goto(state, S.COMPLETADO, now, "verificacion_visual", cycle=cycle,
+                         verify_ok=ok, verify_out_of_roi=out_of_roi)
+        return _goto(
+            state, S.BUSCAR, now, "nuevo_ciclo", cycle=cycle, cycle_started_at=now,
+            blacklist=state.blacklist | {state.target_track}, target_track=None,
+            target_label=None, target_model=None, target_marker=None, budgets=(),
+            approach_pulses=0, approach_ms=0, losses=0, no_effect=0, realigns=0,
+            invalid_frames=0, not_executed_count=0,
+        )
+    if seen >= params.h("verify_max_frames"):
+        what = (f"marcador {station} no visible" if marker is None
+                else "ninguna figura compatible en la zona de la estación")
+        return _abort(state, f"{VERIFY_FAIL}: {what}; {ok} de {params.h('verify_frames')} "
+                             f"seguidos tras {seen} fotogramas (sin movimiento)", now)
+    return state, _wait(state, f"verificando en el sitio (visual, no física, sin movimiento): "
+                               f"{ok} de {params.h('verify_frames')} seguidos; fotograma {seen} "
+                               f"de {params.h('verify_max_frames')}")
+
+
+def _done_text(state):
+    roi = "sí" if state.verify_out_of_roi > 0 else "no observado"
+    return ("completado: verificación visual en el sitio (no física, sin movimiento): figura en "
+            f"la zona de la estación; fuera de la ROI de agarre: {roi}")
+
+
+# ---------------------------------------------------------------------------
+# Órdenes no ejecutadas (gancho on_not_executed del Runner)
+# ---------------------------------------------------------------------------
+
+VERIFY_FAIL = "verificacion_visual_no_confirmada"
+INFERRED_NOT_EXECUTED = "inferida:percepcion_posterior_sin_resultado"
+# Motivos que significan "la difusa considera que ya está": habilitan la banda
+# ampliada de ALINEAR. El respaldo inferido conserva el comportamiento previo.
+SETTLED_REASONS = ("difusa:zona_muerta", "difusa:en_rango", INFERRED_NOT_EXECUTED)
+_MAX_NOTES = 20
+_PENDING_KIND = {ActionKind.MOVE: "drive", ActionKind.SERVO: "servo",
+                 ActionKind.ENABLE_SERVO: "enable"}
+
+
+def _note(state, text):
+    return (state.notes + (_text(text),))[-_MAX_NOTES:]
+
+
+def not_executed(state, decision, reason, now, params):
+    """Registra que una ``Decision`` de actuación NO se ejecutó (no hubo pulso).
+
+    Pura: devuelve el nuevo estado. Solo libera la orden pendiente si
+    ``decision`` coincide con ella (etapa, tipo, topes/servo y objetivo); una
+    notificación ajena, repetida o sin orden pendiente se ignora y queda en
+    ``notes``. ``sombra_sin_envio`` no cuenta como fallo; el resto cuenta en
+    ``max_no_motion`` y al superarlo la máquina queda ABORTADA (el ``ABORT`` se
+    emite en el siguiente ``decide``). Nunca reenvía nada ni lee el reloj.
+    """
+    if not isinstance(state, HeuristicState):
+        raise TypeError("not_executed: estado de otro tipo")
+    if not isinstance(params, HeuristicParams):
+        return _abort(state, "entrada_invalida: params debe ser HeuristicParams")[0]
+    if not isinstance(decision, Decision) or decision.kind not in _PENDING_KIND:
+        return _abort(state, "entrada_invalida: on_not_executed requiere una Decision de "
+                             "actuación")[0]
+    if not isinstance(reason, str) or not reason.strip() or not _valid_now(now):
+        return _abort(state, "entrada_invalida: on_not_executed requiere motivo y now finito")[0]
+    now, reason = float(now), _text(reason)
+    if state.stage in TERMINAL:
+        return replace(state, notes=_note(state, f"no_ejecutada_ignorada(terminal):{reason}"))
+    pending = state.pending
+    matches = (
+        pending is not None
+        and state.last_decision_key == _decision_key(decision)
+        and pending.kind == _PENDING_KIND[decision.kind]
+        and now >= pending.issued_at
     )
-    ok = state.verify_ok + 1 if seen else 0
-    state = replace(state, verify_ok=ok)
-    if ok < params.h("verify_frames"):
-        return state, _wait(state, f"verificando (visual, no física): {ok} de "
-                                   f"{params.h('verify_frames')} fotogramas")
-    cycle = state.cycle + 1
-    if cycle >= params.h("cycles"):
-        return _goto(state, S.COMPLETADO, now, "verificacion_visual", cycle=cycle)
-    return _goto(
-        state, S.BUSCAR, now, "nuevo_ciclo", cycle=cycle, cycle_started_at=now,
-        blacklist=state.blacklist | {state.target_track}, target_track=None,
-        target_label=None, target_model=None, target_marker=None, budgets=(),
-        approach_pulses=0, approach_ms=0, losses=0, no_effect=0, realigns=0, invalid_frames=0,
+    if not matches:
+        return replace(state, notes=_note(state, f"no_ejecutada_ignorada(sin_orden):{reason}"))
+    no_motion = state.no_motion if reason.startswith("sombra") else state.no_motion + 1
+    state = replace(
+        state, pending=None, released=True, not_executed_reason=reason, no_motion=no_motion,
+        not_executed_count=state.not_executed_count + 1,
+        notes=_note(state, f"no_ejecutada:{reason}"),
     )
+    if no_motion > params.h("max_no_motion"):
+        what = ("difusa_sin_movimiento_repetido" if reason.startswith("difusa:")
+                else "orden_no_ejecutada_repetida")
+        return _abort(state, f"{what}: {no_motion} órdenes seguidas sin pulso "
+                             f"(último motivo: {reason})", now)[0]
+    return state
+
+
+def _decision_key(d):
+    return (d.stage, d.kind, d.profile, d.track_id, d.marker_id, d.caps, d.servo)
 
 
 # ---------------------------------------------------------------------------
@@ -1181,6 +1318,20 @@ class HeuristicMachine:
             self.state, decision = step(self.state, percept, last_outcome, now, self.params)
             self.last_decision = decision
             return decision
+
+    def on_not_executed(self, decision: Decision, reason: str, now: float) -> None:
+        """Gancho ``NotExecutedListener`` de M5: la ``Decision`` no se ejecutó.
+
+        Registra que no hubo pulso y libera la orden pendiente (ver
+        ``not_executed``). No lanza por datos inválidos: deja la máquina
+        ABORTADA y el siguiente ``decide`` devuelve ``ABORT``.
+        """
+        with self._lock:
+            try:
+                self.state = not_executed(self.state, decision, reason, now, self.params)
+            except Exception as exc:  # noqa: BLE001 - frontera de seguridad
+                self.state = _abort(self.state, "error_interno: on_not_executed: "
+                                                f"{type(exc).__name__}")[0]
 
     @property
     def stage(self) -> BehaviorStage:

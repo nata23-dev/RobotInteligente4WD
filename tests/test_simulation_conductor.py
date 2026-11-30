@@ -3,7 +3,9 @@
 NO es el Runner (M5): combina ``HeuristicMachine``, un **doble determinista de
 la difusa** (controlador proporcional que devuelve ``FuzzyOutput`` válido) y
 ``SimulatedPorts``. Construye ``ActuationOutcome`` con evidencia visual del
-fotograma posterior. Todo lo que produce es evidencia de SIMULACIÓN.
+fotograma posterior y, como el Runner de M5, llama a ``on_not_executed`` cuando
+una ``Decision`` no se ejecuta (``notify=False`` ejercita solo el respaldo).
+Todo lo que produce es evidencia de SIMULACIÓN.
 """
 
 from __future__ import annotations
@@ -68,10 +70,11 @@ class Run:
     steps: int = 0
     grips: list = field(default_factory=list)  # (Decision, Percept, track) de cada servo en RECOGER
     machine: object = None
+    not_executed: list = field(default_factory=list)  # motivos informados con on_not_executed
 
 
 class Conductor:
-    def __init__(self, setup, machine=None, fuzzy=fuzzy_double, max_steps=1500):
+    def __init__(self, setup, machine=None, fuzzy=fuzzy_double, max_steps=1500, notify=True):
         self.setup = setup
         self.ports = setup.ports
         self.machine = machine or HeuristicMachine(setup.config)
@@ -80,6 +83,14 @@ class Conductor:
         self.table = setup.world.table
         self.min_effective = {p: self.table.min_effective_ms(p) for p in self.table.usable_patterns()}
         self.last_motion = None
+        self.notify = notify
+        self.not_executed = []
+
+    def _not_executed(self, decision, reason):
+        # Mismo gancho y firma que el Runner de M5 (NotExecutedListener).
+        self.not_executed.append(reason)
+        if self.notify:
+            self.machine.on_not_executed(decision, reason, self.ports.now())
 
     def _subject(self, percept, decision):
         if percept is None:
@@ -130,15 +141,18 @@ class Conductor:
                 self.ports.advance(0.1)
         run.final = self.machine.stage
         run.machine = self.machine
+        run.not_executed = list(self.not_executed)
         return run
 
     def _drive(self, percept, decision):
         ex, proximity = self._subject(percept, decision)
         if ex is None:
+            self._not_executed(decision, "objetivo_ausente_en_percepcion")
             return None
         out = self.fuzzy(FuzzyInput(decision.profile, ex, proximity, decision.caps,
                                     self.min_effective, self.last_motion))
         if out.motion is None:
+            self._not_executed(decision, f"difusa:{out.status}")
             return None
         ack = self.ports.submit_drive(out.motion.pattern, out.motion.ms).result()
         if not ack.accepted:

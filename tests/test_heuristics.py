@@ -19,6 +19,7 @@ from ai.heuristics import (
     HeuristicState,
     default_config,
     initial_state,
+    not_executed,
     params_from_config,
     step,
     validate_config,
@@ -160,8 +161,8 @@ def happy_scene(h, label="cubo", color="rojo"):
             return held, markers + [mk(hz_marker(label), ex=0.05, size=size)]
         if stage is S.DEPOSITAR:
             return held, [mk(hz_marker(label), ex=0.0, size=0.45)]
-        retreated = h.state.retreats >= h.params.h("verify_retreat_pulses")
-        obj = tgt(idn, ex=0.02, size=0.25, roi=not retreated, color=color, shape=sh())
+        # VERIFICAR en el sitio, sin moverse: la figura sigue delante (en la ROI).
+        obj = tgt(idn, ex=0.02, size=0.25, roi=True, color=color, shape=sh())
         return [obj], [mk(hz_marker(label), ex=0.0, size=0.4)]
 
     return build
@@ -200,11 +201,11 @@ class TransitionTest(unittest.TestCase):
                 markers = {d.marker_id for d in h.history if d.stage is S.TRANSPORTAR
                            and d.kind is ActionKind.MOVE}
                 self.assertEqual(markers, {hz_marker(label)})
-                retreat = [d for d in h.history if d.stage is S.VERIFICAR and d.kind is
-                           ActionKind.MOVE]
-                self.assertTrue(retreat and all(d.caps.allowed_patterns == ("atras",)
-                                                for d in retreat))
+                # DEPOSITAR y VERIFICAR no ordenan ningún movimiento (verificación en el sitio).
+                self.assertFalse([d for d in h.history if d.kind is ActionKind.MOVE
+                                  and d.stage in (S.DEPOSITAR, S.VERIFICAR)])
                 self.assertIn("no física", h.history[-1].reason)
+                self.assertIn("sin movimiento", h.history[-1].reason)
                 # Etapa terminal: sigue DONE.
                 self.assertIs(h.tick(build).kind, ActionKind.DONE)
 
@@ -616,10 +617,15 @@ class TerminalAndScopeTest(unittest.TestCase):
         h.gen = "g2"
         d = h.tick(lambda idn: ([tgt(idn, ex=0.5)], []))
         self.assertIs(h.state.stage, S.PAUSADO)
-        self.assertIs(d.kind, ActionKind.WAIT)
+        # PAUSADO emite ABORT explícito para que el Runner termine de inmediato.
+        self.assertIs(d.kind, ActionKind.ABORT)
+        self.assertIs(d.stage, S.PAUSADO)
+        self.assertTrue(d.abort_reason.startswith("pausa_por_cambio_de_ambito: "
+                                                  "cambio_de_generacion"))
         h.gen = "g1"
-        d = h.tick(lambda idn: ([tgt(idn, ex=0.5)], []))
+        d2 = h.tick(lambda idn: ([tgt(idn, ex=0.5)], []))
         self.assertIs(h.state.stage, S.PAUSADO)
+        self.assertEqual((d2.kind, d2.abort_reason), (ActionKind.ABORT, d.abort_reason))
         for change in ({"gen": "g2"}, {"rev": 1}, {"prov": "fixture_prueba"}):
             with self.subTest(change):
                 h = Harness()
@@ -881,7 +887,12 @@ class RandomWorld:
                                 decision.servo, at, None, None, None, None, ())
 
 
-def run_random(seed, steps=1200, config=None, color_map=None):
+NOT_EXECUTED_REASONS = ("difusa:zona_muerta", "difusa:en_rango", "difusa:precision_insuficiente",
+                        "objetivo_ausente_en_percepcion", "sombra_sin_envio",
+                        "propuesta_rechazada", "propuesta_invalidada_por_revalidacion")
+
+
+def run_random(seed, steps=1200, config=None, color_map=None, hook_rate=0.1):
     params = params_from_config(config or sim_config(search_timeout_s=5.0,
                                                      recognition_timeout_s=5.0,
                                                      stage_timeout_s=10.0))
@@ -890,10 +901,18 @@ def run_random(seed, steps=1200, config=None, color_map=None):
     log = []
     for _ in range(steps):
         percept = world.percept(state.stage)
-        outcome = world.outcome(decision, decided_at)
+        notified = (decision is not None and decision.kind in ACTIONS
+                    and world.rng.random() < hook_rate)
+        if notified:
+            # Gancho on_not_executed del Runner (M5): la orden no se ejecutó.
+            reason = world.rng.choice(NOT_EXECUTED_REASONS)
+            state = not_executed(state, decision, reason, decided_at + 0.01, params)
+            outcome = None
+        else:
+            outcome = world.outcome(decision, decided_at)
         now = world.t + world.rng.choice((0.0, 0.02, 0.05))
         new_state, new_decision = step(state, percept, outcome, now, params)
-        log.append((state, percept, outcome, now, new_state, new_decision))
+        log.append((state, percept, outcome, now, new_state, new_decision, notified))
         state, decision, decided_at = new_state, new_decision, now
         if state.stage in (S.ABORTADO, S.COMPLETADO, S.PAUSADO) and world.rng.random() < 0.05:
             state, decision = initial_state(), None  # reset() explícito
@@ -917,6 +936,7 @@ class InvariantsTest(unittest.TestCase):
             reached |= {entry[5].stage for entry in log}
             profiles |= {entry[5].profile for entry in log}
         self.assertIn("reconocimiento", profiles)  # el acercamiento también se ejercita
+        self.assertTrue(any(entry[6] for entry in log))  # el gancho también se ejercita
         # Las secuencias deben ejercitar las etapas profundas para que I3/I8 signifiquen algo.
         for stage in (S.RECONOCER, S.ALINEAR, S.APROXIMAR, S.RECOGER, S.TRANSPORTAR,
                       S.ABORTADO, S.PAUSADO):
@@ -928,7 +948,7 @@ class InvariantsTest(unittest.TestCase):
         stage_ms = {}
         stage_pulses = {}
         cycle_scope = None
-        for before, percept, outcome, now, after, d in log:
+        for before, percept, outcome, now, after, d, notified in log:
             if before.stage is S.INACTIVO:
                 pending, aborted_reason, stage_ms, stage_pulses = None, None, {}, {}
                 cycle_scope = None
@@ -937,9 +957,15 @@ class InvariantsTest(unittest.TestCase):
                 self.assertIs(d.kind, ActionKind.ABORT)
                 self.assertEqual(d.abort_reason, aborted_reason)
             if d.kind is ActionKind.ABORT:
-                self.assertIs(d.stage, S.ABORTADO)
+                self.assertIn(d.stage, (S.ABORTADO, S.PAUSADO))
+                if d.stage is S.PAUSADO:
+                    # Pausa solo si nada se actuó; ABORT explícito para el Runner.
+                    self.assertTrue(d.abort_reason.startswith("pausa_por_cambio_de_ambito"))
+                    self.assertEqual((after.actions, after.cycle), (0, 0))
                 aborted_reason = d.abort_reason
             # I2: resolución de la actuación pendiente.
+            if notified:
+                pending = None  # on_not_executed: la orden no se ejecutó (no hubo pulso)
             if pending is not None:
                 kind, issued = pending
                 if outcome is not None and outcome.kind == kind and outcome.submitted_at >= issued:
@@ -963,8 +989,9 @@ class InvariantsTest(unittest.TestCase):
             if d.kind is ActionKind.MOVE:
                 # I7: topes por perfil/global y acumulados por etapa.
                 cap = d.caps.max_ms
-                if d.stage is not S.VERIFICAR:
-                    self.assertLessEqual(cap, params.h("profiles")[d.profile]["max_ms"])
+                # DEPOSITAR y VERIFICAR nunca mueven (verificación en el sitio).
+                self.assertNotIn(d.stage, (S.DEPOSITAR, S.VERIFICAR))
+                self.assertLessEqual(cap, params.h("profiles")[d.profile]["max_ms"])
                 self.assertLessEqual(cap, params.global_max_ms)
                 stage_ms[d.stage] = stage_ms.get(d.stage, 0) + cap
                 stage_pulses[d.stage] = stage_pulses.get(d.stage, 0) + 1
@@ -1013,6 +1040,266 @@ class InvariantsTest(unittest.TestCase):
         _, b = run_random(7, steps=1000)
         self.assertEqual([e[5] for e in a], [e[5] for e in b])
         self.assertEqual([e[4] for e in a], [e[4] for e in b])
+
+
+# ---------------------------------------------------------------------------
+# M4.1: gancho on_not_executed (Protocol NotExecutedListener de M5)
+# ---------------------------------------------------------------------------
+
+
+class NotExecutedTest(unittest.TestCase):
+    def aligned(self, config=None):
+        h = Harness(config)
+        d = h.tick(lambda idn: ([tgt(idn, ex=0.6)], []))
+        self.assertEqual((d.kind, d.profile), (ActionKind.MOVE, "alineacion"))
+        return h, d
+
+    def test_signature_matches_m5_protocol(self):
+        sig = inspect.signature(HeuristicMachine.on_not_executed)
+        self.assertEqual(list(sig.parameters), ["self", "decision", "reason", "now"])
+        self.assertIsNone(HeuristicMachine(None).on_not_executed(
+            Decision(S.ALINEAR, ActionKind.WAIT, None, None, None, None, None, "x"),
+            "difusa:zona_muerta", 1.0))
+
+    def test_releases_pending_and_records_no_pulse(self):
+        h, d = self.aligned()
+        h.state = not_executed(h.state, d, "difusa:precision_insuficiente", h.t + 0.1, h.params)
+        self.assertIsNone(h.state.pending)
+        self.assertTrue(h.state.released)
+        self.assertEqual(h.state.not_executed_reason, "difusa:precision_insuficiente")
+        self.assertEqual((h.state.no_motion, h.state.not_executed_count), (1, 1))
+        self.assertIn("no_ejecutada:difusa:precision_insuficiente", h.state.notes)
+        # Imagen nueva sin resultado: actúa de nuevo (no espera un resultado inexistente) y la
+        # banda NO se amplía, porque 'precision_insuficiente' no significa "ya alineado".
+        d2 = h.tick(lambda idn: ([tgt(idn, ex=0.25)], []), outcome=None)
+        self.assertEqual((d2.kind, d2.profile), (ActionKind.MOVE, "alineacion"))
+        self.assertEqual(h.state.no_motion, 1)  # el respaldo no volvió a contar
+
+    def test_dead_zone_widens_alignment_band(self):
+        for reason, stage in (("difusa:zona_muerta", S.APROXIMAR),
+                              ("difusa:en_rango", S.APROXIMAR),
+                              ("objetivo_ausente_en_percepcion", S.ALINEAR),
+                              ("sombra_sin_envio", S.ALINEAR)):
+            with self.subTest(reason):
+                h, d = self.aligned()
+                h.state = not_executed(h.state, d, reason, h.t + 0.1, h.params)
+                h.tick(lambda idn: ([tgt(idn, ex=0.25)], []), outcome=None)
+                self.assertIs(h.state.stage, stage)
+
+    def test_still_needs_new_frame(self):
+        h, d = self.aligned()
+        h.state = not_executed(h.state, d, "difusa:zona_muerta", h.t + 0.1, h.params)
+        idn = ident(h.fid, h.t)  # misma imagen con la que se decidió
+        _, d2 = step(h.state, pct(idn, [tgt(idn, ex=0.6)]), None, h.t + 0.15, h.params)
+        self.assertIs(d2.kind, ActionKind.WAIT)
+        self.assertTrue(d2.reason.startswith("esperando_imagen_nueva"))
+
+    def test_foreign_or_duplicate_notification_ignored(self):
+        h, d = self.aligned()
+        other = Decision(S.ALINEAR, ActionKind.MOVE, "alineacion", 7, None, d.caps, None, "x")
+        state = not_executed(h.state, other, "difusa:zona_muerta", h.t + 0.1, h.params)
+        self.assertIsNotNone(state.pending)
+        self.assertIn("no_ejecutada_ignorada(sin_orden):difusa:zona_muerta", state.notes)
+        early = not_executed(h.state, d, "difusa:zona_muerta", h.t - 5.0, h.params)
+        self.assertIsNotNone(early.pending)  # anterior a la orden: no puede ser suya
+        once = not_executed(h.state, d, "difusa:zona_muerta", h.t + 0.1, h.params)
+        twice = not_executed(once, d, "difusa:zona_muerta", h.t + 0.1, h.params)
+        self.assertEqual((twice.no_motion, twice.not_executed_count), (1, 1))
+
+    def test_repetition_aborts(self):
+        for reason, code in (("difusa:zona_muerta", "difusa_sin_movimiento_repetido"),
+                             ("propuesta_rechazada", "orden_no_ejecutada_repetida")):
+            with self.subTest(reason):
+                h, d = self.aligned(sim_config(max_no_motion=2))
+                for _ in range(3):
+                    h.state = not_executed(h.state, d, reason, h.t + 0.1, h.params)
+                    if h.state.stage is S.ABORTADO:
+                        break
+                    d = h.tick(lambda idn: ([tgt(idn, ex=0.6)], []), outcome=None)
+                    self.assertIs(d.kind, ActionKind.MOVE)
+                self.assertIs(h.state.stage, S.ABORTADO)
+                d = h.tick(lambda idn: ([tgt(idn, ex=0.6)], []), outcome=None)
+                self.assertEqual(d.abort_reason.split(":")[0], code)
+
+    def test_shadow_mode_does_not_count_as_failure(self):
+        h, d = self.aligned(sim_config(max_no_motion=2))
+        for _ in range(6):
+            h.state = not_executed(h.state, d, "sombra_sin_envio", h.t + 0.1, h.params)
+            d = h.tick(lambda idn: ([tgt(idn, ex=0.6)], []), outcome=None)
+            self.assertIs(d.kind, ActionKind.MOVE)
+        self.assertEqual((h.state.no_motion, h.state.not_executed_count), (0, 6))
+
+    def test_servo_not_executed_does_not_advance_grip(self):
+        idn = ident(10, 200.0)
+        params = params_from_config(None)
+        state, d = step(recoger_state(idn), pct(idn, [tgt(idn, ex=0.0, size=0.32, roi=True)]),
+                        None, 200.05, params)
+        self.assertIs(d.kind, ActionKind.ENABLE_SERVO)
+        state = not_executed(state, d, "propuesta_caducada", 200.2, params)
+        self.assertEqual((state.pending, state.servo_step), (None, 0))
+        # I3 se vuelve a comprobar antes de reemitir: la figura salió de la ROI ⇒ no se actúa.
+        idn2 = ident(11, 200.3)
+        state2, d2 = step(state, pct(idn2, [tgt(idn2, ex=0.0, size=0.32, roi=False)]), None,
+                          200.35, params)
+        self.assertIs(d2.kind, ActionKind.WAIT)
+        self.assertTrue(d2.reason.startswith("recoger_no_autorizado"))
+        idn3 = ident(12, 200.5)
+        _, d3 = step(state, pct(idn3, [tgt(idn3, ex=0.0, size=0.32, roi=True)]), None,
+                     200.55, params)
+        self.assertEqual((d3.kind, d3.servo), (ActionKind.ENABLE_SERVO, d.servo))
+
+    def test_late_outcome_after_not_executed_aborts(self):
+        h, d = self.aligned()
+        h.state = not_executed(h.state, d, "difusa:zona_muerta", h.t + 0.1, h.params)
+        d2 = h.tick(lambda idn: ([tgt(idn, ex=0.6)], []),
+                    outcome=drive_outcome(d, h.t + 0.06))
+        self.assertEqual(d2.abort_reason.split(":")[0], "resultado_sin_orden_pendiente")
+
+    def test_invalid_calls_abort_without_raising(self):
+        wait = Decision(S.ALINEAR, ActionKind.WAIT, None, None, None, None, None, "x")
+        same = object()  # la Decision real pendiente
+        for decision, reason, now in ((wait, "difusa:zona_muerta", 1.0),
+                                      (None, "difusa:zona_muerta", 1.0),
+                                      ("move", "difusa:zona_muerta", 1.0),
+                                      (same, "", 1.0), (same, None, 1.0),
+                                      (same, "x", float("nan")), (same, "x", -1.0)):
+            with self.subTest(decision=decision, reason=reason, now=now):
+                h, d = self.aligned()
+                machine = HeuristicMachine(None)
+                machine.state = h.state
+                machine.on_not_executed(d if decision is same else decision, reason, now)
+                self.assertIs(machine.stage, S.ABORTADO)
+                d2 = machine(pct(ident(h.fid + 1, h.t + 0.2)), None, h.t + 0.25)
+                self.assertTrue(d2.abort_reason.startswith("entrada_invalida"))
+
+    def test_terminal_states_ignore_hook(self):
+        h, d = self.aligned()
+        aborted, _ = hz._abort(h.state, "prueba", h.t)
+        after = not_executed(aborted, d, "difusa:zona_muerta", h.t + 0.1, h.params)
+        self.assertEqual((after.stage, after.abort_reason), (S.ABORTADO, "prueba"))
+        self.assertIn("no_ejecutada_ignorada(terminal):difusa:zona_muerta", after.notes)
+
+    def test_machine_hook_and_fallback(self):
+        # Con el gancho no hace falta inferir; sin él, el respaldo sigue funcionando.
+        for use_hook in (True, False):
+            with self.subTest(use_hook=use_hook):
+                h = Harness()
+                machine = HeuristicMachine(None)
+                idn = h.frame()
+                d = machine(pct(idn, [tgt(idn, ex=0.6)]), None, h.t + 0.05)
+                self.assertIs(d.kind, ActionKind.MOVE)
+                if use_hook:
+                    machine.on_not_executed(d, "difusa:zona_muerta", h.t + 0.1)
+                    self.assertIsNone(machine.state.pending)
+                idn = h.frame()
+                machine(pct(idn, [tgt(idn, ex=0.25)]), None, h.t + 0.05)
+                self.assertIs(machine.stage, S.APROXIMAR)
+                self.assertEqual(machine.state.notes[-1], "no_ejecutada:" + (
+                    "difusa:zona_muerta" if use_hook else hz.INFERRED_NOT_EXECUTED))
+
+
+# ---------------------------------------------------------------------------
+# M4.1: VERIFICAR en el sitio, puramente visual y sin movimiento
+# ---------------------------------------------------------------------------
+
+
+def run_to_verificar(h, label="cubo"):
+    build = happy_scene(h, label)
+    for _ in range(80):
+        h.tick(build)
+        if h.state.stage is S.VERIFICAR:
+            return build
+    raise AssertionError("no se llegó a VERIFICAR")
+
+
+class VerifyInPlaceTest(unittest.TestCase):
+    def finish(self, h, build, limit=40):
+        for _ in range(limit):
+            d = h.tick(build)
+            self.assertNotIn(d.kind, (ActionKind.MOVE, ActionKind.SERVO, ActionKind.ENABLE_SERVO))
+            if d.kind in (ActionKind.DONE, ActionKind.ABORT):
+                return d
+        raise AssertionError("VERIFICAR no terminó")
+
+    def test_in_place_success_without_motion(self):
+        for roi, text in ((True, "fuera de la ROI de agarre: no observado"),
+                          (False, "fuera de la ROI de agarre: sí")):
+            with self.subTest(roi=roi):
+                h = Harness()
+                run_to_verificar(h)
+                marker = hz_marker("cubo")
+                d = self.finish(h, lambda idn: (
+                    [tgt(idn, ex=0.1, size=0.25, roi=roi)], [mk(marker, ex=0.0, size=0.4)]))
+                self.assertIs(d.kind, ActionKind.DONE)
+                self.assertIn("no física", d.reason)
+                self.assertIn(text, d.reason)
+
+    def test_not_confirmed_aborts_without_inventing_success(self):
+        marker = hz_marker("cubo")
+        scenes = {
+            "sin_figura": lambda idn: ([], [mk(marker, ex=0.0, size=0.4)]),
+            "lejos_del_marcador": lambda idn: ([tgt(idn, ex=0.9, size=0.25)],
+                                               [mk(marker, ex=0.0, size=0.4)]),
+            "sin_marcador": lambda idn: ([tgt(idn, ex=0.0, size=0.25, roi=True)], []),
+            "otra_forma": lambda idn: ([tgt(idn, ex=0.0, size=0.25, label="cilindro")],
+                                       [mk(marker, ex=0.0, size=0.4)]),
+            "marcador_de_otra_estacion": lambda idn: (
+                [tgt(idn, ex=0.0, size=0.25)], [mk(hz_marker("cilindro"), ex=0.0, size=0.4)]),
+        }
+        for name, build in scenes.items():
+            with self.subTest(name):
+                h = Harness(sim_config(verify_frames=2, verify_max_frames=6,
+                                       verify_timeout_s=100.0))
+                run_to_verificar(h)
+                d = self.finish(h, build)
+                self.assertIs(d.kind, ActionKind.ABORT)
+                self.assertTrue(d.abort_reason.startswith("verificacion_visual_no_confirmada"))
+                self.assertLessEqual(h.state.verify_frames_seen, 6)
+                self.assertIs(h.state.abort_stage, S.VERIFICAR)
+                # Terminal: nunca se convierte en éxito.
+                self.assertIs(h.tick(scenes["sin_figura"]).kind, ActionKind.ABORT)
+
+    def test_interrupted_confirmation_restarts(self):
+        h = Harness(sim_config(verify_frames=3, verify_max_frames=10))
+        run_to_verificar(h)
+        marker = hz_marker("cubo")
+        good = lambda idn: ([tgt(idn, ex=0.0, size=0.25)], [mk(marker, size=0.4)])  # noqa: E731
+        bad = lambda idn: ([], [mk(marker, size=0.4)])  # noqa: E731
+        h.tick(bad)
+        self.assertEqual(h.state.verify_ok, 0)
+        h.tick(good)
+        h.tick(good)
+        self.assertIs(h.state.stage, S.VERIFICAR)
+        self.assertIs(h.tick(good).kind, ActionKind.DONE)
+
+    def test_timeout(self):
+        h = Harness(sim_config(verify_timeout_s=1.0, verify_max_frames=50))
+        run_to_verificar(h)
+        d = None
+        for _ in range(3):
+            d = h.tick(lambda idn: ([], [mk(hz_marker("cubo"), size=0.4)]), dt=0.6)
+        self.assertTrue(d.abort_reason.startswith("verificacion_visual_no_confirmada: venció"))
+
+    def test_same_frame_counts_once(self):
+        h = Harness(sim_config(verify_frames=3))  # el fotograma de la apertura ya cuenta 1
+        run_to_verificar(h)
+        marker = hz_marker("cubo")
+        idn = h.frame()
+        percept = pct(idn, [tgt(idn, ex=0.0, size=0.25)], [mk(marker, size=0.4)])
+        state, d = step(h.state, percept, None, h.t + 0.05, h.params)
+        seen = state.verify_frames_seen
+        self.assertEqual((d.kind, state.verify_ok), (ActionKind.WAIT, 2))
+        state, d = step(state, percept, None, h.t + 0.1, h.params)
+        self.assertIs(d.kind, ActionKind.WAIT)  # repetido: ni DONE ni una cuenta más
+        self.assertEqual((state.verify_frames_seen, state.verify_ok), (seen, 2))
+
+    def test_config(self):
+        self.assertEqual(default_config()["verify_max_frames"], 8)
+        with self.assertRaises(ValueError):
+            validate_config({"verify_frames": 5, "verify_max_frames": 4})
+        for old in ("verify_retreat_pulses", "verify_retreat_max_ms"):
+            with self.assertRaises(ValueError):
+                validate_config({old: 1})  # el retroceso ya no existe
 
 
 if __name__ == "__main__":

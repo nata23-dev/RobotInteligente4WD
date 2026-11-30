@@ -1,137 +1,165 @@
 {
   "nivel_de_evidencia": "probado en simulación (NO física)",
   "advertencia": "Evidencia de SIMULACIÓN (no física): tabla de pulsos placeholder, cámara pinhole aproximada y clasificador simulado que no mide la CNN.",
+  "correccion": "M4.1: VERIFICAR en el sitio sin movimiento; PAUSADO emite ABORT; on_not_executed",
   "tabla_pulsos": "placeholder (valores ficticios)",
   "difusa": "doble determinista de prueba (no es M3)",
   "clasificador": "SimulatedShapeSource (no es la CNN)",
   "comando": "conductor tests/test_simulation_conductor.py sobre simulation.build_scenario (semillas 0-2)",
-  "fecha": "2026-11-29",
+  "fecha": "2026-11-30",
   "ejecuciones": [
     {
       "escenario": "ciclo_feliz",
       "forma": "cubo",
       "semilla": 0,
       "etapa_final": "completado",
-      "pasos": 38,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 35,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 29,
+      "ordenes_move": 26,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 16.54
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.19
     },
     {
       "escenario": "ciclo_feliz",
       "forma": "cubo",
       "semilla": 1,
       "etapa_final": "completado",
-      "pasos": 39,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 36,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 30,
+      "ordenes_move": 27,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 16.96
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.61
     },
     {
       "escenario": "ciclo_feliz",
       "forma": "cubo",
       "semilla": 2,
       "etapa_final": "completado",
-      "pasos": 38,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 35,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 29,
+      "ordenes_move": 26,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 16.54
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.19
     },
     {
       "escenario": "ciclo_feliz",
       "forma": "cilindro",
       "semilla": 0,
       "etapa_final": "completado",
-      "pasos": 39,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 36,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cilindros"
       },
-      "ordenes_move": 30,
+      "ordenes_move": 27,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 16.88
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.53
     },
     {
       "escenario": "ciclo_feliz",
       "forma": "cilindro",
       "semilla": 1,
       "etapa_final": "completado",
-      "pasos": 43,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 40,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cilindros"
       },
-      "ordenes_move": 34,
+      "ordenes_move": 31,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 18.48
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 17.13
     },
     {
       "escenario": "ciclo_feliz",
       "forma": "cilindro",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 38,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Cilindros"
+      },
+      "ordenes_move": 29,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 16.33
+    },
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "prisma_triangular",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 41,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Prismas triangulares"
+      },
+      "ordenes_move": 32,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 17.73
+    },
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "prisma_triangular",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 44,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Prismas triangulares"
+      },
+      "ordenes_move": 35,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 18.93
+    },
+    {
+      "escenario": "ciclo_feliz",
+      "forma": "prisma_triangular",
       "semilla": 2,
       "etapa_final": "completado",
       "pasos": 41,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
-        "1": "Cilindros"
+        "1": "Prismas triangulares"
       },
       "ordenes_move": 32,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 17.68
-    },
-    {
-      "escenario": "ciclo_feliz",
-      "forma": "prisma_triangular",
-      "semilla": 0,
-      "etapa_final": "completado",
-      "pasos": 44,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
-      "entregas_verdad_terreno": {
-        "1": "Prismas triangulares"
-      },
-      "ordenes_move": 35,
-      "ordenes_servo": 4,
-      "tiempo_simulado_s": 19.08
-    },
-    {
-      "escenario": "ciclo_feliz",
-      "forma": "prisma_triangular",
-      "semilla": 1,
-      "etapa_final": "completado",
-      "pasos": 47,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
-      "entregas_verdad_terreno": {
-        "1": "Prismas triangulares"
-      },
-      "ordenes_move": 38,
-      "ordenes_servo": 4,
-      "tiempo_simulado_s": 20.28
-    },
-    {
-      "escenario": "ciclo_feliz",
-      "forma": "prisma_triangular",
-      "semilla": 2,
-      "etapa_final": "completado",
-      "pasos": 44,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
-      "entregas_verdad_terreno": {
-        "1": "Prismas triangulares"
-      },
-      "ordenes_move": 35,
-      "ordenes_servo": 4,
-      "tiempo_simulado_s": 19.22
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 17.87
     },
     {
       "escenario": "objetivo_perdido",
@@ -139,10 +167,13 @@
       "semilla": 0,
       "etapa_final": "abortado",
       "pasos": 37,
+      "tipo_final": "abort",
       "motivo_final": "busqueda_agotada: sin candidatos (v1 no admite barrido a ciegas)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 3,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 4.6
     },
     {
@@ -151,10 +182,13 @@
       "semilla": 1,
       "etapa_final": "abortado",
       "pasos": 36,
+      "tipo_final": "abort",
       "motivo_final": "busqueda_agotada: sin candidatos (v1 no admite barrido a ciegas)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 2,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 4.1
     },
     {
@@ -163,10 +197,13 @@
       "semilla": 2,
       "etapa_final": "abortado",
       "pasos": 36,
+      "tipo_final": "abort",
       "motivo_final": "busqueda_agotada: sin candidatos (v1 no admite barrido a ciegas)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 2,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 4.1
     },
     {
@@ -174,42 +211,51 @@
       "forma": "cubo",
       "semilla": 0,
       "etapa_final": "completado",
-      "pasos": 38,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 35,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 29,
+      "ordenes_move": 26,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 16.54
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.19
     },
     {
       "escenario": "distractor_rechazado",
       "forma": "cubo",
       "semilla": 1,
       "etapa_final": "completado",
-      "pasos": 39,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 36,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 30,
+      "ordenes_move": 27,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 16.96
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.61
     },
     {
       "escenario": "distractor_rechazado",
       "forma": "cubo",
       "semilla": 2,
       "etapa_final": "completado",
-      "pasos": 38,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 35,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 29,
+      "ordenes_move": 26,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 16.54
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.19
     },
     {
       "escenario": "forma_incierta",
@@ -217,10 +263,13 @@
       "semilla": 0,
       "etapa_final": "abortado",
       "pasos": 8,
+      "tipo_final": "abort",
       "motivo_final": "reconocimiento_abandonado: incierta_estable (I4)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 0,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 0.7
     },
     {
@@ -229,10 +278,13 @@
       "semilla": 1,
       "etapa_final": "abortado",
       "pasos": 8,
+      "tipo_final": "abort",
       "motivo_final": "reconocimiento_abandonado: incierta_estable (I4)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 0,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 0.7
     },
     {
@@ -241,10 +293,13 @@
       "semilla": 2,
       "etapa_final": "abortado",
       "pasos": 8,
+      "tipo_final": "abort",
       "motivo_final": "reconocimiento_abandonado: incierta_estable (I4)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 0,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 0.7
     },
     {
@@ -253,10 +308,13 @@
       "semilla": 0,
       "etapa_final": "abortado",
       "pasos": 7,
+      "tipo_final": "abort",
       "motivo_final": "cambio_de_generacion: la reconexión no reanuda el ciclo (I6)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 3,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 1.6
     },
     {
@@ -265,10 +323,13 @@
       "semilla": 1,
       "etapa_final": "abortado",
       "pasos": 6,
+      "tipo_final": "abort",
       "motivo_final": "cambio_de_generacion: la reconexión no reanuda el ciclo (I6)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 2,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 1.1
     },
     {
@@ -277,10 +338,13 @@
       "semilla": 2,
       "etapa_final": "abortado",
       "pasos": 6,
+      "tipo_final": "abort",
       "motivo_final": "cambio_de_generacion: la reconexión no reanuda el ciclo (I6)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 2,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 1.1
     },
     {
@@ -289,10 +353,13 @@
       "semilla": 0,
       "etapa_final": "abortado",
       "pasos": 8,
+      "tipo_final": "abort",
       "motivo_final": "video_congelado: 3 fotogramas con el mismo content_digest",
       "entregas_verdad_terreno": {},
       "ordenes_move": 3,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 1.7
     },
     {
@@ -301,10 +368,13 @@
       "semilla": 1,
       "etapa_final": "abortado",
       "pasos": 7,
+      "tipo_final": "abort",
       "motivo_final": "video_congelado: 3 fotogramas con el mismo content_digest",
       "entregas_verdad_terreno": {},
       "ordenes_move": 2,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 1.2
     },
     {
@@ -313,10 +383,13 @@
       "semilla": 2,
       "etapa_final": "abortado",
       "pasos": 7,
+      "tipo_final": "abort",
       "motivo_final": "video_congelado: 3 fotogramas con el mismo content_digest",
       "entregas_verdad_terreno": {},
       "ordenes_move": 2,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 1.2
     },
     {
@@ -324,84 +397,102 @@
       "forma": "cubo",
       "semilla": 0,
       "etapa_final": "completado",
-      "pasos": 41,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 38,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 29,
+      "ordenes_move": 26,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 16.84
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.49
     },
     {
       "escenario": "fotograma_atrasado",
       "forma": "cubo",
       "semilla": 1,
       "etapa_final": "completado",
-      "pasos": 54,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 49,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 30,
+      "ordenes_move": 27,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 18.46
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 16.91
     },
     {
       "escenario": "fotograma_atrasado",
       "forma": "cubo",
       "semilla": 2,
       "etapa_final": "completado",
-      "pasos": 46,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 42,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 29,
+      "ordenes_move": 26,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 17.34
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.89
     },
     {
       "escenario": "error_clasificacion",
       "forma": "cubo",
       "semilla": 0,
       "etapa_final": "completado",
-      "pasos": 39,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 36,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cilindros"
       },
-      "ordenes_move": 30,
+      "ordenes_move": 27,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 16.78
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.43
     },
     {
       "escenario": "error_clasificacion",
       "forma": "cubo",
       "semilla": 1,
       "etapa_final": "completado",
-      "pasos": 39,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 36,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cilindros"
       },
-      "ordenes_move": 30,
+      "ordenes_move": 27,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 16.78
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.43
     },
     {
       "escenario": "error_clasificacion",
       "forma": "cubo",
       "semilla": 2,
       "etapa_final": "completado",
-      "pasos": 42,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 39,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cilindros"
       },
-      "ordenes_move": 33,
+      "ordenes_move": 30,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 18.08
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 16.73
     },
     {
       "escenario": "presupuesto_agotado",
@@ -409,10 +500,13 @@
       "semilla": 0,
       "etapa_final": "abortado",
       "pasos": 8,
+      "tipo_final": "abort",
       "motivo_final": "presupuesto_de_etapa_agotado: aproximar (I7)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 4,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 2.1
     },
     {
@@ -421,10 +515,13 @@
       "semilla": 1,
       "etapa_final": "abortado",
       "pasos": 7,
+      "tipo_final": "abort",
       "motivo_final": "presupuesto_de_etapa_agotado: aproximar (I7)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 3,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 1.6
     },
     {
@@ -433,10 +530,13 @@
       "semilla": 2,
       "etapa_final": "abortado",
       "pasos": 7,
+      "tipo_final": "abort",
       "motivo_final": "presupuesto_de_etapa_agotado: aproximar (I7)",
       "entregas_verdad_terreno": {},
       "ordenes_move": 3,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
       "tiempo_simulado_s": 1.6
     },
     {
@@ -444,168 +544,366 @@
       "forma": "cubo",
       "semilla": 0,
       "etapa_final": "completado",
+      "pasos": 45,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 36,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 19.87
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 46,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 37,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 20.35
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "completado",
       "pasos": 48,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
       "ordenes_move": 39,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 21.22
-    },
-    {
-      "escenario": "acercamiento_reconocimiento",
-      "forma": "cubo",
-      "semilla": 1,
-      "etapa_final": "completado",
-      "pasos": 49,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
-      "entregas_verdad_terreno": {
-        "1": "Cubos"
-      },
-      "ordenes_move": 40,
-      "ordenes_servo": 4,
-      "tiempo_simulado_s": 21.7
-    },
-    {
-      "escenario": "acercamiento_reconocimiento",
-      "forma": "cubo",
-      "semilla": 2,
-      "etapa_final": "completado",
-      "pasos": 51,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
-      "entregas_verdad_terreno": {
-        "1": "Cubos"
-      },
-      "ordenes_move": 42,
-      "ordenes_servo": 4,
-      "tiempo_simulado_s": 22.52
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 21.17
     },
     {
       "escenario": "acercamiento_reconocimiento",
       "forma": "cilindro",
       "semilla": 0,
       "etapa_final": "completado",
-      "pasos": 50,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 47,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cilindros"
       },
-      "ordenes_move": 41,
+      "ordenes_move": 38,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 21.92
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 20.57
     },
     {
       "escenario": "acercamiento_reconocimiento",
       "forma": "cilindro",
       "semilla": 1,
       "etapa_final": "completado",
-      "pasos": 53,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 50,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cilindros"
       },
-      "ordenes_move": 44,
+      "ordenes_move": 41,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 23.12
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 21.77
     },
     {
       "escenario": "acercamiento_reconocimiento",
       "forma": "cilindro",
       "semilla": 2,
       "etapa_final": "completado",
-      "pasos": 50,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 47,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cilindros"
       },
-      "ordenes_move": 41,
+      "ordenes_move": 38,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 21.92
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 20.57
     },
     {
       "escenario": "acercamiento_reconocimiento",
       "forma": "prisma_triangular",
       "semilla": 0,
       "etapa_final": "completado",
+      "pasos": 54,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Prismas triangulares"
+      },
+      "ordenes_move": 45,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 23.57
+    },
+    {
+      "escenario": "acercamiento_reconocimiento",
+      "forma": "prisma_triangular",
+      "semilla": 1,
+      "etapa_final": "completado",
       "pasos": 57,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Prismas triangulares"
       },
       "ordenes_move": 48,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 24.92
-    },
-    {
-      "escenario": "acercamiento_reconocimiento",
-      "forma": "prisma_triangular",
-      "semilla": 1,
-      "etapa_final": "completado",
-      "pasos": 60,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
-      "entregas_verdad_terreno": {
-        "1": "Prismas triangulares"
-      },
-      "ordenes_move": 51,
-      "ordenes_servo": 4,
-      "tiempo_simulado_s": 26.22
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 24.87
     },
     {
       "escenario": "acercamiento_reconocimiento",
       "forma": "prisma_triangular",
       "semilla": 2,
       "etapa_final": "completado",
-      "pasos": 55,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 52,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Prismas triangulares"
       },
-      "ordenes_move": 46,
+      "ordenes_move": 43,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 24.12
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 22.77
     },
     {
       "escenario": "latencia_y_perdidas",
       "forma": "cubo",
       "semilla": 0,
       "etapa_final": "completado",
-      "pasos": 40,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 37,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 29,
+      "ordenes_move": 26,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 16.74
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.39
     },
     {
       "escenario": "latencia_y_perdidas",
       "forma": "cubo",
       "semilla": 1,
       "etapa_final": "completado",
-      "pasos": 42,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 38,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 30,
+      "ordenes_move": 27,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 17.26
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 15.81
     },
     {
       "escenario": "latencia_y_perdidas",
       "forma": "cubo",
       "semilla": 2,
       "etapa_final": "completado",
-      "pasos": 42,
-      "motivo_final": "completado: entrega con verificación visual (no física)",
+      "pasos": 40,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
       "entregas_verdad_terreno": {
         "1": "Cubos"
       },
-      "ordenes_move": 31,
+      "ordenes_move": 28,
+      "ordenes_move_en_verificar": 0,
       "ordenes_servo": 4,
-      "tiempo_simulado_s": 17.56
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 16.31
+    },
+    {
+      "escenario": "ciclo_feliz+difusa_que_a_veces_no_mueve",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 47,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 38,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 12,
+      "tiempo_simulado_s": 16.39,
+      "gancho_on_not_executed": true
+    },
+    {
+      "escenario": "ciclo_feliz+difusa_que_a_veces_no_mueve",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 49,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 40,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 13,
+      "tiempo_simulado_s": 16.91,
+      "gancho_on_not_executed": true
+    },
+    {
+      "escenario": "ciclo_feliz+difusa_que_a_veces_no_mueve",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 47,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 38,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 12,
+      "tiempo_simulado_s": 16.39,
+      "gancho_on_not_executed": true
+    },
+    {
+      "escenario": "ciclo_feliz+difusa_que_a_veces_no_mueve",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "completado",
+      "pasos": 47,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 38,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 12,
+      "tiempo_simulado_s": 16.39,
+      "gancho_on_not_executed": false
+    },
+    {
+      "escenario": "ciclo_feliz+difusa_que_a_veces_no_mueve",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "completado",
+      "pasos": 49,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 40,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 13,
+      "tiempo_simulado_s": 16.91,
+      "gancho_on_not_executed": false
+    },
+    {
+      "escenario": "ciclo_feliz+difusa_que_a_veces_no_mueve",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "completado",
+      "pasos": 47,
+      "tipo_final": "done",
+      "motivo_final": "completado: verificación visual en el sitio (no física, sin movimiento): figura en la zona de la estación; fuera de la ROI de agarre: no observado",
+      "entregas_verdad_terreno": {
+        "1": "Cubos"
+      },
+      "ordenes_move": 38,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 4,
+      "no_ejecutadas_informadas": 12,
+      "tiempo_simulado_s": 16.39,
+      "gancho_on_not_executed": false
+    },
+    {
+      "escenario": "cambio_de_ambito_antes_de_actuar",
+      "forma": "cubo",
+      "semilla": 0,
+      "etapa_final": "pausado",
+      "pasos": 2,
+      "tipo_final": "abort",
+      "motivo_final": "pausa_por_cambio_de_ambito: cambio_de_generacion antes de actuar; requiere reset()",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 0,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 0.1,
+      "ordenes_a_puertos": [
+        "stop"
+      ]
+    },
+    {
+      "escenario": "cambio_de_ambito_antes_de_actuar",
+      "forma": "cubo",
+      "semilla": 1,
+      "etapa_final": "pausado",
+      "pasos": 2,
+      "tipo_final": "abort",
+      "motivo_final": "pausa_por_cambio_de_ambito: cambio_de_generacion antes de actuar; requiere reset()",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 0,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 0.1,
+      "ordenes_a_puertos": [
+        "stop"
+      ]
+    },
+    {
+      "escenario": "cambio_de_ambito_antes_de_actuar",
+      "forma": "cubo",
+      "semilla": 2,
+      "etapa_final": "pausado",
+      "pasos": 2,
+      "tipo_final": "abort",
+      "motivo_final": "pausa_por_cambio_de_ambito: cambio_de_generacion antes de actuar; requiere reset()",
+      "entregas_verdad_terreno": {},
+      "ordenes_move": 0,
+      "ordenes_move_en_verificar": 0,
+      "ordenes_servo": 0,
+      "no_ejecutadas_informadas": 0,
+      "tiempo_simulado_s": 0.1,
+      "ordenes_a_puertos": [
+        "stop"
+      ]
     }
   ]
 }
