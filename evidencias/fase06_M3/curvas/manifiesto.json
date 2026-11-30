@@ -1,0 +1,23 @@
+{
+ "archivos": {
+  "pertenencias_duracion.csv": "292ceca7836dbc4d37675e2cbb813e125a1554e3674721b25f0962fcf893137b",
+  "pertenencias_duracion.svg": "c61fdc96b2484d177733418d31f4b9c3d414c3daadcb653473aa8cd67241abe4",
+  "pertenencias_ex.csv": "12da93ff36ada9286d938c14e17f73eccedf19e4356cddd05eabc5b178bfca81",
+  "pertenencias_ex.svg": "c9bc4e42689229b5ff98a817b1d28d1d851a4258289d20e571a736ef61d61c45",
+  "pertenencias_proximidad.csv": "c1dea64e14b82370e53b601b43b0e0c218788de3da2e062ca7f02895cd2e44a6",
+  "pertenencias_proximidad.svg": "639daded01d00931bb020f7288b06fe31f8b5ccaffcaccb3785f5c303e5b3901",
+  "superficie.json": "8bd6e8132f27306eb755a7a14e0229bf5700e220a7c3d0a6642099f8d78bdd5c",
+  "superficie_alineacion.csv": "e4472ae41e958cc86c8c7de5e0bc1e7ef13ec85e86645cd17f39766d7125e547",
+  "superficie_alineacion.svg": "8aed30249c6d41547f7f7c014a590657ba6f55e9721504ec4ac4b57364b6ebac",
+  "superficie_aproximacion.csv": "52f5aa2e6c498513661ec04f48c041b07601896f594accf3c07c174ee0ff6646",
+  "superficie_aproximacion.svg": "0a5320539c1b031a6f86de08fcb5242835c40c84d0bbab99cdbd4eb6052fec8d",
+  "superficie_busqueda.csv": "0fbe7575ced80f90dbadc3ad0f2ca85346815c97d5910cbfcf46000a93cf763e",
+  "superficie_busqueda.svg": "d9df2b095c4f7b028341f1313d0e3eef6fe8825d31d5acf0672e0075c130cc88",
+  "superficie_final.csv": "68a537d80d7df9f1f09b997b94eafe417da30026969c2215614de93b55719134",
+  "superficie_final.svg": "22c552e01438b03c74340ab531fbad527ffd5d5de95b46238ba4cecd9f24a73f",
+  "superficie_marcador.csv": "1321ed079f273e761c61f077a917d4d73891090a3a038da46c51a2ae746e1ae6",
+  "superficie_marcador.svg": "37d92bb30913c8719b4a6b2735346b550bf8cf05ce0927d7fc5284cc7be60b67",
+  "superficie_reconocimiento.csv": "583407429e7e2d0100d95701c21afbedd6b2f6176649ab18f568d1e64b06a4be",
+  "superficie_reconocimiento.svg": "3d799f7f744c48042800619589fe4f60cb28c6af278e8efbac9a861664db09ec"
+ }
+}
