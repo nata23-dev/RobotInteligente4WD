@@ -1,0 +1,59 @@
+{
+  "utc": "2026-12-01T01:48:56Z",
+  "venv": "C:\\RobotInteligente4WD\\.venv-train",
+  "python": "3.12.10",
+  "versions": {
+    "tensorflow": "2.20.0",
+    "keras": "3.15.1",
+    "onnx": "1.23.2",
+    "numpy": "2.2.6",
+    "opencv": "4.12.0"
+  },
+  "tf2onnx": "no instalado: no hace falta (ONNX con onnx.helper desde los pesos)",
+  "pip_check": "No broken requirements found.",
+  "mini_training": {
+    "samples": 160,
+    "epochs": 8,
+    "seconds": 11.6,
+    "params": 23892
+  },
+  "onnx_export": "ok",
+  "parity": {
+    "n_crops": 64,
+    "tolerance": 0.001,
+    "onnx_cv2_dnn": {
+      "n": 64,
+      "max_abs_delta": 1.7881393432617188e-07,
+      "mean_abs_delta": 3.926288627553731e-08,
+      "argmax_agreement": 1.0
+    },
+    "numpy_npz": {
+      "n": 64,
+      "max_abs_delta": 1.7283666908785023e-07,
+      "mean_abs_delta": 2.852435050892222e-08,
+      "argmax_agreement": 1.0
+    },
+    "ms_per_crop": {
+      "onnx_cv2_dnn": 1.356,
+      "numpy_npz": 6.036
+    }
+  },
+  "decision": "onnx_cv2_dnn (preferente)",
+  "fixture": {
+    "onnx": {
+      "n": 60,
+      "max_abs_delta": 1.1324882507324219e-06,
+      "mean_abs_delta": 1.2036703155674882e-07,
+      "argmax_agreement": 1.0
+    },
+    "npz": {
+      "n": 60,
+      "max_abs_delta": 1.7446325499825832e-06,
+      "mean_abs_delta": 1.7118848532371833e-07,
+      "argmax_agreement": 1.0
+    },
+    "reference_accuracy_synthetic": 0.85
+  },
+  "elapsed_s": 76.1,
+  "within_30_min": true
+}
