@@ -50,3 +50,8 @@ htmlcov/
 .vscode/
 # Validation output is generated locally; reviewed evidence elsewhere is shared.
 evidencias/consolidacion_2026_11_29/ejecuciones_locales/
+# M2: los modelos CNN EXPLORATORIOS y la copia de trabajo models/current/ nunca se
+# versionan. Solo se versiona, tras revisión, la carpeta de un modelo con "final": true.
+models/*-explo-*/
+models/current/
+models/_reanudacion/

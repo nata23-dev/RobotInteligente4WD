@@ -42,6 +42,9 @@ class Harness:
             simulation=simulation, config=config,
             autonomy_path=work / "autonomy.ausente.json",
             telemetry_path=work / "ciclos.jsonl", p0_path=p0_path,
+            # M2: sin modelo CNN explícito (temporal sin models/), para no depender de
+            # si el árbol de trabajo tiene un models/current local.
+            model_root=work,
         )
         # Cuenta las llamadas a ``Dispatcher.stop`` (STOP "propio" pedido), distintas
         # de los STOP que el hilo prioritario reenvía al firmware si la generación

@@ -65,7 +65,7 @@ SOURCE_CAMERA, SOURCE_WORLD = "camara", "mundo_simulado"
 
 class Application:
     def __init__(self, simulation=None, *, config=None, autonomy_path=None,
-                 telemetry_path=None, p0_path=None):
+                 telemetry_path=None, p0_path=None, model_root=None):
         self.config = copy.deepcopy(config) if config is not None else load()
         if simulation is not None:
             self.config["simulation"] = simulation
@@ -80,6 +80,9 @@ class Application:
         # Enganche de la CNN (M2): proveedor de formas para la cámara real. Hasta
         # que M2 exista, ``NoModelShapes`` (todo ``sin_modelo``; no se inventa nada).
         self.shape_provider = NoModelShapes()
+        # M2 (E3): raíz contra la que se resuelve ``classifier.model_dir`` (inyectable).
+        self.model_root = ROOT if model_root is None else Path(model_root)
+        self.shape_provider_note = "Sin modelo CNN"
         self.events = queue.Queue(maxsize=100)
         self.jobs = queue.Queue(maxsize=8)
         self.closing = threading.Event()
@@ -117,6 +120,7 @@ class Application:
         self.dispatcher.capture_gate = self.capture_lock
         self.controller = Controller(self.dispatcher)
         self._configure_autonomy(c)
+        self._load_shape_provider()
         self.camera = Camera(c)
         self.vision = VisionWorker(self.camera, c)
         self.vision.start()
@@ -536,6 +540,23 @@ class Application:
                 None, self.pulse_table, self.runtime_probe, self._on_cycle_record
             )
             self._autonomy_note("error", f"Autonomía degradada a 'off' ({exc})")
+
+    def _load_shape_provider(self):
+        """M2 (E3): ``CNNShapeProvider`` si hay un modelo VÁLIDO en
+        ``classifier.model_dir``; en cualquier otro caso (sin modelo, hash inválido,
+        metadatos incoherentes, error al cargar) ``NoModelShapes``. Un fallo nunca
+        impide abrir la aplicación ni cambia el estado de la autonomía."""
+        try:
+            from ai.cnn_provider import load_shape_provider
+
+            provider, note = load_shape_provider(self.autonomy_base, self.model_root)
+        except Exception as exc:  # degradar a sin modelo; jamás inventar
+            provider, note = NoModelShapes(), f"Modelo CNN no cargado: {exc}"
+        self.shape_provider, self.shape_provider_note = provider, note
+        if provider.source == "cnn":
+            self.event("info", note)
+        elif not note.startswith("Sin modelo CNN"):
+            self.event("error", note)
 
     def _load_pulse_table(self, c, base):
         """Tabla medida si existe y es válida; ``placeholder`` SOLO en simulación;

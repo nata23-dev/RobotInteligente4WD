@@ -287,6 +287,25 @@ class AutomaticTab(ttk.Frame):
 
     # -- autonomía -------------------------------------------------------------
 
+    def cnn_text(self):
+        """E4 (M2): estado de la CNN sin inventar clase ni confianza."""
+        provider = getattr(self.app, "shape_provider", None)
+        if getattr(provider, "source", None) != "cnn":
+            return "Sin modelo CNN"
+        tag = " · modelo exploratorio" if getattr(provider, "exploratory", False) else ""
+        return f"CNN {provider.model.version}{tag} (clasifica durante la autonomía)"
+
+    def target_shape_text(self, shape_text):
+        """E4 (M2): rotula «modelo exploratorio» la forma que viene del modelo real."""
+        provider = getattr(self.app, "shape_provider", None)
+        if (
+            getattr(provider, "source", None) == "cnn"
+            and getattr(provider, "exploratory", False)
+            and shape_text.endswith(f"CNN {provider.model.version}")
+        ):
+            return f"{shape_text} · modelo exploratorio"
+        return shape_text
+
     def selected_mode(self):
         return MODE_BY_LABEL.get(self.mode_var.get(), "off")
 
@@ -435,7 +454,8 @@ class AutomaticTab(ttk.Frame):
         set_value(self.status_var, "\n".join(lines))
         target = status["target"]
         if session is not None and target is not None:
-            text = [f"Objetivo: {target.get('shape_text', 'Sin objetivo a la vista')}"]
+            shape_text = self.target_shape_text(target.get("shape_text", "Sin objetivo a la vista"))
+            text = [f"Objetivo: {shape_text}"]
             if "track_id" in target:
                 text.append(f"Seguimiento {target['track_id']} · {target['color']} · "
                             f"ex {target['ex']:+.2f} · tamaño {target['size_norm']:.2f}")
@@ -636,7 +656,7 @@ class AutomaticTab(ttk.Frame):
             return
         set_value(
             self.context,
-            f'{o.tracking_state}\n\n{target.color.capitalize()+" — Sin modelo CNN" if target else "Sin objetivo confirmado"}\nSeguimiento: {o.track_id or "sin ID"}\nDestino: sin determinar\nAcción: ninguna\nClasificadas: sin contador',
+            f'{o.tracking_state}\n\n{target.color.capitalize()+" — "+self.cnn_text() if target else "Sin objetivo confirmado"}\nSeguimiento: {o.track_id or "sin ID"}\nDestino: sin determinar\nAcción: ninguna\nClasificadas: sin contador',
         )
         self.context_label.configure(wraplength=max(100, self.side.winfo_width() - 28))
 
@@ -651,7 +671,7 @@ class AutomaticTab(ttk.Frame):
         if not r:
             set_value(
                 self.detail_var,
-                "Sin percepción vigente. CNN: sin modelo. Difusa y heurística: ver panel Autonomía.\n"
+                f"Sin percepción vigente. {self.cnn_text()}. Difusa y heurística: ver panel Autonomía.\n"
                 + network,
             )
             return
@@ -667,5 +687,5 @@ class AutomaticTab(ttk.Frame):
             self.detail_var,
             f"Objetos ({len(o.objects)}): {objects}\nMarcadores: "
             + ", ".join(f'{m.id}: {m.station or "desconocido"}' for m in o.markers)
-            + f'\nRecepción {r.frame.fps:.1f} FPS · proceso {v["fps"]:.1f} FPS / {o.processing_ms:.1f} ms · edad {(time.monotonic()-r.frame.received_at)*1000:.0f} ms · HTTP p95 {metrics["p95"]} ms · errores visión {v["errors"]}\nCNN: sin modelo (sin clase ni confianza). Difusa y heurística: ver panel Autonomía.',
+            + f'\nRecepción {r.frame.fps:.1f} FPS · proceso {v["fps"]:.1f} FPS / {o.processing_ms:.1f} ms · edad {(time.monotonic()-r.frame.received_at)*1000:.0f} ms · HTTP p95 {metrics["p95"]} ms · errores visión {v["errors"]}\n{self.cnn_text()}. Difusa y heurística: ver panel Autonomía.',
         )

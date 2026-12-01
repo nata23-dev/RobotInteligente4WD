@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "version": "fixture-sintetico-1",
+  "created_utc": "fixture",
+  "classes": [
+    "cubo",
+    "cilindro",
+    "prisma_triangular",
+    "no_objetivo"
+  ],
+  "preprocessing": {
+    "size": 64,
+    "channels": "gray",
+    "pad": "constant",
+    "interpolation": "area",
+    "preprocessing_id": "pp1-84a1f482e539610b"
+  },
+  "input_shape": [
+    64,
+    64,
+    1
+  ],
+  "crop_margin": 0.12,
+  "artifact": {
+    "format": "onnx",
+    "file": "model.onnx",
+    "sha256": "3dfa4677e6c00bc7ba6063ee369bc8fb78b1dace1cdad156b642da6698639c5f"
+  },
+  "alternate_artifact": {
+    "format": "npz",
+    "file": "weights.npz",
+    "sha256": "5eb763dd2a792a055b6692c9b80a8d1db84087b196baf859cab380c2619b94ae"
+  },
+  "thresholds": {
+    "confidence": 0.6,
+    "margin": 0.2
+  },
+  "min_crop_px": 16,
+  "profile": "fixture_prueba",
+  "exploratory": true,
+  "final": false,
+  "test_used": false,
+  "self_check": {
+    "input": "ai.cnn_classifier.self_check_input(64, 1)",
+    "probs": [
+      0.0,
+      1.6755790748984964e-10,
+      0.0003575353379734348,
+      0.9996424644944686
+    ]
+  },
+  "nota": "FIXTURE SINTÉTICO de pruebas; no es un modelo del proyecto ni mide nada real",
+  "train_accuracy_synthetic": 0.9,
+  "reference_accuracy_synthetic": 0.85
+}

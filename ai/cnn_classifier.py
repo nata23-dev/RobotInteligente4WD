@@ -1,0 +1,454 @@
+"""Clasificador CNN de formas para la aplicación (módulo M2), SIN TensorFlow.
+
+Carga un paquete ``models/<versión>/`` producido por ``scripts/train_cnn.py`` y
+clasifica ``CropRequest`` → ``ShapeClassification`` (contratos v1). Dos vías de
+inferencia, ambas con NumPy/OpenCV únicamente:
+
+* ``onnx``: ``model.onnx`` con ``cv2.dnn.readNetFromONNX`` (preferente).
+* ``npz``: ``weights.npz`` (pesos con la normalización por lotes ya plegada) y
+  una implementación NumPy de conv2d por im2col, ReLU, max-pool 2×2, promedio
+  global, densa y softmax (alternativa si ONNX/``cv2.dnn`` fallan).
+
+Reglas de seguridad:
+
+* Cualquier incoherencia del paquete (esquema, clases, ``preprocessing_id``,
+  SHA-256 del artefacto, umbrales, autoverificación numérica) ⇒
+  ``ModelLoadError`` con un mensaje claro. Quien carga cae a ``NoModelShapes``;
+  jamás se produce una clasificación inventada.
+* ``classify`` es determinista (misma entrada ⇒ mismas probabilidades); solo
+  ``inference_ms`` depende del reloj.
+* ``accepted`` exige superar **a la vez** el umbral de confianza y el de margen
+  (probabilidad mayor − segunda). Si no se acepta, ``label = "desconocido"``.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+import hashlib
+import json
+import math
+from pathlib import Path
+import time
+
+import cv2
+import numpy as np
+
+from ai.preprocess import PreprocessSpec, classifier_input
+from app.contracts import (
+    CLASS_LABELS,
+    UNKNOWN_LABEL,
+    CropRequest,
+    ModelIdentity,
+    ShapeClassification,
+)
+
+METADATA_FILE = "metadata.json"
+METADATA_SCHEMA = 1
+FORMATS = {"onnx": "model.onnx", "npz": "weights.npz"}
+PROFILES = ("inicial_rojo", "final_nueve", "fixture_prueba")
+# Tolerancia de la autoverificación al cargar (misma que la paridad de M2).
+SELF_CHECK_TOLERANCE = 1e-3
+REQUIRED_KEYS = (
+    "schema_version",
+    "version",
+    "classes",
+    "preprocessing",
+    "input_shape",
+    "crop_margin",
+    "artifact",
+    "thresholds",
+    "min_crop_px",
+    "profile",
+    "exploratory",
+    "final",
+    "test_used",
+    "self_check",
+)
+
+
+class ModelLoadError(ValueError):
+    """El paquete del modelo no es utilizable (mensaje en español)."""
+
+
+def sha256_file(path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def self_check_input(size: int = 64, channels: int = 1) -> np.ndarray:
+    """Entrada determinista (sin aleatoriedad) para la autoverificación al cargar.
+
+    Patrón de rampas y un cuadrado claro: ejercita todas las capas con valores
+    distintos de cero. ``float32`` de forma ``(size, size, channels)`` en [0, 1].
+    """
+    i, j = np.meshgrid(np.arange(size), np.arange(size), indexing="ij")
+    image = ((i * 7 + j * 13) % size) / float(size - 1)
+    q = size // 4
+    image[q : 3 * q, q : 3 * q] = 0.85
+    image = image.astype(np.float32)[:, :, None]
+    return np.ascontiguousarray(np.repeat(image, channels, axis=2), dtype=np.float32)
+
+
+# ---------------------------------------------------------------------------
+# Vías de inferencia
+# ---------------------------------------------------------------------------
+
+
+def softmax(logits: np.ndarray) -> np.ndarray:
+    z = logits - np.max(logits, axis=-1, keepdims=True)
+    e = np.exp(z)
+    return e / np.sum(e, axis=-1, keepdims=True)
+
+
+def conv2d_same(x: np.ndarray, kernel: np.ndarray, bias: np.ndarray) -> np.ndarray:
+    """Convolución 3×3 (o k×k impar) con relleno 'same' y paso 1, por im2col.
+
+    ``x``: (N, H, W, Cin); ``kernel``: (kh, kw, Cin, Cout) como Keras; ``bias``: (Cout,).
+    """
+    kh, kw, cin, cout = kernel.shape
+    ph, pw = kh // 2, kw // 2
+    n, h, w, _ = x.shape
+    padded = np.pad(x, ((0, 0), (ph, ph), (pw, pw), (0, 0)))
+    # (N, H, W, Cin, kh, kw): ventanas sobre los ejes espaciales.
+    windows = np.lib.stride_tricks.sliding_window_view(padded, (kh, kw), axis=(1, 2))
+    patches = windows.reshape(n * h * w, cin * kh * kw)
+    weights = kernel.transpose(2, 0, 1, 3).reshape(cin * kh * kw, cout)
+    out = patches @ weights + bias
+    return out.reshape(n, h, w, cout)
+
+
+def max_pool_2x2(x: np.ndarray) -> np.ndarray:
+    n, h, w, c = x.shape
+    h2, w2 = h // 2, w // 2
+    x = x[:, : h2 * 2, : w2 * 2, :]
+    return x.reshape(n, h2, 2, w2, 2, c).max(axis=(2, 4))
+
+
+class NumpyBackend:
+    """Inferencia NumPy sobre ``weights.npz`` (pesos con BN plegada).
+
+    Claves esperadas: ``conv{i}_kernel`` (kh, kw, Cin, Cout), ``conv{i}_bias``
+    (i = 0..k-1), ``dense_kernel`` (C, clases) y ``dense_bias``.
+    """
+
+    name = "npz"
+
+    def __init__(self, path):
+        try:
+            with np.load(path, allow_pickle=False) as data:
+                arrays = {k: np.asarray(data[k], dtype=np.float32) for k in data.files}
+        except Exception as exc:  # archivo corrupto, no es npz, etc.
+            raise ModelLoadError(f"weights.npz ilegible: {exc}") from None
+        convs = []
+        index = 0
+        while f"conv{index}_kernel" in arrays:
+            kernel = arrays[f"conv{index}_kernel"]
+            bias = arrays.get(f"conv{index}_bias")
+            if kernel.ndim != 4 or bias is None or bias.shape != (kernel.shape[3],):
+                raise ModelLoadError(f"weights.npz: capa conv{index} con forma inválida")
+            if convs and convs[-1][0].shape[3] != kernel.shape[2]:
+                raise ModelLoadError(f"weights.npz: canales incoherentes en conv{index}")
+            convs.append((kernel, bias))
+            index += 1
+        if not convs:
+            raise ModelLoadError("weights.npz: sin capas convolucionales")
+        dense_k, dense_b = arrays.get("dense_kernel"), arrays.get("dense_bias")
+        if (
+            dense_k is None
+            or dense_b is None
+            or dense_k.ndim != 2
+            or dense_k.shape[0] != convs[-1][0].shape[3]
+            or dense_b.shape != (dense_k.shape[1],)
+        ):
+            raise ModelLoadError("weights.npz: capa densa ausente o incoherente")
+        self.convs = tuple(convs)
+        self.dense = (dense_k, dense_b)
+        self.input_channels = convs[0][0].shape[2]
+        self.num_classes = dense_k.shape[1]
+
+    def predict(self, batch: np.ndarray) -> np.ndarray:
+        x = np.asarray(batch, dtype=np.float32)
+        for kernel, bias in self.convs:
+            x = max_pool_2x2(np.maximum(conv2d_same(x, kernel, bias), 0.0))
+        pooled = x.mean(axis=(1, 2))
+        logits = pooled @ self.dense[0] + self.dense[1]
+        return softmax(logits.astype(np.float64)).astype(np.float64)
+
+
+class OnnxBackend:
+    """Inferencia con ``cv2.dnn`` sobre ``model.onnx`` (entrada NCHW, salida softmax)."""
+
+    name = "onnx"
+
+    def __init__(self, path):
+        try:
+            self.net = cv2.dnn.readNetFromONNX(str(path))
+        except cv2.error as exc:
+            raise ModelLoadError(f"model.onnx no se puede cargar con cv2.dnn: {exc}") from None
+        if self.net.empty():
+            raise ModelLoadError("model.onnx: red vacía al cargar con cv2.dnn")
+        self.net.setPreferableBackend(cv2.dnn.DNN_BACKEND_OPENCV)
+        self.net.setPreferableTarget(cv2.dnn.DNN_TARGET_CPU)
+
+    def predict(self, batch: np.ndarray) -> np.ndarray:
+        x = np.ascontiguousarray(np.asarray(batch, dtype=np.float32).transpose(0, 3, 1, 2))
+        outputs = []
+        # Una muestra por pasada: algunos ONNX exportados fijan el lote a 1.
+        for sample in x:
+            self.net.setInput(sample[None])
+            outputs.append(np.asarray(self.net.forward(), dtype=np.float64).reshape(-1))
+        return np.stack(outputs)
+
+
+# ---------------------------------------------------------------------------
+# Validación de metadatos
+# ---------------------------------------------------------------------------
+
+
+def _probability(value, name):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ModelLoadError(f"{name}: se esperaba un número en [0, 1]")
+    value = float(value)
+    if not math.isfinite(value) or not 0.0 <= value <= 1.0:
+        raise ModelLoadError(f"{name}: fuera de [0, 1]")
+    return value
+
+
+def validate_metadata(meta, spec: PreprocessSpec | None = None) -> dict:
+    """Comprueba la coherencia de ``metadata.json``; devuelve una copia normalizada.
+
+    No mira archivos (eso lo hace ``CNNClassifier.load``). Lanza ``ModelLoadError``.
+    """
+    spec = PreprocessSpec() if spec is None else spec
+    if not isinstance(meta, Mapping):
+        raise ModelLoadError("metadata.json: se esperaba un objeto JSON")
+    missing = [k for k in REQUIRED_KEYS if k not in meta]
+    if missing:
+        raise ModelLoadError(f"metadata.json: faltan campos {missing}")
+    if meta["schema_version"] != METADATA_SCHEMA:
+        raise ModelLoadError(
+            f"metadata.json: schema_version {meta['schema_version']!r} no admitido "
+            f"(se espera {METADATA_SCHEMA})"
+        )
+    version = meta["version"]
+    if not isinstance(version, str) or not version.strip() or len(version) > 64:
+        raise ModelLoadError("metadata.json: version de 1 a 64 caracteres")
+    if not isinstance(meta["classes"], list) or meta["classes"] != list(CLASS_LABELS):
+        raise ModelLoadError(
+            f"metadata.json: clases {meta['classes']!r} distintas de {list(CLASS_LABELS)}"
+        )
+    pre = meta["preprocessing"]
+    if not isinstance(pre, Mapping) or pre.get("preprocessing_id") != spec.preprocessing_id:
+        got = pre.get("preprocessing_id") if isinstance(pre, Mapping) else pre
+        raise ModelLoadError(
+            f"metadata.json: preprocessing_id {got!r} distinto del de la aplicación "
+            f"{spec.preprocessing_id!r}"
+        )
+    expected_shape = [spec.size, spec.size, spec.num_channels]
+    if not isinstance(meta["input_shape"], list) or meta["input_shape"] != expected_shape:
+        raise ModelLoadError(
+            f"metadata.json: input_shape {meta['input_shape']!r} ≠ {expected_shape}"
+        )
+    margin = meta["crop_margin"]
+    if isinstance(margin, bool) or not isinstance(margin, (int, float)) or not (
+        math.isfinite(margin) and 0.0 <= margin <= 0.5
+    ):
+        raise ModelLoadError("metadata.json: crop_margin debe estar en [0, 0.5]")
+    artifact = meta["artifact"]
+    if not isinstance(artifact, Mapping):
+        raise ModelLoadError("metadata.json: artifact debe ser un objeto")
+    fmt = artifact.get("format")
+    if fmt not in FORMATS or artifact.get("file") != FORMATS.get(fmt):
+        raise ModelLoadError(
+            f"metadata.json: artifact {dict(artifact)!r} no admitido (formatos {FORMATS})"
+        )
+    digest = artifact.get("sha256")
+    if not isinstance(digest, str) or len(digest) != 64 or any(
+        c not in "0123456789abcdef" for c in digest
+    ):
+        raise ModelLoadError("metadata.json: artifact.sha256 de 64 hex en minúscula")
+    thresholds = meta["thresholds"]
+    if not isinstance(thresholds, Mapping):
+        raise ModelLoadError("metadata.json: thresholds debe ser un objeto")
+    confidence = _probability(thresholds.get("confidence"), "thresholds.confidence")
+    margin_thr = _probability(thresholds.get("margin"), "thresholds.margin")
+    if confidence < 1.0 / len(CLASS_LABELS):
+        raise ModelLoadError(
+            "metadata.json: thresholds.confidence por debajo del azar (1/4): incoherente"
+        )
+    min_crop = meta["min_crop_px"]
+    if isinstance(min_crop, bool) or not isinstance(min_crop, int) or not 8 <= min_crop <= 1024:
+        raise ModelLoadError("metadata.json: min_crop_px entero entre 8 y 1024")
+    if meta["profile"] not in PROFILES:
+        raise ModelLoadError(f"metadata.json: profile {meta['profile']!r} no admitido")
+    for flag in ("exploratory", "final", "test_used"):
+        if type(meta[flag]) is not bool:
+            raise ModelLoadError(f"metadata.json: {flag} debe ser booleano")
+    if meta["exploratory"] == meta["final"]:
+        raise ModelLoadError("metadata.json: un modelo es exploratorio o final, no ambos ni ninguno")
+    if meta["final"] and not meta["test_used"]:
+        raise ModelLoadError("metadata.json: un modelo final debe declarar test_used = true")
+    if meta["exploratory"] and meta["test_used"]:
+        raise ModelLoadError("metadata.json: un modelo exploratorio no puede haber usado test")
+    check = meta["self_check"]
+    probs = check.get("probs") if isinstance(check, Mapping) else None
+    if (
+        not isinstance(probs, list)
+        or len(probs) != len(CLASS_LABELS)
+        or any(isinstance(p, bool) or not isinstance(p, (int, float)) for p in probs)
+        or abs(sum(probs) - 1.0) > 1e-3
+    ):
+        raise ModelLoadError("metadata.json: self_check.probs debe ser 4 probabilidades que suman 1")
+    out = json.loads(json.dumps(meta))
+    out["thresholds"] = {"confidence": confidence, "margin": margin_thr}
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Clasificador
+# ---------------------------------------------------------------------------
+
+
+class CNNClassifier:
+    """Clasificador listo para usar. Créalo con ``CNNClassifier.load(model_dir)``."""
+
+    def __init__(self, backend, metadata, identity, spec, confidence_threshold,
+                 margin_threshold, model_dir=None):
+        self.backend = backend
+        self.metadata = metadata
+        self.identity = identity
+        self.spec = spec
+        self.confidence_threshold = float(confidence_threshold)
+        self.margin_threshold = float(margin_threshold)
+        self.model_dir = model_dir
+
+    # -- carga ---------------------------------------------------------------
+
+    @classmethod
+    def load(cls, model_dir, confidence_threshold=None, margin_threshold=None):
+        """Valida el paquete y devuelve el clasificador; ``ModelLoadError`` si no.
+
+        ``confidence_threshold``/``margin_threshold``: si son ``None`` se usan los
+        recomendados en ``metadata.json`` (elegidos en validación al entrenar).
+        """
+        model_dir = Path(model_dir)
+        meta_path = model_dir / METADATA_FILE
+        if not meta_path.is_file():
+            raise ModelLoadError(f"Sin modelo: no existe {meta_path}")
+        try:
+            raw = json.loads(meta_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            raise ModelLoadError(f"metadata.json ilegible: {exc}") from None
+        spec = PreprocessSpec()
+        meta = validate_metadata(raw, spec)
+        artifact = meta["artifact"]
+        path = model_dir / artifact["file"]
+        if not path.is_file():
+            raise ModelLoadError(f"Falta el artefacto del modelo: {path.name}")
+        actual = sha256_file(path)
+        if actual != artifact["sha256"]:
+            raise ModelLoadError(
+                f"SHA-256 de {path.name} no coincide con metadata.json "
+                f"({actual[:12]}… ≠ {artifact['sha256'][:12]}…): artefacto alterado"
+            )
+        backend = OnnxBackend(path) if artifact["format"] == "onnx" else NumpyBackend(path)
+        if isinstance(backend, NumpyBackend) and (
+            backend.input_channels != spec.num_channels
+            or backend.num_classes != len(CLASS_LABELS)
+        ):
+            raise ModelLoadError("weights.npz: canales de entrada o clases incoherentes")
+        # Autoverificación numérica: la vía de inferencia de ESTA instalación debe
+        # reproducir las probabilidades registradas al exportar.
+        try:
+            probs = backend.predict(self_check_input(spec.size, spec.num_channels)[None])[0]
+        except ModelLoadError:
+            raise
+        except Exception as exc:
+            raise ModelLoadError(f"Fallo de inferencia en la autoverificación: {exc}") from None
+        expected = np.asarray(meta["self_check"]["probs"], dtype=np.float64)
+        if probs.shape != expected.shape or not np.all(np.isfinite(probs)):
+            raise ModelLoadError("Autoverificación: salida con forma inválida o no finita")
+        delta = float(np.max(np.abs(probs - expected)))
+        if delta > SELF_CHECK_TOLERANCE:
+            raise ModelLoadError(
+                f"Autoverificación numérica fallida (máx |Δp| = {delta:.2e} > "
+                f"{SELF_CHECK_TOLERANCE:.0e}): la inferencia no reproduce el modelo exportado"
+            )
+        conf = meta["thresholds"]["confidence"] if confidence_threshold is None else confidence_threshold
+        marg = meta["thresholds"]["margin"] if margin_threshold is None else margin_threshold
+        conf = _probability(conf, "confidence_threshold")
+        marg = _probability(marg, "margin_threshold")
+        identity = ModelIdentity(meta["version"], actual, spec.preprocessing_id)
+        return cls(backend, meta, identity, spec, conf, marg, model_dir)
+
+    # -- propiedades ---------------------------------------------------------
+
+    @property
+    def exploratory(self) -> bool:
+        return bool(self.metadata.get("exploratory"))
+
+    @property
+    def crop_margin(self) -> float:
+        return float(self.metadata["crop_margin"])
+
+    @property
+    def recommended_min_crop_px(self) -> int:
+        return int(self.metadata["min_crop_px"])
+
+    # -- inferencia ----------------------------------------------------------
+
+    def predict_inputs(self, batch: np.ndarray) -> np.ndarray:
+        """Probabilidades (N, 4) para entradas ya preprocesadas (N, 64, 64, 1)."""
+        probs = self.backend.predict(batch)
+        if probs.ndim != 2 or probs.shape[1] != len(CLASS_LABELS):
+            raise RuntimeError("Salida del modelo con forma inesperada")
+        if not np.all(np.isfinite(probs)):
+            raise RuntimeError("Salida del modelo no finita")
+        return probs
+
+    def decide(self, probs) -> tuple:
+        """``(label, confidence, margin, accepted, reason)`` para un vector de probabilidades."""
+        probs = np.asarray(probs, dtype=np.float64)
+        order = np.argsort(-probs, kind="stable")
+        top, second = float(probs[order[0]]), float(probs[order[1]])
+        confidence = min(1.0, max(0.0, top))
+        margin = min(1.0, max(0.0, top - second))
+        best = CLASS_LABELS[int(order[0])]
+        if confidence < self.confidence_threshold:
+            return UNKNOWN_LABEL, confidence, margin, False, (
+                f"confianza {confidence:.3f} < umbral {self.confidence_threshold:.3f} ({best})"
+            )
+        if margin < self.margin_threshold:
+            return UNKNOWN_LABEL, confidence, margin, False, (
+                f"margen {margin:.3f} < umbral {self.margin_threshold:.3f} ({best})"
+            )
+        return best, confidence, margin, True, (
+            f"aceptada: confianza {confidence:.3f} y margen {margin:.3f} superan los umbrales"
+        )
+
+    def classify(self, request: CropRequest) -> ShapeClassification:
+        if not isinstance(request, CropRequest):
+            raise TypeError("request: CropRequest")
+        started = time.perf_counter()
+        x = classifier_input(request.crop, self.spec)
+        probs = self.predict_inputs(x[None])[0]
+        # Renormaliza en float64 para que la suma sea 1 dentro de la tolerancia del contrato.
+        probs = np.clip(probs, 0.0, 1.0)
+        probs = probs / probs.sum()
+        label, confidence, margin, accepted, reason = self.decide(probs)
+        elapsed = (time.perf_counter() - started) * 1000.0
+        return ShapeClassification(
+            identity=request.identity,
+            track_id=request.track_id,
+            label=label,
+            probs={name: float(p) for name, p in zip(CLASS_LABELS, probs)},
+            confidence=confidence,
+            margin=margin,
+            accepted=accepted,
+            reason=reason,
+            model=self.identity,
+            inference_ms=max(0.0, elapsed),
+        )
