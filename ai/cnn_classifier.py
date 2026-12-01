@@ -33,7 +33,7 @@ import time
 import cv2
 import numpy as np
 
-from ai.preprocess import PreprocessSpec, classifier_input
+from ai.preprocess import PreprocessSpec, classifier_input, spec_from_jsonable
 from app.contracts import (
     CLASS_LABELS,
     UNKNOWN_LABEL,
@@ -217,14 +217,33 @@ def _probability(value, name):
     return value
 
 
+def spec_for_metadata(meta) -> PreprocessSpec:
+    """Especificación de preprocesado que DECLARA el modelo (M2c).
+
+    Se reconstruye con ``ai.preprocess.spec_from_jsonable`` (campos conocidos y
+    ``preprocessing_id`` recalculado idéntico al guardado). Si la declaración no
+    es reconstruible se devuelve la especificación por defecto, y
+    ``validate_metadata`` rechazará el modelo si su identificador no coincide
+    (mismo comportamiento que antes de M2c para esos paquetes).
+    """
+    pre = meta.get("preprocessing") if isinstance(meta, Mapping) else None
+    try:
+        return spec_from_jsonable(dict(pre)) if isinstance(pre, Mapping) else PreprocessSpec()
+    except (TypeError, ValueError):
+        return PreprocessSpec()
+
+
 def validate_metadata(meta, spec: PreprocessSpec | None = None) -> dict:
     """Comprueba la coherencia de ``metadata.json``; devuelve una copia normalizada.
 
+    ``spec``: especificación que la aplicación va a usar. Si es ``None`` se usa
+    la que declara el propio modelo (``spec_for_metadata``); en ambos casos el
+    ``preprocessing_id`` guardado debe coincidir con el de ``spec``.
     No mira archivos (eso lo hace ``CNNClassifier.load``). Lanza ``ModelLoadError``.
     """
-    spec = PreprocessSpec() if spec is None else spec
     if not isinstance(meta, Mapping):
         raise ModelLoadError("metadata.json: se esperaba un objeto JSON")
+    spec = spec_for_metadata(meta) if spec is None else spec
     missing = [k for k in REQUIRED_KEYS if k not in meta]
     if missing:
         raise ModelLoadError(f"metadata.json: faltan campos {missing}")
@@ -342,7 +361,9 @@ class CNNClassifier:
             raw = json.loads(meta_path.read_text(encoding="utf-8"))
         except (OSError, ValueError) as exc:
             raise ModelLoadError(f"metadata.json ilegible: {exc}") from None
-        spec = PreprocessSpec()
+        # La especificación es la que declara el modelo (campos + huella verificada):
+        # pp1 por defecto para los paquetes anteriores a M2c, idéntico a antes.
+        spec = spec_for_metadata(raw) if isinstance(raw, Mapping) else PreprocessSpec()
         meta = validate_metadata(raw, spec)
         artifact = meta["artifact"]
         path = model_dir / artifact["file"]
@@ -401,7 +422,7 @@ class CNNClassifier:
     # -- inferencia ----------------------------------------------------------
 
     def predict_inputs(self, batch: np.ndarray) -> np.ndarray:
-        """Probabilidades (N, 4) para entradas ya preprocesadas (N, 64, 64, 1)."""
+        """Probabilidades (N, 4) para entradas ya preprocesadas (N, size, size, C)."""
         probs = self.backend.predict(batch)
         if probs.ndim != 2 or probs.shape[1] != len(CLASS_LABELS):
             raise RuntimeError("Salida del modelo con forma inesperada")

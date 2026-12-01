@@ -1,0 +1,592 @@
+{
+  "variant": "V1",
+  "description": "normalización por recorte + aumentos base",
+  "spec": {
+    "size": 64,
+    "channels": "gray",
+    "pad": "constant",
+    "interpolation": "area",
+    "normalization": "per_crop",
+    "edges": "none",
+    "preprocessing_id": "pp1-9b1ffa78c775f976"
+  },
+  "augment": "base",
+  "seeds": [
+    42
+  ],
+  "nets": 1,
+  "params_per_net": 23892,
+  "params": 23892,
+  "macro_accuracy": 0.6225155757790096,
+  "pooled_accuracy": 0.6374133949191686,
+  "by_session": {
+    "sesion_01": {
+      "n": 49,
+      "accuracy_argmax": 0.5510204081632653,
+      "fc_rate": 0.4489795918367347,
+      "false_confirmations": 22,
+      "shape_recall": 0.5510204081632653,
+      "unknown": 0
+    },
+    "sesion_02": {
+      "n": 110,
+      "accuracy_argmax": 0.6272727272727273,
+      "fc_rate": 0.33636363636363636,
+      "false_confirmations": 37,
+      "shape_recall": 0.6272727272727273,
+      "unknown": 0
+    },
+    "sesion_03": {
+      "n": 30,
+      "accuracy_argmax": 0.6,
+      "fc_rate": 0.26666666666666666,
+      "false_confirmations": 8,
+      "shape_recall": 0.5862068965517241,
+      "unknown": 0
+    },
+    "sesion_04": {
+      "n": 135,
+      "accuracy_argmax": 0.6370370370370371,
+      "fc_rate": 0.34074074074074073,
+      "false_confirmations": 46,
+      "shape_recall": 0.5918367346938775,
+      "unknown": 0
+    },
+    "sesion_05": {
+      "n": 109,
+      "accuracy_argmax": 0.6972477064220184,
+      "fc_rate": 0.29357798165137616,
+      "false_confirmations": 32,
+      "shape_recall": 0.7105263157894737,
+      "unknown": 0
+    }
+  },
+  "argmax": {
+    "thresholds": {
+      "confidence": 0.0,
+      "margin": 0.0
+    },
+    "confusion": [
+      [
+        71,
+        17,
+        25,
+        2,
+        0
+      ],
+      [
+        33,
+        56,
+        24,
+        6,
+        0
+      ],
+      [
+        22,
+        4,
+        98,
+        4,
+        0
+      ],
+      [
+        6,
+        9,
+        5,
+        51,
+        0
+      ]
+    ],
+    "confusion_labels": [
+      "cubo",
+      "cilindro",
+      "prisma_triangular",
+      "no_objetivo",
+      "desconocido"
+    ],
+    "per_class": {
+      "cubo": {
+        "support": 115,
+        "precision": 0.5378787878787878,
+        "recall": 0.6173913043478261
+      },
+      "cilindro": {
+        "support": 119,
+        "precision": 0.6511627906976745,
+        "recall": 0.47058823529411764
+      },
+      "prisma_triangular": {
+        "support": 128,
+        "precision": 0.6447368421052632,
+        "recall": 0.765625
+      },
+      "no_objetivo": {
+        "support": 71,
+        "precision": 0.8095238095238095,
+        "recall": 0.7183098591549296
+      }
+    },
+    "total": 433,
+    "shapes_total": 362,
+    "negatives_total": 71,
+    "wrong_shape_accepted": 125,
+    "negative_accepted_as_shape": 20,
+    "false_confirmations": 145,
+    "fc_rate": 0.3348729792147806,
+    "fc_per_accepted_shape": 0.3918918918918919,
+    "accepted_shapes": 370,
+    "correct_shape_accepted": 225,
+    "shape_recall": 0.6215469613259669,
+    "negatives_rejected": 51,
+    "negative_rejection_rate": 0.7183098591549296,
+    "unknown": 0,
+    "accuracy_argmax_or_accepted": 0.6374133949191686
+  },
+  "thresholds_selection": {
+    "confidence": 0.93,
+    "margin": 0.9,
+    "target_fc_rate": 0.02,
+    "target_met": true,
+    "rule": "max recobrado de formas con fc_rate ≤ objetivo; empates ⇒ umbrales más altos",
+    "at_choice": {
+      "total": 433,
+      "shapes_total": 362,
+      "negatives_total": 71,
+      "wrong_shape_accepted": 7,
+      "negative_accepted_as_shape": 0,
+      "false_confirmations": 7,
+      "fc_rate": 0.016166281755196306,
+      "fc_per_accepted_shape": 0.20588235294117646,
+      "accepted_shapes": 34,
+      "correct_shape_accepted": 27,
+      "shape_recall": 0.07458563535911603,
+      "negatives_rejected": 12,
+      "negative_rejection_rate": 0.16901408450704225,
+      "unknown": 387,
+      "accuracy_argmax_or_accepted": 0.09006928406466513
+    },
+    "baseline_argmax": {
+      "total": 433,
+      "shapes_total": 362,
+      "negatives_total": 71,
+      "wrong_shape_accepted": 125,
+      "negative_accepted_as_shape": 20,
+      "false_confirmations": 145,
+      "fc_rate": 0.3348729792147806,
+      "fc_per_accepted_shape": 0.3918918918918919,
+      "accepted_shapes": 370,
+      "correct_shape_accepted": 225,
+      "shape_recall": 0.6215469613259669,
+      "negatives_rejected": 51,
+      "negative_rejection_rate": 0.7183098591549296,
+      "unknown": 0,
+      "accuracy_argmax_or_accepted": 0.6374133949191686
+    }
+  },
+  "at_thresholds": {
+    "thresholds": {
+      "confidence": 0.93,
+      "margin": 0.9
+    },
+    "confusion": [
+      [
+        3,
+        0,
+        0,
+        0,
+        112
+      ],
+      [
+        5,
+        1,
+        0,
+        0,
+        113
+      ],
+      [
+        2,
+        0,
+        23,
+        0,
+        103
+      ],
+      [
+        0,
+        0,
+        0,
+        12,
+        59
+      ]
+    ],
+    "confusion_labels": [
+      "cubo",
+      "cilindro",
+      "prisma_triangular",
+      "no_objetivo",
+      "desconocido"
+    ],
+    "per_class": {
+      "cubo": {
+        "support": 115,
+        "precision": 0.3,
+        "recall": 0.02608695652173913
+      },
+      "cilindro": {
+        "support": 119,
+        "precision": 1.0,
+        "recall": 0.008403361344537815
+      },
+      "prisma_triangular": {
+        "support": 128,
+        "precision": 1.0,
+        "recall": 0.1796875
+      },
+      "no_objetivo": {
+        "support": 71,
+        "precision": 1.0,
+        "recall": 0.16901408450704225
+      }
+    },
+    "total": 433,
+    "shapes_total": 362,
+    "negatives_total": 71,
+    "wrong_shape_accepted": 7,
+    "negative_accepted_as_shape": 0,
+    "false_confirmations": 7,
+    "fc_rate": 0.016166281755196306,
+    "fc_per_accepted_shape": 0.20588235294117646,
+    "accepted_shapes": 34,
+    "correct_shape_accepted": 27,
+    "shape_recall": 0.07458563535911603,
+    "negatives_rejected": 12,
+    "negative_rejection_rate": 0.16901408450704225,
+    "unknown": 387,
+    "accuracy_argmax_or_accepted": 0.09006928406466513
+  },
+  "by_brightness": {
+    "0-59": {
+      "n": 53,
+      "accuracy_argmax": 0.5660377358490566,
+      "fc_rate": 0.0,
+      "false_confirmations": 0,
+      "shape_recall": 0.08333333333333333,
+      "unknown": 46
+    },
+    "100-139": {
+      "n": 143,
+      "accuracy_argmax": 0.6853146853146853,
+      "fc_rate": 0.03496503496503497,
+      "false_confirmations": 5,
+      "shape_recall": 0.029850746268656716,
+      "unknown": 132
+    },
+    "140-255": {
+      "n": 20,
+      "accuracy_argmax": 0.55,
+      "fc_rate": 0.1,
+      "false_confirmations": 2,
+      "shape_recall": 0.1,
+      "unknown": 16
+    },
+    "60-99": {
+      "n": 217,
+      "accuracy_argmax": 0.631336405529954,
+      "fc_rate": 0.0,
+      "false_confirmations": 0,
+      "shape_recall": 0.10326086956521739,
+      "unknown": 193
+    }
+  },
+  "by_crop_px": {
+    "0-15": {
+      "n": 12,
+      "accuracy_argmax": 0.3333333333333333,
+      "fc_rate": 0.08333333333333333,
+      "false_confirmations": 1,
+      "shape_recall": 0.0,
+      "unknown": 11
+    },
+    "16-23": {
+      "n": 55,
+      "accuracy_argmax": 0.4,
+      "fc_rate": 0.0,
+      "false_confirmations": 0,
+      "shape_recall": 0.02564102564102564,
+      "unknown": 52
+    },
+    "24-31": {
+      "n": 81,
+      "accuracy_argmax": 0.5802469135802469,
+      "fc_rate": 0.024691358024691357,
+      "false_confirmations": 2,
+      "shape_recall": 0.0684931506849315,
+      "unknown": 71
+    },
+    "32-47": {
+      "n": 118,
+      "accuracy_argmax": 0.6779661016949152,
+      "fc_rate": 0.03389830508474576,
+      "false_confirmations": 4,
+      "shape_recall": 0.11538461538461539,
+      "unknown": 98
+    },
+    "48-63": {
+      "n": 99,
+      "accuracy_argmax": 0.7171717171717171,
+      "fc_rate": 0.0,
+      "false_confirmations": 0,
+      "shape_recall": 0.07777777777777778,
+      "unknown": 89
+    },
+    "64-95": {
+      "n": 46,
+      "accuracy_argmax": 0.8043478260869565,
+      "fc_rate": 0.0,
+      "false_confirmations": 0,
+      "shape_recall": 0.047619047619047616,
+      "unknown": 44
+    },
+    "≥96": {
+      "n": 22,
+      "accuracy_argmax": 0.6818181818181818,
+      "fc_rate": 0.0,
+      "false_confirmations": 0,
+      "shape_recall": 0.0,
+      "unknown": 22
+    }
+  },
+  "by_box_source": {
+    "hsv_ampliado": {
+      "n": 240,
+      "accuracy_argmax": 0.6916666666666667,
+      "fc_rate": 0.0125,
+      "false_confirmations": 3,
+      "shape_recall": 0.08426966292134831,
+      "unknown": 210
+    },
+    "percepcion": {
+      "n": 187,
+      "accuracy_argmax": 0.5828877005347594,
+      "fc_rate": 0.0213903743315508,
+      "false_confirmations": 4,
+      "shape_recall": 0.06741573033707865,
+      "unknown": 171
+    },
+    "percepcion_dominante": {
+      "n": 6,
+      "accuracy_argmax": 0.16666666666666666,
+      "fc_rate": 0.0,
+      "false_confirmations": 0,
+      "shape_recall": 0.0,
+      "unknown": 6
+    }
+  },
+  "min_crop_selection": {
+    "min_crop_px": 16,
+    "observed_p5": 17.0,
+    "floor_no_extrapolation": 16,
+    "reason": "menor corte con fc_rate ≤ objetivo y sin extrapolar por debajo del p5 observado",
+    "curve": [
+      {
+        "min_crop_px": 16,
+        "n_kept": 421,
+        "n_band": 21,
+        "fc_rate": 0.014251781472684086,
+        "shape_recall": 0.07627118644067797,
+        "accuracy_argmax": 0.6460807600950119
+      },
+      {
+        "min_crop_px": 20,
+        "n_kept": 400,
+        "n_band": 34,
+        "fc_rate": 0.015,
+        "shape_recall": 0.07894736842105263,
+        "accuracy_argmax": 0.655
+      },
+      {
+        "min_crop_px": 24,
+        "n_kept": 366,
+        "n_band": 39,
+        "fc_rate": 0.01639344262295082,
+        "shape_recall": 0.08253968253968254,
+        "accuracy_argmax": 0.6830601092896175
+      },
+      {
+        "min_crop_px": 28,
+        "n_kept": 327,
+        "n_band": 42,
+        "fc_rate": 0.012232415902140673,
+        "shape_recall": 0.07829181494661921,
+        "accuracy_argmax": 0.7155963302752294
+      },
+      {
+        "min_crop_px": 32,
+        "n_kept": 285,
+        "n_band": 69,
+        "fc_rate": 0.014035087719298246,
+        "shape_recall": 0.08677685950413223,
+        "accuracy_argmax": 0.712280701754386
+      },
+      {
+        "min_crop_px": 40,
+        "n_kept": 216,
+        "n_band": 49,
+        "fc_rate": 0.0,
+        "shape_recall": 0.07222222222222222,
+        "accuracy_argmax": 0.7268518518518519
+      },
+      {
+        "min_crop_px": 48,
+        "n_kept": 167,
+        "n_band": 48,
+        "fc_rate": 0.0,
+        "shape_recall": 0.06521739130434782,
+        "accuracy_argmax": 0.7365269461077845
+      },
+      {
+        "min_crop_px": 56,
+        "n_kept": 119,
+        "n_band": 51,
+        "fc_rate": 0.0,
+        "shape_recall": 0.07608695652173914,
+        "accuracy_argmax": 0.7478991596638656
+      },
+      {
+        "min_crop_px": 64,
+        "n_kept": 68,
+        "n_band": 37,
+        "fc_rate": 0.0,
+        "shape_recall": 0.041666666666666664,
+        "accuracy_argmax": 0.7647058823529411
+      },
+      {
+        "min_crop_px": 80,
+        "n_kept": 31,
+        "n_band": 9,
+        "fc_rate": 0.0,
+        "shape_recall": 0.0,
+        "accuracy_argmax": 0.7096774193548387
+      },
+      {
+        "min_crop_px": 96,
+        "n_kept": 22,
+        "n_band": 22,
+        "fc_rate": 0.0,
+        "shape_recall": 0.0,
+        "accuracy_argmax": 0.6818181818181818
+      }
+    ]
+  },
+  "consensus_simulation": {
+    "consensus_n": 3,
+    "consensus_m": 5,
+    "windows": 368,
+    "states": {
+      "incierta": 362,
+      "confirmada": 4,
+      "confirmada_correcta": 4,
+      "rechazada": 2,
+      "confirmada_erronea": 0
+    },
+    "track_fc_rate": 0.0,
+    "track_shape_confirm_rate": 0.013071895424836602,
+    "nota": "ventanas de M fotos consecutivas de la misma sesión y clase; aproximación"
+  },
+  "members": [
+    {
+      "seed": 42,
+      "key": "d7a57dfb024fccf9",
+      "resumed": [
+        "sesion_01"
+      ],
+      "folds": [
+        {
+          "held_out": "sesion_01",
+          "train": 325,
+          "inner_val": 59,
+          "held": 49,
+          "best_epoch": 80,
+          "epochs_run": 80,
+          "accuracy_argmax": 0.5510204081632653,
+          "seconds": 99.5,
+          "best": 80,
+          "params": 23892,
+          "augment_crops": {
+            "crops": 26000
+          }
+        },
+        {
+          "held_out": "sesion_02",
+          "train": 275,
+          "inner_val": 48,
+          "held": 110,
+          "best_epoch": 70,
+          "epochs_run": 80,
+          "accuracy_argmax": 0.6272727272727273,
+          "seconds": 60.3,
+          "best": 70,
+          "params": 23892,
+          "augment_crops": {
+            "crops": 22000
+          }
+        },
+        {
+          "held_out": "sesion_03",
+          "train": 340,
+          "inner_val": 63,
+          "held": 30,
+          "best_epoch": 70,
+          "epochs_run": 80,
+          "accuracy_argmax": 0.6,
+          "seconds": 66.1,
+          "best": 70,
+          "params": 23892,
+          "augment_crops": {
+            "crops": 27200
+          }
+        },
+        {
+          "held_out": "sesion_04",
+          "train": 253,
+          "inner_val": 45,
+          "held": 135,
+          "best_epoch": 73,
+          "epochs_run": 80,
+          "accuracy_argmax": 0.6370370370370371,
+          "seconds": 52.4,
+          "best": 73,
+          "params": 23892,
+          "augment_crops": {
+            "crops": 20240
+          }
+        },
+        {
+          "held_out": "sesion_05",
+          "train": 274,
+          "inner_val": 50,
+          "held": 109,
+          "best_epoch": 30,
+          "epochs_run": 45,
+          "accuracy_argmax": 0.6972477064220184,
+          "seconds": 32.2,
+          "best": 30,
+          "params": 23892,
+          "augment_crops": {
+            "crops": 12330
+          }
+        }
+      ]
+    }
+  ],
+  "augment_crops_outside_context": {
+    "clipped": 0,
+    "crops": 107770
+  },
+  "fold_best_epochs": [
+    80,
+    70,
+    70,
+    73,
+    30
+  ],
+  "seconds": 212.5
+}

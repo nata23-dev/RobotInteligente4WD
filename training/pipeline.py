@@ -137,20 +137,24 @@ def _color_diagnostic(model, build, thresholds):
 
 
 def _export(model, build, out_models, version, flags, sel, min_crop, consensus, extra,
-            parity_x, seed, make_current, log):
-    """Escribe ``models/<versión>/`` y devuelve ``(metadata, parity)``."""
+            parity_x, seed, make_current, log, spec=None):
+    """Escribe ``models/<versión>/`` y devuelve ``(metadata, parity)``.
+
+    ``spec`` (M2c): especificación de preprocesado del modelo (por defecto pp1 gris
+    64×64 en [0, 1]); se guarda completa en ``metadata.json → preprocessing``.
+    """
     from ai.cnn_classifier import NumpyBackend, OnnxBackend, self_check_input, sha256_file
     from training.model import (FILTERS, DROPOUT, count_params, folded_weights, parity,
                                 predict, save_npz, save_onnx)
 
-    spec = PreprocessSpec()
+    spec = PreprocessSpec() if spec is None else spec
     folder = Path(out_models) / version
     if folder.exists():
         raise FileExistsError(f"Ya existe {folder}: no se sobrescribe un modelo")
     folder.mkdir(parents=True)
     weights = folded_weights(model)
     save_npz(weights, folder / "weights.npz")
-    save_onnx(weights, folder / "model.onnx")
+    save_onnx(weights, folder / "model.onnx", spec.size, spec.num_channels)
     reference = predict(model, parity_x)
     onnx_probs = OnnxBackend(folder / "model.onnx").predict(parity_x)
     npz_probs = NumpyBackend(folder / "weights.npz").predict(parity_x)
@@ -196,7 +200,8 @@ def _export(model, build, out_models, version, flags, sel, min_crop, consensus, 
                          "filters": list(FILTERS), "dropout": DROPOUT,
                          "params": count_params(model)},
         "parity": par,
-        "self_check": {"input": "ai.cnn_classifier.self_check_input(64, 1)", "probs": check},
+        "self_check": {"input": f"ai.cnn_classifier.self_check_input({spec.size}, "
+                                f"{spec.num_channels})", "probs": check},
         "versions": versions(),
         "color_independence": "no demostrada (perfil solo rojo)",
         "limits": list(LIMITS),
@@ -208,7 +213,8 @@ def _export(model, build, out_models, version, flags, sel, min_crop, consensus, 
     kind = "EXPLORATORIO (no versionar)" if flags["exploratory"] else "FINAL"
     (folder / "README.md").write_text(
         f"# Modelo CNN `{version}` — {kind}\n\n"
-        f"Perfil `{build.profile}`; clases {list(CLASS_LABELS)}; entrada gris 64×64 "
+        f"Perfil `{build.profile}`; clases {list(CLASS_LABELS)}; entrada {spec.channels} "
+        f"{spec.size}×{spec.size}, normalización `{spec.normalization}`, bordes `{spec.edges}` "
         f"(`{spec.preprocessing_id}`); artefacto `{files[deploy]}` (SHA-256 en metadata.json).\n"
         "Umbrales y `min_crop_px` recomendados en `metadata.json`. No contiene imágenes del "
         "dataset. Generado por `scripts/train_cnn.py`; ver `docs/CNN.md` y el informe en "
@@ -234,7 +240,10 @@ def _inference_timing(folder, samples):
     identity = ObservationIdentity("medicion", 0, 0, 1.0, "fixture_prueba")
     times = []
     for s in samples[:60]:
-        crop, _ = crop_from_box(s.normalized, s.box, s.crop_margin)
+        if s.normalized is not None:
+            crop, _ = crop_from_box(s.normalized, s.box, s.crop_margin)
+        else:  # M2c: muestras de la caché (recorte exacto guardado)
+            crop = s.crop
         req = CropRequest(identity, 1, s.box, crop, max(1, s.crop_px))
         times.append(clf.classify(req).inference_ms)
     times.sort()

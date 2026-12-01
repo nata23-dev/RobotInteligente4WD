@@ -72,6 +72,13 @@ class Sample:
     group: str = ""
     normalized: np.ndarray | None = field(default=None, repr=False)
     x: np.ndarray | None = field(default=None, repr=False)
+    # M2c (caché de recortes): recorte BGR exacto con ``crop_margin``, contexto BGR
+    # con un margen mayor, origen (x1, y1) del contexto en la imagen normalizada y
+    # forma (alto, ancho) de esa imagen. ``None`` si no se pidió ``context_margin``.
+    crop: np.ndarray | None = field(default=None, repr=False)
+    context: np.ndarray | None = field(default=None, repr=False)
+    context_origin: tuple | None = None
+    image_shape: tuple | None = None
 
     @property
     def y(self) -> int:
@@ -248,8 +255,13 @@ class _UnionFind:
 
 def build_samples(root, profile="inicial_rojo", spec=None, keep_normalized=True,
                   with_out_of_profile=True, accepted_only=True,
-                  exclude_unreviewed_sessions=True) -> DatasetBuild:
+                  exclude_unreviewed_sessions=True, context_margin=None) -> DatasetBuild:
     """Construye las muestras del perfil (solo lectura). Ver docstring del módulo.
+
+    ``context_margin`` (M2c): si se da, cada muestra guarda además su recorte BGR
+    exacto (``crop``) y un contexto BGR con ese margen (``context``,
+    ``context_origin``, ``image_shape``) para la caché de recortes; combínalo con
+    ``keep_normalized=False`` para no retener las imágenes completas en memoria.
 
     ``accepted_only``: solo fotos con ``review_state == "aceptada"`` (las
     ``sin_revisar`` se excluyen y se informan). ``exclude_unreviewed_sessions``:
@@ -321,6 +333,12 @@ def build_samples(root, profile="inicial_rojo", spec=None, keep_normalized=True,
         digest = hashlib.sha256(data).hexdigest()
         for index, (box, source) in enumerate(boxes):
             crop, _ = crop_from_box(normalized, box, margin)
+            if context_margin is not None:
+                context, (cx1, cy1, _, _) = crop_from_box(normalized, box, context_margin)
+                context_extra = dict(crop=crop, context=context, context_origin=(cx1, cy1),
+                                     image_shape=tuple(int(v) for v in normalized.shape[:2]))
+            else:
+                context_extra = {}
             gray = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
             sample = Sample(
                 original=original,
@@ -339,6 +357,7 @@ def build_samples(root, profile="inicial_rojo", spec=None, keep_normalized=True,
                 index_in_photo=index,
                 normalized=normalized if keep_normalized else None,
                 x=classifier_input(crop, spec),
+                **context_extra,
             )
             (samples if in_profile else out_of_profile).append(sample)
 

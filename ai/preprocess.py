@@ -11,6 +11,21 @@ lo mismo que vio al entrenar.
 * ``classifier_input`` es determinista: relleno a cuadrado conservando la
   proporción, reescalado y normalización a ``[0, 1]``. Sin aleatoriedad ni
   superposiciones; el color solo interviene a través de ``channels``.
+
+Modos añadidos en M2c (excepción E5), **sin** cambiar el ``preprocessing_id`` ni
+el resultado de las especificaciones existentes:
+
+* ``normalization="per_crop"``: estandarización por recorte
+  ``(x − media) / max(desviación, STD_FLOOR)`` sobre toda la entrada ya
+  reescalada (incluido el relleno), en lugar de dejarla en ``[0, 1]``.
+* ``edges="sobel"`` (solo con ``channels="gray"``): añade dos canales
+  Sobel‑x y Sobel‑y 3×3 calculados sobre el canal ya normalizado y divididos
+  por ``SOBEL_SCALE`` (un escalón de 1 da 1): entrada de 3 canales.
+
+La tubería tiene dos etapas públicas para que el entrenamiento aplique sus
+aumentos entre ambas con el MISMO código que la aplicación:
+``unit_input`` (recorte → cuadrado → tamaño → ``[0, 1]``) y ``finish_input``
+(normalización y bordes). ``classifier_input = finish_input(unit_input(·))``.
 """
 
 from __future__ import annotations
@@ -35,6 +50,17 @@ INTERPOLATIONS = {
     "nearest": cv2.INTER_NEAREST,
 }
 _BORDERS = {"constant": cv2.BORDER_CONSTANT, "replicate": cv2.BORDER_REPLICATE}
+NORMALIZATIONS = ("unit", "per_crop")
+EDGES = ("none", "sobel")
+# Suelo de la desviación típica en la estandarización por recorte (escala [0, 1]):
+# un recorte casi uniforme no amplifica su ruido más de 100×.
+STD_FLOOR = 1e-2
+# Sobel 3×3 sobre un escalón de altura 1 responde 1 + 2 + 1 = 4.
+SOBEL_SCALE = 4.0
+# Campos añadidos después de pp1: solo entran en la huella si NO tienen su valor
+# por defecto, así el preprocessing_id de todas las especificaciones previas
+# (y de los modelos ya empaquetados) no cambia.
+_ADDED_FIELDS = {"normalization": "unit", "edges": "none"}
 
 
 def _check_bgr(image, name):
@@ -81,6 +107,8 @@ class PreprocessSpec:
     channels: str = "gray"
     pad: str = "constant"
     interpolation: str = "area"
+    normalization: str = "unit"
+    edges: str = "none"
 
     def __post_init__(self):
         if type(self.size) is not int or not 16 <= self.size <= 512:
@@ -91,21 +119,68 @@ class PreprocessSpec:
             raise ValueError(f"pad: uno de {PADS}")
         if self.interpolation not in INTERPOLATIONS:
             raise ValueError(f"interpolation: uno de {tuple(INTERPOLATIONS)}")
+        if self.normalization not in NORMALIZATIONS:
+            raise ValueError(f"normalization: uno de {NORMALIZATIONS}")
+        if self.edges not in EDGES:
+            raise ValueError(f"edges: uno de {EDGES}")
+        if self.edges == "sobel" and self.channels != "gray":
+            raise ValueError("edges='sobel' solo con channels='gray'")
 
     @property
-    def num_channels(self) -> int:
+    def base_channels(self) -> int:
+        """Canales de ``unit_input`` (antes de añadir bordes)."""
         return 1 if self.channels == "gray" else 3
 
     @property
+    def num_channels(self) -> int:
+        return self.base_channels + (2 if self.edges == "sobel" else 0)
+
+    @property
     def preprocessing_id(self) -> str:
-        """Huella estable de todos los campos y de la versión del algoritmo."""
+        """Huella estable de los campos y de la versión del algoritmo.
+
+        Los campos de ``_ADDED_FIELDS`` con su valor por defecto NO entran: el
+        identificador de las especificaciones anteriores a M2c es el mismo.
+        """
+        fields = asdict(self)
+        for name, default in _ADDED_FIELDS.items():
+            if fields[name] == default:
+                del fields[name]
         payload = json.dumps(
-            {"version": PREPROCESS_VERSION, **asdict(self)}, sort_keys=True, separators=(",", ":")
+            {"version": PREPROCESS_VERSION, **fields}, sort_keys=True, separators=(",", ":")
         )
         return "pp1-" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
 
+    @property
+    def unit_spec(self) -> "PreprocessSpec":
+        """La misma especificación sin normalización ni bordes (etapa ``unit_input``)."""
+        return PreprocessSpec(self.size, self.channels, self.pad, self.interpolation)
+
     def to_jsonable(self) -> dict:
         return {**asdict(self), "preprocessing_id": self.preprocessing_id}
+
+
+def spec_from_jsonable(data) -> PreprocessSpec:
+    """Reconstruye la especificación guardada en ``metadata.json → preprocessing``.
+
+    Solo admite los campos conocidos; los ausentes toman su valor por defecto
+    (los modelos anteriores a M2c no guardan ``normalization`` ni ``edges``).
+    Comprueba que el ``preprocessing_id`` guardado sea el recalculado; si no,
+    ``ValueError``.
+    """
+    if not isinstance(data, dict):
+        raise ValueError("preprocessing: se esperaba un objeto")
+    known = set(PreprocessSpec.__dataclass_fields__)
+    unknown = sorted(set(data) - known - {"preprocessing_id"})
+    if unknown:
+        raise ValueError(f"preprocessing: campos desconocidos {unknown}")
+    spec = PreprocessSpec(**{k: v for k, v in data.items() if k in known})
+    if data.get("preprocessing_id") != spec.preprocessing_id:
+        raise ValueError(
+            f"preprocessing_id {data.get('preprocessing_id')!r} no corresponde a los campos "
+            f"declarados ({spec.preprocessing_id!r})"
+        )
+    return spec
 
 
 def pad_to_square(image, pad="constant"):
@@ -124,7 +199,50 @@ def pad_to_square(image, pad="constant"):
 
 
 def classifier_input(crop_bgr, spec: PreprocessSpec | None = None) -> np.ndarray:
-    """Entrada ``float32`` de forma ``(size, size, C)`` con valores en ``[0, 1]``."""
+    """Entrada ``float32`` de forma ``(size, size, C)``.
+
+    Con ``normalization="unit"`` y ``edges="none"`` (por defecto) los valores
+    están en ``[0, 1]`` y el resultado es idéntico al de pp1 original.
+    """
+    spec = PreprocessSpec() if spec is None else spec
+    if not isinstance(spec, PreprocessSpec):
+        raise TypeError("spec: PreprocessSpec")
+    return finish_input(unit_input(crop_bgr, spec), spec)
+
+
+def finish_input(unit, spec: PreprocessSpec) -> np.ndarray:
+    """Segunda etapa: normalización y canales de bordes sobre ``unit_input``.
+
+    ``unit``: ``float32`` ``(size, size, base_channels)`` en ``[0, 1]`` (puede venir
+    aumentado en entrenamiento). Con la especificación por defecto devuelve la
+    entrada sin tocar (misma identidad numérica que pp1).
+    """
+    if not isinstance(spec, PreprocessSpec):
+        raise TypeError("spec: PreprocessSpec")
+    unit = np.asarray(unit)
+    expected = (spec.size, spec.size, spec.base_channels)
+    if unit.shape != expected:
+        raise ValueError(f"unit: forma {unit.shape} ≠ {expected}")
+    if spec.normalization == "unit" and spec.edges == "none":
+        return unit
+    x = np.ascontiguousarray(unit, dtype=np.float32)
+    if spec.normalization == "per_crop":
+        mean = np.float32(x.mean(dtype=np.float64))
+        std = np.float32(max(float(x.std(dtype=np.float64)), STD_FLOOR))
+        x = (x - mean) / std
+    if spec.edges == "sobel":
+        plane = np.ascontiguousarray(x[:, :, 0])
+        gx = cv2.Sobel(plane, cv2.CV_32F, 1, 0, ksize=3) / np.float32(SOBEL_SCALE)
+        gy = cv2.Sobel(plane, cv2.CV_32F, 0, 1, ksize=3) / np.float32(SOBEL_SCALE)
+        x = np.stack([plane, gx, gy], axis=2)
+    return np.ascontiguousarray(x, dtype=np.float32)
+
+
+def unit_input(crop_bgr, spec: PreprocessSpec | None = None) -> np.ndarray:
+    """Primera etapa: ``float32`` ``(size, size, base_channels)`` en ``[0, 1]``.
+
+    Ignora ``normalization`` y ``edges`` (los aplica ``finish_input``).
+    """
     spec = PreprocessSpec() if spec is None else spec
     if not isinstance(spec, PreprocessSpec):
         raise TypeError("spec: PreprocessSpec")

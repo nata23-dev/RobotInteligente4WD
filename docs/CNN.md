@@ -250,3 +250,93 @@ predicciones fuera de pliegue (LOSO, 5 sesiones, 433 recortes de 413 originales 
 * Prioridades para mejorar (requieren al usuario): calibrar HSV rojo; más sesiones con las
   tres formas y negativos en cada una; revisar etiquetas de cubo/cilindro (las más
   confundidas) con M0b.
+
+## 13. M2c: variantes pre-registradas desde cero (30/11–01/12/2026)
+
+Rama `feat/fase-05c-mejoras`. Objetivo: mejorar la CNN **entrenada desde cero** (sin pesos
+preentrenados, sin redes de terceros, ≤ 100 000 parámetros por red) atacando el
+diagnóstico de la corrida base: 55 % fuera de pliegue, cubo peor clase, exactitud
+dependiente del brillo del recorte y recortes pequeños. Pre-registro con huellas del
+código: `evidencias/fase05c_M2/PREREGISTRO.md` (escrito antes de entrenar).
+
+### 13.1 Nuevos modos de preprocesado (excepción E5)
+
+`ai/preprocess.PreprocessSpec` gana dos campos; con sus valores por defecto **no entran en
+la huella**, así que el `preprocessing_id` de todas las especificaciones anteriores (y de
+los modelos ya empaquetados) es idéntico (prueba con los identificadores fijados
+literalmente en `tests/test_m2c_preprocess.py`).
+
+* `normalization="per_crop"`: `(x − media) / max(desviación, 0,01)` sobre la entrada ya
+  reescalada (incluido el relleno).
+* `edges="sobel"` (solo gris): añade Sobel‑x y Sobel‑y 3×3 del canal normalizado, ÷ 4
+  (3 canales).
+* La tubería se divide en `unit_input` (recorte → cuadrado → tamaño → [0, 1]) y
+  `finish_input` (normalización y bordes); `classifier_input = finish_input(unit_input(·))`.
+  Los aumentos de entrenamiento se aplican entre ambas etapas y terminan con la **misma**
+  `finish_input` que la aplicación (prueba de paridad).
+* `ai/cnn_classifier.py`: el cargador reconstruye la especificación **declarada** por el
+  modelo (`spec_for_metadata`, campos conocidos + huella recalculada idéntica) en lugar de
+  suponer la por defecto. Las demás comprobaciones (esquema, clases, forma de entrada,
+  SHA‑256, umbrales, autoverificación numérica) no cambian; una declaración incoherente se
+  rechaza igual que antes.
+
+### 13.2 Caché de recortes y aumentos desde la caché
+
+`training/crop_cache.py` construye una vez (≈ 6 s) las muestras del perfil en **solo
+lectura** y guarda por muestra el recorte exacto (margen 0,12) y un contexto con margen
+0,30, en `models/_cache_recortes/<huella>/` (ignorado por git; contiene píxeles del
+dataset: nunca se publica). La huella cubre registros efectivos, tamaño/fecha de cada
+original, sidecar de visión, perfil y el código de recorte; si algo cambia se reconstruye.
+`training.augment.augment_cached` hace las cuentas en coordenadas de la imagen completa, así
+que con los aumentos base es **idéntico** a `augment_sample` de M2 (0 de 8 660 recortes
+de prueba salen del contexto con los datos reales).
+
+### 13.3 Ejecutor y reproducción
+
+`training/variants.py` (definiciones y regla de selección, lógica pura),
+`training/experiment.py` (una variante a la vez, cada pliegue de cada red guardado en
+`models/_reanudacion/m2c/<clave>/` al terminar; repetir el mismo comando reanuda; Keras se
+libera entre pliegues) y `training/m2c_report.py` (informe).
+
+```powershell
+C:\RobotInteligente4WD\.venv\Scripts\python.exe scripts\m2c_variantes.py cache --dataset-root C:\RobotInteligente4WD\dataset
+C:\RobotInteligente4WD\.venv-train\Scripts\python.exe scripts\m2c_variantes.py run V0 --dataset-root C:\RobotInteligente4WD\dataset
+#   … run V1, run V2, run V3, run V4 (en este orden: V3 depende de V1/V2 y V4 de V3)
+C:\RobotInteligente4WD\.venv-train\Scripts\python.exe scripts\m2c_variantes.py informe --exportar --dataset-root C:\RobotInteligente4WD\dataset
+# Pruebas: sin TensorFlow (tests.test_m2c_preprocess, tests.test_m2c_training) y con él
+C:\RobotInteligente4WD\.venv-train\Scripts\python.exe -m unittest tests.train.test_m2c_experiment
+```
+
+### 13.4 Resultados (offline con fotos reales, fuera de pliegue)
+
+Informe completo: `evidencias/fase05c_M2/m2c-variantes-20261130/informe.md`. Mismas 433
+muestras que la base (`data_digest` idéntico). **V0 reproduce la base exactamente** (mismas
+exactitudes por sesión y mismas mejores épocas): el arnés de la caché es fiel.
+
+| | macro (5 sesiones) | global | cajas `percepcion` (s01–02) | parámetros |
+|---|---|---|---|---|
+| V0 control | 52,5 % | 55,0 % | 41,2 % | 23 892 |
+| V1 normalización por recorte | 62,3 % | 63,7 % | 58,3 % | 23 892 |
+| V2 V1 + Sobel | 63,7 % | 65,6 % | 61,5 % | 24 180 |
+| **V3 V2 + aumentos fuertes (elegida)** | **67,7 %** | **70,7 %** | **65,2 %** | 24 180 |
+| V4 V3 × 3 semillas | 63,0 % | 66,7 % | 64,7 % | 72 540 |
+
+* Elegida por la regla pre-registrada: **V3**. V4 queda −4,7 puntos frente a V3: no se
+  adopta (resultado offline).
+* **Cautela:** la misma configuración de V3 con semillas 142/242 da 58,3 % y 60,6 % macro.
+  La mejora V0 → V1/V2/V3 (≈ +10–15 puntos) supera ese ruido; las diferencias entre V1, V2
+  y V3 no. Elegir entre variantes con 5 sesiones es optimista; la cifra honesta exige el
+  modo `final`.
+* Con los umbrales de la regla de M2 (confianza 0,77 · margen 0,50): 8 falsas
+  confirmaciones (1,85 %), recobrado de formas 24,3 % (base 18,8 %); consenso 3/5
+  simulado: 0 confirmaciones erróneas y 17,6 % de confirmaciones correctas (base 12,8 %).
+  El cubo sigue siendo débil con umbrales (recobrado 8,7 %); la confusión cilindro → cubo
+  es la principal (38/119 con argmax).
+* Por brillo, el rango 60–99 pasa de 46,5 % a 72,8 %.
+* Modelo exportado **exploratorio, no versionado**:
+  `models/cnn-inicial_rojo-explo-m2c-V3-20261130-2214/` (+ `models/current/` del worktree
+  M2c), preprocesado `pp1-dd49e3fbc374f437` (gris + normalización por recorte + Sobel, 64×64×3).
+  Paridad Keras ↔ app: ONNX 3,6e‑7, NumPy 1,8e‑7. Inferencia en la app: mediana 1,6 ms,
+  p95 1,8 ms por recorte. Para usarlo en la aplicación principal hay que copiar esa carpeta
+  a `models/current/` del checkout que se ejecute y copiar a mano el fragmento del informe
+  (§6) a `autonomy.local.json → classifier`.

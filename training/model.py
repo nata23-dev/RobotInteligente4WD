@@ -87,16 +87,22 @@ def class_weights(y, num_classes=4) -> dict:
 
 
 def train(samples, y, *, seed, epochs, val_x=None, val_y=None, patience=15,
-          batch_size=BATCH_SIZE, augment=True, log=None, min_epochs=MIN_EPOCHS):
+          batch_size=BATCH_SIZE, augment=True, log=None, min_epochs=MIN_EPOCHS,
+          augment_fn=None, input_shape=(64, 64, 1)):
     """Entrena con aumentos frescos por época (generados con NumPy y semilla).
 
     Con ``val_x`` se hace parada temprana por pérdida de validación (se restauran
     los mejores pesos; no se detiene antes de ``min_epochs``). Devuelve ``(modelo, historia, mejor_época)``.
+
+    M2c: ``augment_fn(samples, rng)`` sustituye a ``augment_batch`` (p. ej. los
+    aumentos desde la caché) e ``input_shape`` admite entradas de 3 canales. Con
+    los valores por defecto el comportamiento es el de M2.
     """
     from training.augment import augment_batch
 
+    augment_fn = augment_batch if augment_fn is None else augment_fn
     seed_everything(seed)
-    model = build_model()
+    model = build_model(input_shape=tuple(input_shape))
     rng = np.random.default_rng(seed)
     weights = class_weights(y)
     y = np.asarray(y, dtype=int)
@@ -105,7 +111,7 @@ def train(samples, y, *, seed, epochs, val_x=None, val_y=None, patience=15,
     best = (np.inf, None, 0)
     waited = 0
     for epoch in range(1, epochs + 1):
-        x = augment_batch(samples, rng) if augment else plain
+        x = augment_fn(samples, rng) if augment else plain
         result = model.fit(x, y, batch_size=batch_size, epochs=1, verbose=0,
                            class_weight=weights, shuffle=True)
         row = {"epoch": epoch, "loss": float(result.history["loss"][0]),
@@ -149,9 +155,9 @@ def save_weights(model, path) -> None:
     model.save_weights(str(path))
 
 
-def load_trained(path):
+def load_trained(path, input_shape=(64, 64, 1)):
     """Reconstruye la arquitectura y carga pesos guardados (reanudación)."""
-    model = build_model()
+    model = build_model(input_shape=tuple(input_shape))
     model.load_weights(str(path))
     return model
 
@@ -226,10 +232,10 @@ def build_onnx(weights: dict, input_size=64, channels=1):
     return model
 
 
-def save_onnx(weights: dict, path) -> None:
+def save_onnx(weights: dict, path, input_size=64, channels=1) -> None:
     import onnx
 
-    onnx.save(build_onnx(weights), str(path))
+    onnx.save(build_onnx(weights, input_size, channels), str(path))
 
 
 def parity(reference_probs, other_probs) -> dict:
