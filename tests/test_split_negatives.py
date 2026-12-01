@@ -15,7 +15,7 @@ import cv2
 import numpy as np
 
 from dataset.capture import FIELDS
-from dataset.tools import MIN_EVAL_NEGATIVES, split_sessions
+from dataset.tools import MIN_EVAL_NEGATIVES, MIN_TRAIN_NEGATIVES, split_sessions
 
 SUBSETS = ("train", "validation", "test")
 POSITIVES = ("cubo", "cilindro", "prisma_triangular")
@@ -28,6 +28,7 @@ COVERAGE = (
 )
 NORMALIZATIONS = "Nuevas normalizaciones pendientes de revisión individual"
 FEW = "Pocos negativos para evaluar"
+FEW_TRAIN = "Pocos negativos en entrenamiento"
 
 
 def build(root, negatives, unreviewed=()):
@@ -87,6 +88,22 @@ def first_assignment(sessions, seed=42):
     }
 
 
+def optimum(counts):
+    """Óptimo exhaustivo (grupos = sesiones, 1 sesión en test y 1 en validation,
+    válido para 5-6 sesiones): máximo lexicográfico de
+    (mínimo de los tres conjuntos, min(validation, test)) con cobertura."""
+    sessions = list(counts)
+    total = sum(counts.values())
+    return max(
+        (min(counts[t], counts[v], total - counts[t] - counts[v]),
+         min(counts[t], counts[v]))
+        for t in sessions
+        for v in sessions
+        if t != v
+        and min(counts[t], counts[v], total - counts[t] - counts[v]) >= 1
+    )
+
+
 def negatives_per_subset(result):
     return {s: result["summary"][s]["shapes"]["no_objetivo"] for s in SUBSETS}
 
@@ -111,19 +128,13 @@ class SplitNegativeCoverageTests(unittest.TestCase):
         self.assertTrue(result["training_ready"])
         self.assertNotIn(COVERAGE, result["warnings"])
         self.assertNotIn(UNREVIEWED, result["warnings"])
-        # Óptimo exhaustivo: max sobre pares (test, validation) con cobertura
-        # en los tres conjuntos del mínimo de negativos entre validation y test.
-        optimum = max(
-            min(counts[t], counts[v])
-            for t in sessions
-            for v in sessions
-            if t != v
-            and counts[t] >= 1
-            and counts[v] >= 1
-            and sum(counts[s] for s in sessions if s not in (t, v)) >= 1
+        # Óptimo exhaustivo lexicográfico: train=16, validation/test={15, 12}.
+        best = optimum(counts)
+        self.assertEqual(
+            (min(neg.values()), min(neg["validation"], neg["test"])), best
         )
-        self.assertEqual(min(neg["validation"], neg["test"]), optimum)
-        self.assertEqual(optimum, 12)
+        self.assertEqual(best, (12, 12))
+        self.assertGreaterEqual(neg["train"], MIN_TRAIN_NEGATIVES)
         self.assertFalse(any(w.startswith(FEW) for w in result["warnings"]))
         # Esquema y campos existentes sin cambios.
         self.assertEqual(result["schema_version"], 2)
@@ -171,7 +182,7 @@ class SplitNegativeCoverageTests(unittest.TestCase):
 
     def test_unreviewed_warning_only_for_real_unreviewed_samples(self):
         sessions = [f"s{i}" for i in range(5)]
-        counts = {s: 3 for s in sessions}
+        counts = {s: 4 for s in sessions}  # train = 3 sesiones = 12
         with tempfile.TemporaryDirectory() as d:
             rows = build(d, counts)
             result = split_sessions(d)
@@ -218,9 +229,10 @@ class SplitNegativeCoverageTests(unittest.TestCase):
     def test_few_eval_negatives_is_informative_only(self):
         sessions = [f"s{i}" for i in range(5)]
         with tempfile.TemporaryDirectory() as d:
-            build(d, {s: 2 for s in sessions})
+            build(d, {s: 5 for s in sessions})  # train 15, validation 5, test 5
             result = split_sessions(d)
         neg = negatives_per_subset(result)
+        self.assertGreaterEqual(neg["train"], MIN_TRAIN_NEGATIVES)
         self.assertLess(min(neg["validation"], neg["test"]), MIN_EVAL_NEGATIVES)
         few = [w for w in result["warnings"] if w.startswith(FEW)]
         self.assertEqual(len(few), 1)
@@ -228,6 +240,47 @@ class SplitNegativeCoverageTests(unittest.TestCase):
         self.assertTrue(result["training_ready"])
         self.assertNotIn(UNREVIEWED, result["warnings"])
         self.assertNotIn(COVERAGE, result["warnings"])
+        self.assertFalse(any(w.startswith(FEW_TRAIN) for w in result["warnings"]))
+
+    def test_few_train_negatives_blocks(self):
+        # Negativos 1/30/20 en 5 sesiones: toda asignación con cobertura deja
+        # el mínimo en 1; el desempate lleva 30 y 20 a validation/test y deja
+        # train con 1 negativo => bloqueante.
+        counts = {"s0": 1, "s1": 30, "s2": 20, "s3": 0, "s4": 0}
+        with tempfile.TemporaryDirectory() as d:
+            build(d, counts)
+            result = split_sessions(d)
+            self.assertEqual(split_sessions(d), result)  # determinismo
+        neg = negatives_per_subset(result)
+        self.assertEqual(neg["train"], 1)
+        self.assertEqual({neg["validation"], neg["test"]}, {20, 30})
+        self.assertEqual((1, 20), optimum(counts))
+        self.assertFalse(result["training_ready"])
+        train = [w for w in result["warnings"] if w.startswith(FEW_TRAIN)]
+        self.assertEqual(len(train), 1)
+        self.assertIn("train=1", train[0])
+        self.assertIn(f">= {MIN_TRAIN_NEGATIVES}", train[0])
+        self.assertNotIn(COVERAGE, result["warnings"])
+        self.assertNotIn(UNREVIEWED, result["warnings"])
+
+    def test_sixth_session_with_negatives_enables_training(self):
+        counts = {"s0": 1, "s1": 30, "s2": 20, "s3": 0, "s4": 0, "s5": 30}
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as b:
+            build(d, counts)
+            result = split_sessions(d)
+            copy = Path(b) / "copia"
+            shutil.copytree(d, copy)
+            self.assertEqual(split_sessions(copy), result)  # determinismo
+        neg = negatives_per_subset(result)
+        self.assertTrue(result["training_ready"])
+        self.assertGreaterEqual(neg["train"], 20)
+        # Óptimo lexicográfico: validation/test = 30/30, train = 21.
+        self.assertEqual(
+            (min(neg.values()), min(neg["validation"], neg["test"])),
+            optimum(counts),
+        )
+        self.assertEqual(neg, {"train": 21, "validation": 30, "test": 30})
+        self.assertEqual(result["warnings"], [GENERIC])
 
 
 if __name__ == "__main__":

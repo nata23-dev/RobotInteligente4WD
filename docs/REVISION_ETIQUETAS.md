@@ -168,9 +168,10 @@ reetiquetada sigue en su **sesión** original.
 - Si al menos **tres grupos independientes** (sesiones unidas por duplicados)
   contienen `no_objetivo`, `split_sessions` revisa los 512 barajados y elige,
   entre los que tienen las tres formas positivas **y** ≥ 1 negativo en
-  train/validation/test, el que **maximiza el mínimo de negativos entre
-  validation y test**. Empate ⇒ el primero en el orden de barajado (depende solo
-  de la semilla y los datos). Si ninguno cumple, se queda con el primer candidato
+  train/validation/test, el mejor según este orden: 1) **máximo del mínimo de
+  negativos entre los tres conjuntos** (train incluido); 2) máximo de
+  min(validation, test); 3) el primero en el orden de barajado (depende solo de
+  la semilla y los datos). Si ninguno cumple, se queda con el primer candidato
   válido para las formas positivas (comportamiento anterior) y `training_ready=False`.
 - Sin negativos (o con menos de tres grupos con negativos) la asignación es la
   misma que antes; sin negativos, `split_sessions.json` es idéntico byte a byte.
@@ -178,6 +179,9 @@ reetiquetada sigue en su **sesión** original.
   pendientes…" y "Hay muestras sin revisar…"; esta última **solo** si hay
   originales no aceptados o no decodificables (antes salía siempre que
   `training_ready` era `False`).
+- Si hay negativos y train tiene menos de 10 (`MIN_TRAIN_NEGATIVES`):
+  `training_ready=False` con el aviso "Pocos negativos en entrenamiento…"
+  (**bloqueante**).
 - Aviso informativo, **no bloqueante**, si validation o test tienen menos de 10
   negativos (`MIN_EVAL_NEGATIVES`).
 - El diagnóstico en seco de `dataset/inventory.py::dry_split` no se modificó:

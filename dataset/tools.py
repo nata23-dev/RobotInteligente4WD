@@ -12,6 +12,9 @@ STATES = ("sin_revisar", "aceptada", "rechazada")
 # Por debajo de este número de negativos en validation o test, split_sessions
 # añade un aviso informativo (no bloquea training_ready).
 MIN_EVAL_NEGATIVES = 10
+# Con negativos presentes, train necesita al menos este número de no_objetivo;
+# si no, training_ready=False (bloqueante).
+MIN_TRAIN_NEGATIVES = 10
 
 
 def originals(root):
@@ -311,10 +314,14 @@ def split_sessions(root, seed=42):
             }
             if min(negatives.values()) < 1:
                 continue
-            # Criterio: maximizar el mínimo de negativos entre validation y test.
-            # Desempate determinista: gana el primero en el orden de barajado
-            # (que depende solo de la semilla y de los datos).
-            score = min(negatives["validation"], negatives["test"])
+            # Criterio lexicográfico: 1) maximizar el mínimo de negativos entre
+            # los TRES conjuntos (evita dejar train casi sin negativos);
+            # 2) maximizar min(validation, test); 3) desempate determinista:
+            # gana el primero en el orden de barajado (solo semilla y datos).
+            score = (
+                min(negatives.values()),
+                min(negatives["validation"], negatives["test"]),
+            )
             if best_score is None or score > best_score:
                 best, best_score = split, score
         if best is not None:
@@ -366,7 +373,19 @@ def split_sessions(root, seed=42):
                 warnings.append(
                     "Negativos sin cobertura en los tres conjuntos; ampliar sesiones independientes"
                 )
-            elif min(negatives["validation"], negatives["test"]) < MIN_EVAL_NEGATIVES:
+            if 0 < negatives["train"] < MIN_TRAIN_NEGATIVES:
+                # Bloqueante (train = 0 ya lo cubre la advertencia de cobertura).
+                ready = False
+                warnings.append(
+                    f"Pocos negativos en entrenamiento (train={negatives['train']}; "
+                    f"se requieren >= {MIN_TRAIN_NEGATIVES}): ampliar sesiones con "
+                    "no_objetivo; división NO habilitada para entrenamiento"
+                )
+            if (
+                min(negatives.values()) >= 1
+                and min(negatives["validation"], negatives["test"])
+                < MIN_EVAL_NEGATIVES
+            ):
                 # Informativa: no modifica training_ready.
                 warnings.append(
                     f"Pocos negativos para evaluar (validation={negatives['validation']}, "
