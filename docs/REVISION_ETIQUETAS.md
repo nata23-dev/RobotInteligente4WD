@@ -187,6 +187,93 @@ reetiquetada sigue en su **sesión** original.
 - El diagnóstico en seco de `dataset/inventory.py::dry_split` no se modificó:
   sigue evaluando solo las clases de su perfil.
 
+### Modo "bloques": división por bloques de tiempo con cobertura de color (M0d, 01/12/2026)
+
+**Motivo.** Las sesiones 06–09 se tomaron en el mismo lugar y con la misma luz,
+y cada color nuevo quedó en una sola sesión (06 rojo, 07 azul, 08 verde, 09
+negativos). Repartiendo sesiones completas es imposible tener los tres colores
+en train, validation y test. `split_sessions(root, mode="bloques")` reparte
+**bloques de tiempo** dentro de cada sesión sin perder las garantías contra fugas.
+
+`split_sessions(root)` sin `mode` sigue siendo el modo **"sesiones"** y su salida
+es byte a byte la de antes (comprobado con fixtures sintéticos frente al código
+anterior). En la UI (Dataset → Herramientas) el selector viene en **"bloques"**
+por defecto y el botón se llama "Preparar división".
+
+**Algoritmo** (`dataset/tools.py::_split_blocks`):
+
+1. Registros efectivos (`dataset.labels`), solo `camara_real` registrados en el
+   manifiesto y no rechazados (misma población que el modo sesiones).
+2. Por (sesión, forma, color), orden por `captured_utc` y cortes de
+   `BLOQUE_FOTOS = 8` fotos consecutivas; si el último bloque queda con menos de
+   `BLOQUE_MIN_FOTOS = 4`, se une al anterior. Los bloques son indivisibles.
+3. Union-find de bloques: **duplicados exactos** (huella de píxeles del original,
+   del recorte o de un normalizado; mismo criterio y mismos errores que el modo
+   sesiones) y **ráfagas**: dos fotos consecutivas del mismo flujo separadas
+   ≤ `RAFAGA_VENTANA_S = 1.5 s` (parámetro `burst_window_s`). Cada grupo unido
+   va entero a un subconjunto.
+4. **Sesión reservada para test** (`reserved_test`, lista de ids). Por defecto,
+   la sesión más reciente que tenga positivos de las 3 formas y de los 3 colores.
+   Todo grupo que toque una sesión reservada va a test (también las fotos de
+   otras sesiones duplicadas con ella; se avisa). Si no existe ninguna sesión
+   así: aviso "Sin sesión independiente de prueba…" y `training_ready=False`.
+5. El resto se reparte train/validation (~80/20 en fotos) **estratificado por
+   clase** (forma+color; los negativos, por su color, incluido `sin_color`) con
+   la semilla. Toda clase con ≥ 2 grupos tiene al menos uno en validation y al
+   menos uno en train.
+6. **Margen**: `MARGEN_FOTOS = 2` fotos a cada lado de cada frontera temporal
+   entre subconjuntos distintos del mismo flujo se excluyen y se listan en
+   `excluded_margin` (con su bloque, grupo, subconjunto previsto y frontera).
+   Se aplica a cualquier frontera (train|validation y, si un duplicado arrastra
+   un grupo a test, también a la de test), no solo a train|validation.
+
+**`training_ready=True` solo si** (cada causa tiene su advertencia con color,
+subconjunto y cantidad): cada color rojo/verde/azul, **contando solo
+positivos**, tiene fotos en train, validation y test; las 3 formas positivas
+están en cada subconjunto; train tiene ≥ 10 negativos; todos los `captured_utc`
+son válidos; hay sesión reservada; y, como en el modo sesiones, no hay muestras
+sin revisar ni normalizaciones pendientes. **Informativos** (no bloquean):
+< 10 positivos de un color en validation o test, < 30 en train, sesión
+reservada sin negativos, fotos arrastradas a test por duplicado, bloques unidos
+por ráfaga/duplicado y el resumen del margen. Los negativos (con o sin color)
+**nunca** cuentan para la cobertura de color.
+
+**Esquema de `metadata/split_sessions.json` (versión 3, `"mode": "bloques"`).**
+Campos nuevos: `mode`, `scope`, `parameters`, `reserved_test`,
+`session_subsets`, `groups` (id, subconjunto, clase, fotos, sesiones, bloques
+con primera/última hora y `linked_by`), `excluded_margin`; cada item lleva
+además `block`, `group` y `captured_utc`; cada resumen añade
+`positive_colors` y `shape_color`. Se mantienen `valid`, `training_ready`,
+`seed`, `items[].subset`, `summary` (`total`/`shapes`/`colors`) y `warnings`.
+Se sube la versión porque **`sessions` deja de describir la asignación**: queda
+vacío a propósito. Un lector del esquema 2 que asigne por `sessions` (p. ej.
+`training/pipeline.py` de la rama M2) no encuentra ninguna sesión y **rechaza**
+la división ("Sesiones con muestras que no están en el split"), en vez de
+mezclar subconjuntos. `inventory.read_split_info` y `describe_split` leen ambos
+esquemas. **Pendiente para M2**: leer `items[].subset` cuando `mode == "bloques"`
+(no se tocó su código). Cualquier corrección de etiquetas, revisión o captura
+sigue invalidando el archivo (`{"valid": false, ...}`) como hasta ahora.
+
+**Límites honestos.**
+
+- Este modo **valida dentro de la misma configuración** (misma luz, mismo lugar,
+  mismas figuras físicas). Bloques vecinos de una misma sesión se parecen mucho
+  aunque haya margen: las métricas de validation serán optimistas. La **única
+  prueba independiente es la sesión reservada**, y solo en la medida en que se
+  tomó otro día. **No prueba robustez ante luz distinta**; para eso hace falta
+  capturar con otra iluminación.
+- El criterio de ráfaga es solo temporal (no hay id de ráfaga en el manifiesto).
+  1,5 s es una heurística **no calibrada con el dataset real**: si las capturas
+  manuales se hicieron a menos de 1,5 s, un flujo entero puede quedar en un solo
+  grupo (se avisa: "Clase …: N bloques unidos en un solo grupo…"). Los
+  near-duplicates por dHash **no** se unen; solo los duplicados exactos.
+- Con bloques de 8 y margen de 2, un bloque de validation rodeado de train
+  pierde la mitad de sus fotos. En el fixture sintético de las pruebas (24 fotos
+  por forma y color) el margen excluye 72 de 280 fotos (26 %); con el dataset
+  real la proporción dependerá de cuántos bloques tenga cada flujo.
+- Probado solo con fixtures sintéticos; **no se ha ejecutado sobre el dataset
+  real** (escribiría en `metadata/`).
+
 ## Limitaciones
 
 - La "sesión de uso" de la copia de seguridad es el proceso: la UI y la CLI

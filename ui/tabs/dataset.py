@@ -314,11 +314,17 @@ class DatasetTab(ttk.Frame):
         dialog, body = self.dialog("Revisión y sesiones")
         label(
             body,
-            "Las advertencias no eliminan originales. Los umbrales se ajustan en Configuración.\nLa división requiere al menos tres sesiones balanceadas e independientes.",
+            "Las advertencias no eliminan originales. Los umbrales se ajustan en Configuración.\n"
+            "División «bloques» (recomendada): bloques de tiempo con cobertura de color; la sesión "
+            "mixta más reciente se reserva entera para prueba. Valida dentro de la misma luz y "
+            "figuras; no prueba robustez ante luz distinta.\n"
+            "División «sesiones»: sesiones completas; requiere tres sesiones independientes.",
             wraplength=650,
         ).pack(anchor="w", pady=6)
         row = ttk.Frame(body)
         row.pack(fill="x")
+        # Modo de división: "bloques" por defecto (sesión reservada automática).
+        self.split_mode = tk.StringVar(value="bloques")
 
         def review():
             from dataset.tools import review
@@ -330,19 +336,32 @@ class DatasetTab(ttk.Frame):
             from dataset.tools import split_sessions
 
             root = self.app.dataset.root
+            mode = self.split_mode.get()
 
             def task():
-                result = split_sessions(root)
+                result = split_sessions(root, mode=mode)
                 self.app.event("dataset_split", result)
-                self.app.event(
-                    "info",
-                    f'División guardada por {len(result["sessions"])} sesiones en metadata/split_sessions.json',
-                )
+                if mode == "bloques":
+                    reserved = ", ".join(result["reserved_test"]) or "ninguna"
+                    message = (
+                        f"División por bloques guardada (prueba: {reserved}) "
+                        "en metadata/split_sessions.json"
+                    )
+                else:
+                    message = f'División guardada por {len(result["sessions"])} sesiones en metadata/split_sessions.json'
+                self.app.event("info", message)
 
             self.app.job(task)
 
         button(row, "Revisar calidad y recortes", review).pack(side="left", padx=(0, 8))
-        button(row, "Preparar división 70/15/15", split).pack(side="left")
+        ttk.Combobox(
+            row,
+            textvariable=self.split_mode,
+            values=("bloques", "sesiones"),
+            state="readonly",
+            width=10,
+        ).pack(side="left", padx=(0, 4))
+        button(row, "Preparar división", split).pack(side="left")
 
         def advanced():
             from ui.dataset_advanced import DatasetAdvanced
@@ -419,14 +438,9 @@ class DatasetTab(ttk.Frame):
         widget = getattr(self, "review_text", None)
         if widget is None or not widget.winfo_exists():
             return
+        from dataset.tools import describe_split
+
         widget.delete("1.0", "end")
-        widget.insert(
-            "end",
-            f'División por sesiones · semilla {result["seed"]}\nHabilitada para entrenamiento: {result["training_ready"]}\n\n',
-        )
-        for subset, summary in result["summary"].items():
-            widget.insert(
-                "end",
-                f'{subset}: {summary["total"]} originales\nFormas: {summary["shapes"]}\nColores: {summary["colors"]}\n\n',
-            )
-        widget.insert("end", "\n".join(result["warnings"]))
+        # Mismo texto para ambos modos; en "bloques" incluye la sesión
+        # reservada, el alcance y todas las advertencias por color.
+        widget.insert("end", describe_split(result))
