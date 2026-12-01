@@ -163,6 +163,26 @@ correcciones) para trazar qué versión de etiquetas produjo cada división. Sin
 archivo de correcciones, su salida es byte a byte la de antes. Una imagen
 reetiquetada sigue en su **sesión** original.
 
+### Cobertura de negativos en la división (30/11/2026)
+
+- Si al menos **tres grupos independientes** (sesiones unidas por duplicados)
+  contienen `no_objetivo`, `split_sessions` revisa los 512 barajados y elige,
+  entre los que tienen las tres formas positivas **y** ≥ 1 negativo en
+  train/validation/test, el que **maximiza el mínimo de negativos entre
+  validation y test**. Empate ⇒ el primero en el orden de barajado (depende solo
+  de la semilla y los datos). Si ninguno cumple, se queda con el primer candidato
+  válido para las formas positivas (comportamiento anterior) y `training_ready=False`.
+- Sin negativos (o con menos de tres grupos con negativos) la asignación es la
+  misma que antes; sin negativos, `split_sessions.json` es idéntico byte a byte.
+- Advertencias separadas: "Negativos sin cobertura…", "Nuevas normalizaciones
+  pendientes…" y "Hay muestras sin revisar…"; esta última **solo** si hay
+  originales no aceptados o no decodificables (antes salía siempre que
+  `training_ready` era `False`).
+- Aviso informativo, **no bloqueante**, si validation o test tienen menos de 10
+  negativos (`MIN_EVAL_NEGATIVES`).
+- El diagnóstico en seco de `dataset/inventory.py::dry_split` no se modificó:
+  sigue evaluando solo las clases de su perfil.
+
 ## Limitaciones
 
 - La "sesión de uso" de la copia de seguridad es el proceso: la UI y la CLI

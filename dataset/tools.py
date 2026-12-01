@@ -9,6 +9,9 @@ import cv2
 from dataset.storage import consistent, safe_path, commit
 
 STATES = ("sin_revisar", "aceptada", "rechazada")
+# Por debajo de este número de negativos en validation o test, split_sessions
+# añade un aviso informativo (no bloquea training_ready).
+MIN_EVAL_NEGATIVES = 10
 
 
 def originals(root):
@@ -252,8 +255,26 @@ def split_sessions(root, seed=42):
             raise ValueError(
                 "Duplicados enlazan sesiones: faltan tres grupos independientes para evitar fuga"
             )
+        # Precálculo por sesión: formas presentes y número de negativos
+        # (no_objetivo). Mismo criterio que la comprobación de cobertura final:
+        # cuentan todas las filas no rechazadas.
+        shapes_by_session, negatives_by_session = {}, {}
+        for r in rows:
+            shapes_by_session.setdefault(r["session"], set()).add(r["shape"])
+            if r["shape"] == "no_objetivo":
+                negatives_by_session[r["session"]] = (
+                    negatives_by_session.get(r["session"], 0) + 1
+                )
+        # Solo se buscan negativos en los tres conjuntos si es posible: al menos
+        # tres grupos independientes con algún negativo. Si no, el bucle se
+        # comporta exactamente como antes (primer candidato con las tres formas).
+        seek_negatives = (
+            sum(any(negatives_by_session.get(s) for s in g) for g in groups)
+            >= 3
+        )
         rng = random.Random(seed)
-        assignment = None
+        assignment = None  # primer candidato válido para las formas positivas
+        best, best_score = None, None  # mejor candidato con negativos en los tres
         for _ in range(512):
             candidate = [list(g) for g in groups]
             rng.shuffle(candidate)
@@ -268,13 +289,36 @@ def split_sessions(root, seed=42):
                 for i, g in enumerate(candidate)
                 for s in g
             }
-            if all(
+            if not all(
                 {"cubo", "cilindro", "prisma_triangular"}
-                <= {r["shape"] for r in rows if split[r["session"]] == subset}
+                <= set().union(
+                    *(shapes_by_session[s] for s, v in split.items() if v == subset)
+                )
                 for subset in ("train", "validation", "test")
             ):
+                continue
+            if assignment is None:
                 assignment = split
+            if not seek_negatives:
                 break
+            negatives = {
+                subset: sum(
+                    negatives_by_session.get(s, 0)
+                    for s, v in split.items()
+                    if v == subset
+                )
+                for subset in ("train", "validation", "test")
+            }
+            if min(negatives.values()) < 1:
+                continue
+            # Criterio: maximizar el mínimo de negativos entre validation y test.
+            # Desempate determinista: gana el primero en el orden de barajado
+            # (que depende solo de la semilla y de los datos).
+            score = min(negatives["validation"], negatives["test"])
+            if best_score is None or score > best_score:
+                best, best_score = split, score
+        if best is not None:
+            assignment = best
         if assignment is None:
             raise ValueError(
                 "No se encontró división de sesiones/duplicados con las tres clases en cada conjunto"
@@ -309,17 +353,26 @@ def split_sessions(root, seed=42):
                     for k in ("rojo", "verde", "azul", "sin_color")
                 },
             }
-        ready = all(r["eligible_for_training"] for r in items)
-        if any(r["shape"] == "no_objetivo" for r in items) and any(
-            not any(
-                r["shape"] == "no_objetivo" and r["subset"] == subset for r in items
-            )
+        # Cada causa de training_ready=False tiene su propia advertencia.
+        not_eligible = any(not r["eligible_for_training"] for r in items)
+        ready = not not_eligible
+        negatives = {
+            subset: summary[subset]["shapes"]["no_objetivo"]
             for subset in ("train", "validation", "test")
-        ):
-            ready = False
-            warnings.append(
-                "Negativos sin cobertura en los tres conjuntos; ampliar sesiones independientes"
-            )
+        }
+        if any(negatives.values()):
+            if min(negatives.values()) < 1:
+                ready = False
+                warnings.append(
+                    "Negativos sin cobertura en los tres conjuntos; ampliar sesiones independientes"
+                )
+            elif min(negatives["validation"], negatives["test"]) < MIN_EVAL_NEGATIVES:
+                # Informativa: no modifica training_ready.
+                warnings.append(
+                    f"Pocos negativos para evaluar (validation={negatives['validation']}, "
+                    f"test={negatives['test']}; se recomiendan >= {MIN_EVAL_NEGATIVES}): "
+                    "métricas de no_objetivo poco fiables. Aviso informativo, no bloquea"
+                )
         if any(
             item.get("review") != "aceptada"
             for group in linked.values()
@@ -329,7 +382,9 @@ def split_sessions(root, seed=42):
             warnings.append(
                 "Nuevas normalizaciones pendientes de revisión individual; no habilitadas para entrenamiento"
             )
-        if not ready:
+        if not_eligible:
+            # Solo si hay originales realmente no aceptados o no decodificables
+            # (los rechazados ya no están en items). Texto sin cambios.
             warnings.append(
                 "Hay muestras sin revisar: esta división NO está habilitada para entrenamiento"
             )
