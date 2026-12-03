@@ -62,3 +62,7 @@ models/_cache_recortes/
 models/*-forma-color/
 models/current_respaldo_*/
 models/_m2d_fase2/
+# M2e: resultados LOSO por pliegue (probabilidades por recorte), registros y respaldos
+# del modelo operativo: locales, nunca en Git. La instantánea del dataset vive en .tools/.
+models/_m2e/
+models/current_prev_m2d/

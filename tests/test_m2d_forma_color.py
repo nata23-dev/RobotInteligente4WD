@@ -597,9 +597,13 @@ def detection(box, track_id=1, color="rojo"):
 
 
 class ProviderColorTest(unittest.TestCase):
-    def make(self, veto=None, vision_config=None):
+    def make(self, veto=None, vision_config=None, estimator="hsv_rangos"):
         cfg = autonomy_config.defaults()["classifier"]
         cfg.update(min_crop_px=16, consensus_n=1, consensus_m=1)
+        # Estas pruebas fuerzan la opinión HSV con los rangos de ``vision_config``:
+        # ejercitan el estimador histórico ``hsv_rangos`` (desde M2e el valor por
+        # defecto es ``lab_seg_kmeans``; ver tests/test_m2e_veto.py).
+        cfg["color_veto_estimator"] = estimator
         if veto is not None:
             cfg["color_veto"] = veto
         times = iter(np.arange(10.0, 100.0, 0.01))

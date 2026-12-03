@@ -27,9 +27,16 @@ segunda opinión HSV independiente (``ai.color_check``) con los rangos de la
 configuración de visión EN USO (``vision_config``, una función que la devuelve;
 sin ella se usa el color que el propio detector HSV asignó al track). El veto
 por desacuerdo es configurable por color (``classifier.color_veto``); un
-fotograma vetado no vota y su resultado es ``incierta``. El acuerdo CNN–HSV se
-cuenta SIEMPRE por color (``agreement_summary``) y el texto por track para la
-interfaz sale de ``track_text`` (sin porcentajes inventados).
+fotograma vetado no vota y su resultado es ``incierta``.
+
+M2e: el ESTIMADOR de esa segunda opinión es configurable
+(``classifier.color_veto_estimator``): ``lab_seg_kmeans`` por defecto (robusto a
+la luz azulada; no usa los rangos HSV) o ``hsv_rangos`` (el histórico, con
+``vision_config``). Si el estimador falla, se usa el color del detector.
+
+El acuerdo CNN–color se cuenta SIEMPRE por color (``agreement_summary``) y el
+texto por track para la interfaz sale de ``track_text`` (sin porcentajes
+inventados; «HSV: …» o «Lab: …» según el estimador).
 """
 
 from __future__ import annotations
@@ -43,10 +50,11 @@ import time
 import numpy as np
 
 from ai.cnn_classifier import CNNClassifier, ModelLoadError
-from ai.color_check import ColorVetoPolicy, check_color, crop_check
+from ai.color_check import ColorVetoPolicy, check_color, crop_check, make_veto_estimator
 from ai.preprocess import crop_from_box
 from ai.shape_consensus import ShapeConsensus
 from app.contracts import COLORS, CropRequest
+from app.video_diagnostics import VideoDiagnostics
 
 log = logging.getLogger(__name__)
 
@@ -79,6 +87,8 @@ class CNNShapeProvider:
         self._perf = perf_clock
         self._on_event = on_event
         self._lock = threading.Lock()
+        # La UI solo consulta instantáneas; jamás espera al modelo/estimador.
+        self._inference_lock = threading.Lock()
         self.events = deque(maxlen=50)
         self.last_error = None
         self.last_stats = {}
@@ -89,8 +99,11 @@ class CNNShapeProvider:
             raise TypeError("vision_config: función que devuelve la configuración de visión")
         self.color_policy = color_policy or ColorVetoPolicy()
         self._vision_config = vision_config
+        # M2e: invocable del estimador del veto (None ⇒ rangos HSV históricos).
+        self._veto_estimator = make_veto_estimator(self.color_policy.estimator)
         self.agreement = {color: Counter() for color in COLORS}
         self.track_info = {}
+        self.diagnostics = VideoDiagnostics()
 
     # -- información para la interfaz ---------------------------------------
 
@@ -143,8 +156,15 @@ class CNNShapeProvider:
         return head if check is None else f"{head} · {check.text}"
 
     def _hsv_check(self, crop, cnn_color, detection):
-        """Segunda opinión HSV (independiente de la CNN) para el color de la CNN."""
-        if self._vision_config is not None:
+        """Segunda opinión de color (independiente de la CNN) para el color de la CNN."""
+        if self._veto_estimator is not None:  # M2e: lab_seg_kmeans (no usa vision_config)
+            try:
+                return crop_check(crop, cnn_color, None, self.color_policy,
+                                  estimator=self._veto_estimator)
+            except Exception as exc:  # estimador fallido: color del detector
+                self._event("aviso", f"estimador de color {self.color_policy.estimator} no "
+                                     f"disponible ({exc}); se usa el color del detector")
+        elif self._vision_config is not None:
             try:
                 return crop_check(crop, cnn_color, self._vision_config(), self.color_policy)
             except Exception as exc:  # sin configuración válida: color del detector
@@ -170,17 +190,18 @@ class CNNShapeProvider:
     # -- protocolo ShapeProvider ---------------------------------------------
 
     def __call__(self, inputs) -> dict:
-        try:
-            with self._lock:
-                return self._classify(inputs)
-        except Exception as exc:  # jamás hacia el Runner
-            self._event("error", f"clasificación omitida en este fotograma: {exc}")
+        with self._inference_lock:
             try:
-                with self._lock:
+                return self._classify(inputs)
+            except Exception as exc:  # jamás hacia el Runner
+                self._event("error", f"clasificación omitida en este fotograma: {exc}")
+                try:
                     self.consensus.reset()
-            except Exception:
-                pass
-            return {}
+                    with self._lock:
+                        self.track_info = {}
+                except Exception:
+                    pass
+                return {}
 
     def _classify(self, inputs) -> dict:
         identity = inputs.identity
@@ -198,9 +219,10 @@ class CNNShapeProvider:
         tracks = tracks[: self.max_tracks]
         self.consensus.forget_missing(identity.scope, [int(o.track_id) for o in tracks])
         present = {int(o.track_id) for o in tracks}
-        self.track_info = {k: v for k, v in self.track_info.items() if k in present}
+        with self._lock:
+            track_info = {k: v for k, v in self.track_info.items() if k in present}
+        agreements = []
         started = self._perf()
-        now = float(self._clock())
         shapes, classified, skipped = {}, 0, 0
         for detection in tracks:
             if (self._perf() - started) * 1000.0 > self.budget_ms:
@@ -218,14 +240,12 @@ class CNNShapeProvider:
                 if self.classifier.has_color and classification.color is not None:
                     check = self._hsv_check(crop, classification.color, detection)
                     veto = check.vetoed
-                    self.agreement[classification.color][check.agreement] += 1
-                    if veto:
-                        self.agreement[classification.color]["vetados"] += 1
-            shape = self.consensus.update(identity, track_id, crop_px, classification, now,
+                    agreements.append((classification.color, check.agreement, veto))
+            shape = self.consensus.update(identity, track_id, crop_px, classification, float(self._clock()),
                                           veto=veto)
             shapes[track_id] = shape
             if self.classifier.has_color:
-                self.track_info[track_id] = {
+                track_info[track_id] = {
                     "state": shape.state, "label": shape.label,
                     "color": self.consensus.color_of(track_id), "check": check,
                     "frame_id": identity.frame_id,
@@ -234,6 +254,12 @@ class CNNShapeProvider:
             self._event("aviso", f"presupuesto de {self.budget_ms:.0f} ms agotado: "
                                  f"{skipped} track(s) sin clasificar en el fotograma "
                                  f"{identity.frame_id}")
+        with self._lock:
+            self.track_info = track_info
+            for color, agreement, veto in agreements:
+                self.agreement[color][agreement] += 1
+                if veto:
+                    self.agreement[color]["vetados"] += 1
         self.last_stats = {
             "frame_id": identity.frame_id,
             "tracks": len(tracks),
@@ -241,6 +267,9 @@ class CNNShapeProvider:
             "skipped": skipped,
             "elapsed_ms": round((self._perf() - started) * 1000.0, 3),
         }
+        self.diagnostics.sample('cnn_call_ms', self.last_stats['elapsed_ms'])
+        self.diagnostics.event('cnn_calls')
+        self.diagnostics.event('inferences', classified)
         return shapes
 
 
@@ -255,6 +284,8 @@ def build_provider(model_dir, classifier_cfg, **kwargs) -> CNNShapeProvider:
 
     M2d: ``classifier.color_veto`` (opcional, un booleano por color) define el
     veto por desacuerdo CNN–HSV; ausente ⇒ rojo sí, verde y azul no.
+    M2e: ``classifier.color_veto_estimator`` (opcional) elige el estimador de la
+    segunda opinión; ausente ⇒ ``lab_seg_kmeans``.
 
     Umbrales y ``min_crop_px``: el valor de la configuración del usuario si no es
     ``None``; si es ``None``, el recomendado del modelo (``metadata.json``). La
@@ -274,7 +305,8 @@ def build_provider(model_dir, classifier_cfg, **kwargs) -> CNNShapeProvider:
         classifier.recommended_min_crop_px if min_crop is None else min_crop,
         classifier_cfg["max_age_s"],
     )
-    kwargs.setdefault("color_policy", ColorVetoPolicy.from_config(classifier_cfg.get("color_veto")))
+    kwargs.setdefault("color_policy", ColorVetoPolicy.from_config(
+        classifier_cfg.get("color_veto"), classifier_cfg.get("color_veto_estimator")))
     return CNNShapeProvider(classifier, consensus, **kwargs)
 
 

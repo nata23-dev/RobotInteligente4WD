@@ -7,6 +7,7 @@ import time
 from collections import deque
 from typing import Protocol
 from app.models import Frame, Observation
+from app.video_diagnostics import VideoDiagnostics
 
 
 class Vision(Protocol):
@@ -45,6 +46,7 @@ class VisionWorker:
         self.completed = deque(maxlen=120)
         self.revision = 0
         self.pending_profile = None
+        self.diagnostics = VideoDiagnostics()
 
     def reconfigure(self, profile):
         import copy
@@ -91,6 +93,8 @@ class VisionWorker:
             identity = (frame.generation, frame.id)
             if identity == previous:
                 continue
+            if previous and previous[0] == identity[0]:
+                self.diagnostics.event('frames_skipped', max(0, identity[1]-previous[1]-1))
             previous = identity
             try:
                 result = self.processor.process(frame)
@@ -105,14 +109,18 @@ class VisionWorker:
                     self.cancel.is_set()
                     or not current["fresh"]
                     or current["frame"].generation != frame.generation
-                    or time.monotonic() - frame.received_at
-                    > self.config["frame_max_age_s"]
+                    or not 0 <= time.monotonic() - frame.received_at
+                    <= self.config["frame_max_age_s"]
                 ):
+                    self.diagnostics.event('results_discarded')
                     continue
                 with self.lock:
                     if revision != self.revision:
                         continue
                     self.latest = result
+                    self.diagnostics.event('processed')
+                    self.diagnostics.sample('processing_ms', result.observation.processing_ms)
+                    self.diagnostics.sample('processed_age_s', time.monotonic()-frame.received_at)
                     self.times.append(result.observation.processing_ms)
                     self.completed.append(time.monotonic())
             except Exception:
@@ -127,8 +135,8 @@ class VisionWorker:
             if result and (
                 not snap["fresh"]
                 or result.frame.generation != snap["frame"].generation
-                or time.monotonic() - result.frame.received_at
-                > self.config["frame_max_age_s"]
+                or not 0 <= time.monotonic() - result.frame.received_at
+                <= self.config["frame_max_age_s"]
             ):
                 result = None
             fps = (

@@ -1,0 +1,154 @@
+{
+  "source": "fisico_lectura_autorizada",
+  "duration_s": 12.01500000001397,
+  "cpu_process_percent": 0.5201831044521625,
+  "camera": {
+    "samples": {},
+    "counts": {
+      "camera_errors": 4
+    },
+    "fps": {
+      "camera_errors": 0.32708242477031163
+    },
+    "rejections": [],
+    "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+  },
+  "observer": {
+    "samples": {},
+    "counts": {
+      "without_frame": 372
+    },
+    "fps": {
+      "without_frame": 30.81521179023306
+    },
+    "rejections": [],
+    "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+  },
+  "final_status": "Desconectada / esperando reconexión",
+  "state": {
+    "source": "diagnostico_lectura_operador",
+    "endpoint": "state",
+    "count_requested": 10,
+    "count_completed": 10,
+    "interval_s": 0.5,
+    "connect_timeout_s": 0.3,
+    "read_timeout_s": 0.3,
+    "cancelled": false,
+    "summary": {
+      "p50": null,
+      "p95": null,
+      "max": null,
+      "last": 329.00000002700835,
+      "successes": 0,
+      "errors": 10,
+      "success_total": 0,
+      "failure_total": 10,
+      "consecutive_errors": 10,
+      "last_valid_age_s": null,
+      "last_failure": "connect_timeout",
+      "window_s": 60,
+      "error_types": {
+        "connect_timeout": 10
+      }
+    },
+    "outages_s": [],
+    "ongoing_outage_s": 7.704000000027008,
+    "results": [
+      {
+        "query": 1,
+        "offset_s": 0.0,
+        "ok": false,
+        "elapsed_ms": 313.0000000819564,
+        "error_type": "connect_timeout",
+        "http_status": 0,
+        "remote": null
+      },
+      {
+        "query": 2,
+        "offset_s": 0.8290000000270084,
+        "ok": false,
+        "elapsed_ms": 312.00000003445894,
+        "error_type": "connect_timeout",
+        "http_status": 0,
+        "remote": null
+      },
+      {
+        "query": 3,
+        "offset_s": 1.672000000020489,
+        "ok": false,
+        "elapsed_ms": 297.0000000204891,
+        "error_type": "connect_timeout",
+        "http_status": 0,
+        "remote": null
+      },
+      {
+        "query": 4,
+        "offset_s": 2.48499999998603,
+        "ok": false,
+        "elapsed_ms": 312.00000003445894,
+        "error_type": "connect_timeout",
+        "http_status": 0,
+        "remote": null
+      },
+      {
+        "query": 5,
+        "offset_s": 3.297000000020489,
+        "ok": false,
+        "elapsed_ms": 327.9999999795109,
+        "error_type": "connect_timeout",
+        "http_status": 0,
+        "remote": null
+      },
+      {
+        "query": 6,
+        "offset_s": 4.125,
+        "ok": false,
+        "elapsed_ms": 313.0000000819564,
+        "error_type": "connect_timeout",
+        "http_status": 0,
+        "remote": null
+      },
+      {
+        "query": 7,
+        "offset_s": 4.938000000081956,
+        "ok": false,
+        "elapsed_ms": 311.9999999180436,
+        "error_type": "connect_timeout",
+        "http_status": 0,
+        "remote": null
+      },
+      {
+        "query": 8,
+        "offset_s": 5.766000000061467,
+        "ok": false,
+        "elapsed_ms": 297.0000000204891,
+        "error_type": "connect_timeout",
+        "http_status": 0,
+        "remote": null
+      },
+      {
+        "query": 9,
+        "offset_s": 6.579000000027008,
+        "ok": false,
+        "elapsed_ms": 295.99999997299165,
+        "error_type": "connect_timeout",
+        "http_status": 0,
+        "remote": null
+      },
+      {
+        "query": 10,
+        "offset_s": 7.375,
+        "ok": false,
+        "elapsed_ms": 329.00000002700835,
+        "error_type": "connect_timeout",
+        "http_status": 0,
+        "remote": null
+      }
+    ]
+  },
+  "queues": {
+    "camera": 0,
+    "perception": 0
+  },
+  "limitation": "FPS de retorno decodificado; FPS de bytes MJPEG y latencia sensor-PC no observables con VideoCapture. Contenido repetido no demuestra congelamiento de una escena estática."
+}

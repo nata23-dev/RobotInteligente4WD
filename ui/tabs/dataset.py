@@ -1,6 +1,7 @@
 """Estudio de captura: contadores derivados únicamente de originales reales."""
 
 import tkinter as tk
+import threading
 from tkinter import ttk
 from PIL import ImageTk
 from dataset.capture import SHAPES, COLORS, CAPTURE_SHAPES, CAPTURE_COLORS
@@ -8,6 +9,7 @@ from ui.dataset_view import dataset_summary
 from ui.preferences import load_goal, save_goal
 from ui.components.widgets import Card, Metric, Video, label, button, set_value
 from app.models import Frame
+from ui.tabs.automatico import Tooltip
 
 NAMES = {
     "cubo": "Cubos",
@@ -21,6 +23,9 @@ class DatasetTab(ttk.Frame):
         super().__init__(parent)
         self.app = app
         self.summary = None
+        self.summary_request_lock = threading.Lock()
+        self.summary_pending = False
+        self.summary_dirty = False
         self.capture_context = {}
         self.photo = None
         self.goal = 150
@@ -107,6 +112,7 @@ class DatasetTab(ttk.Frame):
             style="Primary.TButton",
         )
         self.capture_button.pack(side="left", fill="x", expand=True, padx=(0, 8))
+        self.capture_reason = tk.StringVar(value="Esperando comprobación de captura")
         self.burst = button(row, "Ráfaga", self.burst_dialog, state="disabled")
         self.burst.pack(side="left")
         button(row, "Herramientas", self.tools_dialog, style="Compact.TButton").pack(
@@ -155,15 +161,39 @@ class DatasetTab(ttk.Frame):
             style="Compact.TButton",
         ).pack(side="right")
         self.storage = tk.StringVar(value="Destino: " + str(app.dataset.root))
-        label(
-            self, textvariable=self.storage, style="Caption.TLabel", wraplength=1000
-        ).grid(row=2, column=0, sticky="w", pady=(8, 0))
+        # Una sola línea evita quitar altura a la miniatura en ventanas compactas.
+        # El detalle completo y el destino se conservan en la ayuda emergente.
+        self.storage_label = label(self, textvariable=self.storage, style="Caption.TLabel", width=1)
+        self.storage_label.grid(row=2, column=0, sticky="ew", pady=(8, 0))
+        self.storage_tooltip = Tooltip(self.storage_label, self.storage.get())
         self.request_summary()
         app.job(lambda: app.event("ui_goal", load_goal()))
 
     def request_summary(self):
+        # Un resumen pendiente y, como máximo, una actualización posterior.
+        # Esta función no toca Tk: también puede encadenarla el trabajador.
+        with self.summary_request_lock:
+            if self.summary_pending:
+                self.summary_dirty = True
+                return
+            self.summary_pending = True
+            self.summary_dirty = False
         root = self.app.dataset.root
-        self.app.job(lambda: self.app.event("dataset_summary", dataset_summary(root)))
+
+        def fetch():
+            try:
+                self.app.event("dataset_summary", dataset_summary(root))
+            finally:
+                with self.summary_request_lock:
+                    self.summary_pending = False
+                    again = self.summary_dirty
+                    self.summary_dirty = False
+                if again:
+                    self.request_summary()
+
+        if not self.app.job(fetch):
+            with self.summary_request_lock:
+                self.summary_pending = False
 
     def set_goal(self):
         value = int(self.goal_var.get())
@@ -199,7 +229,17 @@ class DatasetTab(ttk.Frame):
         else:
             self.photo = None
             self.preview.configure(image="", text="Sin imágenes guardadas")
-        set_value(self.storage, "Destino: " + str(summary["root"]))
+        self._refresh_storage()
+
+    def set_capture_status(self, reason):
+        set_value(self.capture_reason, reason)
+        self._refresh_storage()
+
+    def _refresh_storage(self):
+        reason = self.capture_reason.get()
+        quality = self.quality_message.get()
+        set_value(self.storage, reason + " · " + quality.replace("\n", " · "))
+        self.storage_tooltip.text = f"Destino: {self.app.dataset.root}\n{reason}\n{quality}"
 
     def show_saved(self, path, counts):
         self.request_summary()
@@ -208,6 +248,7 @@ class DatasetTab(ttk.Frame):
         from ui.video_source import original_snapshot
 
         view = original_snapshot(self.app, snap)
+        self.video.diagnostics = getattr(self.app.camera, 'diagnostics', None)
         self.video.update_frame(view)
         if view["fresh"]:
             frame = view["frame"]
@@ -309,6 +350,7 @@ class DatasetTab(ttk.Frame):
                 or "Sin advertencias del perfil provisional"
             ),
         )
+        self._refresh_storage()
 
     def tools_dialog(self):
         dialog, body = self.dialog("Revisión y sesiones")

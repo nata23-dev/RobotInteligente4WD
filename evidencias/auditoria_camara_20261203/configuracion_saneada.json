@@ -1,0 +1,24 @@
+{
+  "settings": [
+    {
+      "timeout_s": 0.3,
+      "heartbeat_s": 0.25,
+      "controller_lease_s": 0.65,
+      "frame_max_age_s": 0.8,
+      "camera_timeout_ms": 1500,
+      "camera_retry_s": 1.5,
+      "simulation": false
+    },
+    {
+      "timeout_s": 0.3,
+      "heartbeat_s": 0.25,
+      "controller_lease_s": 0.65,
+      "frame_max_age_s": 0.8,
+      "camera_timeout_ms": 1500,
+      "camera_retry_s": 1.5,
+      "simulation": false
+    }
+  ],
+  "same_camera_url": true,
+  "same_robot_url": true
+}
