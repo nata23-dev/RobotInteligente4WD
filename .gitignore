@@ -66,3 +66,5 @@ models/_m2d_fase2/
 # del modelo operativo: locales, nunca en Git. La instantánea del dataset vive en .tools/.
 models/_m2e/
 models/current_prev_m2d/
+/exportacion_colab/
+/models/
