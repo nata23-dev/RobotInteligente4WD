@@ -293,11 +293,24 @@ class AutomaticTab(ttk.Frame):
         if getattr(provider, "source", None) != "cnn":
             return "Sin modelo CNN"
         tag = " · modelo exploratorio" if getattr(provider, "exploratory", False) else ""
-        return f"CNN {provider.model.version}{tag} (clasifica durante la autonomía)"
+        kind = " · forma y color" if getattr(provider, "has_color", False) else ""
+        return f"CNN {provider.model.version}{kind}{tag} (clasifica durante la autonomía)"
 
-    def target_shape_text(self, shape_text):
-        """E4 (M2): rotula «modelo exploratorio» la forma que viene del modelo real."""
+    def target_shape_text(self, shape_text, track_id=None):
+        """E4 (M2): rotula «modelo exploratorio» la forma que viene del modelo real.
+
+        M2d: con un modelo de forma y color, la etiqueta compuesta del consenso
+        («cubo rojo (CNN, exploratorio)») y el acuerdo con HSV del proveedor.
+        """
         provider = getattr(self.app, "shape_provider", None)
+        if (
+            track_id is not None
+            and getattr(provider, "source", None) == "cnn"
+            and getattr(provider, "has_color", False)
+        ):
+            text = provider.track_text(track_id)
+            if text:
+                return text
         if (
             getattr(provider, "source", None) == "cnn"
             and getattr(provider, "exploratory", False)
@@ -454,7 +467,8 @@ class AutomaticTab(ttk.Frame):
         set_value(self.status_var, "\n".join(lines))
         target = status["target"]
         if session is not None and target is not None:
-            shape_text = self.target_shape_text(target.get("shape_text", "Sin objetivo a la vista"))
+            shape_text = self.target_shape_text(target.get("shape_text", "Sin objetivo a la vista"),
+                                                target.get("track_id"))
             text = [f"Objetivo: {shape_text}"]
             if "track_id" in target:
                 text.append(f"Seguimiento {target['track_id']} · {target['color']} · "

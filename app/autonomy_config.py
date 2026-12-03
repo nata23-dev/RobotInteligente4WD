@@ -33,6 +33,9 @@ ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / "autonomy.local.json"
 SCHEMA_VERSION = 1
 MODES = AUTONOMY_MODES
+# M2d: veto CNN–HSV por color por defecto (ver ai/color_check.py). Rojo con veto;
+# verde y azul sin veto hasta que el usuario calibre su HSV (luz fría: tonos cercanos).
+DEFAULT_COLOR_VETO = {"rojo": True, "verde": False, "azul": False}
 # Nombres que esta configuración jamás puede contener (no guarda secretos).
 _SECRET_KEY = re.compile(r"password|passwd|api_?key|secret|token|ssid|credential", re.I)
 _PROTECTED_NAMES = ("config.local.json", "ui.local.json", "vision_profiles.local.json")
@@ -103,6 +106,9 @@ def defaults() -> dict:
             "confidence_threshold": None,
             "margin_threshold": None,
             "max_age_s": 0.8,
+            # M2d: veto por desacuerdo CNN–HSV del color, POR COLOR. Opcional en el
+            # archivo (ausente ⇒ este valor): rojo sí; verde/azul no hasta calibrar.
+            "color_veto": dict(DEFAULT_COLOR_VETO),
         },
         "grip": {
             "x_target": None,
@@ -187,10 +193,28 @@ def _opaque(value, name, depth=0):
         raise ValueError(f"{name}: tipo no admitido")
 
 
+def _with_optional_keys(c):
+    """Copia con las claves OPCIONALES añadidas después del esquema 1 (M2d).
+
+    ``classifier.color_veto`` no existía en los ``autonomy.local.json``
+    anteriores: si falta se usa el valor por defecto en la copia, así esos
+    archivos siguen cargando (``validate`` nunca escribe en disco).
+    """
+    if (
+        isinstance(c, dict)
+        and isinstance(c.get("classifier"), dict)
+        and "color_veto" not in c["classifier"]
+    ):
+        c = copy.deepcopy(c)
+        c["classifier"]["color_veto"] = dict(DEFAULT_COLOR_VETO)
+    return c
+
+
 def validate(c, app_simulation=None) -> dict:
     """Valida y devuelve una copia profunda. ``app_simulation`` (bool o None)
     activa además las reglas de coherencia con ``config["simulation"]``."""
     reference = defaults()
+    c = _with_optional_keys(c)
     _keys(c, reference, "Configuración de autonomía")
     if type(c["schema_version"]) is not int or c["schema_version"] != SCHEMA_VERSION:
         raise ValueError("Configuración de autonomía: versión de esquema no soportada")
@@ -234,6 +258,12 @@ def validate(c, app_simulation=None) -> dict:
     for name in ("confidence_threshold", "margin_threshold"):
         _num(classifier[name], 0, 1, f"classifier.{name}", optional=True)
     _num(classifier["max_age_s"], 0.05, 5, "classifier.max_age_s")
+    veto = classifier["color_veto"]
+    if not isinstance(veto, dict) or set(veto) != set(DEFAULT_COLOR_VETO):
+        raise ValueError(
+            f"classifier.color_veto: un booleano por cada color {sorted(DEFAULT_COLOR_VETO)}")
+    for color, value in veto.items():
+        _bool(value, f"classifier.color_veto.{color}")
 
     grip = c["grip"]
     _keys(grip, reference["grip"], "grip")

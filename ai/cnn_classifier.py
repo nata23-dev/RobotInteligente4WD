@@ -19,6 +19,26 @@ Reglas de seguridad:
   ``inference_ms`` depende del reloj.
 * ``accepted`` exige superar **a la vez** el umbral de confianza y el de margen
   (probabilidad mayor − segunda). Si no se acepta, ``label = "desconocido"``.
+
+M2d — modelos de FORMA y COLOR (dos cabezas). Un paquete con ``color_classes``
+en ``metadata.json`` tiene una segunda salida (``color_probs``) y umbrales
+propios (``color_thresholds``). La clasificación es compuesta:
+
+* La forma se decide igual que antes (umbrales de forma). ``no_objetivo`` y
+  ``desconocido`` NUNCA llevan color (la cabeza de color solo se entrenó con
+  positivos).
+* Si la forma aceptada es una de ``SHAPES``, la cabeza de color debe superar
+  también SUS umbrales; si no, el resultado es ``desconocido`` (no se acepta una
+  forma con un color dudoso).
+* Confianza compuesta = **producto** p(forma) · p(color | figura): es la
+  probabilidad conjunta de la etiqueta «cubo rojo» bajo el modelo (la cabeza de
+  color estima el color condicionado a que sea una figura) y siempre es menor o
+  igual que el mínimo de las dos, es decir, más conservadora. El margen compuesto
+  es el mínimo de los dos márgenes. La ACEPTACIÓN no depende de ese producto sino
+  de los umbrales de cada cabeza (``docs/CNN.md`` §14).
+
+Los paquetes sin ``color_classes`` (M2/M2c) se cargan y clasifican exactamente
+igual que antes (``color = None``).
 """
 
 from __future__ import annotations
@@ -36,6 +56,8 @@ import numpy as np
 from ai.preprocess import PreprocessSpec, classifier_input, spec_from_jsonable
 from app.contracts import (
     CLASS_LABELS,
+    COLORS,
+    SHAPES,
     UNKNOWN_LABEL,
     CropRequest,
     ModelIdentity,
@@ -46,6 +68,10 @@ METADATA_FILE = "metadata.json"
 METADATA_SCHEMA = 1
 FORMATS = {"onnx": "model.onnx", "npz": "weights.npz"}
 PROFILES = ("inicial_rojo", "final_nueve", "fixture_prueba")
+# M2d: nombres de las salidas ONNX de un modelo de dos cabezas.
+SHAPE_OUTPUT = "probs"
+COLOR_OUTPUT = "color_probs"
+COMPOUND_CONFIDENCE = "producto"
 # Tolerancia de la autoverificación al cargar (misma que la paridad de M2).
 SELF_CHECK_TOLERANCE = 1e-3
 REQUIRED_KEYS = (
@@ -168,14 +194,37 @@ class NumpyBackend:
         self.dense = (dense_k, dense_b)
         self.input_channels = convs[0][0].shape[2]
         self.num_classes = dense_k.shape[1]
+        # M2d: cabeza de color opcional (``color_kernel``/``color_bias``) sobre el
+        # MISMO vector del promedio global que la cabeza de forma.
+        color_k, color_b = arrays.get("color_kernel"), arrays.get("color_bias")
+        if (color_k is None) != (color_b is None):
+            raise ModelLoadError("weights.npz: cabeza de color incompleta")
+        if color_k is not None and (
+            color_k.ndim != 2 or color_k.shape[0] != dense_k.shape[0]
+            or color_b.shape != (color_k.shape[1],)
+        ):
+            raise ModelLoadError("weights.npz: cabeza de color incoherente")
+        self.color = None if color_k is None else (color_k, color_b)
+        self.num_colors = None if color_k is None else color_k.shape[1]
 
-    def predict(self, batch: np.ndarray) -> np.ndarray:
+    def _pooled(self, batch):
         x = np.asarray(batch, dtype=np.float32)
         for kernel, bias in self.convs:
             x = max_pool_2x2(np.maximum(conv2d_same(x, kernel, bias), 0.0))
-        pooled = x.mean(axis=(1, 2))
+        return x.mean(axis=(1, 2))
+
+    def predict(self, batch: np.ndarray) -> np.ndarray:
+        return self.predict_heads(batch)[0]
+
+    def predict_heads(self, batch: np.ndarray):
+        """``(probs_forma, probs_color | None)`` en ``float64``."""
+        pooled = self._pooled(batch)
         logits = pooled @ self.dense[0] + self.dense[1]
-        return softmax(logits.astype(np.float64)).astype(np.float64)
+        shape = softmax(logits.astype(np.float64)).astype(np.float64)
+        if self.color is None:
+            return shape, None
+        color_logits = pooled @ self.color[0] + self.color[1]
+        return shape, softmax(color_logits.astype(np.float64)).astype(np.float64)
 
 
 class OnnxBackend:
@@ -192,15 +241,34 @@ class OnnxBackend:
             raise ModelLoadError("model.onnx: red vacía al cargar con cv2.dnn")
         self.net.setPreferableBackend(cv2.dnn.DNN_BACKEND_OPENCV)
         self.net.setPreferableTarget(cv2.dnn.DNN_TARGET_CPU)
+        # M2d: un modelo de dos cabezas declara dos salidas (forma y color).
+        try:
+            names = tuple(self.net.getUnconnectedOutLayersNames())
+        except cv2.error:
+            names = ()
+        self.output_names = names
+        self.two_heads = len(names) == 2
 
     def predict(self, batch: np.ndarray) -> np.ndarray:
+        return self.predict_heads(batch)[0]
+
+    def predict_heads(self, batch: np.ndarray):
+        """``(probs_forma, probs_color | None)``; una muestra por pasada (lote fijo a 1)."""
         x = np.ascontiguousarray(np.asarray(batch, dtype=np.float32).transpose(0, 3, 1, 2))
-        outputs = []
-        # Una muestra por pasada: algunos ONNX exportados fijan el lote a 1.
+        shapes, colors = [], []
         for sample in x:
             self.net.setInput(sample[None])
-            outputs.append(np.asarray(self.net.forward(), dtype=np.float64).reshape(-1))
-        return np.stack(outputs)
+            if not self.two_heads:
+                shapes.append(np.asarray(self.net.forward(), dtype=np.float64).reshape(-1))
+                continue
+            outs = [np.asarray(o, dtype=np.float64).reshape(-1)
+                    for o in self.net.forward(list(self.output_names))]
+            # La cabeza de forma tiene 4 clases y la de color 3: se ordenan por tamaño
+            # para no depender del orden en que cv2.dnn nombra las salidas.
+            outs.sort(key=lambda o: -o.size)
+            shapes.append(outs[0])
+            colors.append(outs[1])
+        return np.stack(shapes), (np.stack(colors) if self.two_heads else None)
 
 
 # ---------------------------------------------------------------------------
@@ -314,16 +382,76 @@ def validate_metadata(meta, spec: PreprocessSpec | None = None) -> dict:
         raise ModelLoadError("metadata.json: un modelo exploratorio no puede haber usado test")
     check = meta["self_check"]
     probs = check.get("probs") if isinstance(check, Mapping) else None
-    if (
-        not isinstance(probs, list)
-        or len(probs) != len(CLASS_LABELS)
-        or any(isinstance(p, bool) or not isinstance(p, (int, float)) for p in probs)
-        or abs(sum(probs) - 1.0) > 1e-3
-    ):
+    if not _probability_vector(probs, len(CLASS_LABELS)):
         raise ModelLoadError("metadata.json: self_check.probs debe ser 4 probabilidades que suman 1")
     out = json.loads(json.dumps(meta))
     out["thresholds"] = {"confidence": confidence, "margin": margin_thr}
+    color = _validate_color_metadata(meta, spec)
+    if color is not None:
+        out["color_thresholds"] = color
     return out
+
+
+def _probability_vector(values, length) -> bool:
+    return (
+        isinstance(values, list)
+        and len(values) == length
+        and not any(isinstance(p, bool) or not isinstance(p, (int, float)) for p in values)
+        and abs(sum(values) - 1.0) <= 1e-3
+    )
+
+
+def color_classes_of(meta) -> tuple | None:
+    """Clases de color declaradas por el paquete (M2d) o ``None`` (solo forma)."""
+    classes = meta.get("color_classes") if isinstance(meta, Mapping) else None
+    return None if classes is None else tuple(classes)
+
+
+def _validate_color_metadata(meta, spec: PreprocessSpec):
+    """Campos M2d de un modelo de forma y color; ``None`` si el modelo es de solo forma."""
+    classes = meta.get("color_classes")
+    if classes is None:
+        present = [k for k in ("color_thresholds", "compound_confidence") if k in meta]
+        if present:
+            raise ModelLoadError(f"metadata.json: {present} sin color_classes")
+        return None
+    if (
+        not isinstance(classes, list) or len(classes) < 2 or len(set(classes)) != len(classes)
+        or any(c not in COLORS for c in classes)
+    ):
+        raise ModelLoadError(
+            f"metadata.json: color_classes debe ser una lista sin repetidos (≥ 2) de {COLORS}")
+    if not spec.has_color:
+        raise ModelLoadError("metadata.json: un modelo con color necesita una entrada RGB")
+    if meta.get("compound_confidence") != COMPOUND_CONFIDENCE:
+        raise ModelLoadError(
+            f"metadata.json: compound_confidence debe ser {COMPOUND_CONFIDENCE!r}")
+    thresholds = meta.get("color_thresholds")
+    if not isinstance(thresholds, Mapping):
+        raise ModelLoadError("metadata.json: color_thresholds debe ser un objeto")
+    confidence = _probability(thresholds.get("confidence"), "color_thresholds.confidence")
+    margin = _probability(thresholds.get("margin"), "color_thresholds.margin")
+    if confidence < 1.0 / len(classes):
+        raise ModelLoadError("metadata.json: color_thresholds.confidence por debajo del azar")
+    check = meta["self_check"]
+    if not _probability_vector(check.get("color_probs"), len(classes)):
+        raise ModelLoadError(
+            "metadata.json: self_check.color_probs debe tener una probabilidad por color")
+    return {"confidence": confidence, "margin": margin}
+
+
+def _self_check(got, expected, head):
+    expected = np.asarray(expected, dtype=np.float64)
+    got = np.asarray(got, dtype=np.float64)
+    if got.shape != expected.shape or not np.all(np.isfinite(got)):
+        raise ModelLoadError(f"Autoverificación ({head}): salida con forma inválida o no finita")
+    delta = float(np.max(np.abs(got - expected)))
+    if delta > SELF_CHECK_TOLERANCE:
+        raise ModelLoadError(
+            f"Autoverificación numérica fallida en la cabeza de {head} (máx |Δp| = "
+            f"{delta:.2e} > {SELF_CHECK_TOLERANCE:.0e}): la inferencia no reproduce el "
+            "modelo exportado"
+        )
 
 
 # ---------------------------------------------------------------------------
@@ -376,36 +504,54 @@ class CNNClassifier:
                 f"({actual[:12]}… ≠ {artifact['sha256'][:12]}…): artefacto alterado"
             )
         backend = OnnxBackend(path) if artifact["format"] == "onnx" else NumpyBackend(path)
+        colors = color_classes_of(meta)
         if isinstance(backend, NumpyBackend) and (
             backend.input_channels != spec.num_channels
             or backend.num_classes != len(CLASS_LABELS)
         ):
             raise ModelLoadError("weights.npz: canales de entrada o clases incoherentes")
+        if isinstance(backend, NumpyBackend) and (
+            (colors is None) != (backend.color is None)
+            or (colors is not None and backend.num_colors != len(colors))
+        ):
+            raise ModelLoadError("weights.npz: cabeza de color incoherente con color_classes")
+        if isinstance(backend, OnnxBackend) and backend.two_heads != (colors is not None):
+            raise ModelLoadError("model.onnx: número de salidas incoherente con color_classes")
         # Autoverificación numérica: la vía de inferencia de ESTA instalación debe
-        # reproducir las probabilidades registradas al exportar.
+        # reproducir las probabilidades registradas al exportar (las dos cabezas).
         try:
-            probs = backend.predict(self_check_input(spec.size, spec.num_channels)[None])[0]
+            probs, color_probs = backend.predict_heads(
+                self_check_input(spec.size, spec.num_channels)[None])
+            probs = probs[0]
         except ModelLoadError:
             raise
         except Exception as exc:
             raise ModelLoadError(f"Fallo de inferencia en la autoverificación: {exc}") from None
-        expected = np.asarray(meta["self_check"]["probs"], dtype=np.float64)
-        if probs.shape != expected.shape or not np.all(np.isfinite(probs)):
-            raise ModelLoadError("Autoverificación: salida con forma inválida o no finita")
-        delta = float(np.max(np.abs(probs - expected)))
-        if delta > SELF_CHECK_TOLERANCE:
-            raise ModelLoadError(
-                f"Autoverificación numérica fallida (máx |Δp| = {delta:.2e} > "
-                f"{SELF_CHECK_TOLERANCE:.0e}): la inferencia no reproduce el modelo exportado"
-            )
+        _self_check(probs, meta["self_check"]["probs"], "forma")
+        if colors is not None:
+            if color_probs is None:
+                raise ModelLoadError("Autoverificación: el artefacto no tiene cabeza de color")
+            _self_check(color_probs[0], meta["self_check"]["color_probs"], "color")
         conf = meta["thresholds"]["confidence"] if confidence_threshold is None else confidence_threshold
         marg = meta["thresholds"]["margin"] if margin_threshold is None else margin_threshold
         conf = _probability(conf, "confidence_threshold")
         marg = _probability(marg, "margin_threshold")
-        identity = ModelIdentity(meta["version"], actual, spec.preprocessing_id)
+        identity = ModelIdentity(meta["version"], actual, spec.preprocessing_id, colors)
         return cls(backend, meta, identity, spec, conf, marg, model_dir)
 
     # -- propiedades ---------------------------------------------------------
+
+    @property
+    def color_classes(self) -> tuple | None:
+        return self.identity.color_classes
+
+    @property
+    def has_color(self) -> bool:
+        return self.identity.color_classes is not None
+
+    @property
+    def color_thresholds(self) -> dict | None:
+        return self.metadata.get("color_thresholds") if self.has_color else None
 
     @property
     def exploratory(self) -> bool:
@@ -450,26 +596,87 @@ class CNNClassifier:
             f"aceptada: confianza {confidence:.3f} y margen {margin:.3f} superan los umbrales"
         )
 
+    def predict_heads(self, batch: np.ndarray):
+        """``(probs_forma (N, 4), probs_color (N, C) | None)`` para entradas preprocesadas."""
+        probs, colors = self.backend.predict_heads(batch)
+        if probs.ndim != 2 or probs.shape[1] != len(CLASS_LABELS):
+            raise RuntimeError("Salida del modelo con forma inesperada")
+        if not np.all(np.isfinite(probs)):
+            raise RuntimeError("Salida del modelo no finita")
+        if not self.has_color:
+            return probs, None
+        if colors is None or colors.shape != (len(probs), len(self.color_classes)):
+            raise RuntimeError("Salida de color con forma inesperada")
+        if not np.all(np.isfinite(colors)):
+            raise RuntimeError("Salida de color no finita")
+        return probs, colors
+
+    def decide_color(self, color_probs) -> tuple:
+        """``(color, confianza, margen, aceptado, motivo)`` con los umbrales de COLOR."""
+        probs = np.asarray(color_probs, dtype=np.float64)
+        order = np.argsort(-probs, kind="stable")
+        top = float(probs[order[0]])
+        second = float(probs[order[1]]) if len(probs) > 1 else 0.0
+        confidence = min(1.0, max(0.0, top))
+        margin = min(1.0, max(0.0, top - second))
+        best = self.color_classes[int(order[0])]
+        thr = self.color_thresholds
+        if confidence < thr["confidence"]:
+            return best, confidence, margin, False, (
+                f"color {best}: confianza {confidence:.3f} < umbral {thr['confidence']:.3f}")
+        if margin < thr["margin"]:
+            return best, confidence, margin, False, (
+                f"color {best}: margen {margin:.3f} < umbral {thr['margin']:.3f}")
+        return best, confidence, margin, True, f"color {best} aceptado ({confidence:.3f})"
+
     def classify(self, request: CropRequest) -> ShapeClassification:
+        return self.classify_detailed(request)[0]
+
+    def classify_detailed(self, request: CropRequest):
+        """``(ShapeClassification, detalles)``; ``detalles`` lleva las probabilidades de
+        color y las confianzas por cabeza (para el informe y la interfaz)."""
         if not isinstance(request, CropRequest):
             raise TypeError("request: CropRequest")
         started = time.perf_counter()
         x = classifier_input(request.crop, self.spec)
-        probs = self.predict_inputs(x[None])[0]
+        probs, colors = self.predict_heads(x[None])
+        probs = probs[0]
         # Renormaliza en float64 para que la suma sea 1 dentro de la tolerancia del contrato.
         probs = np.clip(probs, 0.0, 1.0)
         probs = probs / probs.sum()
         label, confidence, margin, accepted, reason = self.decide(probs)
+        details = {"shape_label": label, "shape_confidence": confidence,
+                   "shape_margin": margin, "color_probs": None, "color_candidate": None,
+                   "color_confidence": None, "color_accepted": None}
+        color = None
+        if colors is not None:
+            color_probs = np.clip(colors[0], 0.0, 1.0)
+            color_probs = color_probs / color_probs.sum()
+            details["color_probs"] = {c: float(v) for c, v in zip(self.color_classes, color_probs)}
+            if accepted and label in SHAPES:
+                best, c_conf, c_margin, c_ok, c_reason = self.decide_color(color_probs)
+                details.update(color_candidate=best, color_confidence=c_conf,
+                               color_accepted=c_ok)
+                if c_ok:
+                    color = best
+                    confidence = c_conf * confidence  # producto (ver docstring del módulo)
+                    margin = min(margin, c_margin)
+                    reason = f"{reason}; {c_reason}; confianza compuesta = producto"
+                else:
+                    reason = f"forma {label} aceptada pero {c_reason}: no se acepta"
+                    label, accepted = UNKNOWN_LABEL, False
         elapsed = (time.perf_counter() - started) * 1000.0
-        return ShapeClassification(
+        result = ShapeClassification(
             identity=request.identity,
             track_id=request.track_id,
             label=label,
-            probs={name: float(p) for name, p in zip(CLASS_LABELS, probs)},
+            probs={name: float(v) for name, v in zip(CLASS_LABELS, probs)},
             confidence=confidence,
             margin=margin,
             accepted=accepted,
             reason=reason,
             model=self.identity,
             inference_ms=max(0.0, elapsed),
+            color=color,
         )
+        return result, details

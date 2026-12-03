@@ -5,6 +5,10 @@ Rama `feat/fase-05-cnn`, 30/11/2026. Clasificador de **forma** (`cubo`, `cilindr
 **`inicial_rojo`** (solo figuras rojas). El color lo detecta HSV y **no entra** al
 modelo; el destino se decide por la forma.
 
+> **M2d (01/12/2026, §14):** variante con dos salidas, forma **y** color, entrenada
+> desde cero con entrada de 6 canales. El color de la CNN es información añadida y una
+> segunda opinión frente a HSV, nunca la regla de destino. Solo probada con datos sintéticos.
+
 > **Límites declarados (se repiten en cada informe):**
 > - Solo se entrenó y evaluó con figuras **rojas**: la **independencia del color NO está
 >   demostrada**.
@@ -340,3 +344,167 @@ exactitudes por sesión y mismas mejores épocas): el arnés de la caché es fie
   p95 1,8 ms por recorte. Para usarlo en la aplicación principal hay que copiar esa carpeta
   a `models/current/` del checkout que se ejecute y copiar a mano el fragmento del informe
   (§6) a `autonomy.local.json → classifier`.
+
+## 14. M2d: CNN de forma **y color** desde cero (01/12/2026)
+
+Rama `feat/fase-05d-forma-color` (base M2c `b7f1fb1`). **Estado: implementado y probado
+con fixtures SINTÉTICOS. Sin corrida con el dataset real todavía (fase 2, a la espera de
+autorización explícita del usuario). No validado físicamente.**
+
+La regla de destino **no cambia**: el destino se decide **por forma**. El color de la CNN
+es información añadida («cubo rojo») y una segunda opinión frente a HSV; no sustituye al
+detector HSV ni a sus rangos calibrados.
+
+### 14.1 Entrada de 6 canales (`ai/preprocess.py`)
+
+`PreprocessSpec(channels="rgb", normalization="per_crop", edges="sobel",
+color_stream="rgb_unit")` → `pp1-8394c7980a18f567`, entrada 64×64×6:
+
+| canales | contenido | por qué |
+|---|---|---|
+| 0–2 | RGB en [0, 1] **sin** normalizar por recorte | la normalización por recorte borra el color absoluto; la cabeza de color lo necesita |
+| 3–5 | la rama de V3 sobre la luminancia BT.601 del mismo RGB: luminancia normalizada por recorte + Sobel‑x + Sobel‑y | la mejor rama de forma de M2c, **mismo código** (`finish_input(luminance(rgb), spec.shape_branch_spec)`) |
+
+`color_stream` es un campo **añadido** con valor por defecto `"none"`: las huellas de
+preprocesado anteriores (M2 `pp1-84a1f482e539610b`, V3 `pp1-dd49e3fbc374f437`) no cambian
+y los modelos de solo forma cargan igual.
+
+### 14.2 Red y pérdida (`training/fc_model.py`)
+
+Tronco de M2: 3 × (Conv 3×3 + BatchNorm (momentum 0,9) + ReLU + MaxPool) → GAP → Dropout;
+dos cabezas densas: **forma** (4 clases) y **color** (rojo, verde, azul). **24 807
+parámetros** (≤ 100 000), sin pesos preentrenados.
+
+Pérdida = CE(forma) + λ·CE(color), λ = 1 (`--lambda-color`). Keras 3 no admite
+`class_weight` con varias salidas, así que los pesos de clase de **ambas** cabezas se
+pasan como pesos por muestra (frecuencia inversa, media 1). En la cabeza de color los
+`no_objetivo` llevan **peso 0** (enmascarados): no tienen color de figura y no deben
+enseñar a la cabeza de color. Prueba: con un lote solo de negativos, los pesos de
+`color_dense` no cambian en absoluto (`tests/train/test_m2d_training.py`).
+
+### 14.3 Aumentos sin tono (`training/augment.py`)
+
+Los fuertes de V3 (`FC_PARAMS == STRONG_PARAMS`) aplicados al RGB **antes** de calcular la
+rama de forma: geometría idéntica en los tres canales; brillo, gamma y contraste con el
+**mismo** factor y la **misma** media global en R, G y B; ruido con un único campo
+compartido. Nada de tono, saturación, balance de blancos ni jitter por canal
+(`check_no_hue` rechaza esas claves). Propiedad comprobada: el aumento **conmuta con
+cualquier permutación de canales** y una imagen gris sigue gris.
+
+### 14.4 Decisión compuesta (`ai/cnn_classifier.py`)
+
+1. Forma: umbrales de forma (regla de M2). Si se rechaza → `desconocido`; si es
+   `no_objetivo` → sin color.
+2. Color: umbrales de color propios (`color_thresholds`). Si la forma es una figura pero el
+   color no supera sus umbrales → **`desconocido`** (no se confirma «cubo ?»).
+3. **Confianza compuesta = producto** P(forma)·P(color). Justificación: es la probabilidad
+   conjunta estimada de «forma Y color», siempre ≤ mínimo de las dos, y penaliza que ambas
+   sean dudosas a la vez (0,8 y 0,8 → 0,64; el mínimo diría 0,8). El margen compuesto es el
+   mínimo de los dos márgenes. La aceptación la deciden los umbrales por cabeza; el
+   producto es la confianza que se informa.
+
+Los metadatos del modelo declaran `color_classes`, `compound_confidence: "producto"`,
+`color_thresholds` y `self_check.color_probs`; la carga rechaza metadatos incoherentes y
+comprueba la autoverificación de **las dos** cabezas.
+
+### 14.5 Umbrales por cabeza
+
+* Forma: la regla de M2 (§6) sobre las predicciones fuera de pliegue: máximo recobrado con
+  tasa de falsas confirmaciones ≤ 2 %; empates ⇒ umbrales más altos.
+* Color, con la forma ya fijada: máximo **recobrado compuesto** con **falsas confirmaciones
+  compuestas** ≤ 2 %. Una confirmación compuesta es falsa si un negativo se acepta como
+  figura, si la forma es otra **o si solo el color es otro** («cubo verde» confirmado como
+  «cubo rojo» cuenta como error).
+
+### 14.6 Segunda opinión HSV y veto (`ai/color_check.py`)
+
+* Fracción de píxeles del **recorte** en cada color usando los **rangos HSV calibrados de
+  la configuración de visión activa** (`hsv` + `interval_meta`, con la transformación
+  `digital` del perfil). Sin rangos fijos en el código y sin reescribir el detector.
+* Opinión HSV = color dominante si su fracción ≥ 0,10 y la segunda < 0,5 × la primera; si
+  no, «sin opinión».
+* **Veto** si el color de la CNN **o** el de HSV tiene el veto activo y no coinciden (o HSV
+  no tiene opinión). Por defecto: **rojo sí, verde y azul no** (sus rangos aún no están
+  calibrados con el montaje definitivo). Configurable en `autonomy.local.json →
+  classifier.color_veto` (`{"rojo": true, "verde": false, "azul": false}`); la clave es
+  opcional: los archivos anteriores cargan con el valor por defecto y la aplicación nunca
+  los escribe.
+* Un fotograma vetado **no vota** y, si el seguimiento estaba confirmado, pasa a
+  `incierta`: no hay confirmación.
+* El acuerdo CNN–HSV se cuenta **siempre** por color (también con el veto desactivado):
+  `CNNShapeProvider.agreement_summary()` y la tabla del informe.
+* Si la configuración de visión no está disponible, se usa el color del detector y se
+  registra el evento.
+
+### 14.7 Consenso 3/5 con color (`ai/shape_consensus.py`)
+
+Se reutiliza el mismo consenso; el voto pasa a ser el par (forma, color). Un cambio de
+color es un desacuerdo («cubo rojo, cubo azul, cubo rojo, cubo azul» no confirma). Con
+modelos de solo forma el color es `None` y el comportamiento es idéntico al de M2.
+
+### 14.8 Contratos (excepción mínima autorizada)
+
+`app/contracts.py` sigue en v1 (`CONTRACT_VERSION = 1`). Solo se añaden, al final y con
+`None` por defecto: `ModelIdentity.color_classes` y `ShapeClassification.color`
+(validados: solo con una forma de figura y con un modelo que declare ese color). Propiedad
+`compound_label`. `TrackShape` no cambia. Pruebas: `tests/test_m2d_contracts.py`.
+
+### 14.9 Interfaz
+
+Pestaña Automático: con un modelo de forma y color el objetivo muestra, por ejemplo,
+«cubo rojo (CNN, exploratorio) · HSV: rojo (coincide)» o «… · HSV: verde (desacuerdo,
+veto)». Sin porcentajes inventados. Sin modelo: «Sin modelo CNN», como antes.
+
+### 14.10 Validación y protocolo (fase 2)
+
+* **No** se usa dejar-una-sesión-fuera para color: cada sesión tiene un solo color, así que
+  validar en una sesión no vista confundiría color con sesión y luz.
+* Si `metadata/split_sessions.json` tiene `training_ready: true` **y** modo `bloques` (M0d)
+  → protocolo `bloques_m0d`: entrenamiento/validación/prueba, con la prueba evaluada **una
+  sola vez** (registro de usos). *El formato «bloques» de M0d aún no existe en ninguna
+  rama; el lector es provisional y tolerante* (`training/fc_data.read_block_split`).
+* Si no → `cv_bloques_exploratoria`: 5 pliegues por bloques de 8 fotos consecutivas por
+  (sesión, forma, color), ordenadas por `captured_utc`; las ráfagas (≤ 3 s) y los
+  duplicados exactos (mismo SHA‑256) quedan en el mismo bloque/pliegue; 2 fotos a cada lado
+  de un bloque de validación se **purgan** del entrenamiento de ese pliegue. **EXPLORATORIO,
+  sin prueba independiente** (misma luz y mismas figuras).
+* `sesion_10` (colores mezclados) queda **reservada** como prueba independiente y no se usa
+  (`--reservar-sesion`).
+* Pliegues reanudables (`models/_reanudacion/m2d/`, uno guardado a la vez); vigilancia de
+  memoria (`training/resources.py`): aborta con código 4 si el proceso supera 2 GB o si
+  quedan < 350 MB libres; repetir el MISMO comando reanuda. Lotes de 16.
+
+### 14.11 Informe (`training/fc_report.py`)
+
+Métricas separadas de forma, color y compuestas; matrices de confusión de forma y de
+color; recobrado y falsas confirmaciones de las 9 combinaciones + `no_objetivo`, con
+intervalo de Wilson al 95 % y n explícito; acuerdo CNN–HSV por color y compuesta con veto;
+consenso 3/5 simulado; variabilidad entre semillas (`--semillas 42 142 242`); paridad de
+exportación; predicciones fuera de pliegue en CSV. Una corrida sintética se rotula como
+tal en el informe.
+
+### 14.12 Exportación
+
+ONNX con dos salidas (`probs`, `color_probs`) para `cv2.dnn`, con alternativa NumPy
+(`weights.npz`). Objetivo de paridad Keras ↔ aplicación ≤ 1e‑6 (se informa); la carga
+tolera 1e‑3, como en M2. Modelos exploratorios **no versionados** (`models/*-explo-*/`).
+
+### 14.13 Comandos
+
+```powershell
+# Fixture sintético de pruebas (ya versionado en tests/fixtures/cnn_forma_color_fixture/)
+C:\RobotInteligente4WD\.venv-train\Scripts\python.exe scripts\make_fc_fixture.py
+# Pruebas de entrenamiento (TensorFlow)
+C:\RobotInteligente4WD\.venv-train\Scripts\python.exe -m unittest tests.train.test_m2d_training
+# Fase 2 (solo con autorización del usuario para leer el dataset)
+C:\RobotInteligente4WD\.venv-train\Scripts\python.exe scripts\train_cnn.py --modo forma_color --dataset-root C:\RobotInteligente4WD\dataset --semillas 42 142 242
+```
+
+Para usar un modelo exportado en la aplicación: copiar su carpeta a `models/current/` y
+copiar a mano el fragmento del informe (incluido `color_veto`) a
+`autonomy.local.json → classifier`.
+
+### 14.14 Resultados
+
+Por ahora solo sintéticos (ver `evidencias/fase05d_M2/README.md`). Ninguna cifra de esta
+sección describe el rendimiento con fotos reales.
