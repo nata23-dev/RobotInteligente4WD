@@ -695,7 +695,7 @@ class MeasuredEndToEndTest(unittest.TestCase):
     la garra, cierre por figura y ningún lateral. Evidencia: SIMULACIÓN."""
 
     def test_three_shapes_with_measured_table_and_closes(self):
-        from tests.test_integration_support import Harness, run_parallel
+        from tests.test_integration_support import Harness
 
         def one(shape):
             h = Harness()
@@ -711,7 +711,9 @@ class MeasuredEndToEndTest(unittest.TestCase):
                 h.close()
 
         lateral = ([1, 1, -1, -1], [-1, -1, 1, 1])
-        results = run_parallel([lambda s=s: one(s) for s in CLOSES])
+        # Ejecución secuencial: tres Application en tiempo real a la vez compiten por
+        # el GIL bajo la carga de la suite completa (sin debilitar ninguna aserción).
+        results = [one(s) for s in CLOSES]
         for (shape, close), (state, reason, deliveries, history, records) in zip(
                 CLOSES.items(), results):
             with self.subTest(shape=shape):
