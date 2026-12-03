@@ -139,6 +139,9 @@ def default_config() -> dict:
         # M6 (E2): tamaño del marcador "lejos" para la proximidad del Runner (sin calibrar).
         "marker_size_norm_far": None,
         "grip_plan": None,
+        "grip_contact_deg": None,
+        # Margen de apriete no validado físicamente; 0 no añade presión supuesta.
+        "grip_squeeze_deg": 0,
         "deposit_plan": None,
         "transport_drop_frames": 5,
         "verify_frames": 2,
@@ -276,6 +279,18 @@ def validate_config(cfg) -> dict:
             raise ValueError("heuristic.marker_size_norm_far debe ser menor que "
                              "marker_size_norm_deposit")
     c["grip_plan"] = _plan(c["grip_plan"], ("abrir", "cerrar"), "grip_plan")
+    _cfg_int(c["grip_squeeze_deg"], 0, 5, "grip_squeeze_deg")
+    contacts = c["grip_contact_deg"]
+    if contacts is not None:
+        if not isinstance(contacts, Mapping) or set(contacts) - set(SHAPES):
+            raise ValueError("heuristic.grip_contact_deg: mapa de figuras conocidas o null")
+        for shape, angle in contacts.items():
+            _cfg_int(angle, 35, 60, f"grip_contact_deg.{shape}")
+            close = angle - c["grip_squeeze_deg"]
+            _cfg_int(close, 35, 60, f"grip_contact_deg.{shape} - grip_squeeze_deg")
+            if c["grip_plan"] is not None and close >= c["grip_plan"]["abrir"]:
+                raise ValueError(f"heuristic.grip_contact_deg.{shape}: cerrar debe ser menor que abrir")
+        c["grip_contact_deg"] = dict(contacts)
     c["deposit_plan"] = _plan(c["deposit_plan"], ("abrir",), "deposit_plan")
     if c["grip_plan"] is not None and c["grip_plan"]["cerrar"] >= c["grip_plan"]["abrir"]:
         raise ValueError("heuristic.grip_plan: 'cerrar' debe ser menor que 'abrir'")
@@ -1081,6 +1096,12 @@ def _recoger(state, percept, now, params):
         if _timeout(state, now, params.h("stage_timeout_s")):
             return _abort(state, "plan_de_garra_sin_calibrar", now)
         return state, _wait(state, "plan_de_garra_sin_calibrar: heuristic.grip_plan nulo")
+    contacts = params.h("grip_contact_deg")
+    if contacts is not None and state.target_label in contacts:
+        close = contacts[state.target_label] - params.h("grip_squeeze_deg")
+        if close >= plan["abrir"]:
+            raise ValueError(f"heuristic.grip_contact_deg.{state.target_label}: cerrar debe ser menor que abrir")
+        plan = dict(plan, cerrar=close)
     steps = (
         (ActionKind.ENABLE_SERVO, ServoIntent("garra", plan["abrir"]), "activar_garra"),
         (ActionKind.SERVO, ServoIntent("garra", plan["abrir"]), "abrir_garra"),

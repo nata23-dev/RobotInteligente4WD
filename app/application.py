@@ -23,8 +23,10 @@ from app.autonomy_integration import (
     NoModelShapes,
     VisionObservationPort,
     load_p0_flag,
+    load_autonomy_with_measurements,
     make_runtime_probe,
     simulation_autonomy_config,
+    simulation_grip_overrides,
     summarize_record,
 )
 from app.live_simulation import WorldCoupledSimulator, build_live_scenario
@@ -519,7 +521,7 @@ class Application:
         self.autonomy_notes = []
         self.p0_contained, self.p0_note = load_p0_flag(self.p0_path)
         try:
-            base = autonomy_config.load(self.autonomy_path, app_simulation=c["simulation"])
+            base = load_autonomy_with_measurements(self.autonomy_path, app_simulation=c["simulation"])
         except (OSError, ValueError) as exc:
             base = autonomy_config.defaults()
             self._autonomy_note(
@@ -597,7 +599,7 @@ class Application:
         EJEMPLOS de simulación (nunca con ``camara_real``); con cámara, la base."""
         self._check_selection(mode, source)
         if source == SOURCE_WORLD and mode != "off":
-            return simulation_autonomy_config(mode, overrides)
+            return simulation_autonomy_config(mode, simulation_grip_overrides(self.autonomy_base, overrides))
         cfg = copy.deepcopy(self.autonomy_base)
         cfg["mode"] = mode
         return autonomy_config.validate(cfg, app_simulation=self.config["simulation"])
@@ -655,7 +657,7 @@ class Application:
                     scenario, shape=shape, color=color, seed=seed,
                     patterns=self.config["patterns"],
                 )
-                scenario_over.update(overrides or {})
+                scenario_over.update(simulation_grip_overrides(self.autonomy_base, overrides))
                 cfg = simulation_autonomy_config(mode_request, scenario_over)
                 observation = live
             else:

@@ -1,0 +1,29 @@
+Intérprete: C:\RobotInteligente4WD\.venv\Scripts\python.exe
+Procesos independientes y secuenciales.
+
+-m unittest tests.test_dataset_advanced.AdvancedDatasetTests.test_duplicates_warning_optional_rejection
+Ran 1 test in 0.275s
+OK
+
+-m unittest tests.test_external_review.OriginalIndependenceUITests.test_original_survives_perception_failure_and_expires
+Ran 1 test in 1.110s
+OK
+
+-m unittest tests.test_integration_cycle.HappyCycleTest.test_color_does_not_change_destination_and_misclassification_consequence
+Ran 1 test in 17.331s
+FAILED (failures=1)
+
+Diagnóstico ejecutado mediante tests.test_integration_cycle.full_cycle:
+full_cycle('cubo', 'rojo', scenario='error_clasificacion')
+estado= abortado
+motivo= heuristica:objeto_no_visible_en_garra durante el transporte (estimación visual)
+entregas= {}
+servos= 60, 60, 48; forma confirmada por doble: cilindro; figura real simulada: cubo.
+
+El fixture histórico se aísla explícitamente con grip_contact_deg=null para
+conservar el cierre de ejemplo 38° y el propósito de verificar destino por forma.
+No se modifican las aserciones ni se altera el comportamiento nuevo de producción.
+
+Reejecución del mismo test tras aislar el fixture:
+Ran 1 test in 17.652s
+OK

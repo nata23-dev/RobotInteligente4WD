@@ -130,10 +130,38 @@ def simulation_autonomy_config(mode: str = "simulacion", overrides: Mapping | No
         _set_path(config, key, value)
     for key, value in (overrides or {}).items():
         _set_path(config, key, value)
+    config = with_physical_defaults(config)
     config = autonomy_config.validate(config, app_simulation=True)
     heuristics.validate_config(config["heuristic"])
     fuzzy_rules.validate_config(config["fuzzy"])
     return config
+
+
+def with_physical_defaults(config, path=None):
+    """Los valores privados explícitos mandan; no calibra la geometría de agarre."""
+    from app.physical_measurements import PATH, load
+    result = copy.deepcopy(config)
+    if "grip_contact_deg" not in result["heuristic"]:
+        result["heuristic"]["grip_contact_deg"] = dict(load(PATH if path is None else path)["grip_contact_deg"])
+    return result
+
+
+
+
+def simulation_grip_overrides(base, overrides=None):
+    """La configuración privada de contacto/apriete también manda en simulación."""
+    result = {f"heuristic.{key}": copy.deepcopy(value)
+              for key, value in base["heuristic"].items()
+              if key in ("grip_contact_deg", "grip_squeeze_deg")}
+    result.update(overrides or {})
+    return result
+
+
+def load_autonomy_with_measurements(path, app_simulation):
+    from ai.heuristics import validate_config
+    result = with_physical_defaults(autonomy_config.load(path, app_simulation=app_simulation))
+    validate_config(result["heuristic"])
+    return result
 
 
 def example_keys(config: Mapping) -> tuple:

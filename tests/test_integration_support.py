@@ -41,6 +41,11 @@ class Harness:
         # La tabla medida versionada se prueba por separado en M7a.
         autonomy = autonomy_config.defaults()
         autonomy["pulse_table_path"] = "calibration/fixture_tabla_ausente.json"
+        # El escenario histórico prueba destinos incluso con error de forma:
+        # conserva cierre FICTICIO 38°. Con contactos medidos, confundir cubo
+        # con cilindro ordena 48° y ya no sujeta el cubo (contacto 45°).
+        # Los contactos reales se prueban aparte con sus figuras correspondientes.
+        autonomy["heuristic"]["grip_contact_deg"] = None
         (work / "autonomy.ausente.json").write_text(json.dumps(autonomy), encoding="utf-8")
         p0_path = work / "p0.json"
         if p0 is not None:

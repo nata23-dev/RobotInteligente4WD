@@ -13,9 +13,11 @@ LOCAL = ROOT / "config.local.json"
 log = logging.getLogger(__name__)
 # Ángulos ordenados observados por el operador el 02/12/2026.
 # Al aumentar el ángulo la base se desplaza hacia la izquierda.
-BASE_ANGLE_CENTER = 75
-BASE_ANGLE_RIGHT_LIMIT = 35
-BASE_ANGLE_LEFT_LIMIT = 90
+from app.physical_measurements import load as load_physical_measurements
+_BASE_REFERENCES = load_physical_measurements()["base"]
+BASE_ANGLE_CENTER = _BASE_REFERENCES["center_deg"]
+BASE_ANGLE_RIGHT_LIMIT = _BASE_REFERENCES["right_limit_deg"]
+BASE_ANGLE_LEFT_LIMIT = _BASE_REFERENCES["left_limit_deg"]
 BASE_FIRMWARE_MAX = 115  # Capacidad del firmware, no límite mecánico del montaje.
 PATTERNS = {
     "adelante": [-1, 1, -1, 1],

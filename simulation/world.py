@@ -23,7 +23,9 @@ DISTRACTOR = "distractor"
 GRIP_ZONE_FORWARD = (10.0, 19.0)  # cm delante de la cámara
 GRIP_ZONE_LATERAL = 3.5  # cm a cada lado
 HELD_FORWARD = 14.0  # donde queda una figura sujeta
-GRIP_CLOSED_BELOW = 45  # grados: por debajo, la garra se considera cerrada
+from app.physical_measurements import load as load_physical_measurements
+# Contactos: ángulos ordenados medidos; zona y geometría de sujeción siguen FICTICIAS.
+GRIP_CONTACT_DEG = load_physical_measurements()["grip_contact_deg"]
 GRIP_OPEN_FROM = 50  # grados: desde aquí, abierta
 DEPOSIT_RADIUS = 12.0  # cm alrededor del marcador que cuentan como "en la estación"
 SERVO_HOME = {"garra": 60, "base": 75}  # HOME del firmware (app/config.py)
@@ -206,14 +208,15 @@ class World:
     def _gripper_changed(self):
         angle = self.servos["garra"]
         held = self.held()
-        if angle < GRIP_CLOSED_BELOW and held is None:
+        if held is None:
             low, high = GRIP_ZONE_FORWARD
             inside = []
             for o in self.objects:
                 if o.state == "garra" or o.hidden:
                     continue
                 forward, left = self.relative(o.x, o.y)
-                if low <= forward <= high and abs(left) <= GRIP_ZONE_LATERAL:
+                if (o.shape in GRIP_CONTACT_DEG and angle <= GRIP_CONTACT_DEG[o.shape]
+                        and low <= forward <= high and abs(left) <= GRIP_ZONE_LATERAL):
                     inside.append((forward, o.oid, o))
             if inside:
                 obj = min(inside)[2]

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "source": "measured",
+  "date": "2026-12-02",
+  "evidence": "medido_por_operador_angulos_ordenados",
+  "grip_contact_deg": {"cubo": 45, "cilindro": 48, "prisma_triangular": 47},
+  "base": {"center_deg": 75, "right_limit_deg": 35, "left_limit_deg": 90, "increasing_angle_direction": "izquierda"},
+  "reach_cm": {"from_front_wheels": 16, "from_camera": 10}
+}
