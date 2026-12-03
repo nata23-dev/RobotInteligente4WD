@@ -51,6 +51,20 @@ class ConfigLoadingTest(unittest.TestCase):
         self.assertIn("modo_off", app.autonomy_gate_view()["blockers"])
         self.assertFalse(app.p0_contained)
 
+    def test_measured_table_is_shared_by_runner_and_world(self):
+        from app.pulse_table import PulseTable
+        from app.config import ROOT
+        h = Harness()
+        self.addCleanup(h.close)
+        h.app.pulse_table = PulseTable.load(ROOT/'calibration/pulse_table.json')
+        session = h.start('simulacion')
+        try:
+            self.assertIs(session.live.world.table, h.app.pulse_table)
+            self.assertIs(session.setup.world.table, h.app.pulse_table)
+            self.assertEqual(session.live.world.table.source, 'measured')
+        finally:
+            h.app.stop_autonomy('fin de prueba de tabla compartida', wait=True)
+
     def test_invalid_file_degrades_to_off_with_event_and_app_opens(self):
         for text in ("{no json", json.dumps({"mode": "hardware", "extra": 1}),
                      json.dumps({"mode": "simulacion", "limits": {"cycle_timeout_s": -4}})):

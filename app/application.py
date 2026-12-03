@@ -657,6 +657,9 @@ class Application:
                     scenario, shape=shape, color=color, seed=seed,
                     patterns=self.config["patterns"],
                 )
+                # Runner y mundo deben consultar la MISMA tabla antes de iniciar hilos.
+                # Evita simular efectos placeholder con mínimos de una tabla medida.
+                live.world.table = self.pulse_table
                 scenario_over.update(simulation_grip_overrides(self.autonomy_base, overrides))
                 cfg = simulation_autonomy_config(mode_request, scenario_over)
                 observation = live

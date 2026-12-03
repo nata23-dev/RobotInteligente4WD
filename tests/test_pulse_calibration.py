@@ -72,6 +72,7 @@ class CalibrationTest(unittest.TestCase):
                good.replace(",100,", ",100.0,"), good.replace(",1,2,", ",0,2,"),
                good.replace("adelante", "diagonal_frente_izquierda"),
                good.replace(",2,,,", ",nan,,,"), good.replace(",2,,,", ',"2,4",,,'),
+               good.replace(",2,,,", ',"2,4.5",,,'),  # mezcla explícita de coma y punto
                good.replace(",2,,,", ",2,4,,,"), good.replace(",2,,,", ",,2,,"),
                good.replace(",2,,,", ",2,,2,"),
                good.replace(",2,,,", ",-2,,,"),

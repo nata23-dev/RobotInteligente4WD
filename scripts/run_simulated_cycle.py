@@ -21,6 +21,7 @@ Uso::
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from datetime import datetime
 import json
 from pathlib import Path
@@ -95,7 +96,7 @@ def run_cycle(shape="cubo", color="rojo", scenario="ciclo_feliz", seed=0, mode="
             return {
                 "evidencia": "simulacion",
                 "rotulo": EVIDENCE_LABEL,
-                "advertencia": "Simulación: NO es evidencia física. Tabla de pulsos placeholder, "
+                "advertencia": f"Simulación: NO es evidencia física. Tabla de pulsos {app.pulse_table.source}, "
                                "firmware simulado, cámara pinhole y clasificador simulado "
                                "(no es la CNN). Valores de geometría/planes: ejemplo_simulacion.",
                 "generado": datetime.now().astimezone().isoformat(timespec="seconds"),
@@ -105,6 +106,15 @@ def run_cycle(shape="cubo", color="rojo", scenario="ciclo_feliz", seed=0, mode="
                 "color": color,
                 "semilla": seed,
                 "modo": mode,
+                "tabla_pulsos": {"source": app.pulse_table.source, "date": app.pulse_table.date,
+                                  "mundo_misma_tabla": session.live.world.table is app.pulse_table},
+                "efectos_simulados": [to_jsonable(item[1]) for item in session.live.world.history
+                                      if item[0] == "drive"],
+                "patrones_aceptados_por_etapa": dict(Counter(
+                    f"{r.stage.value}/{r.outcome.pattern}" for r in session.records
+                    if r.outcome and r.outcome.kind == "drive" and r.outcome.accepted)),
+                "estados_difusa": dict(Counter(r.fuzzy.status for r in session.records if r.fuzzy)),
+                "resultados_actuacion": dict(Counter(r.outcome.status for r in session.records if r.outcome)),
                 "duracion_s": round(elapsed, 2),
                 "runner": {
                     "estado": snapshot["state"],
