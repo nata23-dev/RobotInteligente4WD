@@ -1,0 +1,18 @@
+Intérprete: C:\RobotInteligente4WD\.venv\Scripts\python.exe
+Cada comando se ejecutó en un proceso independiente, secuencialmente.
+
+-m unittest tests.test_dataset_advanced.AdvancedDatasetTests.test_duplicates_warning_optional_rejection
+Ran 1 test in 0.243s
+OK
+
+-m unittest tests.test_integration_ui.AutomaticTabIntegrationTest.test_window_close_stops_runner
+Ran 1 test in 1.063s
+OK
+
+-m unittest tests.test_integration_ui.AutomaticTabIntegrationTest.test_proposal_buttons_one_pulse_per_approval
+Ran 1 test in 1.477s
+OK
+
+Las dos primeras estaban señaladas en el prompt como inestables bajo carga.
+La tercera no estaba en esa lista; falló en la suite por espera de propuesta y
+pasó aislada sin modificar código, aserciones ni mecanismos de seguridad.

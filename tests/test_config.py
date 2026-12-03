@@ -60,6 +60,27 @@ class ConfigTests(unittest.TestCase):
             with self.subTest(v=v), self.assertRaises(ValueError):
                 validate(c)
 
+    def test_base_defaults_firmware_cap_and_migration(self):
+        self.assertEqual(defaults()['servos']['base'], {'min': 35, 'max': 90, 'home': 75})
+        for maximum in (115, 90, 85, 100):
+            with self.subTest(maximum=maximum), tempfile.TemporaryDirectory() as directory:
+                c = defaults()
+                c['servos']['base']['max'] = maximum
+                self.assertEqual(validate(c)['servos']['base']['max'], maximum)
+                p = Path(directory)/'fixture.json'
+                save(c, p)
+                before = p.read_bytes()
+                if maximum in (115, 100):
+                    with self.assertLogs('app.config', level='WARNING'):
+                        result = load(p)
+                else:
+                    with self.assertNoLogs('app.config', level='WARNING'):
+                        result = load(p)
+                self.assertEqual(result['servos']['base']['max'], 90 if maximum == 115 else maximum)
+                self.assertEqual(p.read_bytes(), before)
+                save(result, p)
+                self.assertEqual(load(p), result)
+
     def test_patterns(self):
         for p in ([0, 0, 0, 0], [1, 1], [True, 1, 0, 0], [2, 0, 1, 1]):
             with self.subTest(p=p), self.assertRaises(ValueError):

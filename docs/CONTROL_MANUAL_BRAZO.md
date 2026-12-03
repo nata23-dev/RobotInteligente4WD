@@ -1,13 +1,28 @@
 ﻿# Objetivos locales del brazo — Fase 03.4-R
 
-Fecha: 25/11/2026. Se conservan GPIO21 para garra, GPIO18 para base; garra 35°–60°, base 35°–115°, HOME base 75°. El firmware permanece intacto. El operador reportó ambos servos funcionales; las comprobaciones de esta entrega usan simulador, sin accionar hardware.
+Actualizado el 02/12/2026 con referencias del operador. Se conservan GPIO21 para garra,
+GPIO18 para base y HOME base 75°. Garra 35°–60°; base por defecto 35°–90°: el brazo
+topa físicamente en 90°, aunque el firmware sigue admitiendo hasta 115°. Centro/posición
+planeada de recogida 75°; tope derecho 35° despeja la cámara. Ángulo mayor significa
+más a la izquierda. Son ángulos ordenados observados por el operador, no posiciones
+medidas por sensores. El firmware permanece intacto; la ejecución posterior está pendiente.
 
-En Manual → Base → **Objetivo…**, prepare un ángulo absoluto con el campo, slider, presets 35/55/75/95/115 o pasos ±1°/±5°. Slider, pasos y presets del diálogo solo editan el borrador: **Enviar** es la acción que solicita el movimiento. Los botones explícitos existentes Centro 75° y Abrir/Cerrar conservan su solicitud directa. Nunca se envían movimientos al abrir el diálogo.
+En Manual → Base → **Objetivo…**, prepare un ángulo absoluto con el campo, slider,
+presets (35/55/75/90 con la configuración por defecto) o pasos ±1°/±5°. Los presets
+se acotan al rango configurado. Slider, pasos y presets solo editan el borrador:
+**Enviar** solicita el movimiento. Centro 75° y Abrir/Cerrar conservan su solicitud
+directa. Abrir el diálogo no envía órdenes.
 
 Primero verifique conexión y arme explícitamente con la zona despejada. Activar requiere confirmación y puede ir a HOME según firmware. Espere a que termine el asentamiento antes de solicitar otro objetivo: un rechazo `actuators_busy` no se reintenta. Enviar registra el objetivo aceptado solo después de un ACK en la sesión y generación vigentes. Activar por sí mismo no se toma como una medición ni como un ACK de objetivo HOME: podría ser una activación idempotente de un servo ya conectado.
 
 El texto **ACK objetivo** expresa la última orden aceptada, nunca posición medida, movimiento terminado o agarre. La telemetría sigue suspendida durante sesiones armadas. Los pasos usan un borrador introducido explícitamente o una referencia ACK vigente; sin referencia requieren escribir un ángulo o elegir preset. Un error invalida la referencia aceptada, al igual que STOP, pérdida de conexión, recuperación, cambio de sesión, liberación o configuración. Un ACK tardío después de STOP no puede restaurarla. Después de invalidación vuelva a establecer un objetivo explícito.
 
-Para identificar el sentido real, apoye el brazo, despeje el área, pruebe desde un objetivo seguro con pasos pequeños y registre la observación en el campo del diálogo. No se presupone que incrementar grados sea girar a la derecha. Esta anotación es local al diálogo, no cambia los patrones ni los límites. No ensaye extremos si el montaje real no los permite: los presets no son una certificación mecánica.
+El operador observó el 02/12/2026 que incrementar grados lleva la base hacia la izquierda.
+La anotación del diálogo sigue siendo local y no modifica límites. Al cargar un archivo,
+solo el máximo antiguo exacto 115° se migra en memoria a 90° con advertencia; un valor
+personalizado se respeta (si supera el límite físico observado, se advierte). La carga
+no reescribe archivos; solo Guardar persiste los cambios. La validación sigue admitiendo
+un máximo explícito hasta 115° por compatibilidad con firmware; eso no certifica seguridad
+mecánica en este montaje. No fuerce topes.
 
 STOP GLOBAL y Escape están disponibles en el diálogo. STOP conserva la política anterior del firmware; no desconecta alimentación ni garantiza que el PWM del servo se libere. Para Liberar, desarme, espere reposo, sujete brazo/carga y confirme. No se amplían límites ni se ejecutan barridos automáticos.

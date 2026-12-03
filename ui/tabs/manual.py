@@ -125,7 +125,7 @@ class ManualTab(ttk.Frame):
             self.servo_status[name] = status
             info = tk.StringVar(
                 value="Orden: —   ·   Límites "
-                + ("35–60°" if name == "garra" else "35–115°")
+                + f"{app.config['servos'][name]['min']}–{app.config['servos'][name]['max']}°"
             )
             self.servo_limits[name] = info
             label(servo, textvariable=info, style="Muted.TLabel").pack(
@@ -352,6 +352,7 @@ class ManualTab(ttk.Frame):
                 self.draft_valid[name] = False
 
     def base_dialog(self):
+        limits = self.app.config["servos"]["base"]
         dialog = tk.Toplevel(self)
         dialog.title("Objetivo local de la base · no es posición física")
         dialog.geometry("710x450")
@@ -360,7 +361,8 @@ class ManualTab(ttk.Frame):
         row = ttk.Frame(body)
         row.pack(fill="x")
         label(
-            row, "Base GPIO18 · 35°–115° · centro 75°", font=("Segoe UI", 12, "bold")
+            row, f"Base GPIO18 · {limits['min']}°–{limits['max']}° · centro {limits['home']}°",
+            font=("Segoe UI", 12, "bold")
         ).pack(side="left")
         button(
             row,
@@ -384,7 +386,7 @@ class ManualTab(ttk.Frame):
                 style="Compact.TButton",
             ).pack(side="left", padx=3)
         ttk.Spinbox(
-            controls, from_=35, to=115, textvariable=self.angles["base"], width=5
+            controls, from_=limits["min"], to=limits["max"], textvariable=self.angles["base"], width=5
         ).pack(side="left", padx=8)
         button(
             controls,
@@ -394,7 +396,7 @@ class ManualTab(ttk.Frame):
             ),
             style="Primary.TButton",
         ).pack(side="left", padx=8)
-        slider = ttk.Scale(body, from_=35, to=115)
+        slider = ttk.Scale(body, from_=limits["min"], to=limits["max"])
         slider.set(float(self.angles["base"].get()))
         slider.configure(
             command=lambda v: self.angles["base"].set(str(round(float(v))))
@@ -402,7 +404,8 @@ class ManualTab(ttk.Frame):
         slider.pack(fill="x", pady=15)
         presets = ttk.Frame(body)
         presets.pack(fill="x")
-        for degree in (35, 55, 75, 95, 115):
+        for degree in sorted({max(limits['min'], min(limits['max'], value))
+                              for value in (35, 55, 75, 95, 115)}):
             button(
                 presets,
                 f"{degree}°",

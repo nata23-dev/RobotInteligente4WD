@@ -11,6 +11,12 @@ from app import vision_config
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / "config.local.json"
 log = logging.getLogger(__name__)
+# Ángulos ordenados observados por el operador el 02/12/2026.
+# Al aumentar el ángulo la base se desplaza hacia la izquierda.
+BASE_ANGLE_CENTER = 75
+BASE_ANGLE_RIGHT_LIMIT = 35
+BASE_ANGLE_LEFT_LIMIT = 90
+BASE_FIRMWARE_MAX = 115  # Capacidad del firmware, no límite mecánico del montaje.
 PATTERNS = {
     "adelante": [-1, 1, -1, 1],
     "atras": [1, -1, 1, -1],
@@ -44,7 +50,8 @@ def defaults():
         "patterns": copy.deepcopy(PATTERNS),
         "servos": {
             "garra": {"min": 35, "max": 60, "home": 60, "closed": 35},
-            "base": {"min": 35, "max": 115, "home": 75},
+            "base": {"min": BASE_ANGLE_RIGHT_LIMIT, "max": BASE_ANGLE_LEFT_LIMIT,
+                     "home": BASE_ANGLE_CENTER},
         },
         "aruco": {
             "dictionary": "DICT_4X4_50",
@@ -128,7 +135,7 @@ def validate(c):
         pattern(p)
     if set(c["servos"]) != {"garra", "base"}:
         raise ValueError("Se requieren garra y base")
-    for name, hardmax in [("garra", 60), ("base", 115)]:
+    for name, hardmax in [("garra", 60), ("base", BASE_FIRMWARE_MAX)]:
         s = c["servos"][name]
         if set(s) != (
             {"min", "max", "home", "closed"}
@@ -172,6 +179,14 @@ def load(path=LOCAL):
     elif not current:
         log.warning("patterns.girar_izquierda/girar_derecha: combinación parcial o personalizada; "
                     "no se migra. Revisar ambos giros antes de mover")
+    maximum = c["servos"]["base"]["max"]
+    if maximum == BASE_FIRMWARE_MAX:
+        c["servos"]["base"]["max"] = BASE_ANGLE_LEFT_LIMIT
+        log.warning("servos.base.max: antiguo valor por defecto 115 migrado en memoria a 90; "
+                    "tope físico observado 02/12/2026. El archivo solo cambiará al guardar")
+    elif maximum > BASE_ANGLE_LEFT_LIMIT:
+        log.warning("servos.base.max: valor personalizado superior al tope físico observado; "
+                    "se conserva sin migrar; revisar antes de mover")
     return c
 
 

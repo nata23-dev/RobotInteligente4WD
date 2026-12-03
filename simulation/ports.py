@@ -26,9 +26,10 @@ from app.contracts import (
 )
 from simulation.camera import SIM_GRIP_ROI
 
-# Rango de servos (app/config.py: garra 35–60, base 35–115). El Runner valida
+# Rango por defecto: garra 35–60; base según referencias físicas. El Runner valida
 # además contra config["servos"]; aquí el doble del firmware rechaza lo ilegal.
-SERVO_RANGE = {"garra": (35, 60), "base": (35, 115)}
+from app.config import BASE_ANGLE_RIGHT_LIMIT, BASE_ANGLE_LEFT_LIMIT
+SERVO_RANGE = {"garra": (35, 60), "base": (BASE_ANGLE_RIGHT_LIMIT, BASE_ANGLE_LEFT_LIMIT)}
 SERVO_ENABLE_S = 0.8  # activación (firmware): 800 ms
 SERVO_STEP_S = 0.065  # ≤ 2° por 65 ms
 SERVO_FINAL_S = 0.2

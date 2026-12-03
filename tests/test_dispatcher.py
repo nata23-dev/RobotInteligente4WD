@@ -44,6 +44,22 @@ class DispatcherTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             self.send('drive', {'fl': 1, 'fr': 1, 'rl': 1, 'rr': 1, 'ms': 150})
 
+    def test_base_default_range_is_enforced_before_sending(self):
+        self.arm()
+        self.send('enable', {'nombre': 'base'})
+        # El simulador sigue su reloj de pasos; mantener el tick del controlador.
+        def idle():
+            self.ctrl.tick()
+            return not self.sim.request('state')['brazo_ocupado']
+        until(idle, 3)
+        for degree in (35, 75, 90):
+            self.send('servo', {'nombre': 'base', 'grado': degree})
+            until(idle, 4)
+        before = sum(a == 'servo' for a, _ in self.sim.history)
+        with self.assertRaisesRegex(ValueError, 'grado'):
+            self.send('servo', {'nombre': 'base', 'grado': 91})
+        self.assertEqual(sum(a == 'servo' for a, _ in self.sim.history), before)
+
     def test_verify_does_not_arm(self):
         self.send('verify')
         self.assertFalse(self.d.safety.session)
