@@ -127,6 +127,11 @@ Esto no valida la tasa del consenso temporal 3/5 ni corrige correlación de foto
 La cabeza de color, si se conserva, calibra sus umbrales solo en los positivos
 de validación y reporta por separado su tasa e intervalo.
 
+Macro-F1 usa el conjunto fijo de clases de la cabeza; una clase ausente en un
+desglose tiene F1 cero y soporte cero. Por eso los desgloses de una sola forma
+no deben compararse directamente con los de cuatro formas; revisa sus soportes
+y F1 por clase. Los intervalos de Wilson no son intervalos de macro-F1.
+
 La comparación aleatoria mantiene la misma red, semilla, presupuesto y aumentos,
 pero reparte originales foto a foto. Lleva el rótulo **«OPTIMISTA, con fuga; no se
 usa para elegir»**. Las métricas históricas M2d (60,4 % val y 33,5 % s10 consumida)
@@ -197,6 +202,12 @@ alterar esa caducidad ni las funciones protegidas. No se garantiza que una
 reexportación produzca el mismo Data: para comparar semillas/configuraciones
 debes usar exactamente el ZIP entregado y verificar su SHA-256. Los conteos
 definitivos se refieren a ese archivo, no a las corridas preliminares.
+
+La auditoría de cierre distingue el árbol del paquete de los datos: se
+observaron cambios externos en `Integracion/dataset/burst.py` y `capture.py`
+después de exportar. Las fotos, derivados y metadatos siguen idénticos a la
+instantánea. Consulta `integridad_cierre.json` para las dos huellas y sus
+alcances; M11 no modificó ni restauró esos archivos externos.
 
 Para regenerar el cuaderno se utiliza `scripts/generar_cuaderno_colab.py` con
 `nbformat`. No está instalado en los entornos del proyecto: en esta entrega se

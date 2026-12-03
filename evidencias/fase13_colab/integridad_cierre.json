@@ -1,0 +1,31 @@
+{
+  "snapshot_full": {
+    "sha256": "f38aa09c8020727e66b760183f4e970aac9595a340b1ea5ad5f70913cd792883",
+    "bytes": 101560840,
+    "files": 1768
+  },
+  "source_full_at_close": {
+    "sha256": "3e5ef1e09425d54b0b345c3903dee768f20c543b045afdb29e428a2354fbad62",
+    "bytes": 101562607,
+    "files": 1768
+  },
+  "full_tree_equal_at_export": true,
+  "full_tree_equal_at_close": false,
+  "data_scope": "Todos los archivos salvo fuentes .py del paquete y __pycache__; incluye fotos, derivados y metadatos.",
+  "data_initial": {
+    "sha256": "52a22c2f4a78b6b62fb0ae4d5f1281b9c8953681c59cba8f563064e5eea223f2",
+    "files": 1758,
+    "bytes": 101330631
+  },
+  "data_at_close": {
+    "sha256": "52a22c2f4a78b6b62fb0ae4d5f1281b9c8953681c59cba8f563064e5eea223f2",
+    "files": 1758,
+    "bytes": 101330631
+  },
+  "data_unchanged": true,
+  "external_source_changes": [
+    "burst.py",
+    "capture.py"
+  ],
+  "note": "Cambios observados en otro worktree; M11 no modificó esos archivos ni restauró el origen."
+}

@@ -1,0 +1,105 @@
+{
+  "base_sha": "6c044fc",
+  "baseline": {
+    "executed": 1081,
+    "passed": 1051,
+    "failures": 8,
+    "errors": 4,
+    "skipped": 18,
+    "elapsed_s": 1710.797,
+    "success": false,
+    "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+    "command": "python scripts/check_software.py --output <directorio de evidencias>"
+  },
+  "baseline_failures": [
+    "test_disabled_overlap_is_not_ambiguous (test_calibration_advanced.AdditionalVisionTests.test_disabled_overlap_is_not_ambiguous)",
+    "test_base_default_range_is_enforced_before_sending (test_dispatcher.DispatcherTests.test_base_default_range_is_enforced_before_sending)",
+    "test_close_during_storage_rolls_back (test_external_review.CaptureTransactionTests.test_close_during_storage_rolls_back)",
+    "test_process_crash_recovers_once_without_duplicate_or_orphan (test_external_review.CaptureTransactionTests.test_process_crash_recovers_once_without_duplicate_or_orphan)",
+    "test_track_limit_keeps_largest (test_cnn_provider.ProviderTest.test_track_limit_keeps_largest)",
+    "test_original_survives_perception_failure_and_expires (test_external_review.OriginalIndependenceUITests.test_original_survives_perception_failure_and_expires)",
+    "test_lost_target_aborts_without_blind_search (test_integration_cycle.FailureScenarioTest.test_lost_target_aborts_without_blind_search)",
+    "test_color_does_not_change_destination_and_misclassification_consequence (test_integration_cycle.HappyCycleTest.test_color_does_not_change_destination_and_misclassification_consequence)",
+    "test_three_shapes_red_complete_and_go_to_their_station (test_integration_cycle.HappyCycleTest.test_three_shapes_red_complete_and_go_to_their_station) (shape='cubo')",
+    "test_three_shapes_red_complete_and_go_to_their_station (test_integration_cycle.HappyCycleTest.test_three_shapes_red_complete_and_go_to_their_station) (shape='cilindro')",
+    "test_three_shapes_red_complete_and_go_to_their_station (test_integration_cycle.HappyCycleTest.test_three_shapes_red_complete_and_go_to_their_station) (shape='prisma_triangular')",
+    "test_global_stop_and_mode_change_in_simulator (test_ui_redesign.UIIntegrationTests.test_global_stop_and_mode_change_in_simulator)"
+  ],
+  "after": {
+    "executed": 1089,
+    "passed": 1060,
+    "failures": 5,
+    "errors": 3,
+    "skipped": 21,
+    "elapsed_s": 1214.797,
+    "success": false,
+    "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+    "command": "python scripts/check_software.py --output <directorio de evidencias>"
+  },
+  "after_failures": [
+    "test_derivatives_group_with_original_and_missing_rejected (test_calibration_advanced.DerivativeReviewTests.test_derivatives_group_with_original_and_missing_rejected)",
+    "test_public_health_and_stop (test_http.HTTPTests.test_public_health_and_stop)",
+    "test_servo_and_release_forms (test_http.HTTPTests.test_servo_and_release_forms)",
+    "test_color_does_not_change_destination_and_misclassification_consequence (test_integration_cycle.HappyCycleTest.test_color_does_not_change_destination_and_misclassification_consequence)",
+    "test_three_shapes_red_complete_and_go_to_their_station (test_integration_cycle.HappyCycleTest.test_three_shapes_red_complete_and_go_to_their_station) (shape='cubo')",
+    "test_three_shapes_red_complete_and_go_to_their_station (test_integration_cycle.HappyCycleTest.test_three_shapes_red_complete_and_go_to_their_station) (shape='cilindro')",
+    "test_three_shapes_red_complete_and_go_to_their_station (test_integration_cycle.HappyCycleTest.test_three_shapes_red_complete_and_go_to_their_station) (shape='prisma_triangular')",
+    "test_tab_change_cancels_runner (test_integration_ui.AutomaticTabIntegrationTest.test_tab_change_cancels_runner)"
+  ],
+  "m11_fixtures_app": {
+    "executed": 8,
+    "passed": 5,
+    "skipped": 3,
+    "failures": 0,
+    "errors": 0,
+    "command": "C:\\RobotInteligente4WD\\.venv\\Scripts\\python.exe -m unittest discover -s tests -p test_colab_m11.py -v"
+  },
+  "m11_fixtures_train": {
+    "executed": 8,
+    "passed": 8,
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0,
+    "elapsed_s": 74.098,
+    "threads": 3,
+    "command": "C:\\RobotInteligente4WD\\.venv-train\\Scripts\\python.exe -m unittest discover -s tests -p test_colab_m11.py -v"
+  },
+  "notebook": {
+    "nbformat_validated": true,
+    "python_cells_syntax_checked": true,
+    "code_cells": 5,
+    "executed_in_colab": false,
+    "outputs_present": false
+  },
+  "parity_preprocessing": {
+    "real_crops": 50,
+    "max_abs_delta": 0.0
+  },
+  "retries": {
+    "cases": 15,
+    "all_passed": true,
+    "total_attempts": 15
+  },
+  "conditions": {
+    "baseline_started_before_edits": true,
+    "baseline_finished_after_edits": true,
+    "after_opencv_threads": 1,
+    "after_runner": "check_software.py, salida incremental; mismas pruebas y guardas",
+    "isolated_opencv_threads": 1,
+    "isolated_blas_threads": 1,
+    "known_flaky_retry_limit": 3,
+    "other_affected_cases_one_isolated_run": true,
+    "concurrent_long_running_python_process_observed": true,
+    "limits_and_assertions_changed": false,
+    "physical_camera_blocked": true,
+    "network": "solo loopback"
+  },
+  "conclusion": "M11 pasa sus fixtures; las suites completas no están en verde. Las repeticiones aisladas se reportan separadamente.",
+  "pending": [
+    "ejecución real en Colab",
+    "importación de resultado real",
+    "vídeo real en la app",
+    "sesión externa A",
+    "validación física"
+  ]
+}

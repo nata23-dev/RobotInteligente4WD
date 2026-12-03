@@ -100,15 +100,27 @@ debe usar **el mismo ZIP congelado**, cuya identidad sí se verifica al importar
 
 ## Integridad y verificaciones
 
-Dataset de origen: 1768 archivos, 101 560 840 bytes; se excluyen solamente
-directorios `__pycache__` de la huella de contenido/rutas. Huella inicial y final:
+Árbol completo del dataset al iniciar y al terminar la exportación: 1768
+archivos, 101 560 840 bytes; se excluyen solamente directorios `__pycache__` de
+esa huella de contenido/rutas. Huella idéntica en esos dos momentos:
 
 `f38aa09c8020727e66b760183f4e970aac9595a340b1ea5ad5f70913cd792883`
 
-La instantánea de `.tools/snapshot_m11` coincide y sus archivos son de solo
-lectura. `huella_origen.json` y `auditoria_entrega.json` confirman que el origen
-permanece intacto. No se modificaron los originales, sus etiquetas ni
-`dataset/metadata/manifest.csv` o `vision_v2.jsonl`.
+La instantánea de `.tools/snapshot_m11` conserva esa huella y sus archivos son
+de solo lectura. `huella_origen.json` conserva la comprobación del momento de
+exportar. Al cierre se detectó un cambio externo posterior, exclusivamente en
+las fuentes `Integracion/dataset/burst.py` y `capture.py` de otro worktree. La
+huella completa de origen pasó a
+`3e5ef1e09425d54b0b345c3903dee768f20c543b045afdb29e428a2354fbad62`.
+M11 no modificó ni restauró esos archivos.
+
+Se comprobó por separado el contenido de los **datos** (1758 archivos,
+101 330 631 bytes, excluyendo fuentes `.py` y `__pycache__`): fotos, derivados y
+metadatos permanecen idénticos entre la instantánea inicial y el cierre. Su
+SHA-256 inicial/final es
+`52a22c2f4a78b6b62fb0ae4d5f1281b9c8953681c59cba8f563064e5eea223f2`.
+`integridad_cierre.json` distingue ambos alcances. No se modificaron los
+originales, sus etiquetas ni `dataset/metadata/manifest.csv` o `vision_v2.jsonl`.
 
 Paridad del preprocesado con la app: **50 recortes reales, diferencia máxima
 0,0**. El motor autónomo incluido en el ZIP coincide byte a byte con
@@ -120,6 +132,31 @@ en los entornos del proyecto.
 Las cifras finales de la suite y los commits se registran en
 `validacion_software.json` al finalizar las comprobaciones. Los modelos de
 juguete y los datasets de fixtures se crean exclusivamente en temporales.
+
+Resultados observados:
+
+- Suite inicial iniciada antes de editar (terminó después): **1081 pruebas,
+  8 fallos, 4 errores, 18 omitidas**, 1710,797 s. La cifra histórica de 764 del
+  documento base no era el tamaño actual de esta rama.
+- Suite posterior con las mismas pruebas y guardas, salida incremental y
+  OpenCV limitado a un hilo: **1089 pruebas, 5 fallos, 3 errores, 21 omitidas**,
+  1214,797 s. No está en verde. Los fallos incluyen pérdida de sesión en ciclos
+  simulados y cancelación de interfaz; los errores incluyen caducidad durante
+  captura y timeout HTTP loopback de 0,18 s.
+- Fixtures M11 en `.venv`: **5 aprobadas, 3 omitidas** por requerir Keras.
+- Fixtures M11 en `.venv-train`, tres hilos: **8/8 aprobadas** en 74,098 s,
+  incluyendo una época de entrenamiento sintético con ambas variantes y la
+  importación de modelos de juguete con/sin color.
+- Repeticiones aisladas de la unión de casos afectados y las dos pruebas
+  inestables citadas por el prompt: **15/15 aprobadas al primer intento
+  aislado**. No hicieron falta los intentos segundo/tercero previstos para las
+  dos inestables. Se mantuvieron las guardas físicas/red, los límites y las
+  aserciones. OpenCV y BLAS se limitaron a un hilo. Esto no borra los fallos de
+  las ejecuciones completas; es evidencia de sensibilidad al entorno/carga.
+
+No se tocó ningún archivo de control, seguridad, firmware, percepción,
+localización ni pruebas existentes para obtener esos resultados. Queda
+pendiente una suite general completamente verde en condiciones estables.
 
 ## Operación y pendientes
 

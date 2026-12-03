@@ -1,0 +1,257 @@
+[
+  {
+    "test": "test_calibration_advanced.AdditionalVisionTests.test_disabled_overlap_is_not_ambiguous",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 0.015,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_calibration_advanced.DerivativeReviewTests.test_derivatives_group_with_original_and_missing_rejected",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 2.625,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_cnn_provider.ProviderTest.test_track_limit_keeps_largest",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 0.062,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_dispatcher.DispatcherTests.test_base_default_range_is_enforced_before_sending",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 5.281,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_external_review.CaptureTransactionTests.test_close_during_storage_rolls_back",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 0.187,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_external_review.CaptureTransactionTests.test_process_crash_recovers_once_without_duplicate_or_orphan",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 1.656,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_external_review.OriginalIndependenceUITests.test_original_survives_perception_failure_and_expires",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 2.172,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_http.HTTPTests.test_public_health_and_stop",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 0.515,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_http.HTTPTests.test_servo_and_release_forms",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 0.563,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_integration_cycle.FailureScenarioTest.test_lost_target_aborts_without_blind_search",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 5.047,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_integration_cycle.HappyCycleTest.test_color_does_not_change_destination_and_misclassification_consequence",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 18.125,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_integration_cycle.HappyCycleTest.test_three_shapes_red_complete_and_go_to_their_station",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 19.594,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_integration_ui.AutomaticTabIntegrationTest.test_tab_change_cancels_runner",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 1.219,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_integration_ui.AutomaticTabIntegrationTest.test_window_close_stops_runner",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 1.093,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  },
+  {
+    "test": "test_ui_redesign.UIIntegrationTests.test_global_stop_and_mode_change_in_simulator",
+    "attempts": [
+      {
+        "executed": 1,
+        "passed": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "elapsed_s": 1.641,
+        "success": true,
+        "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+        "command": "python scripts/check_software.py --output <directorio de evidencias>"
+      }
+    ],
+    "success": true
+  }
+]
