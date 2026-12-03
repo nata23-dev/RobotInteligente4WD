@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "version": "fixture-forma-color-1",
+  "created_utc": "fixture",
+  "classes": [
+    "cubo",
+    "cilindro",
+    "prisma_triangular",
+    "no_objetivo"
+  ],
+  "color_classes": [
+    "rojo",
+    "verde",
+    "azul"
+  ],
+  "compound_confidence": "producto",
+  "preprocessing": {
+    "size": 64,
+    "channels": "rgb",
+    "pad": "constant",
+    "interpolation": "area",
+    "normalization": "per_crop",
+    "edges": "sobel",
+    "color_stream": "rgb_unit",
+    "preprocessing_id": "pp1-8394c7980a18f567"
+  },
+  "input_shape": [
+    64,
+    64,
+    6
+  ],
+  "crop_margin": 0.12,
+  "artifact": {
+    "format": "onnx",
+    "file": "model.onnx",
+    "sha256": "5f52335832d93cabef1cbbe7f28b9ea7ef7bbc4c6c55fb9ebd1ee46bd8b58887"
+  },
+  "alternate_artifact": {
+    "format": "npz",
+    "file": "weights.npz",
+    "sha256": "e6718e2436d3bc7f9a575ce021224e8e971a04b1816eb9470b87c3cc16d2c252"
+  },
+  "thresholds": {
+    "confidence": 0.5,
+    "margin": 0.1
+  },
+  "color_thresholds": {
+    "confidence": 0.5,
+    "margin": 0.1
+  },
+  "min_crop_px": 16,
+  "profile": "fixture_prueba",
+  "exploratory": true,
+  "final": false,
+  "test_used": false,
+  "self_check": {
+    "input": "ai.cnn_classifier.self_check_input(64, 6)",
+    "probs": [
+      0.02784474277881222,
+      0.0010750679835070062,
+      0.0059776117688830335,
+      0.9651025774687978
+    ],
+    "color_probs": [
+      0.8989935644495863,
+      0.05912268598482905,
+      0.041883749565584605
+    ]
+  },
+  "nota": "FIXTURE SINTÉTICO de pruebas (M2d); no es un modelo del proyecto ni mide nada real",
+  "reference_shape_accuracy_synthetic": 0.9375,
+  "reference_color_accuracy_synthetic": 1.0
+}

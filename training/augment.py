@@ -176,3 +176,99 @@ def augment_cached(sample, rng, spec=None, params=None, stats=None):
 def augment_cached_batch(samples, rng, spec=None, params=None, stats=None) -> np.ndarray:
     return np.stack([augment_cached(s, rng, spec, params, stats)
                      for s in samples]).astype(np.float32)
+
+
+# ---------------------------------------------------------------------------
+# M2d: aumentos para la entrada de FORMA Y COLOR (RGB + rama de forma de V3)
+# ---------------------------------------------------------------------------
+#
+# Regla innegociable: NINGÚN aumento de tono/matiz ni canal por canal (ni cambio
+# de tono, ni jitter por canal, ni balance de blancos). Brillo, contraste, gamma,
+# desenfoque, ruido, rotación y volteo se aplican con los MISMOS parámetros y el
+# MISMO campo de ruido a los tres canales RGB. Propiedad comprobable (pruebas):
+# el aumento conmuta con cualquier permutación de canales y un recorte gris
+# (R = G = B) sigue siendo gris. La rama de forma (luminancia normalizada +
+# Sobel) se recalcula DESPUÉS con ``finish_input`` desde el RGB aumentado.
+
+# Claves que delatarían un aumento de color; ``check_no_hue`` las prohíbe.
+FORBIDDEN_COLOR_KEYS = ("hue", "tono", "matiz", "saturation", "saturacion", "channel_jitter",
+                        "jitter_canal", "white_balance", "balance_blancos", "color_jitter")
+# Aumentos de M2d = los fuertes de V3 (pre-registrados en M2c), sin añadir nada de color.
+FC_PARAMS = dict(STRONG_PARAMS)
+
+
+def check_no_hue(params) -> None:
+    """``ValueError`` si los parámetros incluyen cualquier aumento de color."""
+    bad = [k for k in params if any(word in k.lower() for word in FORBIDDEN_COLOR_KEYS)]
+    if bad:
+        raise ValueError(f"Aumentos de tono/canal prohibidos en M2d: {bad}")
+
+
+def geometric_multi(x, rng, params=None):
+    """Rotación pequeña y volteo horizontal IGUALES para todos los canales (H, W, C)."""
+    params = PARAMS if params is None else params
+    size = x.shape[0]
+    angle = rng.uniform(-params["rotation_deg"], params["rotation_deg"])
+    matrix = cv2.getRotationMatrix2D((size / 2 - 0.5, size / 2 - 0.5), angle, 1.0)
+    planes = [cv2.warpAffine(np.ascontiguousarray(x[:, :, c], dtype=np.float32), matrix,
+                             (size, size), flags=cv2.INTER_LINEAR,
+                             borderMode=cv2.BORDER_REPLICATE)
+              for c in range(x.shape[2])]
+    out = np.stack(planes, axis=2)
+    if rng.random() < params["hflip_p"]:
+        out = out[:, ::-1, :]
+    return np.ascontiguousarray(out, dtype=np.float32)
+
+
+def photometric_multi(x, rng, params=None):
+    """Brillo/contraste/gamma/desenfoque/ruido con UN solo valor para todos los canales.
+
+    Misma secuencia de sorteos que ``photometric``; la media del contraste es la
+    global (todos los canales) y el ruido es un único campo (H, W, 1) sumado a
+    los tres canales: ninguna operación depende del canal.
+    """
+    params = PARAMS if params is None else params
+    check_no_hue(params)
+    out = np.ascontiguousarray(x, dtype=np.float32)
+    if rng.random() < params["blur_p"]:
+        sigma = rng.uniform(*params.get("blur_sigma", (0.3, 1.0)))
+        k = params.get("blur_kernel", 3)
+        out = np.stack([cv2.GaussianBlur(np.ascontiguousarray(out[:, :, c]), (k, k), sigma)
+                        for c in range(out.shape[2])], axis=2)
+    mean = float(out.mean())
+    out = (out - mean) * rng.uniform(*params["contrast"]) + mean
+    out = out + rng.uniform(-params["brightness"], params["brightness"])
+    out = np.clip(out, 0.0, 1.0) ** rng.uniform(*params["gamma"])
+    if rng.random() < params["noise_p"]:
+        sigma = rng.uniform(0.0, params["noise_sigma"])
+        out = out + rng.normal(0.0, sigma, out.shape[:2])[:, :, None]
+    return np.clip(out, 0.0, 1.0).astype(np.float32)
+
+
+def augment_unit_fc(unit_rgb, rng, params=None):
+    """Aumento de una entrada ``unit_input`` RGB (H, W, 3) en ``[0, 1]`` (sin la caja)."""
+    params = FC_PARAMS if params is None else params
+    return photometric_multi(geometric_multi(unit_rgb, rng, params), rng, params)
+
+
+def augment_cached_fc(sample, rng, spec, params=None, stats=None):
+    """Como ``augment_cached`` pero para la entrada de forma y color (M2d).
+
+    1. Caja perturbada y recorte desde el contexto (mismo código que V3).
+    2. ``unit_input`` RGB → ``augment_unit_fc`` (sin tono, igual en los 3 canales).
+    3. ``finish_input`` con la especificación del modelo: RGB intacto + luminancia
+       normalizada + Sobel, el MISMO código que la aplicación.
+    """
+    params = FC_PARAMS if params is None else params
+    check_no_hue(params)
+    if spec.color_stream != "rgb_unit":
+        raise ValueError("augment_cached_fc: especificación sin color_stream='rgb_unit'")
+    box = jitter_box(sample.box, sample.image_shape, rng, params)
+    crop = context_crop(sample, box, sample.crop_margin, stats)
+    unit = augment_unit_fc(unit_input(crop, spec.unit_spec), rng, params)
+    return finish_input(unit, spec)
+
+
+def augment_cached_fc_batch(samples, rng, spec, params=None, stats=None) -> np.ndarray:
+    return np.stack([augment_cached_fc(s, rng, spec, params, stats)
+                     for s in samples]).astype(np.float32)

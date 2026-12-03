@@ -17,6 +17,12 @@ Normativo: ``docs/CONTRATOS_INTEGRACION.md``. Reglas generales:
 
 Ampliar o cambiar un contrato exige subir ``CONTRACT_VERSION`` y la aprobación
 del usuario.
+
+Excepción M2d (autorizada por el usuario el 01/12/2026, mínima y retrocompatible,
+SIN subir ``CONTRACT_VERSION``): campos opcionales al final, con valor por defecto
+``None``, ``ShapeClassification.color`` y ``ModelIdentity.color_classes``. Todo
+consumidor v1 y todo modelo de solo forma funcionan igual que antes (pruebas en
+``tests/test_m2d_contracts.py``).
 """
 
 from __future__ import annotations
@@ -391,6 +397,9 @@ class ModelIdentity(Contract):
     version: str
     sha256: str  # 64 hex en minúscula del artefacto del modelo
     preprocessing_id: str  # ai.preprocess.PreprocessSpec.preprocessing_id
+    # M2d (excepción autorizada, opcional): clases de la cabeza de COLOR del modelo,
+    # subconjunto ordenado de COLORS. ``None`` = modelo de solo forma (M2/M2c).
+    color_classes: tuple | None = None
 
     def __post_init__(self):
         _text(self, "version", max_len=64)
@@ -399,6 +408,17 @@ class ModelIdentity(Contract):
         if len(self.sha256) != 64 or not _HEX.fullmatch(self.sha256):
             raise ValueError("sha256: 64 caracteres hexadecimales en minúscula")
         _text(self, "preprocessing_id", max_len=64)
+        if self.color_classes is not None:
+            _tuple_of(self, "color_classes", str, nonempty=True)
+            if any(c not in COLORS for c in self.color_classes):
+                raise ValueError(f"color_classes: solo colores de {COLORS}")
+            if len(set(self.color_classes)) != len(self.color_classes):
+                raise ValueError("color_classes: sin repetidos")
+
+    @property
+    def has_color(self) -> bool:
+        """True si el modelo tiene cabeza de color (M2d)."""
+        return self.color_classes is not None
 
     def same_as(self, other) -> bool:
         return (
@@ -447,6 +467,10 @@ class ShapeClassification(Contract):
     reason: str
     model: ModelIdentity
     inference_ms: float
+    # M2d (excepción autorizada, opcional): color que da la CNN de forma y color.
+    # Solo con una forma de SHAPES y un modelo con cabeza de color; ``None`` en
+    # cualquier otro caso (modelos de solo forma, no_objetivo, desconocido).
+    color: str | None = None
 
     def __post_init__(self):
         _instance(self, "identity", ObservationIdentity)
@@ -468,6 +492,19 @@ class ShapeClassification(Contract):
             raise ValueError("label: la etiqueta debe figurar en probs")
         if self.accepted and self.label == UNKNOWN_LABEL:
             raise ValueError("accepted: una clasificación aceptada no puede ser 'desconocido'")
+        _text(self, "color", optional=True, choices=COLORS)
+        if self.color is not None:
+            if self.label not in SHAPES:
+                raise ValueError("color: solo acompaña a una forma (no_objetivo/desconocido sin color)")
+            if not self.model.has_color or self.color not in self.model.color_classes:
+                raise ValueError("color: el modelo no declara esa clase de color")
+
+    @property
+    def compound_label(self) -> str:
+        """Etiqueta compuesta para la interfaz: «cubo rojo», «no_objetivo», «desconocido»."""
+        if self.color is None:
+            return self.label
+        return f"{self.label} {self.color}"
 
 
 # ---------------------------------------------------------------------------

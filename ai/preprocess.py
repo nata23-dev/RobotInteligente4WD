@@ -22,6 +22,19 @@ el resultado de las especificaciones existentes:
   Sobel‑x y Sobel‑y 3×3 calculados sobre el canal ya normalizado y divididos
   por ``SOBEL_SCALE`` (un escalón de 1 da 1): entrada de 3 canales.
 
+Modo añadido en M2d (CNN de forma Y color), también sin tocar los identificadores
+anteriores:
+
+* ``color_stream="rgb_unit"`` (solo con ``channels="rgb"``): la entrada conserva
+  los 3 canales RGB en ``[0, 1]`` SIN normalizar por recorte (la normalización
+  por recorte destruiría la información de color) y les añade la rama de
+  forma de V3 calculada sobre la luminancia de esos mismos canales
+  (``LUMA_WEIGHTS``, BT.601 como ``cv2.COLOR_RGB2GRAY``): luminancia
+  normalizada por recorte + Sobel‑x + Sobel‑y. Con ``normalization="per_crop"``
+  y ``edges="sobel"`` son 6 canales ``[R, G, B, Y', Sx, Sy]``. La luminancia sale
+  de los canales RGB ya aumentados, así que un aumento de brillo se aplica UNA
+  vez y afecta igual a las dos ramas.
+
 La tubería tiene dos etapas públicas para que el entrenamiento aplique sus
 aumentos entre ambas con el MISMO código que la aplicación:
 ``unit_input`` (recorte → cuadrado → tamaño → ``[0, 1]``) y ``finish_input``
@@ -52,6 +65,9 @@ INTERPOLATIONS = {
 _BORDERS = {"constant": cv2.BORDER_CONSTANT, "replicate": cv2.BORDER_REPLICATE}
 NORMALIZATIONS = ("unit", "per_crop")
 EDGES = ("none", "sobel")
+COLOR_STREAMS = ("none", "rgb_unit")
+# Luminancia BT.601 sobre canales R, G, B (los mismos pesos que cv2.COLOR_RGB2GRAY).
+LUMA_WEIGHTS = (0.299, 0.587, 0.114)
 # Suelo de la desviación típica en la estandarización por recorte (escala [0, 1]):
 # un recorte casi uniforme no amplifica su ruido más de 100×.
 STD_FLOOR = 1e-2
@@ -60,7 +76,7 @@ SOBEL_SCALE = 4.0
 # Campos añadidos después de pp1: solo entran en la huella si NO tienen su valor
 # por defecto, así el preprocessing_id de todas las especificaciones previas
 # (y de los modelos ya empaquetados) no cambia.
-_ADDED_FIELDS = {"normalization": "unit", "edges": "none"}
+_ADDED_FIELDS = {"normalization": "unit", "edges": "none", "color_stream": "none"}
 
 
 def _check_bgr(image, name):
@@ -109,6 +125,7 @@ class PreprocessSpec:
     interpolation: str = "area"
     normalization: str = "unit"
     edges: str = "none"
+    color_stream: str = "none"  # M2d: "rgb_unit" = RGB [0, 1] + rama de forma de V3
 
     def __post_init__(self):
         if type(self.size) is not int or not 16 <= self.size <= 512:
@@ -123,8 +140,12 @@ class PreprocessSpec:
             raise ValueError(f"normalization: uno de {NORMALIZATIONS}")
         if self.edges not in EDGES:
             raise ValueError(f"edges: uno de {EDGES}")
-        if self.edges == "sobel" and self.channels != "gray":
-            raise ValueError("edges='sobel' solo con channels='gray'")
+        if self.color_stream not in COLOR_STREAMS:
+            raise ValueError(f"color_stream: uno de {COLOR_STREAMS}")
+        if self.color_stream == "rgb_unit" and self.channels != "rgb":
+            raise ValueError("color_stream='rgb_unit' solo con channels='rgb'")
+        if self.edges == "sobel" and self.channels != "gray" and self.color_stream == "none":
+            raise ValueError("edges='sobel' solo con channels='gray' (o con color_stream='rgb_unit')")
 
     @property
     def base_channels(self) -> int:
@@ -133,7 +154,15 @@ class PreprocessSpec:
 
     @property
     def num_channels(self) -> int:
+        if self.color_stream == "rgb_unit":
+            # RGB sin normalizar + luminancia (normalizada o no) + bordes opcionales.
+            return 3 + 1 + (2 if self.edges == "sobel" else 0)
         return self.base_channels + (2 if self.edges == "sobel" else 0)
+
+    @property
+    def has_color(self) -> bool:
+        """True si la entrada conserva el color (RGB) para una cabeza de color."""
+        return self.channels == "rgb"
 
     @property
     def preprocessing_id(self) -> str:
@@ -155,6 +184,12 @@ class PreprocessSpec:
     def unit_spec(self) -> "PreprocessSpec":
         """La misma especificación sin normalización ni bordes (etapa ``unit_input``)."""
         return PreprocessSpec(self.size, self.channels, self.pad, self.interpolation)
+
+    @property
+    def shape_branch_spec(self) -> "PreprocessSpec":
+        """Especificación GRIS equivalente de la rama de forma (``color_stream``)."""
+        return PreprocessSpec(self.size, "gray", self.pad, self.interpolation,
+                              self.normalization, self.edges)
 
     def to_jsonable(self) -> dict:
         return {**asdict(self), "preprocessing_id": self.preprocessing_id}
@@ -223,6 +258,8 @@ def finish_input(unit, spec: PreprocessSpec) -> np.ndarray:
     expected = (spec.size, spec.size, spec.base_channels)
     if unit.shape != expected:
         raise ValueError(f"unit: forma {unit.shape} ≠ {expected}")
+    if spec.color_stream == "rgb_unit":
+        return _finish_rgb_unit(unit, spec)
     if spec.normalization == "unit" and spec.edges == "none":
         return unit
     x = np.ascontiguousarray(unit, dtype=np.float32)
@@ -236,6 +273,26 @@ def finish_input(unit, spec: PreprocessSpec) -> np.ndarray:
         gy = cv2.Sobel(plane, cv2.CV_32F, 0, 1, ksize=3) / np.float32(SOBEL_SCALE)
         x = np.stack([plane, gx, gy], axis=2)
     return np.ascontiguousarray(x, dtype=np.float32)
+
+
+def luminance(unit_rgb) -> np.ndarray:
+    """Luminancia ``(H, W, 1)`` ``float32`` de una entrada RGB ``[0, 1]`` (``LUMA_WEIGHTS``)."""
+    rgb = np.asarray(unit_rgb, dtype=np.float32)
+    r, g, b = (np.float32(w) for w in LUMA_WEIGHTS)
+    return np.ascontiguousarray(rgb[:, :, 0] * r + rgb[:, :, 1] * g + rgb[:, :, 2] * b,
+                                dtype=np.float32)[:, :, None]
+
+
+def _finish_rgb_unit(unit, spec: PreprocessSpec) -> np.ndarray:
+    """``[R, G, B]`` en ``[0, 1]`` intactos + rama de forma de V3 sobre la luminancia.
+
+    La rama de forma reutiliza ``finish_input`` con una especificación GRIS
+    equivalente (misma normalización y bordes que V3), de modo que sus 3 canales
+    se calculan con exactamente el mismo código que el modelo V3 de M2c.
+    """
+    rgb = np.ascontiguousarray(unit, dtype=np.float32)
+    shape_branch = finish_input(luminance(rgb), spec.shape_branch_spec)
+    return np.ascontiguousarray(np.concatenate([rgb, shape_branch], axis=2), dtype=np.float32)
 
 
 def unit_input(crop_bgr, spec: PreprocessSpec | None = None) -> np.ndarray:

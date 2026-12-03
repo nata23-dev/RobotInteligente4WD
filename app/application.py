@@ -543,6 +543,12 @@ class Application:
             )
             self._autonomy_note("error", f"Autonomía degradada a 'off' ({exc})")
 
+    def _active_vision_config(self):
+        """Configuración de visión del detector activo (M2d, segunda opinión HSV)."""
+        processor = getattr(getattr(self, "vision", None), "processor", None)
+        config = getattr(processor, "config", None)
+        return config if config is not None else self.config["vision"]
+
     def _load_shape_provider(self):
         """M2 (E3): ``CNNShapeProvider`` si hay un modelo VÁLIDO en
         ``classifier.model_dir``; en cualquier otro caso (sin modelo, hash inválido,
@@ -551,7 +557,10 @@ class Application:
         try:
             from ai.cnn_provider import load_shape_provider
 
-            provider, note = load_shape_provider(self.autonomy_base, self.model_root)
+            # M2d: la segunda opinión HSV usa la configuración de visión EN USO por
+            # el detector (perfil activo), leída en el momento de clasificar.
+            provider, note = load_shape_provider(
+                self.autonomy_base, self.model_root, vision_config=self._active_vision_config)
         except Exception as exc:  # degradar a sin modelo; jamás inventar
             provider, note = NoModelShapes(), f"Modelo CNN no cargado: {exc}"
         self.shape_provider, self.shape_provider_note = provider, note
