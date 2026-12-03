@@ -248,3 +248,24 @@ Desde este worktree, sin leer configuraciones privadas ni instalar paquetes:
 Las regresiones del CSV actual fijan las cifras de esta sesión: si se añaden mediciones, revisar sus expectativas y la documentación con las nuevas cifras justificadas, conservando la trazabilidad; no rebajar aserciones para ocultar cambios. No ejecutar varias suites completas a la vez. Reiniciar la aplicación tras actualizar referencias versionadas; revisar advertencias y guardar solo mediante el flujo normal si se desea persistir una migración.
 
 La deriva parcial sigue siendo null: no completar registros históricos no medidos con ceros ni con observaciones posteriores atribuidas a esas repeticiones.
+
+## Actualización 03/12/2026 — M9: auditoría de giro y mediciones físicas de `atras`
+
+### Auditoría de nombres de giro y consumidores
+
+La auditoría de M9 sobre `origin/feat/fase-09-integracion` confirmó que la inversión de nombres de giro ya fue corregida en un único origen por M7a (`a14ed9e` y `3c886ec`, 2026-12-02): `app/config.py::PATTERNS` define `girar_izquierda = [1, 1, 1, 1]` (ruedas izquierdas atrás, derechas adelante ⇒ antihorario) y `girar_derecha = [-1, -1, -1, -1]` (ruedas izquierdas adelante, derechas atrás ⇒ horario), coherente con `adelante = [-1, 1, -1, 1]` y `atras = [1, -1, 1, -1]`. No existe ninguna inversión compensada en percepción (`ai/percept.py`), difusa (`ai/fuzzy_rules.py::SIGN_TO_PATTERN`), heurística (`ai/heuristics.py`), Runner (`control/autonomy.py`), simulador (`simulation/world.py`, `simulation/camera.py`, `app/live_simulation.py`) ni interfaz (`ui/tabs/manual.py`, `ui/tabs/configuracion.py`). **No se aplicó un segundo intercambio** porque revertiría la corrección de M7a. Los laterales (`izquierda`, `derecha`) siguen sin validación física de sentido y no se modificaron. La validación física posterior de los giros corregidos sigue **pendiente de la operadora**.
+
+### Mediciones físicas de `atras` (`medido_fisicamente`, 2026-12-03, fuente: operadora)
+
+Se incorporaron las 13 mediciones de `atras` en `calibration/mediciones_pulsos_2026-12-02.csv` (trazabilidad `medido_fisicamente;fecha=2026-12-03;fuente=operadora`) y se regeneró `calibration/pulse_table.json` respetando el esquema v2 (`source="measured"`, `date="2026-12-03"`) sin modificar `app/pulse_table.py`.
+
+| Patrón | ms | n | Media (cm) | std (cm) | Mín (cm) | Máx (cm) | Tasa media (cm/100 ms) | Deriva | Mínimo efectivo (ms) |
+|---|---:|---:|---:|---:|---:|---:|---:|---|---:|
+| atras (cm) | 50 | 3 | 1.266667 | 0.251661 | 1.0 | 1.5 | 2.53 | no medida (`null`) | 50 |
+| atras (cm) | 100 | 4 | 4.825000 | 0.464579 | 4.2 | 5.3 | 4.83 | no medida (`null`) | 50 |
+| atras (cm) | 200 | 3 | 12.466667 | 0.152753 | 12.3 | 12.6 | 6.23 | no medida (`null`) | 50 |
+| atras (cm) | 350 | 3 | 22.400000 | 0.000000 | 22.4 | 22.4 | 6.40 | no medida (`null`) | 50 |
+
+- **No linealidad:** la respuesta es claramente no lineal en pulsos cortos por arranque e inercia (2,53 cm/100 ms a 50 ms frente a 4,83 cm/100 ms a 100 ms, 6,23 cm/100 ms a 200 ms y 6,40 cm/100 ms a 350 ms; pendiente 50→100 ms = 0,0712 cm/ms vs. tasa 0→50 ms = 0,0253 cm/ms). **No se extrapola fuera de 50–350 ms:** `PulseTable.predict("atras", ms)` interpola de forma lineal y monótona en `[50, 350]` ms y devuelve `None` fuera de ese intervalo.
+- **Límites y pendientes:** la deriva lateral de `atras` no fue medida (`drift_mean: null`, `drift_std: null`). A 350 ms las tres repeticiones son idénticas (`22.4 cm`), por lo que el script emite advertencia para confirmar mediciones independientes.
+- **Evidencias M9:** ver [evidencias/fase11_giro/](../evidencias/fase11_giro/diagnostico_giro.md).
