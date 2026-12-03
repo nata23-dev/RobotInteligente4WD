@@ -87,6 +87,10 @@
       "home": 75
     }
   },
+  "arm": {
+    "base_detect_deg": 35,
+    "base_grasp_deg": 75
+  },
   "aruco": {
     "dictionary": "DICT_4X4_50",
     "cubo": 0,

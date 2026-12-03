@@ -209,14 +209,19 @@ class ConfigTab(ttk.Frame):
                 ("pulse_max_ms", "Pulso máximo (ms)", int),
                 ("servos.garra.min", "Garra · mínimo (°)", int),
                 ("servos.garra.max", "Garra · máximo (°)", int),
-                ("servos.garra.closed", "Cierre provisional (°)", int),
+                ("servos.garra.closed", "Garra · cierre total manual, sin pieza (°)", int),
                 ("servos.base.min", "Base · mínimo (°)", int),
                 ("servos.base.max", "Base · máximo (°)", int),
+                ("arm.base_detect_deg", "Base · posición de detección (°)", int),
+                ("arm.base_grasp_deg", "Base · posición de agarre (°)", int),
             ],
         )
         label(
             p,
-            "HOME del firmware: garra 60° / base 75°. Ángulos ordenados, sin sensor físico.",
+            "HOME del firmware: garra 60° / base 75°. Python rechaza cualquier objetivo de "
+            "base fuera de 35–90° (el firmware admite 115°). Cierre por figura en "
+            "autonomía: cubo 45°, cilindro 48°, prisma 47° (medidos). "
+            "Ángulos ordenados, sin sensor físico.",
             style="Muted.TLabel",
             wraplength=600,
         ).pack(anchor="w", pady=8)

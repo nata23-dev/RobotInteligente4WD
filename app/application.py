@@ -15,6 +15,7 @@ from app.config import ROOT, LOCAL, load, save, validate, integer
 from app import autonomy_config
 from ai.fuzzy import FuzzyController
 from ai.heuristics import HeuristicMachine
+from control.arm_sequence import ArmSequencer, ArmSettings
 from ai.percept import PerceptBuilder
 from app.autonomy_integration import (
     GATES_CHECKED_AT_START,
@@ -684,7 +685,9 @@ class Application:
                 cfg, self.pulse_table, self.runtime_probe, self._on_cycle_record
             )
             self.autonomy_selection = (mode_request, source)
-            decide = HeuristicMachine(cfg)
+            # M10: la heurística va envuelta en la secuencia del brazo (base en
+            # detección → agarre; cierre solo con forma confirmada y su ángulo).
+            decide = ArmSequencer(HeuristicMachine(cfg), ArmSettings.from_configs(cfg, self.config))
             fuzzy = FuzzyController(cfg["fuzzy"])
             session = AutonomySession(
                 mode_request, source, cfg, observation, live, setup, decide,

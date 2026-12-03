@@ -37,7 +37,8 @@ from app.autonomy_config import (
     GateReport,
     needs_uncalibrated_note,
 )
-from app.config import pattern as validate_pattern
+from app.config import pattern as validate_pattern, servo_limits
+from app.motion_policy import AUTONOMOUS_FORBIDDEN_PATTERNS
 from app.models import Command
 from app.contracts import (
     AUTONOMY_MODES,
@@ -182,12 +183,11 @@ class RunnerSettings:
             directions = list(app_config["patterns"][name])
             validate_pattern(directions)
             patterns[name] = tuple(directions)
-        servos = {
-            name: types.MappingProxyType(
-                {"min": int(spec["min"]), "max": int(spec["max"])}
-            )
-            for name, spec in app_config["servos"].items()
-        }
+        # M10: rango EFECTIVO (configuración ∩ rango lógico 35–90° base / 35–60° garra).
+        servos = {}
+        for name in app_config["servos"]:
+            low, high = servo_limits(app_config, name)
+            servos[name] = types.MappingProxyType({"min": int(low), "max": int(high)})
         return cls(
             mode=autonomy["mode"],
             app_simulation=app_config["simulation"],
@@ -924,6 +924,11 @@ class AutonomyRunner:
             or pattern not in usable
         ):
             self._abort("patron_no_permitido")
+        if pattern in AUTONOMOUS_FORBIDDEN_PATTERNS:
+            # M10: los laterales (asimétricos, con deriva y giro medidos) no se usan en
+            # automático; quedan solo para el modo manual. Defensa en profundidad: la
+            # configuración ya los retira de los perfiles de la heurística.
+            self._abort("patron_lateral_prohibido_en_automatico")
         minimum = self._pulse_table.min_effective_ms(pattern)
         if (
             ms > caps.max_ms

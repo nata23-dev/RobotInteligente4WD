@@ -27,6 +27,7 @@ import math
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 
+from app import motion_policy
 from app.contracts import AUTONOMY_MODES, PULSE_MS_MAX, PULSE_MS_MIN
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -116,6 +117,9 @@ def defaults() -> dict:
             "size_norm_grip": None,
             "calibrated": False,
         },
+        # M10: política de movimiento fino (giros; zona muerta angular). Opcional en
+        # el archivo: ausente ⇒ estos valores. ``camera_hfov_deg`` nulo = sin medir.
+        "motion_policy": motion_policy.defaults(),
         # Secciones opacas: las validarán M3 (difusa) y M4 (heurística).
         "fuzzy": {},
         "heuristic": {},
@@ -207,6 +211,10 @@ def _with_optional_keys(c):
     ):
         c = copy.deepcopy(c)
         c["classifier"]["color_veto"] = dict(DEFAULT_COLOR_VETO)
+    # M10: ``motion_policy`` no existía antes del 03/12/2026 (misma regla: solo en la copia).
+    if isinstance(c, dict) and "schema_version" in c and "motion_policy" not in c:
+        c = copy.deepcopy(c)
+        c["motion_policy"] = motion_policy.defaults()
     return c
 
 
@@ -281,6 +289,8 @@ def validate(c, app_simulation=None) -> dict:
         grip["x_target"], grip["size_norm_far"], grip["size_norm_grip"]
     ):
         raise ValueError("grip.calibrated exige x_target, size_norm_far y size_norm_grip")
+
+    motion_policy.validate(c["motion_policy"])  # no muta la entrada
 
     for section in ("fuzzy", "heuristic"):
         if not isinstance(c[section], dict):

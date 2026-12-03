@@ -3,7 +3,25 @@
 import tkinter as tk
 from tkinter import ttk
 from ui import theme
+from app.config import check_servo_target, integer, servo_limits
 from ui.components.widgets import Card, Badge, label, button, confirm, set_value
+
+SHAPE_SHORT = {"cubo": "Cubo", "cilindro": "Cilindro", "prisma_triangular": "Prisma"}
+
+
+def manual_close_angles(app):
+    """Cierre por figura (M10) para los atajos manuales: el de la configuración de
+    autonomía en uso o, si falta, el medido (``calibration/medidas_fisicas.json``).
+    Son órdenes de PWM: cerrar la garra no confirma agarre."""
+    from control.arm_sequence import grip_close_angles
+
+    base = getattr(app, "autonomy_base", None) or {}
+    angles = grip_close_angles(base.get("heuristic") or {})
+    if not angles:
+        from app.physical_measurements import load
+
+        angles = dict(load()["grip_contact_deg"])
+    return angles
 
 
 class ManualTab(ttk.Frame):
@@ -123,10 +141,8 @@ class ManualTab(ttk.Frame):
             status = Badge(heading, "Sin verificar")
             status.pack(side="right")
             self.servo_status[name] = status
-            info = tk.StringVar(
-                value="Orden: —   ·   Límites "
-                + f"{app.config['servos'][name]['min']}–{app.config['servos'][name]['max']}°"
-            )
+            low, high = servo_limits(app.config, name)
+            info = tk.StringVar(value=f"Orden: —   ·   Límites {low}–{high}°")
             self.servo_limits[name] = info
             label(servo, textvariable=info, style="Muted.TLabel").pack(
                 anchor="w", pady=(2, 4)
@@ -143,7 +159,7 @@ class ManualTab(ttk.Frame):
                 button(
                     heading, "Objetivo…", self.base_dialog, style="Compact.TButton"
                 ).pack(side="right", padx=4)
-            limits = app.config["servos"][name]
+            low, high = servo_limits(app.config, name)
             button(
                 row,
                 "−1°",
@@ -153,8 +169,8 @@ class ManualTab(ttk.Frame):
             ).pack(side="left")
             entry = ttk.Spinbox(
                 row,
-                from_=limits["min"],
-                to=limits["max"],
+                from_=low,
+                to=high,
                 width=4,
                 textvariable=self.angles[name],
             )
@@ -201,13 +217,30 @@ class ManualTab(ttk.Frame):
                 style="Compact.TButton",
             ).pack(side="left", padx=(0, 6))
             if name == "garra":
+                # M10: cierre por figura (medido); el cierre total queda rotulado.
+                for shape, degree in manual_close_angles(app).items():
+                    button(
+                        quick,
+                        f"{SHAPE_SHORT.get(shape, shape)} {degree}°",
+                        lambda degree=degree: run(lambda: self.servo("garra", degree)),
+                        style="Compact.TButton",
+                    ).pack(side="left", padx=(0, 6))
                 button(
                     quick,
-                    "Cerrar provisional",
+                    f"Total {app.config['servos']['garra']['closed']}°",
                     lambda: run(
                         lambda: self.servo(
                             "garra", app.config["servos"]["garra"]["closed"]
                         )
+                    ),
+                    style="Compact.TButton",
+                ).pack(side="left")
+            else:
+                button(
+                    quick,
+                    f"Detección {app.config['arm']['base_detect_deg']}°",
+                    lambda: run(
+                        lambda: self.servo("base", self.app.config["arm"]["base_detect_deg"])
                     ),
                     style="Compact.TButton",
                 ).pack(side="left")
@@ -307,10 +340,8 @@ class ManualTab(ttk.Frame):
             self.app.event("info", "Pulso aceptado; no confirma desplazamiento físico")
 
     def servo(self, name, degree):
-        from app.config import integer
-
-        limits = self.app.config["servos"][name]
-        integer(degree, limits["min"], limits["max"], "Objetivo angular")
+        # M10: misma comprobación que el despachador (base 35–90° en Python).
+        check_servo_target(self.app.config, name, degree)
         self.sync_targets()
         self.angles[name].set(str(degree))
         self.app.command("servo", {"nombre": name, "grado": degree})
@@ -331,10 +362,8 @@ class ManualTab(ttk.Frame):
             raise ValueError(
                 "Sin referencia de objetivo: edite un ángulo absoluto o seleccione un preset, después Enviar"
             )
-        limits = self.app.config["servos"][name]
-        from app.config import integer
-
-        integer(degree + delta, limits["min"], limits["max"], "Objetivo angular")
+        low, high = servo_limits(self.app.config, name)
+        integer(degree + delta, low, high, "Objetivo angular")
         self.angles[name].set(str(degree + delta))
 
     def sync_targets(self):
@@ -353,6 +382,8 @@ class ManualTab(ttk.Frame):
 
     def base_dialog(self):
         limits = self.app.config["servos"]["base"]
+        low, high = servo_limits(self.app.config, "base")
+        arm = self.app.config["arm"]
         dialog = tk.Toplevel(self)
         dialog.title("Objetivo local de la base · no es posición física")
         dialog.geometry("710x450")
@@ -361,7 +392,8 @@ class ManualTab(ttk.Frame):
         row = ttk.Frame(body)
         row.pack(fill="x")
         label(
-            row, f"Base GPIO18 · {limits['min']}°–{limits['max']}° · centro {limits['home']}°",
+            row, f"Base GPIO18 · {low}°–{high}° · centro {limits['home']}° · "
+            f"detección {arm['base_detect_deg']}° · agarre {arm['base_grasp_deg']}°",
             font=("Segoe UI", 12, "bold")
         ).pack(side="left")
         button(
@@ -386,7 +418,7 @@ class ManualTab(ttk.Frame):
                 style="Compact.TButton",
             ).pack(side="left", padx=3)
         ttk.Spinbox(
-            controls, from_=limits["min"], to=limits["max"], textvariable=self.angles["base"], width=5
+            controls, from_=low, to=high, textvariable=self.angles["base"], width=5
         ).pack(side="left", padx=8)
         button(
             controls,
@@ -396,7 +428,7 @@ class ManualTab(ttk.Frame):
             ),
             style="Primary.TButton",
         ).pack(side="left", padx=8)
-        slider = ttk.Scale(body, from_=limits["min"], to=limits["max"])
+        slider = ttk.Scale(body, from_=low, to=high)
         slider.set(float(self.angles["base"].get()))
         slider.configure(
             command=lambda v: self.angles["base"].set(str(round(float(v))))
@@ -404,8 +436,9 @@ class ManualTab(ttk.Frame):
         slider.pack(fill="x", pady=15)
         presets = ttk.Frame(body)
         presets.pack(fill="x")
-        for degree in sorted({max(limits['min'], min(limits['max'], value))
-                              for value in (35, 55, 75, 95, 115)}):
+        for degree in sorted({max(low, min(high, value))
+                              for value in (arm["base_detect_deg"], 55,
+                                            arm["base_grasp_deg"], high)}):
             button(
                 presets,
                 f"{degree}°",
@@ -459,7 +492,7 @@ class ManualTab(ttk.Frame):
             status += " · Actuadores ocupados"
         self.session.set(status, "warning" if d.safety.session else "neutral")
         for name in self.angles:
-            limits = self.app.config["servos"][name]
+            low, high = servo_limits(self.app.config, name)
             with d.safety.lock:
                 accepted=d.accepted_servo_targets.get(name)
             text = f'Orden: {s[name]}° → {s[name+"_objetivo"]}°' if s else "Orden: —"
@@ -471,7 +504,7 @@ class ManualTab(ttk.Frame):
                     if accepted
                     else ""
                 )
-                + f'   ·   Límites {limits["min"]}–{limits["max"]}°',
+                + f'   ·   Límites {low}–{high}°',
             )
             self.servo_status[name].set(
                 (
@@ -502,6 +535,6 @@ class ManualTab(ttk.Frame):
             from_=self.app.config["pulse_min_ms"], to=self.app.config["pulse_max_ms"]
         )
         for name, entry in self.angle_inputs.items():
-            limits = self.app.config["servos"][name]
-            entry.configure(from_=limits["min"], to=limits["max"])
-            self.angles[name].set(str(limits["home"]))
+            low, high = servo_limits(self.app.config, name)
+            entry.configure(from_=low, to=high)
+            self.angles[name].set(str(self.app.config["servos"][name]["home"]))

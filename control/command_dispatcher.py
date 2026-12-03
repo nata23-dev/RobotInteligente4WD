@@ -5,7 +5,7 @@ import logging
 import queue
 import threading
 import time
-from app.config import integer, pattern
+from app.config import check_servo_target, integer, pattern
 from app.models import Command
 from hardware.protocol import APIError, SEQUENCED, validate_health, validate_state
 from control.safety import OWNER_AUTONOMOUS, OWNER_FOR_MODE, OWNERS, Safety
@@ -421,8 +421,11 @@ class Dispatcher:
                 p["ms"], self.config["pulse_min_ms"], self.config["pulse_max_ms"], "ms"
             )
         if a == "servo":
-            limits = self.config["servos"][p["nombre"]]
-            integer(p["grado"], limits["min"], limits["max"], "grado")
+            # M10: rango efectivo = configuración ∩ rango lógico de Python (base
+            # 35–90°, garra 35–60°). Vale para TODAS las órdenes, manuales o
+            # autónomas; el firmware admite más, pero aquí se rechaza con un
+            # mensaje claro y nunca se recorta.
+            check_servo_target(self.config, p["nombre"], p["grado"])
         with self.safety.lock:
             self.safety.require(command.owner, gen)
             if (
