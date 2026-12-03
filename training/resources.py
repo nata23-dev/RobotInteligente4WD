@@ -1,4 +1,6 @@
-"""Vigilancia de memoria para el entrenamiento (M2d). Solo biblioteca estándar.
+"""Vigilancia de memoria y límite de hilos para el entrenamiento (M2d).
+
+Biblioteca estándar; OpenCV y TensorFlow solo se importan dentro de ``limit_threads``.
 
 El equipo del usuario tiene ~1 GB libre y la aplicación abierta a la vez; un
 entrenamiento anterior lo dejó sin memoria. Reglas de esta corrida:
@@ -90,6 +92,42 @@ def check_before(what: str, log=print, min_free_mb=MIN_FREE_MB) -> dict:
     if free is not None and free < min_free_mb:
         raise MemoryLimit(f"Solo {free:.0f} MB libres (< {min_free_mb}) antes de {what}: "
                           "cierra programas y repite el MISMO comando (se reanuda).")
+    return info
+
+
+def limit_threads(n: int = 3) -> dict:
+    """Limita los hilos de TensorFlow (intra e inter), OpenMP y OpenCV a ``n``.
+
+    M2d fase 2: la operadora usa la aplicación y la cámara en paralelo. Debe
+    llamarse ANTES de que TensorFlow ejecute cualquier operación (si TensorFlow
+    ya se inicializó, se informa y no se fuerza). Sin TensorFlow (entorno de la
+    aplicación) solo fija variables de entorno y OpenCV.
+    """
+    if type(n) is not int or n < 1:
+        raise ValueError("limit_threads: entero ≥ 1")
+    for key in ("OMP_NUM_THREADS", "TF_NUM_INTRAOP_THREADS", "TF_NUM_INTEROP_THREADS"):
+        os.environ[key] = str(n)
+    info = {"solicitados": n, "tensorflow": None}
+    try:
+        import cv2
+
+        cv2.setNumThreads(n)
+        info["opencv"] = cv2.getNumThreads()
+    except ImportError:
+        info["opencv"] = None
+    import importlib.util
+
+    if importlib.util.find_spec("tensorflow") is None:
+        return info
+    import tensorflow as tf
+
+    try:
+        tf.config.threading.set_intra_op_parallelism_threads(n)
+        tf.config.threading.set_inter_op_parallelism_threads(n)
+    except RuntimeError as exc:  # TensorFlow ya inicializado: no se puede cambiar
+        info["aviso"] = f"TensorFlow ya inicializado: {exc}"
+    info["tensorflow"] = {"intra": tf.config.threading.get_intra_op_parallelism_threads(),
+                          "inter": tf.config.threading.get_inter_op_parallelism_threads()}
     return info
 
 

@@ -88,11 +88,13 @@ def _val_loss(model, x, y, w):
 
 def train_fc(samples, *, seed, epochs, augment_fn, val_samples=None, patience=15,
              min_epochs=MIN_EPOCHS, color_weight=DEFAULT_LAMBDA, input_shape=(64, 64, 6),
-             log=None, guard=None):
+             log=None, guard=None, monitor=None):
     """Entrena con aumentos frescos por época; parada temprana por pérdida de validación.
 
     ``augment_fn(samples, rng) -> x``. ``guard()`` (opcional) se llama cada época
-    y puede lanzar para abortar limpiamente (p. ej. memoria). Devuelve
+    y puede lanzar para abortar limpiamente (p. ej. memoria). ``monitor(model)``
+    (opcional, fase 2) devuelve métricas extra de la época (p. ej. exactitudes
+    sin aumentos); solo predice, no cambia pesos ni la parada temprana. Devuelve
     ``(modelo, historia, mejor_época, pesos_por_clase)``.
     """
     seed_everything(seed)
@@ -119,6 +121,8 @@ def train_fc(samples, *, seed, epochs, augment_fn, val_samples=None, patience=15
                 best, waited = (loss, model.get_weights(), epoch), 0
             else:
                 waited += 1
+        if monitor is not None:
+            row.update(monitor(model))
         history.append(row)
         if log is not None and (epoch == 1 or epoch % 10 == 0):
             log(row)

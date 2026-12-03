@@ -57,3 +57,8 @@ models/current/
 models/_reanudacion/
 # M2c: caché local de recortes del dataset (contiene píxeles del dataset; nunca se publica).
 models/_cache_recortes/
+# M2d fase 2: modelos de evaluación y final de forma+color, respaldos de current y
+# predicciones por foto: locales, nunca en Git (la entrega se hace fuera del repositorio).
+models/*-forma-color/
+models/current_respaldo_*/
+models/_m2d_fase2/
