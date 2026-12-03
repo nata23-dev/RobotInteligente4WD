@@ -19,3 +19,7 @@ El trabajador del calibrador procesa sobre el último frame de la cámara existe
 Los IDs se asocian por color, proximidad y relación de áreas. El centroide y la posición se suavizan exponencialmente. La confirmación exige frames distintos consecutivos; tras pérdidas se exige nueva confirmación, conservando temporalmente el ID según `lost_frames` y `max_gap_s`. Un frame repetido no aumenta las confirmaciones ni renueva la vida del track. Cambiar generación o perfil reinicia el seguimiento. IDs son locales a esa generación y no identifican físicamente una pieza a largo plazo.
 
 CNN no cargada: el resultado muestra «Azul — figura pendiente de clasificación CNN» o equivalente. Clase predicha, confianza y destino permanecen desconocidos. No hay navegación, lógica difusa, heurística ejecutable ni movimiento autónomo.
+
+## Auditoría HSV del dataset y estimación robusta de color (M8)
+
+Para el análisis medido sobre el dataset real (luz fría, separación verde↔azul en HSV vs CIELAB, ablación de balance de blancos/CLAHE, validación leave-one-session-out y procedimiento de auditoría de solo lectura), consulte [`docs/HSV_MEJORES_PRACTICAS.md`](HSV_MEJORES_PRACTICAS.md) y los agregados en `evidencias/fase10_hsv/`. El comportamiento por defecto del detector y de `ai/color_check.py` no cambia; el estimador robusto es opt-in y requiere comprobación física bajo la luz definitiva de la demo.
