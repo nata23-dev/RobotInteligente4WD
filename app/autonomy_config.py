@@ -36,6 +36,12 @@ MODES = AUTONOMY_MODES
 # M2d: veto CNN–HSV por color por defecto (ver ai/color_check.py). Rojo con veto;
 # verde y azul sin veto hasta que el usuario calibre su HSV (luz fría: tonos cercanos).
 DEFAULT_COLOR_VETO = {"rojo": True, "verde": False, "azul": False}
+# M2e: estimador de la segunda opinión del veto (ver ai/color_check.py). Por defecto
+# ``lab_seg_kmeans`` (CIELAB + k-means, calibración previa sin fotos); ``hsv_rangos``
+# es el histórico con los rangos HSV de visión. Mismos valores que
+# ``ai.color_check.VETO_ESTIMATORS`` (una prueba lo comprueba).
+COLOR_VETO_ESTIMATORS = ("lab_seg_kmeans", "hsv_rangos")
+DEFAULT_COLOR_VETO_ESTIMATOR = "lab_seg_kmeans"
 # Nombres que esta configuración jamás puede contener (no guarda secretos).
 _SECRET_KEY = re.compile(r"password|passwd|api_?key|secret|token|ssid|credential", re.I)
 _PROTECTED_NAMES = ("config.local.json", "ui.local.json", "vision_profiles.local.json")
@@ -109,6 +115,8 @@ def defaults() -> dict:
             # M2d: veto por desacuerdo CNN–HSV del color, POR COLOR. Opcional en el
             # archivo (ausente ⇒ este valor): rojo sí; verde/azul no hasta calibrar.
             "color_veto": dict(DEFAULT_COLOR_VETO),
+            # M2e: estimador del veto. Opcional en el archivo (ausente ⇒ este valor).
+            "color_veto_estimator": DEFAULT_COLOR_VETO_ESTIMATOR,
         },
         "grip": {
             "x_target": None,
@@ -196,17 +204,19 @@ def _opaque(value, name, depth=0):
 def _with_optional_keys(c):
     """Copia con las claves OPCIONALES añadidas después del esquema 1 (M2d).
 
-    ``classifier.color_veto`` no existía en los ``autonomy.local.json``
-    anteriores: si falta se usa el valor por defecto en la copia, así esos
-    archivos siguen cargando (``validate`` nunca escribe en disco).
+    ``classifier.color_veto`` (M2d) y ``classifier.color_veto_estimator`` (M2e)
+    no existían en los ``autonomy.local.json`` anteriores: si faltan se usa el
+    valor por defecto en la copia, así esos archivos siguen cargando
+    (``validate`` nunca escribe en disco).
     """
-    if (
-        isinstance(c, dict)
-        and isinstance(c.get("classifier"), dict)
-        and "color_veto" not in c["classifier"]
-    ):
-        c = copy.deepcopy(c)
-        c["classifier"]["color_veto"] = dict(DEFAULT_COLOR_VETO)
+    optional = {"color_veto": lambda: dict(DEFAULT_COLOR_VETO),
+                "color_veto_estimator": lambda: DEFAULT_COLOR_VETO_ESTIMATOR}
+    if isinstance(c, dict) and isinstance(c.get("classifier"), dict):
+        missing = [k for k in optional if k not in c["classifier"]]
+        if missing:
+            c = copy.deepcopy(c)
+            for key in missing:
+                c["classifier"][key] = optional[key]()
     return c
 
 
@@ -264,6 +274,8 @@ def validate(c, app_simulation=None) -> dict:
             f"classifier.color_veto: un booleano por cada color {sorted(DEFAULT_COLOR_VETO)}")
     for color, value in veto.items():
         _bool(value, f"classifier.color_veto.{color}")
+    if classifier["color_veto_estimator"] not in COLOR_VETO_ESTIMATORS:
+        raise ValueError(f"classifier.color_veto_estimator: uno de {COLOR_VETO_ESTIMATORS}")
 
     grip = c["grip"]
     _keys(grip, reference["grip"], "grip")
