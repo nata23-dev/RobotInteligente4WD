@@ -1,0 +1,150 @@
+{
+  "counts": {
+    "entrenamiento": {
+      "clase": {
+        "cubo": 119,
+        "cilindro": 115,
+        "prisma_triangular": 117,
+        "no_objetivo": 53
+      },
+      "forma_color": {
+        "cubo rojo": 95,
+        "cilindro rojo": 96,
+        "prisma_triangular rojo": 115,
+        "no_objetivo rojo": 40,
+        "cubo verde": 24,
+        "no_objetivo verde": 2,
+        "cilindro verde": 19,
+        "prisma_triangular verde": 2,
+        "no_objetivo azul": 11
+      },
+      "sesion": {
+        "sesion_01": 12,
+        "sesion_02": 55,
+        "sesion_03": 27,
+        "sesion_04": 92,
+        "sesion_05": 44,
+        "sesion_06": 19,
+        "sesion_08": 11,
+        "sesion_09": 21,
+        "sesion_10": 77,
+        "sesion_11": 46
+      }
+    },
+    "validacion": {
+      "clase": {
+        "cubo": 30,
+        "cilindro": 36,
+        "prisma_triangular": 23,
+        "no_objetivo": 13
+      },
+      "forma_color": {
+        "cubo rojo": 30,
+        "cilindro rojo": 32,
+        "prisma_triangular rojo": 16,
+        "no_objetivo rojo": 13,
+        "cilindro verde": 4,
+        "prisma_triangular verde": 7
+      },
+      "sesion": {
+        "sesion_01": 17,
+        "sesion_02": 24,
+        "sesion_04": 8,
+        "sesion_05": 34,
+        "sesion_08": 11,
+        "sesion_10": 8
+      }
+    },
+    "referencia_s10": {
+      "clase": {
+        "cubo": 30,
+        "cilindro": 28,
+        "prisma_triangular": 18,
+        "no_objetivo": 11
+      },
+      "forma_color": {
+        "cubo rojo": 17,
+        "cilindro rojo": 13,
+        "prisma_triangular rojo": 16,
+        "cubo verde": 13,
+        "cilindro verde": 15,
+        "prisma_triangular verde": 2,
+        "no_objetivo azul": 11
+      },
+      "sesion": {
+        "sesion_10": 87
+      }
+    }
+  },
+  "exclusions": {
+    "caja_toca_borde": 116,
+    "menor_min_crop_px": 82,
+    "margen_temporal": 28,
+    "recorte_toca_borde": 17,
+    "aspecto_invalido": 16,
+    "sin_recorte:varios_candidatos_sin_dominante": 127,
+    "rechazada": 317,
+    "sin_recorte:sin_candidato": 94
+  },
+  "split": {
+    "fold": 0,
+    "minimum_deficit": 0,
+    "missing_train_classes": 0,
+    "margin_photos": 2
+  },
+  "audit": {
+    "original_overlap": 0,
+    "sha256_overlap": 0,
+    "block_overlap": 0,
+    "temporal_margin_overlap": 0,
+    "only_accepted": true
+  },
+  "seed": 42,
+  "min_crop_px": 24,
+  "crop_margin": 0.12,
+  "preprocessing": {
+    "size": 64,
+    "channels": "rgb",
+    "pad": "constant",
+    "interpolation": "area",
+    "normalization": "per_crop",
+    "edges": "sobel",
+    "color_stream": "rgb_unit",
+    "preprocessing_id": "pp1-8394c7980a18f567"
+  },
+  "dataset_before": {
+    "sha256": "f38aa09c8020727e66b760183f4e970aac9595a340b1ea5ad5f70913cd792883",
+    "bytes": 101560840,
+    "files": 1768
+  },
+  "parity": {
+    "n": 50,
+    "max_abs_delta": 0.0
+  },
+  "random_leakage": {
+    "label": "OPTIMISTA, con fuga; no se usa para elegir",
+    "validation_originals": 100,
+    "validation_originals_sharing_training_block": 100,
+    "fraction": 1.0,
+    "training_metrics": "pendiente de Colab"
+  },
+  "reference": "s10 consumida, incluida también en el pool; NO independiente",
+  "quality_policy": {
+    "aspect": [
+      0.35,
+      2.85
+    ],
+    "min_geometric_fill": 0.18,
+    "reject_border": true
+  },
+  "future_external_test": "sesión A: no disponible ni utilizada",
+  "dataset_after": {
+    "sha256": "f38aa09c8020727e66b760183f4e970aac9595a340b1ea5ad5f70913cd792883",
+    "bytes": 101560840,
+    "files": 1768
+  },
+  "zip": {
+    "bytes": 2639340,
+    "sha256": "811ce44ff022ca7ad827dc4db4d04af803ce7d307c346a91b47c4d1103509262"
+  }
+}

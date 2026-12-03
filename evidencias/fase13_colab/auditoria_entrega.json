@@ -1,0 +1,22 @@
+{
+  "foto_original_overlap": 0,
+  "bloque_overlap": 0,
+  "sha256_original_overlap": 0,
+  "png_exact_overlap": 0,
+  "original_counts": {
+    "entrenamiento": 399,
+    "validacion": 101
+  },
+  "crop_counts": {
+    "entrenamiento": 404,
+    "validacion": 102
+  },
+  "zip_sha256": "811ce44ff022ca7ad827dc4db4d04af803ce7d307c346a91b47c4d1103509262",
+  "source_after": {
+    "sha256": "f38aa09c8020727e66b760183f4e970aac9595a340b1ea5ad5f70913cd792883",
+    "bytes": 101560840,
+    "files": 1768
+  },
+  "source_unchanged": true,
+  "reference_is_independent": false
+}
