@@ -65,6 +65,8 @@ def main(argv=None) -> int:
     parser.add_argument("--out", type=Path,
                         default=ROOT / "evidencias" / "fase05d" / "verificacion_app.json")
     parser.add_argument("--sesion", default="sesion_10")
+    parser.add_argument("--solo-carga", action="store_true",
+                        help="Carga y textos sin consenso, sin necesitar caché ni fotos")
     args = parser.parse_args(argv)
 
     from ai.cnn_provider import load_shape_provider
@@ -89,6 +91,25 @@ def main(argv=None) -> int:
         return 2
     out["describe"] = provider.describe()
     out["cnn_text"] = _tab(provider).cnn_text()
+    if args.solo_carga:
+        out['nivel_de_evidencia'] = ('Carga del proveedor real y textos sin consenso, sin caché, '
+                                    'sin cámara, sin robot; no evalúa exactitud ni consenso con video')
+        provider.consensus.reset()
+        # Un fotograma sintético nunca alcanza el consenso 3/5. Recorre la vía
+        # real de presentación también en modelos sin cabeza de color.
+        import numpy as np
+        from app.autonomy_integration import describe_shape
+        sample = SimpleNamespace(context=np.full((96, 96, 3), 100, np.uint8),
+                                 context_origin=(0, 0), box=(24, 24, 40, 40), color='rojo')
+        shape = _frames(provider, sample, 1, 'm11-fixture-sin-consenso')
+        text = _tab(provider).target_shape_text(describe_shape(shape), 1)
+        out["sin_consenso"] = text
+        if "%" in text or "sin confirmar" not in text.lower():
+            raise RuntimeError(f"Texto sin consenso incoherente: {text}")
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(json.dumps(out, ensure_ascii=False))
+        return 0
     caches = sorted((Path(args.models_dir) / "_cache_recortes").glob("*/muestras.json"),
                     key=lambda p: p.stat().st_mtime)
     if not caches:
