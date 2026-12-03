@@ -164,6 +164,9 @@ def _export(source, output, evidence, min_crop_px=24, seed=42):
                      'brillo': sample.brightness, 'nitidez': float(cv2.Laplacian(gray, cv2.CV_64F).var()),
                      'motivo_exclusion': reason, 'archivo': '', 'sha256_original': sample.sha256})
     assignment, blocks, split_info = split_groups(accepted, seed)
+    margins = sorted({s.crop_margin for s in accepted})
+    if len(margins) != 1:
+        raise ValueError(f'Márgenes de recorte incompatibles: {margins}')
     audit = audit_split(accepted, assignment, blocks)
     if split_info['minimum_deficit'] or split_info['missing_train_classes']:
         raise ValueError(f'No hay bloques suficientes para ≥15 recortes por forma y todas las clases en entrenamiento: {split_info}')
@@ -217,7 +220,7 @@ def _export(source, output, evidence, min_crop_px=24, seed=42):
     train_blocks = {blocks[o] for o in originals if o not in val_o}
     contaminated = sum(blocks[o] in train_blocks for o in val_o)
     summary = {'counts': counts, 'exclusions': dict(Counter(r['motivo_exclusion'] for r in rows if r.get('motivo_exclusion'))),
-               'split': split_info, 'audit':audit, 'seed': seed, 'min_crop_px': min_crop_px, 'crop_margin': .12,
+               'split': split_info, 'audit':audit, 'seed': seed, 'min_crop_px': min_crop_px, 'crop_margin': margins[0],
                'preprocessing': FC_SPEC.to_jsonable(), 'dataset_before': before,
                'parity': {'n': len(deltas), 'max_abs_delta': max(deltas, default=None)},
                'random_leakage': {'label': 'OPTIMISTA, con fuga; no se usa para elegir', 'validation_originals': len(val_o),

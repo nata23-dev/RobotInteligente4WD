@@ -72,6 +72,7 @@ def import_model(source, models, name, zip_path, verifier=True):
             raise ValueError(f'Exportación rechazada: paridad >1e-6: {parity}')
         check = model(self_check_input(64,6)[None],training=False)
         config = report['export_config']
+        sessions = config['counts']
         meta = {'schema_version':1,'version':name,'created_utc':datetime.now(timezone.utc).isoformat(),
                 'classes':classes,'preprocessing':FC_SPEC.to_jsonable(),'input_shape':[64,64,6],
                 'crop_margin':config['crop_margin'],'min_crop_px':config['min_crop_px'],
@@ -83,6 +84,11 @@ def import_model(source, models, name, zip_path, verifier=True):
                 'provenance':{'source':'Google Colab','seed':report['seed'],'data_zip_sha256':report['data_zip_sha256'],
                               'splits':report['splits'],'config':report['config'],'consumed_s10':True},
                 'parity':parity,'consensus_recommended':{'n':3,'m':5},
+                'sesiones_entrenamiento':sorted(sessions['entrenamiento']['sesion']),
+                'sesiones_seleccion':sorted(sessions['validacion']['sesion']),
+                'sesiones_consumidas':['sesion_10'],
+                'architecture':{'filters':[model.get_layer(f'conv{i}').filters for i in range(3)],
+                                'pretrained':False,'params':int(model.count_params())},
                 'limits':['Sin prueba externa A ni validación física. s10 consumida.',
                           'Los umbrales por recorte no validan falsas confirmaciones temporales.']}
         if with_color:
