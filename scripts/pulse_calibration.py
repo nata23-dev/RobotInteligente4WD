@@ -97,7 +97,12 @@ def minimum_effective(points, threshold):
 
 def build_table(text):
     rows = read_rows(text)
-    data = dict(schema_version=2, source="measured", date="2026-12-02",
+    dates = ["2026-12-02"]
+    for row in rows:
+        match = re.search(r"fecha=(\d{4}-\d{2}-\d{2})", row["note"])
+        if match:
+            dates.append(match.group(1))
+    data = dict(schema_version=2, source="measured", date=max(dates),
                 operator="operador del proyecto",
                 surface="superficie plana; sin cuadrícula certificada",
                 battery_note="no registrada", effect_threshold={"cm": 0.5, "deg": 2.0},
@@ -115,6 +120,8 @@ def build_table(text):
         data["notes"].append(f"{name} {ms} ms: cota inferior (se pasa poco); "
                              "estimación por conteo, no ángulo directo medido.")
     ignored, warnings = [], []
+    atras_ranges = []
+    atras_meta = None
     for name in CORE_PATTERNS:
         points = []
         for ms in sorted({r["ms"] for r in rows if r["name"] == name}):
@@ -139,8 +146,19 @@ def build_table(text):
             complete = len(drifts) == len(valid)
             if drifts and not complete:
                 warnings.append(f"{name} {ms} ms: deriva parcial; se conserva null")
-            if name == "derecha" and ms in (200, 350) and len(set(values)) == 1:
-                warnings.append(f"derecha {ms} ms: tres valores idénticos; confirmar mediciones independientes")
+            if (((name == "derecha" and ms in (200, 350)) or (name == "atras" and ms == 350))
+                    and len(set(values)) == 1):
+                warnings.append(f"{name} {ms} ms: tres valores idénticos; confirmar mediciones independientes")
+            if name == "atras" and any("medido_fisicamente" in r["note"] for r in valid):
+                atras_ranges.append(f"{ms}ms={min(values):.1f}..{max(values):.1f} (n={len(valid)})")
+                if atras_meta is None:
+                    sample_note = next(r["note"] for r in valid if "medido_fisicamente" in r["note"])
+                    f_match = re.search(r"fecha=(\d{4}-\d{2}-\d{2})", sample_note)
+                    s_match = re.search(r"fuente=([^;]+)", sample_note)
+                    atras_meta = (
+                        f_match.group(1) if f_match else data["date"],
+                        s_match.group(1).strip() if s_match else "operadora",
+                    )
             points.append(dict(ms=ms, n=len(valid), mean=statistics.mean(values), std=std,
                                drift_mean=statistics.mean(drifts) if complete else None,
                                drift_std=statistics.stdev(drifts) if complete else None))
@@ -148,6 +166,15 @@ def build_table(text):
         threshold = max(data["effect_threshold"][unit], 2 * data["measurement_resolution"][unit])
         data["patterns"][name] = dict(unit=unit, points=points,
                                       min_effective_ms=minimum_effective(points, threshold))
+    if atras_ranges and atras_meta is not None:
+        fecha, fuente = atras_meta
+        atras_pts = data["patterns"]["atras"]["points"]
+        ms_lo, ms_hi = atras_pts[0]["ms"], atras_pts[-1]["ms"]
+        data["notes"].append(
+            f"atras: medido_fisicamente {fecha}, fuente {fuente}; deriva no medida (null). "
+            f"No lineal (arranque/inercia); no extrapolar fuera de {ms_lo}-{ms_hi} ms."
+        )
+        data["notes"].append("atras rangos [min..max] cm: " + "; ".join(atras_ranges) + ".")
     return PulseTable(data).to_jsonable(), ignored, warnings
 
 
@@ -156,7 +183,7 @@ def serialize(data):
 
 
 def report(data, ignored, warnings):
-    lines = ["Mediciones físicas del operador 2026-12-02; sin validación en lazo cerrado."]
+    lines = [f"Mediciones físicas del operador ({data['date']}); sin validación en lazo cerrado."]
     for name in CORE_PATTERNS:
         entry = data["patterns"][name]
         lines.append(f"{name} ({entry['unit']}): min_effective_ms={entry['min_effective_ms']}")
