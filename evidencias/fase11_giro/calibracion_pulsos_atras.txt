@@ -1,0 +1,51 @@
+﻿Mediciones físicas del operador (2026-12-03); sin validación en lazo cerrado.
+adelante (cm): min_effective_ms=50
+  50 ms n=3 media=2.133333 std=0.230940 deriva=no medida
+  100 ms n=3 media=6.333333 std=0.288675 deriva=no medida
+  200 ms n=3 media=13.500000 std=0.000000 deriva=no medida
+  350 ms n=3 media=23.566667 std=0.115470 deriva=no medida
+atras (cm): min_effective_ms=50
+  50 ms n=3 media=1.266667 std=0.251661 deriva=no medida
+  100 ms n=4 media=4.825000 std=0.464579 deriva=no medida
+  200 ms n=3 media=12.466667 std=0.152753 deriva=no medida
+  350 ms n=3 media=22.400000 std=0.000000 deriva=no medida
+izquierda (cm): min_effective_ms=100
+  50 ms n=3 media=0.833333 std=0.288675 deriva=1.000000 ± 0.000000 cm
+  100 ms n=3 media=1.733333 std=0.461880 deriva=2.000000 ± 0.500000 cm
+  200 ms n=3 media=4.166667 std=1.258306 deriva=5.000000 ± 0.500000 cm
+  350 ms n=3 media=8.166667 std=1.040833 deriva=7.500000 ± 1.500000 cm
+derecha (cm): min_effective_ms=100
+  50 ms n=3 media=0.500000 std=0.000000 deriva=no medida
+  100 ms n=3 media=1.400000 std=0.655744 deriva=no medida
+  200 ms n=3 media=5.000000 std=0.000000 deriva=no medida
+  350 ms n=3 media=11.000000 std=0.000000 deriva=no medida
+girar_izquierda (deg): min_effective_ms=50
+  50 ms n=3 media=9.000000 std=0.451128 deriva=no medida
+  100 ms n=3 media=22.500000 std=2.857143 deriva=no medida
+  200 ms n=3 media=45.000000 std=12.000000 deriva=no medida
+  380 ms n=3 media=90.000000 std=2.000000 deriva=no medida
+girar_derecha (deg): min_effective_ms=50
+  50 ms n=3 media=10.000000 std=0.557276 deriva=no medida
+  100 ms n=3 media=22.500000 std=2.857143 deriva=no medida
+  200 ms n=3 media=45.000000 std=12.000000 deriva=no medida
+  380 ms n=3 media=90.000000 std=2.000000 deriva=no medida
+Filas/puntos ignorados:
+fila 74: girar_izquierda 350 ms sin cifra; medido_con_rotulo_antiguo=girar_derecha;1 pulso y falta para 90 grados; sin cifra
+fila 75: girar_izquierda 350 ms sin cifra; medido_con_rotulo_antiguo=girar_derecha;1 pulso y falta para 90 grados; sin cifra
+girar_izquierda 350 ms omitido: n=0 < 3
+fila 60: girar_derecha 350 ms sin cifra; medido_con_rotulo_antiguo=girar_izquierda;1 pulso no llega a 90 grados; sin cifra
+fila 61: girar_derecha 350 ms sin cifra; medido_con_rotulo_antiguo=girar_izquierda;1 pulso no llega a 90 grados; sin cifra
+girar_derecha 350 ms omitido: n=0 < 3
+Advertencias:
+atras 350 ms: tres valores idénticos; confirmar mediciones independientes
+derecha 200 ms: tres valores idénticos; confirmar mediciones independientes
+derecha 350 ms: tres valores idénticos; confirmar mediciones independientes
+Giros: estimaciones por conteo de pulsos hasta 90°, sin transportador; std incluye cuantización.
+Giros N=1 con nota de ángulo directo: std=2×resolución_deg=2°; no validado en lazo cerrado.
+min_effective_ms: primer punto cuyo mean y todos los posteriores >= max(umbral, 2×resolución): 1 cm / 2°.
+Giros reasignados el 2026-12-02 a nombres físicos: antihorario=girar_izquierda; horario=girar_derecha.
+La reasignación deriva de la observación del operador, no de una medición nueva. El CSV conserva el rótulo antiguo en cada fila de giro.
+Deriva null: no medida. Patrones sin datos: no utilizables. Mediciones por un operador, sin validación en lazo cerrado.
+girar_derecha 200 ms: cota inferior (se pasa poco); estimación por conteo, no ángulo directo medido.
+atras: medido_fisicamente 2026-12-03, fuente operadora; deriva no medida (null). No lineal (arranque/inercia); no extrapolar fuera de 50-350 ms.
+atras rangos [min..max] cm: 50ms=1.0..1.5 (n=3); 100ms=4.2..5.3 (n=4); 200ms=12.3..12.6 (n=3); 350ms=22.4..22.4 (n=3).

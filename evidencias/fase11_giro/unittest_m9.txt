@@ -1,0 +1,56 @@
+test_atras_measured_points_stats_and_metadata (tests.test_turn_and_atras.AtrasPulseTableTests.test_atras_measured_points_stats_and_metadata) ... ok
+test_atras_monotone_interpolation_and_nonlinearity (tests.test_turn_and_atras.AtrasPulseTableTests.test_atras_monotone_interpolation_and_nonlinearity) ... ok
+test_atras_rejects_extrapolation_outside_measured_range (tests.test_turn_and_atras.AtrasPulseTableTests.test_atras_rejects_extrapolation_outside_measured_range) ... ok
+test_atras_usable_for_overshoot_recovery_in_fuzzy_and_world (tests.test_turn_and_atras.AtrasPulseTableTests.test_atras_usable_for_overshoot_recovery_in_fuzzy_and_world) ... ok
+test_error_sign_to_fuzzy_turn_pattern_and_wheel_polarity (tests.test_turn_and_atras.EndToEndTurnCoherenceTests.test_error_sign_to_fuzzy_turn_pattern_and_wheel_polarity) ... ok
+test_heuristic_fuzzy_pattern_world_reduces_horizontal_error_both_sides (tests.test_turn_and_atras.EndToEndTurnCoherenceTests.test_heuristic_fuzzy_pattern_world_reduces_horizontal_error_both_sides) ... ok
+test_heuristic_transport_marker_turn_coherence_both_sides (tests.test_turn_and_atras.EndToEndTurnCoherenceTests.test_heuristic_transport_marker_turn_coherence_both_sides) ... ok
+test_patterns_produce_expected_wheel_and_yaw_signs (tests.test_turn_and_atras.TurnSignAndPatternTests.test_patterns_produce_expected_wheel_and_yaw_signs) ... ok
+test_public_configs_and_live_sim_mapping_match_patterns (tests.test_turn_and_atras.TurnSignAndPatternTests.test_public_configs_and_live_sim_mapping_match_patterns) ... ok
+test_runner_settings_preserves_turn_and_atras_wheel_vectors (tests.test_turn_and_atras.TurnSignAndPatternTests.test_runner_settings_preserves_turn_and_atras_wheel_vectors) ... ok
+test_actual_readonly_destination (tests.test_pulse_calibration.CalibrationTest.test_actual_readonly_destination) ... ok
+test_atomic_overwrite_and_failure_preserves_destination (tests.test_pulse_calibration.CalibrationTest.test_atomic_overwrite_and_failure_preserves_destination) ... ok
+test_bad_csv_fields (tests.test_pulse_calibration.CalibrationTest.test_bad_csv_fields) ... ok
+test_count_uncertainty_and_lower_bound (tests.test_pulse_calibration.CalibrationTest.test_count_uncertainty_and_lower_bound) ... ok
+test_force_twice_is_byte_identical_and_cli_refuses_without_force (tests.test_pulse_calibration.CalibrationTest.test_force_twice_is_byte_identical_and_cli_refuses_without_force) ... ok
+test_kinematic_names_from_wheel_polarities (tests.test_pulse_calibration.CalibrationTest.test_kinematic_names_from_wheel_polarities) ... ok
+test_lower_bound_follows_csv_pattern_and_duration (tests.test_pulse_calibration.CalibrationTest.test_lower_bound_follows_csv_pattern_and_duration) ... ok
+test_measured_table_does_not_open_hardware_gates (tests.test_pulse_calibration.CalibrationTest.test_measured_table_does_not_open_hardware_gates) ... ok
+test_omissions_partial_drift_and_nonmonotone_minimum (tests.test_pulse_calibration.CalibrationTest.test_omissions_partial_drift_and_nonmonotone_minimum) ... ok
+test_reassigned_rows_preserve_original_label_and_detect_missing_trace (tests.test_pulse_calibration.CalibrationTest.test_reassigned_rows_preserve_original_label_and_detect_missing_trace) ... ok
+test_signs_against_apply_drive (tests.test_pulse_calibration.CalibrationTest.test_signs_against_apply_drive) ... ok
+test_v2_null_pair_interpolation_notes_and_v1_compatibility (tests.test_pulse_calibration.CalibrationTest.test_v2_null_pair_interpolation_notes_and_v1_compatibility) ... ok
+test_versioned_integrity_and_regression (tests.test_pulse_calibration.CalibrationTest.test_versioned_integrity_and_regression) ... ok
+test_load_errors (tests.test_pulse_table.LoadTest.test_load_errors) ... ok
+test_load_roundtrip_and_no_writes (tests.test_pulse_table.LoadTest.test_load_roundtrip_and_no_writes) ... ok
+test_source_data_not_aliased (tests.test_pulse_table.LoadTest.test_source_data_not_aliased) ... ok
+test_measured_allowed_everywhere (tests.test_pulse_table.PlaceholderTest.test_measured_allowed_everywhere) ... ok
+test_placeholder_only_in_simulation (tests.test_pulse_table.PlaceholderTest.test_placeholder_only_in_simulation) ... ok
+test_exact_point (tests.test_pulse_table.PredictTest.test_exact_point) ... ok
+test_linear_interpolation_inside_range (tests.test_pulse_table.PredictTest.test_linear_interpolation_inside_range) ... ok
+test_ms_type (tests.test_pulse_table.PredictTest.test_ms_type) ... ok
+test_never_extrapolates (tests.test_pulse_table.PredictTest.test_never_extrapolates) ... ok
+test_read_only (tests.test_pulse_table.PredictTest.test_read_only) ... ok
+test_field_errors (tests.test_pulse_table.ValidationTest.test_field_errors) ... ok
+test_measured_requires_three_repetitions (tests.test_pulse_table.ValidationTest.test_measured_requires_three_repetitions) ... ok
+test_ms_strictly_increasing_and_in_range (tests.test_pulse_table.ValidationTest.test_ms_strictly_increasing_and_in_range) ... ok
+test_six_patterns_required_and_independent (tests.test_pulse_table.ValidationTest.test_six_patterns_required_and_independent) ... ok
+test_unknown_pattern_query (tests.test_pulse_table.ValidationTest.test_unknown_pattern_query) ... ok
+test_unusable_pattern (tests.test_pulse_table.ValidationTest.test_unusable_pattern) ... ok
+test_valid_measured (tests.test_pulse_table.ValidationTest.test_valid_measured) ... ok
+test_absent_private_file (tests.test_config.ConfigTests.test_absent_private_file) ... ok
+test_base_defaults_firmware_cap_and_migration (tests.test_config.ConfigTests.test_base_defaults_firmware_cap_and_migration) ... ok
+test_defaults_and_persistence (tests.test_config.ConfigTests.test_defaults_and_persistence) ... ok
+test_invalid_pulses (tests.test_config.ConfigTests.test_invalid_pulses) ... ok
+test_network_and_times (tests.test_config.ConfigTests.test_network_and_times) ... ok
+test_patterns (tests.test_config.ConfigTests.test_patterns) ... ok
+test_protocol_rejects_incorrect_fields (tests.test_config.ConfigTests.test_protocol_rejects_incorrect_fields) ... ok
+test_public_example_and_ignore (tests.test_config.ConfigTests.test_public_example_and_ignore) ... ok
+test_servo_hard_limits_and_home (tests.test_config.ConfigTests.test_servo_hard_limits_and_home) ... ok
+test_turn_migration_branches_idempotence_and_no_write (tests.test_config.ConfigTests.test_turn_migration_branches_idempotence_and_no_write) ... ok
+test_unknown_fields_and_missing_patterns (tests.test_config.ConfigTests.test_unknown_fields_and_missing_patterns) ... ok
+
+----------------------------------------------------------------------
+Ran 51 tests in 0.798s
+
+OK

@@ -1,6 +1,6 @@
 {
   "battery_note": "no registrada",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "effect_threshold": {
     "cm": 0.5,
     "deg": 2.0
@@ -16,7 +16,9 @@
     "Giros reasignados el 2026-12-02 a nombres físicos: antihorario=girar_izquierda; horario=girar_derecha.",
     "La reasignación deriva de la observación del operador, no de una medición nueva. El CSV conserva el rótulo antiguo en cada fila de giro.",
     "Deriva null: no medida. Patrones sin datos: no utilizables. Mediciones por un operador, sin validación en lazo cerrado.",
-    "girar_derecha 200 ms: cota inferior (se pasa poco); estimación por conteo, no ángulo directo medido."
+    "girar_derecha 200 ms: cota inferior (se pasa poco); estimación por conteo, no ángulo directo medido.",
+    "atras: medido_fisicamente 2026-12-03, fuente operadora; deriva no medida (null). No lineal (arranque/inercia); no extrapolar fuera de 50-350 ms.",
+    "atras rangos [min..max] cm: 50ms=1.0..1.5 (n=3); 100ms=4.2..5.3 (n=4); 200ms=12.3..12.6 (n=3); 350ms=22.4..22.4 (n=3)."
   ],
   "operator": "operador del proyecto",
   "patterns": {
@@ -59,8 +61,41 @@
       "unit": "cm"
     },
     "atras": {
-      "min_effective_ms": null,
-      "points": [],
+      "min_effective_ms": 50,
+      "points": [
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 1.2666666666666666,
+          "ms": 50,
+          "n": 3,
+          "std": 0.2516611478423583
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 4.825,
+          "ms": 100,
+          "n": 4,
+          "std": 0.46457866215887833
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 12.466666666666667,
+          "ms": 200,
+          "n": 3,
+          "std": 0.15275252316519414
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 22.4,
+          "ms": 350,
+          "n": 3,
+          "std": 0.0
+        }
+      ],
       "unit": "cm"
     },
     "derecha": {

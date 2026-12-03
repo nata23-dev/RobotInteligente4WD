@@ -1,0 +1,14 @@
+test_original_survives_perception_failure_and_expires (tests.test_external_review.OriginalIndependenceUITests.test_original_survives_perception_failure_and_expires) ... FAIL
+
+======================================================================
+FAIL: test_original_survives_perception_failure_and_expires (tests.test_external_review.OriginalIndependenceUITests.test_original_survives_perception_failure_and_expires)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\RobotInteligente4WD_wt\Giro\tests\test_external_review.py", line 470, in test_original_survives_perception_failure_and_expires
+    self.assertIsNotNone(w.auto.video.photo)
+AssertionError: unexpectedly None
+
+----------------------------------------------------------------------
+Ran 1 test in 2.649s
+
+FAILED (failures=1)

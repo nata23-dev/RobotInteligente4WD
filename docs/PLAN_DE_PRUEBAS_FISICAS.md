@@ -40,9 +40,11 @@ Confirmar también la reasignación M7a-FIX de las mediciones antiguas: el arreg
 antihorario es `girar_izquierda` (estimación por conteo: 9° por pulso de 50 ms) y
 el horario es `girar_derecha` (10° a 50 ms). Primero comprobar los sentidos con
 ruedas en el aire; solo después, en piso y bajo las condiciones seguras del plan,
-comprobar la coherencia de esas estimaciones. Ruedas suspendidas no miden el ángulo
+comprobar la coherencia de esas estimaciones con pulsos de **200 y 350 ms** para
+`girar_derecha` y `girar_izquierda`. Ruedas suspendidas no miden el ángulo
 real del chasis; registrar resultado, condiciones y evidencia, sin darlo por validado.
-Las diagonales quedan pendientes de comprobación física antes de usarse.
+Las diagonales y los sentidos laterales (`izquierda`/`derecha`), así como la deriva
+de `atras`, quedan pendientes de comprobación física antes de usarse en hardware real.
 
 Cada prueba requiere resultado, condiciones, responsable y evidencia real. Una prueba fallida bloquea avanzar a acciones que dependan de ella. Antes de cualquier recolección autónoma deben estar confirmados agarre/deposito de las tres formas a altura fija, suministro eléctrico, dirección real de patrones, campo visual, estabilidad de enlace y funcionamiento de parada/caducidad. Esta fase no afirma capacidad de elevación, detección de colisión, atasco, agarre o posición física.
 
