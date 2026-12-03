@@ -35,7 +35,8 @@ class CalibrationTest(unittest.TestCase):
             # Las cifras siguen al arreglo medido, renombrado tras corregir giros.
             "girar_izquierda": ([9, 22.5, 45, 90], 50),
             "girar_derecha": ([10, 22.5, 45, 90], 50),
-            "atras": ([], None),
+            # Mediciones físicas de atras incorporadas el 2026-12-03 (M9).
+            "atras": ([3.8/3, 4.825, 37.4/3, 22.4], 50),
         }
         for name, (means, minimum) in expected.items():
             entry = self.data["patterns"][name]
@@ -43,9 +44,11 @@ class CalibrationTest(unittest.TestCase):
             self.assertEqual(len(entry["points"]), len(means))
             for p, mean in zip(entry["points"], means):
                 self.assertAlmostEqual(p["mean"], mean)
+        self.assertEqual([p["n"] for p in self.data["patterns"]["atras"]["points"]], [3, 4, 3, 3])
+        self.assertEqual(self.data["date"], "2026-12-03")
         self.assertEqual([p["drift_mean"] for p in self.data["patterns"]["izquierda"]["points"]],
                          [1, 2, 5, 7.5])
-        self.assertEqual(len(self.warnings), 2)
+        self.assertEqual(len(self.warnings), 3)  # derecha 200/350 ms y atras 350 ms idénticos
         self.assertEqual(len(self.ignored), 6)  # cuatro filas y dos puntos sin cifras
 
     def test_signs_against_apply_drive(self):
