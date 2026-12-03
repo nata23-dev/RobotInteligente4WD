@@ -26,3 +26,11 @@ un máximo explícito hasta 115° por compatibilidad con firmware; eso no certif
 mecánica en este montaje. No fuerce topes.
 
 STOP GLOBAL y Escape están disponibles en el diálogo. STOP conserva la política anterior del firmware; no desconecta alimentación ni garantiza que el PWM del servo se libere. Para Liberar, desarme, espere reposo, sujete brazo/carga y confirme. No se amplían límites ni se ejecutan barridos automáticos.
+
+## Actualización 03/12/2026 — nota M10 (parámetros de garra y base)
+
+Desde M10 (`feat/fase-12-parametros`, ver [PARAMETROS_GARRA_Y_MOVIMIENTO.md](PARAMETROS_GARRA_Y_MOVIMIENTO.md)):
+
+- **Límite lógico obligatorio en Python:** `app/config.py::servo_limits` y `check_servo_target` imponen la intersección del rango configurado con el rango lógico **base 35°–90°** y **garra 35°–60°** tanto en la interfaz manual (`ui/tabs/manual.py`) como en el despachador (`control/command_dispatcher.py`) y `RunnerSettings` (`control/autonomy.py`). Aunque un `config.local.json` conserve un `servos.base.max` personalizado mayor que 90° (el firmware sigue admitiendo hasta 115°), Python rechaza cualquier objetivo de base fuera de 35°–90° con un mensaje claro y sin recortarlo.
+- **Atajos manuales actualizados:** en Manual → Garra se añaden atajos medidos por figura (**Cubo 45°**, **Cilindro 48°**, **Prisma 47°**) y el antiguo botón «Cerrar provisional» pasa a llamarse **Total 35°** (sin pieza). En Manual → Base se añade el botón **Detección 35°** y la sección de configuración `arm` (`base_detect_deg = 35`, `base_grasp_deg = 75`).
+- **Evidencia:** implementado y probado con fixtures; **no probado físicamente** sobre el robot real. Los ángulos siguen siendo órdenes de PWM, no posiciones medidas ni confirmación de agarre.
