@@ -27,6 +27,17 @@ Crear una sesión de evidencia con fotos del cableado, firmware instalado, IP, f
 
 ## Criterio de aprobación
 
+### M7a — sentidos posteriores a la corrección del 02/12/2026 (obligatoria, pendiente)
+
+Ejecuta el operador: primero con ruedas en el aire, zona despejada, corte físico accesible
+y P0 contenido; después, si es seguro, en superficie plana. Registrar fecha, responsable,
+configuración aplicada, pulso y video visto desde arriba. `Giro izquierdo`: el frente gira
+antihorario; `Giro derecho`: horario; `izquierda`: desplazamiento hacia su izquierda;
+`derecha`: hacia su derecha. Un ACK no demuestra estos movimientos. Revisar los avisos
+de migración antes de armar; una combinación parcial o personalizada exige revisar ambos giros.
+Hasta registrar esta prueba: **corregido en código, no validado físicamente**.
+Las diagonales quedan pendientes de comprobación física antes de usarse.
+
 Cada prueba requiere resultado, condiciones, responsable y evidencia real. Una prueba fallida bloquea avanzar a acciones que dependan de ella. Antes de cualquier recolección autónoma deben estar confirmados agarre/deposito de las tres formas a altura fija, suministro eléctrico, dirección real de patrones, campo visual, estabilidad de enlace y funcionamiento de parada/caducidad. Esta fase no afirma capacidad de elevación, detección de colisión, atasco, agarre o posición física.
 
 La siguiente acción exacta es F01–F03 sin movimiento: confirmar binario instalado, red común y cámara; después el operador decide iniciar las pruebas escalonadas de actuadores.

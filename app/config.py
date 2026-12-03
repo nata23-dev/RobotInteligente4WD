@@ -3,19 +3,22 @@
 import copy
 import json
 import math
+import logging
 from pathlib import Path
 from urllib.parse import urlsplit
 from app import vision_config
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = ROOT / "config.local.json"
+log = logging.getLogger(__name__)
 PATTERNS = {
     "adelante": [-1, 1, -1, 1],
     "atras": [1, -1, 1, -1],
     "izquierda": [1, 1, -1, -1],
     "derecha": [-1, -1, 1, 1],
-    "girar_izquierda": [-1, -1, -1, -1],
-    "girar_derecha": [1, 1, 1, 1],
+    # Corregidos tras observación física del operador (02/12/2026).
+    "girar_izquierda": [1, 1, 1, 1],
+    "girar_derecha": [-1, -1, -1, -1],
     "diagonal_frente_izquierda": [-1, 0, 0, 1],
     "diagonal_frente_derecha": [0, 1, -1, 0],
     "diagonal_atras_izquierda": [0, -1, 1, 0],
@@ -152,11 +155,24 @@ def validate(c):
 
 
 def load(path=LOCAL):
-    return (
-        validate(json.loads(Path(path).read_text(encoding="utf-8")))
-        if Path(path).exists()
-        else defaults()
-    )
+    if not Path(path).exists():
+        return defaults()
+    c = validate(json.loads(Path(path).read_text(encoding="utf-8")))
+    patterns = c["patterns"]
+    old = (patterns["girar_izquierda"] == [-1, -1, -1, -1]
+           and patterns["girar_derecha"] == [1, 1, 1, 1])
+    current = all(patterns[name] == PATTERNS[name]
+                  for name in ("girar_izquierda", "girar_derecha"))
+    if old:
+        for name in ("girar_izquierda", "girar_derecha"):
+            patterns[name] = list(PATTERNS[name])
+        log.warning("patterns.girar_izquierda/girar_derecha: arreglos antiguos invertidos; "
+                    "migrados en memoria (02/12/2026). Confirme sentidos con ruedas en el aire; "
+                    "el archivo solo cambiará al guardar normalmente")
+    elif not current:
+        log.warning("patterns.girar_izquierda/girar_derecha: combinación parcial o personalizada; "
+                    "no se migra. Revisar ambos giros antes de mover")
+    return c
 
 
 def save(c, path=LOCAL):

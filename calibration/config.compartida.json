@@ -38,16 +38,16 @@
       1
     ],
     "girar_izquierda": [
-      -1,
-      -1,
-      -1,
-      -1
-    ],
-    "girar_derecha": [
       1,
       1,
       1,
       1
+    ],
+    "girar_derecha": [
+      -1,
+      -1,
+      -1,
+      -1
     ],
     "diagonal_frente_izquierda": [
       -1,

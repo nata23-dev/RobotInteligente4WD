@@ -20,6 +20,39 @@ class ConfigTests(unittest.TestCase):
     def test_absent_private_file(self):
         self.assertEqual(load(Path('no-existe.local.json')), defaults())
 
+    def test_turn_migration_branches_idempotence_and_no_write(self):
+        from app.config import PATTERNS, ROOT
+        for left, right, migrated, warning in (
+            ([-1]*4, [1]*4, True, True),
+            ([1]*4, [-1]*4, False, False),
+            ([-1]*4, [-1]*4, False, True),
+            ([1, 0, 1, 0], [0, -1, 0, -1], False, True),
+        ):
+            with self.subTest(left=left, right=right), tempfile.TemporaryDirectory() as directory:
+                p = Path(directory)/'fixture.json'
+                c = defaults()
+                c['patterns'].update(girar_izquierda=left, girar_derecha=right)
+                save(c, p)
+                before = p.read_bytes()
+                if warning:
+                    with self.assertLogs('app.config', level='WARNING') as logs:
+                        result = load(p)
+                    self.assertIn('patterns.girar_izquierda/girar_derecha', logs.output[0])
+                else:
+                    with self.assertNoLogs('app.config', level='WARNING'):
+                        result = load(p)
+                self.assertEqual(p.read_bytes(), before)
+                expected = PATTERNS if migrated else c['patterns']
+                for name in ('girar_izquierda', 'girar_derecha'):
+                    self.assertEqual(result['patterns'][name], expected[name])
+                save(result, p)
+                self.assertEqual(load(p), result)
+        # Los dos ejemplos públicos deben reflejar los nombres físicos corregidos.
+        for path in (ROOT/'config.example.json', ROOT/'calibration/config.compartida.json'):
+            c = json.loads(path.read_text(encoding='utf-8-sig'))
+            self.assertEqual(c['patterns']['girar_izquierda'], [1]*4)
+            self.assertEqual(c['patterns']['girar_derecha'], [-1]*4)
+
     def test_invalid_pulses(self):
         for v in (49, 701, True, 150.1):
             c = defaults()

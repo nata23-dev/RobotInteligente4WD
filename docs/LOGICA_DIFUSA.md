@@ -6,7 +6,9 @@ Rama `feat/fase-06-difusa`. Archivos: `ai/fuzzy.py` (inferencia), `ai/fuzzy_rule
 
 > **Nada de este módulo está calibrado.** Todos los parámetros son valores iniciales de diseño,
 > no mediciones (`default_config()["calibrated"] is False`). El sentido físico real de cada patrón
-> y la relación milisegundos ↔ desplazamiento están **pendientes de pruebas físicas** (M7/M7a).
+> se revisó con el operador el 02/12/2026: los giros estaban invertidos en los arreglos de rueda.
+> Corregidos en `PATTERNS`; la comprobación física posterior del código corregido sigue pendiente.
+> La relación milisegundos ↔ efecto tiene mediciones del operador en M7a, sin validar en lazo cerrado.
 
 ## 1. Qué hace
 
@@ -98,8 +100,10 @@ la proximidad (o 1,0 si es desconocida: caso conservador, ajuste
 
 Es la **única** tabla que relaciona el signo con los patrones (constante de código, no editable por
 JSON). Supone que para centrar un objeto que está a la izquierda el robot se desplaza o gira a la
-izquierda. **Pendiente de verificación física**: si en las pruebas físicas un patrón resultara
-invertido con el montaje definitivo de la cámara, se corrige solo aquí.
+izquierda. **Verificado por el operador el 02/12/2026**: los nombres de giro estaban
+invertidos respecto al movimiento físico; se corrigieron los arreglos de rueda en
+`app/config.py::PATTERNS`. `SIGN_TO_PATTERN` y los nombres permanecen iguales.
+La ejecución física posterior a la corrección está pendiente (plan de pruebas M7a).
 
 ## 4. Base de reglas (22 reglas, `ai/fuzzy_rules.py::RULES`)
 
