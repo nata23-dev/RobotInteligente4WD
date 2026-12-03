@@ -10,6 +10,7 @@ import time
 import uuid
 import cv2
 from dataset.storage import commit, consistent, root_lock
+from app.video_diagnostics import VideoDiagnostics
 
 SHAPES = ("cubo", "cilindro", "prisma_triangular")
 CAPTURE_SHAPES = SHAPES + ("no_objetivo",)
@@ -33,6 +34,7 @@ FIELDS = (
 class DatasetCapture:
     def __init__(self, destination):
         self.root = Path(destination)
+        self.diagnostics = VideoDiagnostics()
         self.lock = root_lock(self.root)
         with consistent(self.root):
             pass
@@ -106,19 +108,31 @@ class DatasetCapture:
         from ai.perception import Perception
         from ai.transforms import crop_bounds
         from dataset.quality import measure
-        from dataset.tools import review
 
         max_age = config["frame_max_age_s"]
+        started = time.perf_counter()
+        self.diagnostics.sample('capture_candidate_age_s', time.monotonic()-frame.received_at)
         self._validate(frame, shape, color, session, max_age, frame.source)
         guard()
         result = Perception(config["vision"]).process(frame)
+        self.diagnostics.sample('capture_perception_ms', (time.perf_counter()-started)*1000)
         with consistent(self.root):
-            previous = review(self.root)
+            # La calidad solo usa huellas históricas. review() resuelve y consulta
+            # cada ruta del dataset (y sus revisiones), O(n) operaciones de disco
+            # que pueden agotar la frescura antes de empezar la transacción.
+            # Se conserva la última entrada por original, igual que en review().
+            sidecar = self.root / "metadata/vision_v2.jsonl"
+            previous = {}
+            if sidecar.exists():
+                for line in sidecar.read_text(encoding="utf-8").splitlines():
+                    if line.strip():
+                        entry = json.loads(line)
+                        previous[entry["original"]] = entry.get("quality")
             quality = measure(
                 frame.image,
                 config["dataset_options"],
                 result.observation.objects,
-                [r["quality"] for r in previous if r.get("quality")],
+                [q for q in previous.values() if q],
             )
             if quality["rejections"]:
                 raise ValueError("; ".join(quality["rejections"]))
@@ -190,7 +204,12 @@ class DatasetCapture:
                 self._validate(frame, shape, color, session, max_age, frame.source)
                 guard()
 
+            prepared = time.perf_counter()
+            self.diagnostics.sample('capture_preparation_ms', (prepared-started)*1000)
             commit(self.root, files, check)
+            self.diagnostics.sample('capture_commit_ms', (time.perf_counter()-prepared)*1000)
+            self.diagnostics.sample('capture_total_ms', (time.perf_counter()-started)*1000)
+            self.diagnostics.event('captures_saved')
             return self.root / name, record
 
     def save(self, frame, shape, color, session, max_age=0.8, source="camara_real"):

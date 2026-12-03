@@ -1,5 +1,12 @@
 # Robot Inteligente — Estado, decisiones y plan maestro
 
+**Actualización de auditoría 03/12/2026:** el estado local de Integración
+(`6c044fc`) ya contiene CNN y módulos posteriores a M6; las descripciones
+históricas de «CNN pendiente» siguientes conservan su fecha. Se reprodujo
+un bloqueo de captura por recorrido del historial que consumía la frescura,
+con corrección aislada en `fix/auditoria-camara-dataset`. Véase §21 y el
+[informe de auditoría](docs/AUDITORIA_CAMARA_DATASET_2026_12_03.md).
+
 **Consolidación 29/11/2026:** clonación limpia desde GitHub comprobada sobre b566ae2: instalador, entorno nuevo, 190/190 pruebas, smoke simulado y hashes de 134 originales/59 derivados correctos. Evidencias de clon compartidas; actualización documental posterior sin cambios de funcionamiento. la política vigente publica materiales académicos completos: 134 originales reales, 59 derivados, metadatos, configuraciones técnicas saneadas, perfiles, evidencias y fuentes históricas. Etiquetas y calidad preservadas, sin correcciones ni entrenamiento. Base d32efa3, rama feat/fase-03-vision; main=4bd6ba6 sin integrar. No hay worktrees/stashes/M0/M1; ui/fase-01-1 es histórica. Respaldo verificado antes de cambios y hashes de dataset preservados. No se accedió al robot ni se cambió el funcionamiento. Las restricciones antiguas de publicación de fotografías/evidencias quedan sustituidas por la autorización actual, conservando credenciales privadas. Faltan PLAN_TECNICO_INTEGRADO_FASES_04_09.md, PROMPT_M0_INVENTARIO_DATASET.md y PROMPT_M1_CONTRATOS.md como archivos locales. [Informe, alcance y comprobaciones](docs/consolidacion/CONSOLIDACION_2026_11_29.md); [instalación y colaboración](README.md).
 
 
@@ -633,3 +640,80 @@ Registro M6 (30/11/2026), rama `feat/fase-08a-integracion`, worktree `C:\RobotIn
 2. Diagnóstico físico de P0 y mediciones P1–P6; después `autonomy.local.json` con valores medidos.
 3. Sombra con cámara real → propuesta con robot real (un pulso por aprobación) → solo entonces considerar `hardware`, fuera de la interfaz.
 4. Correcciones propuestas a sus dueños (H1–H4 de `docs/INTEGRACION_AUTONOMIA.md`). Integración en `main` solo con aprobación del usuario.
+
+## 21. Auditoría de cámara y captura del dataset — 03/12/2026
+
+Base de Integración `6c044fc`; corrección en `fix/auditoria-camara-dataset`,
+worktree `C:\RobotInteligente4WD_wt\CamaraDataset`. La carpeta principal permanece
+con `feat/fase-04-base` @ `e3bd85a`; no se confunden ambas versiones. M2/M2c/M2d
+ya están implementados, M2e sigue parcial y su entrenamiento previo continúa
+intacto. M0/M0b/M0c/M0d, M1, M3–M6, calibraciones M7a, HSV M8 y giros M9 están
+en el árbol de Integración. No se fusionó M10 ni se modificó `main`.
+
+**Revisado por código y reproducido con fixtures:** `DatasetCapture.save_record`
+llamaba a `dataset.tools.review()` para obtener huellas de duplicados; resolvía
+las rutas de todos los originales. Con 1250 registros sintéticos agotó el
+límite de 0,8 s y revirtió las cinco capturas por antigüedad. Se lee únicamente
+el historial de calidad del sidecar, preservando detección de duplicados,
+metadatos, interlocks y validaciones durante commit. Antes 0/5 guardadas,
+media 1427,710 ms; después 5/5, media 232,206 ms. Cinco muestras bajo carga de
+entrenamiento: no son garantías de latencia ni resultados de radio.
+
+**Implementado:** mutex separado para inferencia CNN y consultas UI; reloj de
+consenso al terminar cada inferencia; rechazo de timestamps futuros; visor que
+no revive snapshots caducados al redimensionar; reconexión incluso si release
+falla; mensajes específicos de admisión y métricas acotadas/exportables.
+No se modificaron firmware, contratos, controles de movimiento ni umbrales.
+
+**Probado con fixtures:** recepción/percepción continúan con CNN retenida;
+una captura y ráfaga de tres IDs distintos en temporales; detener/reiniciar;
+30 s de estabilidad sintética. Modelo operativo leído sobre imágenes sintéticas:
+14 inferencias, p50 10,284 ms / p95 32,181 ms; no es exactitud física.
+Trece regresiones nuevas cubren historial, rollback por caducidad, tiempos
+futuros, visor, release, consulta UI, voto tardío, métricas/categorías de rechazo
+y espera de nuevo ID cuando el periodo del video supera el intervalo de ráfaga,
+y cierre idempotente de la ventana ante dos solicitudes de destrucción.
+También cubren liberar el bloqueo del resumen antes de recorrer imágenes,
+agrupar sus solicitudes y no calcular contadores descartados dentro de captura.
+La espera es cancelable/acotada y no admite imágenes más antiguas. Los mensajes
+se ubican en la franja inferior para conservar el layout compacto existente.
+
+El historial real fue consultado sin escrituras: sus comprobaciones de rutas
+consumieron 2,36–5,04 s para 1251 originales. Se retiró un conteo redundante
+dentro de la captura y se acortó el bloqueo del resumen de presentación.
+La suite de 1091 pruebas pasó con hilos acotados; tras esta última corrección,
+la suite vigente de **1094** pasó: **1076 aprobadas, 0 fallos, 0 errores y
+18 omitidas** por TensorFlow ausente, 431,562 s. OpenCV/BLAS a un hilo y
+prioridad AboveNormal solo del proceso de pruebas; no se cambiaron defaults
+de la aplicación, aserciones ni guardas. Bajo el entrenamiento concurrente persiste un
+límite de recursos: una ráfaga gráfica de 640×480 terminó 4/10 al superar
+el margen durante percepción; se rechazó correctamente y no se certifica
+la captura estable bajo esa carga ni con hardware real.
+
+En la comprobación gráfica con las mismas condiciones acotadas de recursos,
+la ráfaga sí terminó **10/10 · Completada**, sin rechazos ni espera vencida:
+media 149,191 ms / p95 174,728 ms / máximo 180,792 ms por captura. Veinte
+layouts sin problemas y STOP visible. Esto es evidencia con fixtures;
+no sustituye la validación física ni borra el rechazo bajo carga normal.
+
+**Suite inicial vigente:** 1081 ejecutadas, 1061 aprobadas, un fallo UI y un
+error de caducidad de fixture, 18 omitidas por TensorFlow ausente. Se conserva
+la evidencia de esas incidencias anteriores; no se cambiaron pruebas existentes.
+La suite final y verificación gráfica quedan en el informe y sus JSON de cierre.
+
+**Integridad:** instantáneas de solo lectura de las dos copias vivas: 1251
+originales, 500 recortes y 1758 archivos de datos por copia; el worktree nuevo
+solo tiene lo versionado. Metadatos locales previos, galerías, modelos y
+configuraciones privadas conservados. No se abrió Application ni se ejecutó
+recover/consistent sobre el dataset vivo. Pruebas exclusivamente en temporales.
+
+**Intento físico autorizado, sin actuaciones:** 10 GET de estado sin respuesta,
+cuatro aperturas fallidas del stream y cero frames. El operador explicó que
+cambiar al Wi-Fi del robot interrumpe Internet; no se cambió la red y se dejaron
+comandos de diagnóstico offline. No atribuir esos timeouts a hardware o
+alimentación. No se enviaron movimientos, armado, servos, STOP ni heartbeat.
+**Físico validado y validación definitiva: pendientes.** P0 y las compuertas
+físicas conservan su estado anterior; no hay autorización autónoma nueva.
+
+Informe completo, rutas/funciones, métricas, pruebas físicas exactas, riesgos y
+resultados finales: `docs/AUDITORIA_CAMARA_DATASET_2026_12_03.md`.

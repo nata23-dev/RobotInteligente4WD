@@ -157,10 +157,13 @@ def main():
                 pump(window, 0.05)
                 if process:
                     memory.append(process.memory_info().rss)
-            report["fixture_capture_count"] = len(
-                list(Path(d).rglob("images/**/*.png"))
-            )
-            report["real_dataset_count"] = sum(app.dataset.counts().values())
+            # No confundir una cuenta parcial con el resultado de la ráfaga:
+            # procesar también los eventos finales antes de medir.
+            burst_deadline = time.monotonic() + 20
+            while app.burst.running and time.monotonic() < burst_deadline:
+                pump(window, 0.05)
+            report["burst_wait_timeout"] = app.burst.running
+            pump(window, 0.1)
             steady = []
             steady_start = time.perf_counter()
             cpu = time.process_time()
@@ -206,6 +209,11 @@ def main():
                 + str([window.winfo_screenwidth(), window.winfo_screenheight()])
                 + ". Capturas inspeccionables dentro de él. 1600/1920 verificados geométricamente; 1024 no admitido, mínimo 1200x650."
             )
+            report["fixture_capture_count"] = len(list(Path(d).rglob("images/**/*.png")))
+            report["real_dataset_count"] = sum(app.dataset.counts().values())
+            report["capture_diagnostics"] = app.dataset.diagnostics.snapshot()
+            report["burst_status"] = window.dataset.burst_message.get()
+            report["burst_running"] = app.burst.running
             report["vision"] = dict(app.vision.snapshot(), result=None)
             report["requests"] = app.dispatcher.bridge.history
         finally:

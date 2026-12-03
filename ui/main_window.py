@@ -282,6 +282,11 @@ class MainWindow(tk.Tk):
         self._tick_id = self.after(80, self.tick)
 
     def destroy(self):
+        # El tick de cierre y el propietario de la ventana pueden coincidir.
+        # No volver a invocar Tcl sobre una aplicación ya destruida.
+        if getattr(self, '_destroyed', False):
+            return
+        self._destroyed = True
         if getattr(self, "_tick_id", None):
             self.after_cancel(self._tick_id)
             self._tick_id = None
@@ -337,17 +342,8 @@ class MainWindow(tk.Tk):
             self.auto.refresh(metrics)
         if selected == 1:
             self.manual.refresh()
-        can_capture = (
-            cam["fresh"]
-            and not s["session_authorized"]
-            and not d.state.get("armed")
-            and not d.state.get("motor_activo")
-            and not d.state.get("brazo_ocupado")
-        )
-        try:
-            self.app.capture_guard()
-        except PermissionError:
-            can_capture = False
+        can_capture, capture_reason = self.app.capture_status()
+        self.dataset.set_capture_status(capture_reason)
         self.dataset.capture_button.state(
             ["!disabled"] if can_capture else ["disabled"]
         )

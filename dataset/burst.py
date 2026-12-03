@@ -68,7 +68,13 @@ class Burst:
                     if generation is not None and frame.generation != generation:
                         raise ValueError("Cambio de sesión de cámara")
                     if time.monotonic() >= deadline:
-                        break
+                        if (frame.generation, frame.id) != last:
+                            break
+                        # El intervalo es un mínimo, no una garantía de FPS.
+                        # Si todavía no llegó otro frame, esperar de forma
+                        # cancelable y acotada; nunca guardar el anterior otra vez.
+                        if time.monotonic() >= deadline + snap.get("max_age_s", 0.8):
+                            raise ValueError("La cámara no proporcionó un fotograma nuevo")
                     self.cancel.wait(0.03)
                 identity = (frame.generation, frame.id)
                 if identity == last:

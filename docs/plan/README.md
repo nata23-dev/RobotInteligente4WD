@@ -1,5 +1,14 @@
 # Plan técnico y prompts por módulo (fases 04–09)
 
+**Contraste local 03/12/2026:** Integración en `6c044fc` contiene CNN M2,
+variantes M2c/M2d, M2e parcial, calibraciones M7a y cambios HSV/giros posteriores.
+Las cifras históricas inferiores no son la suite vigente: la auditoría ejecutó
+1081 pruebas antes de corregir (1061 aprobadas, 1 fallo, 1 error, 18 omitidas).
+Corrección aislada en `fix/auditoria-camara-dataset`; diagnóstico, métricas,
+pruebas finales y pendientes físicos en
+[`AUDITORIA_CAMARA_DATASET_2026_12_03.md`](../AUDITORIA_CAMARA_DATASET_2026_12_03.md).
+No se integró en `main` ni se modificaron datos vivos.
+
 Estos documentos provienen de las sesiones de planificación del 27–29/11/2026. Son **planificación**: lo que describen no está implementado salvo que un commit posterior lo demuestre. Orden de lectura:
 
 1. [`PLAN_TECNICO_INTEGRADO_FASES_04_09.md`](PLAN_TECNICO_INTEGRADO_FASES_04_09.md) — plan v2: arquitectura, contratos, sesión/propietario/seguridad, módulos M0–M8, niveles de validación y compuertas físicas.
@@ -16,8 +25,8 @@ Estos documentos provienen de las sesiones de planificación del 27–29/11/2026
 | M4 | `PROMPT_M4_HEURISTICA_PERCEPCION_SIMULACION.md` | `feat/fase-07a-heuristica` | **implementado** (17b0759 + corrección M4.1 79e3164), probado en simulación; fusionado en la rama de integración |
 | M5 | `PROMPT_M5_RUNNER_SEGURIDAD.md` | `feat/fase-07b-autonomia` | **implementado** (8d67768), probado con simulador de firmware y dobles; fusionado en la rama de integración |
 | M6 | `PROMPT_M6_INTEGRACION.md` | `feat/fase-08a-integracion` | **implementado** (18d2792 + f6d8a0f), probado en simulación; publicado también como `feat/fase-04-base` (suite 764 en verde) |
-| M2 | `PROMPT_M2_CNN.md` | `feat/fase-05-cnn` | prompt listo; pendiente de ejecutar (modo exploratorio ahora; modo final cuando estén las sesiones 04–05, etiquetas revisadas y `split_sessions.json` listo) |
-| M7a | definido en el plan v2 §5 (+ cambios v3 §4 y §6); prompt por redactar | — | pendiente |
+| M2 | `PROMPT_M2_CNN.md` | `feat/fase-05-cnn`, integrado en `feat/fase-09-integracion` | **implementado** (39b2442, 8fde885); variantes M2c/M2d y modelo de forma/color (9ecf813); M2e parcial (6c044fc). Véanse `docs/CNN.md`, `docs/CNN_FORMA_COLOR.md` y `docs/RELEVO_M2e.md`; video físico no validado por la auditoría |
+| M7a | plan v2 §5; registros posteriores en `calibration/` y documentación física | `feat/fase-08b-calibracion-hw`, integrado en Integración | **implementado** (1a6e83a y posteriores, 3c886ec); mediciones físicas reportadas por el operador, sin validación física nueva en esta auditoría |
 
 Notas de lectura de los prompts: están redactados para agentes que trabajan en un worktree aislado y con datos sintéticos. El SHA base actual es `ce1fcaf` (o posterior; verifícalo). Donde un prompt dice "no leas el dataset real", la adenda M0 lo relaja solo para lectura del dataset versionado; las **pruebas siguen siendo sintéticas**. Si un agente ejecuta un módulo, actualiza esta tabla en su informe.
 

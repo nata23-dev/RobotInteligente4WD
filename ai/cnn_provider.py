@@ -54,6 +54,7 @@ from ai.color_check import ColorVetoPolicy, check_color, crop_check, make_veto_e
 from ai.preprocess import crop_from_box
 from ai.shape_consensus import ShapeConsensus
 from app.contracts import COLORS, CropRequest
+from app.video_diagnostics import VideoDiagnostics
 
 log = logging.getLogger(__name__)
 
@@ -86,6 +87,8 @@ class CNNShapeProvider:
         self._perf = perf_clock
         self._on_event = on_event
         self._lock = threading.Lock()
+        # La UI solo consulta instantáneas; jamás espera al modelo/estimador.
+        self._inference_lock = threading.Lock()
         self.events = deque(maxlen=50)
         self.last_error = None
         self.last_stats = {}
@@ -100,6 +103,7 @@ class CNNShapeProvider:
         self._veto_estimator = make_veto_estimator(self.color_policy.estimator)
         self.agreement = {color: Counter() for color in COLORS}
         self.track_info = {}
+        self.diagnostics = VideoDiagnostics()
 
     # -- información para la interfaz ---------------------------------------
 
@@ -186,17 +190,18 @@ class CNNShapeProvider:
     # -- protocolo ShapeProvider ---------------------------------------------
 
     def __call__(self, inputs) -> dict:
-        try:
-            with self._lock:
-                return self._classify(inputs)
-        except Exception as exc:  # jamás hacia el Runner
-            self._event("error", f"clasificación omitida en este fotograma: {exc}")
+        with self._inference_lock:
             try:
-                with self._lock:
+                return self._classify(inputs)
+            except Exception as exc:  # jamás hacia el Runner
+                self._event("error", f"clasificación omitida en este fotograma: {exc}")
+                try:
                     self.consensus.reset()
-            except Exception:
-                pass
-            return {}
+                    with self._lock:
+                        self.track_info = {}
+                except Exception:
+                    pass
+                return {}
 
     def _classify(self, inputs) -> dict:
         identity = inputs.identity
@@ -214,9 +219,10 @@ class CNNShapeProvider:
         tracks = tracks[: self.max_tracks]
         self.consensus.forget_missing(identity.scope, [int(o.track_id) for o in tracks])
         present = {int(o.track_id) for o in tracks}
-        self.track_info = {k: v for k, v in self.track_info.items() if k in present}
+        with self._lock:
+            track_info = {k: v for k, v in self.track_info.items() if k in present}
+        agreements = []
         started = self._perf()
-        now = float(self._clock())
         shapes, classified, skipped = {}, 0, 0
         for detection in tracks:
             if (self._perf() - started) * 1000.0 > self.budget_ms:
@@ -234,14 +240,12 @@ class CNNShapeProvider:
                 if self.classifier.has_color and classification.color is not None:
                     check = self._hsv_check(crop, classification.color, detection)
                     veto = check.vetoed
-                    self.agreement[classification.color][check.agreement] += 1
-                    if veto:
-                        self.agreement[classification.color]["vetados"] += 1
-            shape = self.consensus.update(identity, track_id, crop_px, classification, now,
+                    agreements.append((classification.color, check.agreement, veto))
+            shape = self.consensus.update(identity, track_id, crop_px, classification, float(self._clock()),
                                           veto=veto)
             shapes[track_id] = shape
             if self.classifier.has_color:
-                self.track_info[track_id] = {
+                track_info[track_id] = {
                     "state": shape.state, "label": shape.label,
                     "color": self.consensus.color_of(track_id), "check": check,
                     "frame_id": identity.frame_id,
@@ -250,6 +254,12 @@ class CNNShapeProvider:
             self._event("aviso", f"presupuesto de {self.budget_ms:.0f} ms agotado: "
                                  f"{skipped} track(s) sin clasificar en el fotograma "
                                  f"{identity.frame_id}")
+        with self._lock:
+            self.track_info = track_info
+            for color, agreement, veto in agreements:
+                self.agreement[color][agreement] += 1
+                if veto:
+                    self.agreement[color]["vetados"] += 1
         self.last_stats = {
             "frame_id": identity.frame_id,
             "tracks": len(tracks),
@@ -257,6 +267,9 @@ class CNNShapeProvider:
             "skipped": skipped,
             "elapsed_ms": round((self._perf() - started) * 1000.0, 3),
         }
+        self.diagnostics.sample('cnn_call_ms', self.last_stats['elapsed_ms'])
+        self.diagnostics.event('cnn_calls')
+        self.diagnostics.event('inferences', classified)
         return shapes
 
 

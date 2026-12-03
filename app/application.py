@@ -350,8 +350,21 @@ class Application:
                     )
                 ):
                     self.burst.cancel.set()
+                    reasons = []
+                    if not self.dispatcher.safety.connected:
+                        reasons.append("sin conexión verificada al ESP32")
+                    if self.dispatcher.closed.is_set() or not self.dispatcher.worker.is_alive():
+                        reasons.append("trabajador de control detenido")
+                    if not 0 <= age <= 0.75:
+                        reasons.append("estado remoto caducado (máximo 0,75 s)")
+                    if not isinstance(state, dict):
+                        reasons.append("estado remoto desconocido")
+                    else:
+                        reasons.extend(f"{k} no confirmado en False" for k in (
+                            "armed", "motor_activo", "brazo_ocupado", "maintenance"
+                        ) if state.get(k) is not False)
                     raise PermissionError(
-                        "Hardware integrado: confirme estado remoto reciente, desarmado y en reposo; desconexión no confirma seguridad"
+                        "Hardware integrado: " + "; ".join(reasons)
                     )
         state = self.dispatcher.state or {}
         if (
@@ -376,8 +389,33 @@ class Application:
             return self._write_capture(
                 shape, color, session, frame, expected_camera, metadata
             )
+        except Exception as exc:
+            # PermissionError con errno es un fallo del sistema de archivos,
+            # no el interlock (que lanza PermissionError sin errno).
+            category = ('seguridad' if isinstance(exc, PermissionError) and exc.errno is None
+                        else 'calidad' if str(exc) == 'Duplicado exacto' else 'técnico')
+            self.dataset.diagnostics.reject(
+                category, str(exc)
+            )
+            raise
         finally:
             self.capture_lock.release()
+
+    def capture_status(self):
+        """Causa de admisión visible; no reemplaza las guardas transaccionales."""
+        try:
+            self.capture_guard()
+        except PermissionError as exc:
+            return False, "Bloqueo de seguridad: " + str(exc)
+        snap = self.camera.snapshot()
+        if not snap['fresh']:
+            age = snap.get('age_s')
+            detail = (f"edad {age:.3f} s; máximo {self.config['frame_max_age_s']:.3f} s"
+                      if age is not None else "sin fotograma recibido")
+            return False, f"Bloqueo de video: {snap['status']} ({detail})"
+        if self.capture_lock.locked():
+            return False, "Captura en curso; espere a que termine"
+        return True, "Captura disponible; las advertencias de calidad se muestran al guardar"
 
     def _write_capture(
         self, shape, color, session, frame, expected_camera, metadata=None
@@ -419,7 +457,9 @@ class Application:
             or (getattr(self, "burst_context", {}) if is_burst else {}),
         )
         self.event("quality", record["quality"])
-        self.event("capture", (path, self.dataset.counts()))
+        # La UI solicita su resumen aparte; no recorrer todos los originales
+        # aquí mientras se mantiene el interlock de captura.
+        self.event("capture", (path, None))
 
     def start_burst(
         self, shape, color, session, count=None, interval=None, metadata=None
@@ -501,6 +541,24 @@ class Application:
                     indent=2,
                 ),
                 encoding="utf-8",
+            )
+            diagnostics = {}
+            for name, owner in (('camera', self.camera), ('vision', self.vision),
+                                ('perception', self.vision.processor),
+                                ('dataset', self.dataset), ('cnn', self.shape_provider)):
+                metrics = getattr(owner, 'diagnostics', None)
+                if metrics is not None:
+                    diagnostics[name] = metrics.snapshot()
+            cam = self.camera.snapshot()
+            result = self.vision.snapshot()['result']
+            diagnostics['current'] = dict(
+                received_pc_age_s=cam['age_s'], camera_status=cam['status'],
+                processed_age_s=(time.monotonic()-result.frame.received_at if result else None),
+                camera_frame_id=(cam['frame'].id if cam['frame'] else None),
+                queues=dict(camera_backlog=0, vision_backlog=0,
+                            jobs=self.jobs.qsize(), commands=self.dispatcher.queue.qsize()))
+            (target / 'video.json').write_text(
+                json.dumps(diagnostics, ensure_ascii=False, indent=2), encoding='utf-8'
             )
             self.event("info", "Registros exportados a " + str(target))
 

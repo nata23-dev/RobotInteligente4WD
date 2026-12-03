@@ -1,0 +1,19 @@
+{
+  "scope": "Historial real, solo lectura: parseo CSV/JSONL y las consultas de rutas de review; sin recover, consistent, escritura ni decodificación de fotos.",
+  "records": 1251,
+  "present": 1251,
+  "elapsed_ms": {
+    "n": 3,
+    "min": 2360.9403000446036,
+    "max": 5038.802199997008,
+    "mean": 3722.201700011889,
+    "p50": 3766.862599994056,
+    "p95": 4911.608239996713,
+    "p99": 5013.363407996949
+  },
+  "samples_ms": [
+    5038.802199997008,
+    3766.862599994056,
+    2360.9403000446036
+  ]
+}

@@ -1,0 +1,657 @@
+{
+  "evidence": "fixtures sintéticos temporales, sin hardware",
+  "scenarios": {
+    "A_recepcion_sin_proceso": {
+      "duration_s": 3.0160000000614673,
+      "frames_advanced": 95,
+      "fresh": true,
+      "age_s": 0.01600000006146729,
+      "camera": {
+        "samples": {
+          "read_decode_ms": {
+            "n": 95,
+            "min": 30.044699902646244,
+            "max": 38.97909994702786,
+            "mean": 31.029503156529053,
+            "p50": 30.5224999319762,
+            "p95": 33.20497003151104,
+            "p99": 38.055174024775624
+          }
+        },
+        "counts": {
+          "connections": 1,
+          "decoded": 95
+        },
+        "fps": {
+          "connections": 0.0,
+          "decoded": 31.671159029719163
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 47214592,
+          "cpu_percent_since_start": 1.5542108752998895
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      }
+    },
+    "C_HSV_seguimiento_ArUco": {
+      "duration_s": 3.0,
+      "frames_advanced": 91,
+      "fresh": true,
+      "age_s": 0.015999999945051968,
+      "camera": {
+        "samples": {
+          "read_decode_ms": {
+            "n": 91,
+            "min": 30.117699992842972,
+            "max": 40.33270000945777,
+            "mean": 31.61100878707737,
+            "p50": 30.795799917541444,
+            "p95": 36.291850032284856,
+            "p99": 38.13571004429831
+          }
+        },
+        "counts": {
+          "decoded": 91
+        },
+        "fps": {
+          "decoded": 30.313236779642242
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 54673408,
+          "cpu_percent_since_start": 77.60416666666667
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      },
+      "vision": {
+        "samples": {
+          "processing_ms": {
+            "n": 38,
+            "min": 36.59020003397018,
+            "max": 177.9130999930203,
+            "mean": 56.21072104029162,
+            "p50": 43.324299971573055,
+            "p95": 136.1992049321998,
+            "p99": 164.08501597121366
+          },
+          "processed_age_s": {
+            "n": 38,
+            "min": 0.0470000000204891,
+            "max": 0.2029999999795109,
+            "mean": 0.0846842105445256,
+            "p50": 0.0779999999795109,
+            "p95": 0.1720000000204891,
+            "p99": 0.1915299999946729
+          }
+        },
+        "counts": {
+          "processed": 38,
+          "frames_skipped": 50
+        },
+        "fps": {
+          "processed": 13.1532172059912,
+          "frames_skipped": 18.666666666666668
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 54673408,
+          "cpu_percent_since_start": 77.60416666666667
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      },
+      "perception": {
+        "samples": {
+          "hsv_detection_ms": {
+            "n": 38,
+            "min": 24.486999958753586,
+            "max": 155.9534000698477,
+            "mean": 42.69997105553844,
+            "p50": 31.59625001717359,
+            "p95": 109.93313996586947,
+            "p99": 140.6209330505227
+          },
+          "tracking_ms": {
+            "n": 38,
+            "min": 0.15040009748190641,
+            "max": 3.9862999692559242,
+            "mean": 0.49484736212578256,
+            "p50": 0.4044999950565398,
+            "p95": 0.735490012448281,
+            "p99": 2.7868340106215412
+          }
+        },
+        "counts": {},
+        "fps": {},
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 54677504,
+          "cpu_percent_since_start": 77.60416666666667
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      }
+    },
+    "D_CNN_modelo_local_sobre_sinteticos": {
+      "duration_s": 3.0,
+      "frames_advanced": 85,
+      "fresh": true,
+      "age_s": 0.01600000006146729,
+      "camera": {
+        "samples": {
+          "read_decode_ms": {
+            "n": 85,
+            "min": 30.205999966710806,
+            "max": 64.71539998892695,
+            "mean": 33.64184469888534,
+            "p50": 31.992899952456355,
+            "p95": 40.56941999588162,
+            "p99": 51.08513995539391
+          }
+        },
+        "counts": {
+          "decoded": 85
+        },
+        "fps": {
+          "decoded": 28.150134048837238
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 67969024,
+          "cpu_percent_since_start": 77.08333333333333
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      },
+      "vision": {
+        "samples": {
+          "processing_ms": {
+            "n": 30,
+            "min": 33.93380006309599,
+            "max": 226.58170002978295,
+            "mean": 81.36308667405198,
+            "p50": 56.460849998984486,
+            "p95": 160.18359999870881,
+            "p99": 207.49694501399068
+          },
+          "processed_age_s": {
+            "n": 30,
+            "min": 0.06199999991804361,
+            "max": 0.25,
+            "mean": 0.10676666666210319,
+            "p50": 0.0779999999795109,
+            "p95": 0.189049999997951,
+            "p99": 0.2363699999940582
+          }
+        },
+        "counts": {
+          "processed": 30,
+          "frames_skipped": 58
+        },
+        "fps": {
+          "processed": 10.031131096293121,
+          "frames_skipped": 19.82608695652174
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 67969024,
+          "cpu_percent_since_start": 77.08333333333333
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      },
+      "perception": {
+        "samples": {
+          "hsv_detection_ms": {
+            "n": 31,
+            "min": 25.852099992334843,
+            "max": 192.46350007597357,
+            "mean": 59.98567420418464,
+            "p50": 40.329999988898635,
+            "p95": 111.13675002707168,
+            "p99": 168.75870006624604
+          },
+          "tracking_ms": {
+            "n": 31,
+            "min": 0.19249995239078999,
+            "max": 3.335400018841028,
+            "mean": 0.6839548492984425,
+            "p50": 0.4244000883772969,
+            "p95": 1.9714999943971634,
+            "p99": 2.991900022607296
+          }
+        },
+        "counts": {},
+        "fps": {},
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 67969024,
+          "cpu_percent_since_start": 77.08333333333333
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      }
+    },
+    "K_CNN_bloqueada": {
+      "duration_s": 3.0,
+      "frames_advanced": 86,
+      "fresh": true,
+      "age_s": 0.01600000006146729,
+      "camera": {
+        "samples": {
+          "read_decode_ms": {
+            "n": 86,
+            "min": 30.143700074404478,
+            "max": 52.889800048433244,
+            "mean": 32.83326511357932,
+            "p50": 31.745699932798743,
+            "p95": 41.13369999686256,
+            "p99": 44.78649499360478
+          }
+        },
+        "counts": {
+          "decoded": 86
+        },
+        "fps": {
+          "decoded": 28.63881401623541
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 66174976,
+          "cpu_percent_since_start": 68.75
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      },
+      "vision": {
+        "samples": {
+          "processing_ms": {
+            "n": 28,
+            "min": 37.753199925646186,
+            "max": 155.9481000294909,
+            "mean": 85.08093571124066,
+            "p50": 68.13184992643073,
+            "p95": 149.1799199662637,
+            "p99": 154.1334300104063
+          },
+          "processed_age_s": {
+            "n": 28,
+            "min": 0.045999999972991645,
+            "max": 0.1720000000204891,
+            "mean": 0.10482142856926657,
+            "p50": 0.08600000001024455,
+            "p95": 0.1720000000204891,
+            "p99": 0.1720000000204891
+          }
+        },
+        "counts": {
+          "processed": 28,
+          "frames_skipped": 58
+        },
+        "fps": {
+          "processed": 9.09397103424925,
+          "frames_skipped": 19.302404334708935
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 66195456,
+          "cpu_percent_since_start": 68.75
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      },
+      "perception": {
+        "samples": {
+          "hsv_detection_ms": {
+            "n": 27,
+            "min": 26.39609994366765,
+            "max": 107.33650007750839,
+            "mean": 61.848370379906285,
+            "p50": 48.489099950529635,
+            "p95": 104.92908002343029,
+            "p99": 106.76957005867735
+          },
+          "tracking_ms": {
+            "n": 27,
+            "min": 0.16470008995383978,
+            "max": 6.728699896484613,
+            "mean": 1.0243259258223352,
+            "p50": 0.435599940828979,
+            "p95": 4.260639986023305,
+            "p99": 6.294889922719446
+          }
+        },
+        "counts": {},
+        "fps": {},
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 66220032,
+          "cpu_percent_since_start": 68.75
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      }
+    },
+    "F_individual_con_CNN_bloqueada": {
+      "saved": true,
+      "source": "fixture_prueba",
+      "frame_id": 370,
+      "metrics": {
+        "samples": {
+          "capture_candidate_age_s": {
+            "n": 1,
+            "min": 0.015999999945051968,
+            "max": 0.015999999945051968,
+            "mean": 0.015999999945051968,
+            "p50": 0.015999999945051968,
+            "p95": 0.015999999945051968,
+            "p99": 0.015999999945051968
+          },
+          "capture_perception_ms": {
+            "n": 1,
+            "min": 76.83459995314479,
+            "max": 76.83459995314479,
+            "mean": 76.83459995314479,
+            "p50": 76.83459995314479,
+            "p95": 76.83459995314479,
+            "p99": 76.83459995314479
+          },
+          "capture_preparation_ms": {
+            "n": 1,
+            "min": 131.19810004718602,
+            "max": 131.19810004718602,
+            "mean": 131.19810004718602,
+            "p50": 131.19810004718602,
+            "p95": 131.19810004718602,
+            "p99": 131.19810004718602
+          },
+          "capture_commit_ms": {
+            "n": 1,
+            "min": 142.81150000169873,
+            "max": 142.81150000169873,
+            "mean": 142.81150000169873,
+            "p50": 142.81150000169873,
+            "p95": 142.81150000169873,
+            "p99": 142.81150000169873
+          },
+          "capture_total_ms": {
+            "n": 1,
+            "min": 274.0247000474483,
+            "max": 274.0247000474483,
+            "mean": 274.0247000474483,
+            "p50": 274.0247000474483,
+            "p95": 274.0247000474483,
+            "p99": 274.0247000474483
+          }
+        },
+        "counts": {
+          "captures_saved": 1
+        },
+        "fps": {
+          "captures_saved": 0.0
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 68861952,
+          "cpu_percent_since_start": 73.65319864811755
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      }
+    },
+    "G_rafaga": {
+      "saved": [
+        378,
+        393,
+        408
+      ],
+      "events": [
+        {
+          "saved": 1,
+          "total": 3,
+          "done": false,
+          "reason": "En curso"
+        },
+        {
+          "saved": 2,
+          "total": 3,
+          "done": false,
+          "reason": "En curso"
+        },
+        {
+          "saved": 3,
+          "total": 3,
+          "done": false,
+          "reason": "En curso"
+        },
+        {
+          "saved": 3,
+          "total": 3,
+          "done": true,
+          "reason": "Completada"
+        }
+      ],
+      "distinct_frames": true
+    },
+    "J_estabilidad_acotada": {
+      "duration_s": 30.0,
+      "frames_advanced": 834,
+      "fresh": true,
+      "age_s": 0.0,
+      "camera": {
+        "samples": {
+          "read_decode_ms": {
+            "n": 300,
+            "min": 30.122799915261567,
+            "max": 71.46220002323389,
+            "mean": 33.79473433131352,
+            "p50": 30.78780003124848,
+            "p95": 55.7742900797166,
+            "p99": 62.619050068315104
+          }
+        },
+        "counts": {
+          "decoded": 834
+        },
+        "fps": {
+          "decoded": 28.863789940960903
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 72380416,
+          "cpu_percent_since_start": 61.979166666666664
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      },
+      "vision": {
+        "samples": {
+          "processing_ms": {
+            "n": 300,
+            "min": 23.863599984906614,
+            "max": 439.95039991568774,
+            "mean": 67.90465700129668,
+            "p50": 41.15115001332015,
+            "p95": 176.94500999641608,
+            "p99": 330.1418860140256
+          },
+          "processed_age_s": {
+            "n": 300,
+            "min": 0.030999999959021807,
+            "max": 0.4529999999795109,
+            "mean": 0.08823666666207525,
+            "p50": 0.06299999996554106,
+            "p95": 0.20299999998533166,
+            "p99": 0.375
+          }
+        },
+        "counts": {
+          "frames_skipped": 512,
+          "processed": 323
+        },
+        "fps": {
+          "frames_skipped": 16.539440203581087,
+          "processed": 11.171305809820435
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 72474624,
+          "cpu_percent_since_start": 61.979166666666664
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      },
+      "perception": {
+        "samples": {
+          "hsv_detection_ms": {
+            "n": 300,
+            "min": 17.61769992299378,
+            "max": 314.9880999699235,
+            "mean": 49.917471666509904,
+            "p50": 30.44109995244071,
+            "p95": 131.9052549893968,
+            "p99": 242.56522601470317
+          },
+          "tracking_ms": {
+            "n": 300,
+            "min": 0.12310000602155924,
+            "max": 11.068399995565414,
+            "mean": 0.6398860015906394,
+            "p50": 0.4130000015720725,
+            "p95": 1.6666450479533543,
+            "p99": 7.157300072722116
+          }
+        },
+        "counts": {},
+        "fps": {},
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 72474624,
+          "cpu_percent_since_start": 61.979166666666664
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      }
+    },
+    "I_detencion": {
+      "fresh": false
+    },
+    "I_reinicio": {
+      "duration_s": 3.0,
+      "frames_advanced": 86,
+      "fresh": true,
+      "age_s": 0.015000000013969839,
+      "camera": {
+        "samples": {
+          "read_decode_ms": {
+            "n": 86,
+            "min": 30.1521000219509,
+            "max": 49.17119990568608,
+            "mean": 32.96305232838359,
+            "p50": 31.688550021499395,
+            "p95": 38.91042503528297,
+            "p99": 45.634349988540656
+          }
+        },
+        "counts": {
+          "connections": 1,
+          "decoded": 86
+        },
+        "fps": {
+          "connections": 0.0,
+          "decoded": 28.784287165794026
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 73834496,
+          "cpu_percent_since_start": 63.020833333333336
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      },
+      "vision": {
+        "samples": {
+          "processing_ms": {
+            "n": 28,
+            "min": 32.905299915000796,
+            "max": 166.99439997319132,
+            "mean": 82.35842142520207,
+            "p50": 46.836649999022484,
+            "p95": 153.64407002925873,
+            "p99": 163.88364898622967
+          },
+          "processed_age_s": {
+            "n": 28,
+            "min": 0.045999999972991645,
+            "max": 0.18799999996554106,
+            "mean": 0.10039285714654918,
+            "p50": 0.06300000002374873,
+            "p95": 0.1720000000204891,
+            "p99": 0.18367999998037704
+          }
+        },
+        "counts": {
+          "results_discarded": 1,
+          "processed": 28,
+          "frames_skipped": 57
+        },
+        "fps": {
+          "results_discarded": 0.0,
+          "processed": 9.339328951721182,
+          "frames_skipped": 19.37716262966412
+        },
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 73965568,
+          "cpu_percent_since_start": 63.020833333333336
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      },
+      "perception": {
+        "samples": {
+          "hsv_detection_ms": {
+            "n": 28,
+            "min": 23.29069992993027,
+            "max": 127.90960003621876,
+            "mean": 59.99074284669145,
+            "p50": 36.346849985420704,
+            "p95": 113.51194502785802,
+            "p99": 124.48370503843762
+          },
+          "tracking_ms": {
+            "n": 28,
+            "min": 0.09840005077421665,
+            "max": 2.338999998755753,
+            "mean": 0.5944428682726409,
+            "p50": 0.40595000609755516,
+            "p95": 1.7299150465987614,
+            "p99": 2.2262480203062296
+          }
+        },
+        "counts": {},
+        "fps": {},
+        "rejections": [],
+        "process": {
+          "working_set_bytes": 74031104,
+          "cpu_percent_since_start": 63.020833333333336
+        },
+        "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+      }
+    }
+  },
+  "cnn": {
+    "samples": {
+      "cnn_call_ms": {
+        "n": 14,
+        "min": 3.485,
+        "max": 37.861,
+        "mean": 14.088785714285715,
+        "p50": 10.283999999999999,
+        "p95": 32.18129999999999,
+        "p99": 36.72505999999999
+      }
+    },
+    "counts": {
+      "cnn_calls": 14,
+      "inferences": 14
+    },
+    "fps": {
+      "cnn_calls": 4.498269896172028,
+      "inferences": 4.498269896172028
+    },
+    "rejections": [],
+    "process": {
+      "working_set_bytes": 67969024,
+      "cpu_percent_since_start": 76.54623392385025
+    },
+    "age_reference": "segundos desde retorno de decodificación en PC; no latencia de cámara"
+  }
+}

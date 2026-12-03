@@ -1,0 +1,13 @@
+{
+  "scope": "Pruebas de software; no validación física",
+  "suite": "scripts/check_software.py sin modificar sus guardas ni aserciones",
+  "opencv_threads": 1,
+  "OPENBLAS_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "windows_test_process_priority": "AboveNormal",
+  "priority_applied": true,
+  "application_defaults_changed": false,
+  "other_training_process_stopped_or_reconfigured": false,
+  "network": "Solo loopback; Camera._open física bloqueada por check_software",
+  "tensorflow_tests": "Omitidas según las pruebas existentes: TensorFlow no está instalado en el entorno de la aplicación"
+}
