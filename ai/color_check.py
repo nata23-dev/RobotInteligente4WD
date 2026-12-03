@@ -186,8 +186,19 @@ def check_color(cnn_color, hsv_color, policy: ColorVetoPolicy, fractions=None,
                       frozen)
 
 
-def crop_check(crop_bgr, cnn_color, vision_cfg, policy: ColorVetoPolicy) -> ColorCheck:
-    """Atajo: fracciones del recorte → opinión HSV → comparación con la CNN."""
-    fractions = hsv_fractions(crop_bgr, vision_cfg)
-    hsv_color, reason = hsv_opinion(fractions, policy.min_fraction, policy.ambiguity)
+def crop_check(crop_bgr, cnn_color, vision_cfg, policy: ColorVetoPolicy, *,
+               estimator=None) -> ColorCheck:
+    """Atajo: fracciones del recorte → opinión HSV → comparación con la CNN.
+
+    ``estimator`` (opt-in, M8): invocable opcional ``(crop_bgr, vision_cfg, policy)``
+    que devuelve ``(color | None, motivo, puntajes)``. Si es ``None`` (por defecto)
+    conserva exactamente el comportamiento histórico ``hsv_fractions`` + ``hsv_opinion``.
+    """
+    if estimator is None:
+        fractions = hsv_fractions(crop_bgr, vision_cfg)
+        hsv_color, reason = hsv_opinion(fractions, policy.min_fraction, policy.ambiguity)
+        return check_color(cnn_color, hsv_color, policy, fractions, reason)
+    if not callable(estimator):
+        raise TypeError("estimator: invocable (crop_bgr, vision_cfg, policy) o None")
+    hsv_color, reason, fractions = estimator(crop_bgr, vision_cfg, policy)
     return check_color(cnn_color, hsv_color, policy, fractions, reason)

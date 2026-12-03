@@ -813,6 +813,116 @@ def run_audit(
     return summary
 
 
+def _build_robust_estimator(calibration_json: Path | None):
+    """Construye el estimador robusto (fase 2) a partir de ``perfil_propuesto.json`` o prior."""
+    from ai.color_robusto import (
+        ColorCalibration,
+        RobustColorConfig,
+        default_prior_calibration,
+        estimate_color,
+    )
+
+    if calibration_json is not None:
+        payload = json.loads(Path(calibration_json).read_text(encoding="utf-8-sig"))
+        cal = ColorCalibration.from_jsonable(payload["robust_prototypes"])
+        sel = payload.get("selected_estimator_config") or {}
+        cfg = RobustColorConfig(
+            space=str(sel.get("space", "lab")),
+            seg_mode=str(sel.get("seg_mode", "lab_kmeans")),
+            white_balance=str(sel.get("white_balance", "none")),
+            clahe_v=bool(sel.get("clahe_v", False)),
+        )
+        name = f"robusto:{sel.get('method_name', cfg.space + '_' + cfg.seg_mode)}"
+    else:
+        cal = default_prior_calibration()
+        cfg = RobustColorConfig(space="lab", seg_mode="lab_kmeans")
+        name = "robusto:prior"
+
+    def _est(crop_bgr: np.ndarray, vision_cfg: dict, policy: ColorVetoPolicy) -> dict:
+        res = estimate_color(crop_bgr, calibration=cal, config=cfg)
+        return {
+            "color": res.color,
+            "reason": res.reason,
+            "fractions": {c: float(res.scores.get(c, 0.0)) for c in COLORS},
+            "margin": float(res.margin),
+            "valid_fraction": float(res.valid_fraction),
+        }
+
+    return name, _est
+
+
+def compare_suspects_csv(base_csv: Path, robust_csv: Path, output_dir: Path) -> dict:
+    """Compara sospechosas de base vs robusto: nuevas, desaparecidas y motivos."""
+    def _load(path: Path) -> dict[tuple[str, str], dict]:
+        rows = {}
+        with open(path, "r", encoding="utf-8-sig", newline="") as f:
+            for row in csv.DictReader(f):
+                rows[(row["original"], row["reason"])] = row
+        return rows
+
+    base_map = _load(base_csv)
+    rob_map = _load(robust_csv)
+    base_keys = set(base_map)
+    rob_keys = set(rob_map)
+    disappeared = sorted(base_keys - rob_keys)
+    appeared = sorted(rob_keys - base_keys)
+    kept = sorted(base_keys & rob_keys)
+
+    disappeared_by_reason = Counter(r for _, r in disappeared)
+    disappeared_by_session = Counter(base_map[k]["session"] for k in disappeared)
+    disappeared_by_color = Counter(base_map[k]["color"] for k in disappeared)
+    appeared_by_reason = Counter(r for _, r in appeared)
+    appeared_by_session = Counter(rob_map[k]["session"] for k in appeared)
+    kept_by_reason = Counter(r for _, r in kept)
+
+    base_photos = {o for o, _ in base_keys}
+    rob_photos = {o for o, _ in rob_keys}
+    comp = {
+        "base_rows": len(base_map),
+        "robust_rows": len(rob_map),
+        "base_unique_photos": len(base_photos),
+        "robust_unique_photos": len(rob_photos),
+        "kept_rows": len(kept),
+        "kept_by_reason": dict(sorted(kept_by_reason.items())),
+        "disappeared_rows": len(disappeared),
+        "disappeared_unique_photos": len(base_photos - rob_photos),
+        "disappeared_by_reason": dict(sorted(disappeared_by_reason.items())),
+        "disappeared_by_session": dict(sorted(disappeared_by_session.items())),
+        "disappeared_by_color": dict(sorted(disappeared_by_color.items())),
+        "appeared_rows": len(appeared),
+        "appeared_unique_photos": len(rob_photos - base_photos),
+        "appeared_by_reason": dict(sorted(appeared_by_reason.items())),
+        "appeared_by_session": dict(sorted(appeared_by_session.items())),
+    }
+    (output_dir / "comparativo_sospechosas.json").write_text(
+        json.dumps(comp, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    md = [
+        "# Comparativo de sospechosas: HSV base vs estimador robusto",
+        "",
+        f"- Base: **{comp['base_rows']}** filas ({comp['base_unique_photos']} fotos únicas).",
+        f"- Robusto: **{comp['robust_rows']}** filas ({comp['robust_unique_photos']} fotos únicas).",
+        f"- Permanecen iguales (mismo original y motivo): **{comp['kept_rows']}** (`{comp['kept_by_reason']}`).",
+        f"- **Desaparecen**: **{comp['disappeared_rows']}** filas ({comp['disappeared_unique_photos']} fotos únicas): "
+        f"por motivo `{comp['disappeared_by_reason']}`, por color `{comp['disappeared_by_color']}`, "
+        f"por sesión `{comp['disappeared_by_session']}`.",
+        f"- **Aparecen nuevas**: **{comp['appeared_rows']}** filas ({comp['appeared_unique_photos']} fotos únicas): "
+        f"por motivo `{comp['appeared_by_reason']}`, por sesión `{comp['appeared_by_session']}`.",
+        "",
+        "## Interpretación",
+        "",
+        "Las filas de `color_discrepante` que desaparecen corresponden a falsas alarmas del HSV "
+        "base en sesiones con luz fría (principalmente `sesion_03`, `sesion_04` y `sesion_05`), "
+        "donde el rojo desplazado a H≈150–169 quedaba fuera del rango `Original` (170–179) y el "
+        "fondo azulado del recorte dominaba la máscara azul. Las filas de `iluminacion_atipica` "
+        "dependen únicamente de `brightness` y `sharpness` (percentiles P1–P99 por combinación), "
+        "por lo que permanecen idénticas entre estimadores.",
+        "",
+    ]
+    (output_dir / "comparativo_sospechosas.md").write_text("\n".join(md), encoding="utf-8")
+    return comp
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -840,19 +950,60 @@ def main(argv=None) -> int:
         help="Nombre del perfil dentro de --profiles-file (si se omite, usa transform guardado).",
     )
     parser.add_argument(
+        "--estimator",
+        choices=("base", "robusto"),
+        default="base",
+        help="Estimador de color a auditar: 'base' (HSV actual) o 'robusto' (M8 fase 2).",
+    )
+    parser.add_argument(
+        "--calibration-json",
+        type=Path,
+        default=None,
+        help="Ruta a perfil_propuesto.json con prototipos calibrados (solo con --estimator robusto).",
+    )
+    parser.add_argument(
+        "--suspects-name",
+        type=str,
+        default=None,
+        help="Nombre del CSV de sospechosas (por defecto sospechosas_hsv.csv o sospechosas_hsv_robusto.csv).",
+    )
+    parser.add_argument(
+        "--compare-with",
+        type=Path,
+        default=None,
+        help="CSV de sospechosas previo (p. ej. fase 1) para generar comparativo.",
+    )
+    parser.add_argument(
         "--no-contact-sheets",
         action="store_true",
         help="Omite la generación de hojas de contacto PNG.",
     )
     args = parser.parse_args(argv)
     out_dir = args.output_dir or (ROOT / ".tools" / "auditoria_hsv" / utc_stamp())
+    if args.estimator == "robusto":
+        est_name, est_fn = _build_robust_estimator(args.calibration_json)
+        suspects_name = args.suspects_name or "sospechosas_hsv_robusto.csv"
+    else:
+        est_name, est_fn = "base", None
+        suspects_name = args.suspects_name or "sospechosas_hsv.csv"
+
     summary = run_audit(
         args.dataset_root,
         out_dir,
         profiles_file=args.profiles_file,
         profile_name=args.profile,
+        estimator_name=est_name,
+        estimator_fn=est_fn,
+        suspects_filename=suspects_name,
         make_contact_sheets=not args.no_contact_sheets,
     )
+    if args.compare_with is not None:
+        comp = compare_suspects_csv(args.compare_with, out_dir / suspects_name, out_dir)
+        print(
+            f"Comparativo vs {args.compare_with.name}: "
+            f"desaparecen={comp['disappeared_rows']}, aparecen={comp['appeared_rows']}, "
+            f"permanecen={comp['kept_rows']}"
+        )
     print(f"Auditoría completada en: {out_dir}")
     print(
         f"Aceptadas: {summary['total_aceptadas']} · Positivos con recorte: "

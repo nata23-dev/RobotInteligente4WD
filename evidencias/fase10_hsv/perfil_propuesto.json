@@ -1,0 +1,228 @@
+{
+  "profile_name": "Calibrado datos S1-S9 (propuesto)",
+  "active": false,
+  "nota": "Perfil derivado solo de píxeles de figura de sesiones 1-9 (sin sesiones 10 ni 11). NO activado; requiere validación física con la iluminación definitiva de la demo.",
+  "calibration_sessions": [
+    "sesion_01",
+    "sesion_02",
+    "sesion_03",
+    "sesion_04",
+    "sesion_05",
+    "sesion_06",
+    "sesion_07",
+    "sesion_08",
+    "sesion_09"
+  ],
+  "overlap_raw": {
+    "has_overlap": false,
+    "overlaps": [],
+    "verde_azul": {
+      "verde_h_max": 89,
+      "azul_h_min": 99,
+      "hue_gap_units": 9,
+      "overlap_units": 0,
+      "center_distance_hsv": 18.0,
+      "center_distance_lab_deg": 71.57
+    }
+  },
+  "overlap_export": {
+    "has_overlap": false,
+    "overlaps": [],
+    "verde_azul": {
+      "verde_h_max": 89,
+      "azul_h_min": 99,
+      "hue_gap_units": 9,
+      "overlap_units": 0,
+      "center_distance_hsv": 18.0,
+      "center_distance_lab_deg": 71.57
+    }
+  },
+  "robust_prototypes": {
+    "rojo": {
+      "color": "rojo",
+      "hsv_ranges": [
+        [
+          149,
+          69,
+          56,
+          179,
+          174,
+          179
+        ]
+      ],
+      "hue_center": 170.0,
+      "hue_half_width": 15.0,
+      "s_p05": 79.0,
+      "s_p95": 164.0,
+      "v_p05": 66.0,
+      "v_p95": 169.0,
+      "lab_angle": 357.71,
+      "lab_half_width": 25.39,
+      "lab_a_med": 25.0,
+      "lab_b_med": -1.0,
+      "lab_chroma_p05": 18.79,
+      "n_samples": 381,
+      "n_pixels": 202899,
+      "source": "calibrado"
+    },
+    "verde": {
+      "color": "verde",
+      "hsv_ranges": [
+        [
+          79,
+          86,
+          48,
+          89,
+          224,
+          170
+        ]
+      ],
+      "hue_center": 85.0,
+      "hue_half_width": 5.0,
+      "s_p05": 96.0,
+      "s_p95": 214.0,
+      "v_p05": 58.0,
+      "v_p95": 160.0,
+      "lab_angle": 180.0,
+      "lab_half_width": 12.0,
+      "lab_a_med": -19.0,
+      "lab_b_med": 0.0,
+      "lab_chroma_p05": 16.12,
+      "n_samples": 26,
+      "n_pixels": 13735,
+      "source": "calibrado"
+    },
+    "azul": {
+      "color": "azul",
+      "hsv_ranges": [
+        [
+          99,
+          55,
+          104,
+          108,
+          137,
+          255
+        ]
+      ],
+      "hue_center": 103.0,
+      "hue_half_width": 4.5,
+      "s_p05": 65.0,
+      "s_p95": 127.0,
+      "v_p05": 114.0,
+      "v_p95": 248.0,
+      "lab_angle": 251.57,
+      "lab_half_width": 12.58,
+      "lab_a_med": -5.0,
+      "lab_b_med": -16.0,
+      "lab_chroma_p05": 13.93,
+      "n_samples": 44,
+      "n_pixels": 26400,
+      "source": "calibrado"
+    }
+  },
+  "profile_entry": {
+    "protected": false,
+    "tuning": {
+      "hsv": {
+        "rojo": [
+          [
+            149,
+            69,
+            56,
+            179,
+            174,
+            179
+          ]
+        ],
+        "verde": [
+          [
+            79,
+            86,
+            48,
+            89,
+            224,
+            170
+          ]
+        ],
+        "azul": [
+          [
+            99,
+            55,
+            104,
+            108,
+            137,
+            255
+          ]
+        ]
+      },
+      "interval_meta": {
+        "rojo": [
+          {
+            "name": "Rojo calibrado 1",
+            "enabled": true
+          }
+        ],
+        "verde": [
+          {
+            "name": "Verde calibrado 1",
+            "enabled": true
+          }
+        ],
+        "azul": [
+          {
+            "name": "Azul calibrado 1",
+            "enabled": true
+          }
+        ]
+      },
+      "digital": {
+        "brightness": 0,
+        "contrast": 1.0,
+        "saturation": 1.0,
+        "gamma": 1.0,
+        "sharpness": 0.0
+      },
+      "filters": {
+        "min_width": 1,
+        "min_height": 1,
+        "min_area_ratio": 0.0,
+        "aspect_min": 0.05,
+        "aspect_max": 20.0,
+        "solidity_min": 0.0,
+        "extent_min": 0.0,
+        "fill_min": 0.0,
+        "reject_border": false
+      },
+      "search_roi": {
+        "enabled": false,
+        "rect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "tracking": {
+        "confirm_frames": 3,
+        "size_ratio_max": 3.0,
+        "smoothing": 0.5,
+        "max_gap_s": 0.8
+      },
+      "open_kernel": 3,
+      "close_kernel": 5,
+      "min_area": 80,
+      "max_area_ratio": 0.85,
+      "tracking_radius": 0.2,
+      "lost_frames": 4,
+      "crop_margin": 0.12
+    }
+  },
+  "selected_estimator_config": {
+    "method_name": "lab_seg_kmeans",
+    "space": "lab",
+    "seg_mode": "lab_kmeans",
+    "white_balance": "none",
+    "wb_on_frame": false,
+    "clahe_v": false
+  }
+}
