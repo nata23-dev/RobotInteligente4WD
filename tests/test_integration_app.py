@@ -21,18 +21,19 @@ from tests.test_integration_support import ACTUATIONS, Harness
 
 
 class ConfigLoadingTest(unittest.TestCase):
-    def make(self, autonomy_text=None, simulation=True):
+    def make(self, autonomy_text=None, simulation=True, missing=False):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         work = Path(temp.name)
         config = defaults()
         config["dataset_dir"] = str(work / "dataset")
         autonomy = work / "autonomy.local.json"
-        if autonomy_text is None:
+        if autonomy_text is None and not missing:
             fixture = autonomy_config.defaults()
             fixture["pulse_table_path"] = "calibration/fixture_tabla_ausente.json"
             autonomy_text = json.dumps(fixture)
-        autonomy.write_text(autonomy_text, encoding="utf-8")
+        if autonomy_text is not None:
+            autonomy.write_text(autonomy_text, encoding="utf-8")
         app = Application(simulation=simulation, config=config, autonomy_path=autonomy,
                           telemetry_path=work / "t.jsonl", p0_path=work / "p0.json")
         self.addCleanup(app.close)
@@ -45,7 +46,8 @@ class ConfigLoadingTest(unittest.TestCase):
         return out
 
     def test_missing_file_means_off(self):
-        app = self.make()
+        app = self.make(missing=True)
+        self.assertFalse(Path(app.autonomy_path).exists())
         self.assertEqual(app.controller.autonomy["mode"], "off")
         self.assertEqual(app.autonomy_selection[0], "off")
         self.assertIn("modo_off", app.autonomy_gate_view()["blockers"])

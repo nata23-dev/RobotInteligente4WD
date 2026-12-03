@@ -98,7 +98,8 @@ def run_cycle(shape="cubo", color="rojo", scenario="ciclo_feliz", seed=0, mode="
                 "rotulo": EVIDENCE_LABEL,
                 "advertencia": f"Simulación: NO es evidencia física. Tabla de pulsos {app.pulse_table.source}, "
                                "firmware simulado, cámara pinhole y clasificador simulado "
-                               "(no es la CNN). Valores de geometría/planes: ejemplo_simulacion.",
+                               "(no es la CNN). Geometría y planes base: ejemplo_simulacion; "
+                               "el contacto por figura procede de las referencias o configuración explícita.",
                 "generado": datetime.now().astimezone().isoformat(timespec="seconds"),
                 "escenario": scenario,
                 "descripcion_escenario": SCENARIOS[scenario],

@@ -347,6 +347,40 @@ incluye drive, servo y enable, y cualquier estado. Consecuencias normativas:
     devuelve `None`: **nunca extrapola**.
   - `.allowed_for(app_simulation)`: `placeholder` solo con simulación activa.
 
+### 6.1 Extensión compatible v2 (M7a, 02/12/2026)
+
+`schema_version` admite 1 y 2. `PulseTable.placeholder()` conserva el esquema 1
+y exactamente sus valores ficticios. En v1 ambas cifras de deriva son obligatorias
+y numéricas. En v2 `drift_mean` y `drift_std` pueden ser ambos `null`: deriva no
+medida. Un null suelto es inválido. La interpolación de deriva solo se realiza si
+ambos extremos la tienen; un extremo desconocido produce ambos campos `None`.
+No cambian unidades, n≥3 en measured, orden de ms, no extrapolación ni validación
+de mínimos. Un patrón sin mediciones admite `points: []`, `min_effective_ms: null`.
+
+Solo v2 permite `notes` opcional: lista de hasta 20 textos, cada uno de hasta 200
+caracteres. `Prediction.drift_mean/drift_std` son `float | None`. El simulador usa
+cero únicamente para integrar la pose cuando falta deriva y deja constancia en
+`MotionEffect.note = "deriva_no_medida"`; conserva moved/effective.
+
+El conversor `scripts/pulse_calibration.py` genera el archivo measured desde el CSV
+versionado, con salida determinista y reemplazo atómico; `--dry-run` solo informa,
+`--force` autoriza sustituir un archivo existente. Una tabla measured no calibra
+otras compuertas: hardware_allowed, P0, settle, latencia, reposo y geometría de
+agarre conservan sus reglas. Véase [informe físico](CALIBRACION_FISICA_2026_12_02.md).
+
+### 6.2 Referencias de brazo y contacto
+
+`app/physical_measurements.py::load` lee `calibration/medidas_fisicas.json`
+(schema 1, claves/tipos/rangos exactos, mapeos inmutables, sin escritura).
+La integración completa `heuristic.grip_contact_deg` solo si la clave falta en
+la configuración privada; un valor explícito manda, también en simulación.
+El mapa opcional usa figuras conocidas y enteros 35–60; `grip_squeeze_deg` es
+entero 0–5, por defecto 0 (apriete no validado). Contacto menos apriete determina
+el cierre de esa figura, siempre dentro del rango y menor que apertura. Sin mapa
+para la figura se conserva `grip_plan`; plan nulo con cámara real sigue exigiendo
+espera explícita. No se marca grip.calibrated ni se completa geometría visual.
+Ángulo ordenado, ACK y cierre no representan posición ni agarre confirmado.
+
 ## 7. Recorte y entrada del clasificador (`ai/preprocess.py`)
 
 - `crop_from_box(normalized_bgr, box, margin) → (crop, (x1, y1, x2, y2))`: usa

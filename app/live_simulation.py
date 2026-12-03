@@ -11,7 +11,9 @@ Qué es real y qué es simulado en el lazo integrado (ver
   ``PerceptBuilder``.
 * Simulado: el firmware (``hardware.simulator.Simulator``), el mundo 2D, la cámara
   pinhole y el clasificador de forma (``SimulatedShapeSource``, doble de prueba que
-  no es la CNN) de M4, y la tabla de pulsos ``placeholder`` (valores ficticios).
+  no es la CNN) de M4. Application inyecta la misma tabla de pulsos que usa el
+  Runner: medida si está disponible, o ``placeholder`` ficticia en sus fixtures.
+  Una tabla medida no convierte este mundo en evidencia física.
 
 ``SimulatedPorts`` de M4 avanza un reloj simulado de forma síncrona dentro de cada
 ``submit``; el Runner real, en cambio, espera ACK, asentamiento y fotogramas en
