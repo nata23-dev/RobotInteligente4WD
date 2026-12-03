@@ -6,9 +6,9 @@ Los datos proceden del operador del proyecto: regla/cinta, una persona, superfic
 
 El operador ordenó pulsos manuales y midió la traslación hacia el lado nombrado y, donde existe cifra, el desvío. Para giros contó cuántos pulsos iguales completaban aproximadamente 90°: no usó transportador. A 380 ms declaró varias repeticiones con 90° por un pulso; el CSV conserva tres registros declarados, sin inventar más repeticiones. A 350 ms solo describió que faltaba para 90°: esas cuatro filas no generan puntos.
 
-El CSV versionado conserva exactamente los rótulos y cifras suministrados. Adelante 350 ms: la entrada con coma 23,5 se había normalizado por el operador a 23.5; adelante 200 ms repetición 1: 13.54 se normalizó a 13.5 por la resolución real declarada. El script rechaza comas decimales nuevas: no las corrige silenciosamente.
+El CSV versionado conserva las cifras suministradas. Sus 28 filas de giro se reasignaron a la nomenclatura física corregida el 2026-12-02; cada nota conserva el rótulo original mediante `medido_con_rotulo_antiguo=`. No es una medición nueva. Adelante 350 ms: la entrada con coma 23,5 se había normalizado por el operador a 23.5; adelante 200 ms repetición 1: 13.54 se normalizó a 13.5 por la resolución real declarada. El script rechaza comas decimales nuevas: no las corrige silenciosamente.
 
-`scripts/pulse_calibration.py` valida filas, agrupa por patrón/duración, exige n≥3 y calcula media y desviación muestral. Para giros usa 90/N; la incertidumbre es el máximo entre dispersión y semiancho de cuantización (90/(N−0,5)−90/(N+0,5))/2. Para N=1 con nota de ángulo directo usa 2×resolución=2°. Izquierdo 200 ms es una cota inferior por “se pasa poco”; no un ángulo directo medido. Los mínimos efectivos exigen que ese punto y todos los posteriores tengan media ≥ max(umbral, 2×resolución), es decir 1 cm / 2°. Atrás carece de datos y queda no utilizable. No se extrapola.
+`scripts/pulse_calibration.py` valida filas, agrupa por patrón/duración, exige n≥3 y calcula media y desviación muestral. Para giros usa 90/N; la incertidumbre es el máximo entre dispersión y semiancho de cuantización (90/(N−0,5)−90/(N+0,5))/2. Para N=1 con nota de ángulo directo usa 2×resolución=2°. Giro derecho 200 ms es una cota inferior por “se pasa poco”; no un ángulo directo medido. Los mínimos efectivos exigen que ese punto y todos los posteriores tengan media ≥ max(umbral, 2×resolución), es decir 1 cm / 2°. Atrás carece de datos y queda no utilizable. No se extrapola.
 
 El JSON se valida antes de reemplazar, se escribe mediante temporal y reemplazo atómico y se vuelve a cargar con `PulseTable.load`. No se sobrescribe sin `--force`. La prueba de integridad compara los bytes regenerados con el archivo versionado.
 
@@ -31,11 +31,11 @@ Las tablas siguientes se generan desde el CSV con las mismas funciones del scrip
 | derecha (cm) | 100 | 3 | 1.400000 | 0.655744 | no medida | 100 |
 | derecha (cm) | 200 | 3 | 5.000000 | 0.000000 | no medida | 100 |
 | derecha (cm) | 350 | 3 | 11.000000 | 0.000000 | no medida | 100 |
-| girar_izquierda (deg) | 50 | 3 | 10.000000 | 0.557276 | no medida | 50 |
+| girar_izquierda (deg) | 50 | 3 | 9.000000 | 0.451128 | no medida | 50 |
 | girar_izquierda (deg) | 100 | 3 | 22.500000 | 2.857143 | no medida | 50 |
 | girar_izquierda (deg) | 200 | 3 | 45.000000 | 12.000000 | no medida | 50 |
 | girar_izquierda (deg) | 380 | 3 | 90.000000 | 2.000000 | no medida | 50 |
-| girar_derecha (deg) | 50 | 3 | 9.000000 | 0.451128 | no medida | 50 |
+| girar_derecha (deg) | 50 | 3 | 10.000000 | 0.557276 | no medida | 50 |
 | girar_derecha (deg) | 100 | 3 | 22.500000 | 2.857143 | no medida | 50 |
 | girar_derecha (deg) | 200 | 3 | 45.000000 | 12.000000 | no medida | 50 |
 | girar_derecha (deg) | 380 | 3 | 90.000000 | 2.000000 | no medida | 50 |
@@ -63,7 +63,23 @@ El operador observó que `girar_izquierda` dejaba el frente mirando a su derecha
 
 La carga migra solo la pareja antigua completa, en memoria y con advertencia de log. Una pareja parcial/personalizada se conserva con advertencia; la pareja nueva no cambia. No hay escritura hasta Guardar. El log existente de aplicación recoge esos avisos. La observación física del error es del operador; el código corregido exige la prueba posterior de sentidos antes de considerarse validado físicamente.
 
-**Advertencia de correspondencia:** los rótulos del CSV preceden a esta corrección. Se conservaron las cifras solicitadas, sin reasignarlas entre giros. Confirmar/repetir los giros tras la corrección antes de usar esas estimaciones para precisión física.
+### Reasignación de las mediciones a los nombres corregidos — M7a-FIX
+
+Las mediciones preceden al intercambio de arreglos del commit `a14ed9e`.
+El antiguo `girar_izquierda` usaba [−1,−1,−1,−1] y producía giro horario;
+ese mismo arreglo se llama ahora `girar_derecha`. El antiguo `girar_derecha`
+usaba [1,1,1,1] y producía giro antihorario; ahora se llama `girar_izquierda`.
+Por tanto, las cifras deben seguir al arreglo que las produjo: izquierdo/antihorario
+9° por pulso de 50 ms; derecho/horario 10°. La cota inferior de 200 ms
+corresponde ahora a `girar_derecha`. Se intercambiaron todas las filas de giro,
+incluidas las de 350 ms sin cifra y las de 380 ms, sin alterar sus demás campos;
+se antepuso el rótulo antiguo en cada nota. La cota se genera desde las filas
+con «se pasa poco», sin fijar en código su patrón o duración.
+
+Esta reasignación es una consecuencia lógica de la observación física previa
+del operador y está implementada y probada con fixtures; no requiere inventar
+otra medición. La confirmación física posterior del sentido corregido y la
+coherencia de 9°/10° a 50 ms **sigue pendiente del operador**, conforme al plan.
 
 **Discrepancia del prompt en diagonales:** los arreglos reales de laterales son izquierda=[1,1,−1,−1] y derecha=[−1,−1,1,1], no los cuatro signos positivos citados en ese apartado. En términos de ruedas que avanzan, un frontal izquierdo usaría FR y RL (máscara [0,1,1,0]); aplicando las polaridades actuales corresponde a [0,1,−1,0], hoy nombrado frontal derecho. El frontal izquierdo actual [−1,0,0,1] usa FL y RR. Es una sospecha de inversión revisada por código, sin medición física; no se alteraron ni se usaron diagonales en autonomía.
 
@@ -77,18 +93,21 @@ El alcance reportado es 16 cm desde las ruedas delanteras y 10 cm desde la cáma
 
 ## Ensayo N2 — evidencia exclusiva de simulación
 
-- **cilindro/rojo**, semilla 0: completado; motivo `heuristica_completada`; entregas {'1': 'Cilindros'}; duración 9.39 s. Pulsos por etapa: `{"alinear": 1, "aproximar": 5, "recoger": 3, "transportar": 9, "depositar": 1}`. Patrones aceptados: `{"alinear/izquierda": 1, "aproximar/izquierda": 2, "aproximar/adelante": 3, "transportar/derecha": 3, "transportar/adelante": 6}`. Difusa: `{"mover": 15}`. Resultados: `{"ok": 19}`. [Registro íntegro](../evidencias/fase08b_M7a/simulacion/ciclo_cilindro_rojo.json).
-- **cubo/azul**, semilla 0: completado; motivo `heuristica_completada`; entregas {'1': 'Cubos'}; duración 10.45 s. Pulsos por etapa: `{"alinear": 1, "aproximar": 4, "recoger": 3, "transportar": 12, "depositar": 1}`. Patrones aceptados: `{"alinear/izquierda": 1, "aproximar/izquierda": 2, "aproximar/adelante": 2, "transportar/izquierda": 7, "transportar/adelante": 5}`. Difusa: `{"mover": 17}`. Resultados: `{"ok": 21}`. [Registro íntegro](../evidencias/fase08b_M7a/simulacion/ciclo_cubo_azul.json).
-- **cubo/rojo**, semilla 0: completado; motivo `heuristica_completada`; entregas {'1': 'Cubos'}; duración 10.86 s. Pulsos por etapa: `{"alinear": 1, "aproximar": 4, "recoger": 3, "transportar": 12, "depositar": 1}`. Patrones aceptados: `{"alinear/izquierda": 1, "aproximar/izquierda": 2, "aproximar/adelante": 2, "transportar/izquierda": 7, "transportar/adelante": 5}`. Difusa: `{"mover": 17}`. Resultados: `{"ok": 21}`. [Registro íntegro](../evidencias/fase08b_M7a/simulacion/ciclo_cubo_rojo.json).
-- **cubo/verde**, semilla 0: completado; motivo `heuristica_completada`; entregas {'1': 'Cubos'}; duración 10.36 s. Pulsos por etapa: `{"alinear": 1, "aproximar": 4, "recoger": 3, "transportar": 12, "depositar": 1}`. Patrones aceptados: `{"alinear/izquierda": 1, "aproximar/izquierda": 2, "aproximar/adelante": 2, "transportar/izquierda": 7, "transportar/adelante": 5}`. Difusa: `{"mover": 17}`. Resultados: `{"ok": 21}`. [Registro íntegro](../evidencias/fase08b_M7a/simulacion/ciclo_cubo_verde.json).
-- **prisma_triangular/rojo**, semilla 0: completado; motivo `heuristica_completada`; entregas {'1': 'Prismas triangulares'}; duración 10.77 s. Pulsos por etapa: `{"alinear": 1, "aproximar": 6, "recoger": 3, "transportar": 12, "depositar": 1}`. Patrones aceptados: `{"alinear/izquierda": 1, "aproximar/izquierda": 2, "aproximar/adelante": 4, "transportar/girar_derecha": 1, "transportar/girar_izquierda": 1, "transportar/adelante": 8, "transportar/izquierda": 2}`. Difusa: `{"mover": 19}`. Resultados: `{"ok": 21, "sobrepaso": 2}`. [Registro íntegro](../evidencias/fase08b_M7a/simulacion/ciclo_prisma_triangular_rojo.json).
+Reejecutado tras M7a-FIX, con semilla 0, tabla reasignada y los mismos ejemplos, reglas, topes y compuertas. Los cinco ciclos completaron. El mundo y el controlador usan la misma tabla medida; cámara, geometría y clasificador siguen simulados.
 
-Los cinco ciclos completaron con tabla `measured` del 02/12/2026; el informe comprueba identidad de instancia entre mundo y tabla del controlador. No aparecieron `precision_insuficiente` ni `sin_efecto`. Cubo rojo: 17 pulsos de motor (alinear 1, aproximar 4, transportar 12); cilindro rojo: 15 (1, 5, 9); prisma rojo: 19 (1, 6, 12). Cada ciclo añadió cuatro órdenes de garra: activar, abrir, cerrar y depositar abriendo; el campo histórico `pulsos_por_etapa` del Runner incluye esas actuaciones de servo y no debe confundirse con pulsos de ruedas. Buscar/reconocer/verificar no emitieron pulsos de motor en este escenario con objetivo inicialmente visible y clasificador simulado.
+- **cilindro/rojo**: completado, entregas {'1': 'Cilindros'}; pulsos de rueda 15 → 15; sobrepasos 0 → 0; tiempo de ejecución 9.39 → 9.28 s. Actuaciones por etapa: `{"alinear": 1, "aproximar": 5, "recoger": 3, "transportar": 9, "depositar": 1}`. Patrones aceptados: `{"alinear/izquierda": 1, "aproximar/izquierda": 2, "aproximar/adelante": 3, "transportar/derecha": 3, "transportar/adelante": 6}`. [Registro íntegro](../evidencias/fase08b_M7a/simulacion/ciclo_cilindro_rojo.json).
+- **cubo/azul**: completado, entregas {'1': 'Cubos'}; pulsos de rueda 17 → 17; sobrepasos 0 → 0; tiempo de ejecución 10.45 → 10.28 s. Actuaciones por etapa: `{"alinear": 1, "aproximar": 4, "recoger": 3, "transportar": 12, "depositar": 1}`. Patrones aceptados: `{"alinear/izquierda": 1, "aproximar/izquierda": 2, "aproximar/adelante": 2, "transportar/izquierda": 7, "transportar/adelante": 5}`. [Registro íntegro](../evidencias/fase08b_M7a/simulacion/ciclo_cubo_azul.json).
+- **cubo/rojo**: completado, entregas {'1': 'Cubos'}; pulsos de rueda 17 → 17; sobrepasos 0 → 0; tiempo de ejecución 10.86 → 10.27 s. Actuaciones por etapa: `{"alinear": 1, "aproximar": 4, "recoger": 3, "transportar": 12, "depositar": 1}`. Patrones aceptados: `{"alinear/izquierda": 1, "aproximar/izquierda": 2, "aproximar/adelante": 2, "transportar/izquierda": 7, "transportar/adelante": 5}`. [Registro íntegro](../evidencias/fase08b_M7a/simulacion/ciclo_cubo_rojo.json).
+- **cubo/verde**: completado, entregas {'1': 'Cubos'}; pulsos de rueda 17 → 17; sobrepasos 0 → 0; tiempo de ejecución 10.36 → 10.3 s. Actuaciones por etapa: `{"alinear": 1, "aproximar": 4, "recoger": 3, "transportar": 12, "depositar": 1}`. Patrones aceptados: `{"alinear/izquierda": 1, "aproximar/izquierda": 2, "aproximar/adelante": 2, "transportar/izquierda": 7, "transportar/adelante": 5}`. [Registro íntegro](../evidencias/fase08b_M7a/simulacion/ciclo_cubo_verde.json).
+- **prisma_triangular/rojo**: completado, entregas {'1': 'Prismas triangulares'}; pulsos de rueda 19 → 18; sobrepasos 2 → 1; tiempo de ejecución 10.77 → 10.28 s. Actuaciones por etapa: `{"alinear": 1, "aproximar": 6, "recoger": 3, "transportar": 11, "depositar": 1}`. Patrones aceptados: `{"alinear/izquierda": 1, "aproximar/izquierda": 2, "aproximar/adelante": 4, "transportar/girar_derecha": 1, "transportar/girar_izquierda": 1, "transportar/adelante": 7, "transportar/izquierda": 2}`. [Registro íntegro](../evidencias/fase08b_M7a/simulacion/ciclo_prisma_triangular_rojo.json).
 
-En el prisma hubo dos resultados `sobrepaso` durante transportar: giro derecho 147 ms (delta visual ex=−1,3270046359216172) y lateral izquierdo 100 ms (delta ex=+0,1725848589290482). El Runner los clasifica por cambio de signo de error horizontal; no son medidas físicas de distancia/ángulo. En el segundo, el centroide de la difusa fue 22,17733217138055 ms y la traza registra `elevado_a_minimo_efectivo` hasta 100 ms. La incertidumbre por conteo y la deriva diagonal medida hacen especialmente importante observar de nuevo tras cada pulso. No se cambió la política de sobrepaso ni se inventó retroceso: el ciclo se completó mediante correcciones admitidas. Atrás continúa sin datos y no ofrece recuperación medida de retroceso; estos cinco éxitos no demuestran robustez frente a otros sobrepasos.
+El campo histórico `pulsos_por_etapa` del Runner incluye tres órdenes de recogida y una de depósito, además de los pulsos de motor. Buscar/reconocer/verificar no emitieron pulsos de rueda en esta escena con objetivo inicialmente visible. No hubo `precision_insuficiente` ni `sin_efecto` en ninguna de las cinco corridas.
 
-Se conservaron los valores de `SIMULATION_EXAMPLES`: aunque algunos comentarios explican su origen con placeholder, los cinco casos convergen con la tabla medida y no justificaron cambiar sus cifras. Su geometría y parámetros visuales siguen siendo ejemplos ficticios. Para evaluar robustez antes de proponer ajustes hacen falta más escenas/semillas y mediciones de atrás, deriva y yaw; no se tocaron reglas difusas, topes ni compuertas para conseguir estos resultados.
+La comparación de todos los `MotionEffect` es idéntica para cubos y cilindro: no usaron giros y las traslaciones no cambiaron. Sus diferencias de tiempo son de ejecución en tiempo real; no indican mejora física ni cambio de efecto calibrado. El prisma sí usa ambos giros. Su primera divergencia está en el giro izquierdo de 73 ms: la media interpolada cambia de 15,75° a 15,21°, y el efecto simulado con ruido de 14,195487850614565° a 13,710041192905141°. La modificación de la pose cambia decisiones y duraciones posteriores; transporte pasa de 12 a 11 pulsos de rueda, con un avance menos y sin el segundo sobrepaso lateral de la corrida anterior. La secuencia de muestreo de ruido también cambia después de divergir las órdenes. No se ajustó ningún ejemplo ni regla para obtenerlo.
 
+El único `sobrepaso` actual del prisma ocurre durante transporte tras el giro derecho de 147 ms (delta visual ex=−1,3270046359216172), que ya existía antes. El ciclo completa mediante las correcciones permitidas. Atrás sigue sin datos utilizables: este resultado no prueba recuperación medida mediante retroceso ni robustez física ante otros sobrepasos. Las derivas no medidas se integran como cero solo en simulación y se rotulan `deriva_no_medida`.
+
+La evidencia detallada antes/después está en [comparacion_simulacion.json](../evidencias/fase08b_M7a/fix_giros/comparacion_simulacion.json); las salidas reales del conversor están en [antes.txt](../evidencias/fase08b_M7a/fix_giros/antes.txt) y [despues.txt](../evidencias/fase08b_M7a/fix_giros/despues.txt). La reasignación es lógica y está probada con fixtures; la confirmación del sentido físico corregido sigue pendiente del operador.
 
 ## Implementación y niveles de evidencia
 
@@ -111,9 +130,52 @@ Se conservaron los valores de `SIMULATION_EXAMPLES`: aunque algunos comentarios 
 
 Las siete omisiones corresponden a TensorFlow ausente en el entorno de aplicación. No se instalaron paquetes. La primera suite de cierre de fase 1 se interrumpió al detectar un fixture incompleto y no tiene resultado válido. Se conservan los intentos fallidos de fases 3/4 y sus reejecuciones. Véanse las evidencias aisladas de cada fase. No se debilitaron aserciones ni tiempos de seguridad.
 
-Cierre final previo al push: `{"executed": 904, "passed": 897, "failures": 0, "errors": 0, "skipped": 7, "elapsed_s": 316.735, "success": true, "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada", "command": "python scripts/check_software.py --output <directorio de evidencias>"}`. Las 7 pruebas de carga del fixture restaurado pasaron antes de esta suite.
+Cierre de la entrega M7a original (9c2286a), anterior a M7a-FIX: `{"executed": 904, "passed": 897, "failures": 0, "errors": 0, "skipped": 7, "elapsed_s": 316.735, "success": true, "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada", "command": "python scripts/check_software.py --output <directorio de evidencias>"}`. Las 7 pruebas de carga del fixture restaurado pasaron antes de esta suite.
 
-## Comandos de verificación ejecutados
+## Verificación de M7a-FIX — reasignación
+
+La reasignación está **implementada, revisada por código y probada con fixtures**;
+el sentido físico corregido sigue **pendiente de confirmación por el operador**.
+La prueba cinemática usa las polaridades de avance [−1,+1,−1,+1] y comprueba los
+seis nombres. Los laterales asumen rodillos Mecanum en X y no están validados
+físicamente por esa prueba lógica. No se ejecutó hardware.
+
+Pruebas específicas ejecutadas:
+
+```powershell
+& 'C:\RobotInteligente4WD\.venv\Scripts\python.exe' -m unittest tests.test_pulse_calibration tests.test_pulse_table tests.test_config
+```
+
+Resultado literal: `Ran 41 tests in 0.243s` / `OK`. Incluye integridad del JSON,
+cota inferior derivada del CSV, detección de pérdida del prefijo de trazabilidad,
+CSV con una sola dirección, cinemática, dos ejecuciones CLI con `--force`
+idénticas y negativa CLI sin `--force`. También se ejecutaron esas comprobaciones
+sobre el JSON versionado: 28 filas de giro reasignadas, 36 traslaciones intactas,
+resto de campos conservados; salida 1 sin `--force`, sin alterar el destino.
+Véase [verificacion.json](../evidencias/fase08b_M7a/fix_giros/verificacion.json).
+
+```powershell
+& 'C:\RobotInteligente4WD\.venv\Scripts\python.exe' scripts/pulse_calibration.py --force
+& 'C:\RobotInteligente4WD\.venv\Scripts\python.exe' scripts/run_simulated_cycle.py --all --output evidencias/fase08b_M7a/simulacion
+& 'C:\RobotInteligente4WD\.venv\Scripts\python.exe' scripts/check_software.py --output evidencias/software_checks/M7a_fix_giros
+```
+
+El comando de simulación terminó con código 0 y cinco ciclos completados.
+`docs/CONTRATOS_INTEGRACION.md` no se modifica en este ajuste: no cita cifras
+angulares de giro. P0, límites de pulso, reglas difusas, topes y compuertas no cambian.
+
+Suite completa de M7a-FIX: una sola ejecución, 908 ejecutadas, 901 aprobadas, 7 omitidas; cero fallos y errores.
+
+```text
+----------------------------------------------------------------------
+Ran 908 tests in 301.761s
+
+OK (skipped=7)
+```
+
+Las siete omisiones requieren TensorFlow, ausente en el intérprete de la aplicación. No se instalaron paquetes ni fue necesario aislar pruebas inestables. Evidencia: `evidencias/software_checks/M7a_fix_giros/`.
+
+## Comandos de verificación ejecutados — entrega M7a original
 
 Intérprete de todas las ejecuciones: `C:\RobotInteligente4WD\.venv\Scripts\python.exe`.
 Los comandos siguientes se ejecutaron desde el worktree M7a, secuencialmente.

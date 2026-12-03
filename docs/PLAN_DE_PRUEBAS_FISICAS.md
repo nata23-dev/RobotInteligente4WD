@@ -36,6 +36,12 @@ antihorario; `Giro derecho`: horario; `izquierda`: desplazamiento hacia su izqui
 `derecha`: hacia su derecha. Un ACK no demuestra estos movimientos. Revisar los avisos
 de migración antes de armar; una combinación parcial o personalizada exige revisar ambos giros.
 Hasta registrar esta prueba: **corregido en código, no validado físicamente**.
+Confirmar también la reasignación M7a-FIX de las mediciones antiguas: el arreglo
+antihorario es `girar_izquierda` (estimación por conteo: 9° por pulso de 50 ms) y
+el horario es `girar_derecha` (10° a 50 ms). Primero comprobar los sentidos con
+ruedas en el aire; solo después, en piso y bajo las condiciones seguras del plan,
+comprobar la coherencia de esas estimaciones. Ruedas suspendidas no miden el ángulo
+real del chasis; registrar resultado, condiciones y evidencia, sin darlo por validado.
 Las diagonales quedan pendientes de comprobación física antes de usarse.
 
 Cada prueba requiere resultado, condiciones, responsable y evidencia real. Una prueba fallida bloquea avanzar a acciones que dependan de ella. Antes de cualquier recolección autónoma deben estar confirmados agarre/deposito de las tres formas a altura fija, suministro eléctrico, dirección real de patrones, campo visual, estabilidad de enlace y funcionamiento de parada/caducidad. Esta fase no afirma capacidad de elevación, detección de colisión, atasco, agarre o posición física.

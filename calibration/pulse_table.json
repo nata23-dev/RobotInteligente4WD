@@ -12,10 +12,11 @@
   "notes": [
     "Giros: estimaciones por conteo de pulsos hasta 90°, sin transportador; std incluye cuantización.",
     "Giros N=1 con nota de ángulo directo: std=2×resolución_deg=2°; no validado en lazo cerrado.",
-    "girar_izquierda 200 ms: cota inferior (se pasa poco); 45° no es un ángulo directo medido.",
     "min_effective_ms: primer punto cuyo mean y todos los posteriores >= max(umbral, 2×resolución): 1 cm / 2°.",
-    "Rótulos de giro originales del CSV, anteriores a corregir arreglos de rueda; confirmar físicamente tras el cambio.",
-    "Deriva null: no medida. atras sin datos; no utilizable. Mediciones por un operador, no validación de lazo cerrado."
+    "Giros reasignados el 2026-12-02 a nombres físicos: antihorario=girar_izquierda; horario=girar_derecha.",
+    "La reasignación deriva de la observación del operador, no de una medición nueva. El CSV conserva el rótulo antiguo en cada fila de giro.",
+    "Deriva null: no medida. Patrones sin datos: no utilizables. Mediciones por un operador, sin validación en lazo cerrado.",
+    "girar_derecha 200 ms: cota inferior (se pasa poco); estimación por conteo, no ángulo directo medido."
   ],
   "operator": "operador del proyecto",
   "patterns": {
@@ -106,10 +107,10 @@
         {
           "drift_mean": null,
           "drift_std": null,
-          "mean": 9.0,
+          "mean": 10.0,
           "ms": 50,
           "n": 3,
-          "std": 0.45112781954887193
+          "std": 0.5572755417956659
         },
         {
           "drift_mean": null,
@@ -144,10 +145,10 @@
         {
           "drift_mean": null,
           "drift_std": null,
-          "mean": 10.0,
+          "mean": 9.0,
           "ms": 50,
           "n": 3,
-          "std": 0.5572755417956659
+          "std": 0.45112781954887193
         },
         {
           "drift_mean": null,

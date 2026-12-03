@@ -35,31 +35,31 @@ derecha,200,3,5,,,la parte delantera gira mas (hay yaw); termina un poco hacia a
 derecha,350,1,11,,,rueda trasera derecha queda ~5 cm atras (yaw); 3 valores identicos; sin cifra de desvio del centro
 derecha,350,2,11,,,rueda trasera derecha queda ~5 cm atras (yaw); 3 valores identicos; sin cifra de desvio del centro
 derecha,350,3,11,,,rueda trasera derecha queda ~5 cm atras (yaw); 3 valores identicos; sin cifra de desvio del centro
-girar_izquierda,50,1,,,9,
-girar_izquierda,50,2,,,9,
-girar_izquierda,50,3,,,9,
-girar_izquierda,100,1,,,4,
-girar_izquierda,100,2,,,4,
-girar_izquierda,100,3,,,4,
-girar_izquierda,200,1,,,2,se pasa poco (cota inferior)
-girar_izquierda,200,2,,,2,se pasa poco (cota inferior)
-girar_izquierda,200,3,,,2,se pasa poco (cota inferior)
-girar_izquierda,350,1,,,,1 pulso no llega a 90 grados; sin cifra
-girar_izquierda,350,2,,,,1 pulso no llega a 90 grados; sin cifra
-girar_izquierda,380,1,,,1,90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)
-girar_izquierda,380,2,,,1,90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)
-girar_izquierda,380,3,,,1,90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)
-girar_derecha,50,1,,,10,
-girar_derecha,50,2,,,10,
-girar_derecha,50,3,,,10,
-girar_derecha,100,1,,,4,
-girar_derecha,100,2,,,4,
-girar_derecha,100,3,,,4,
-girar_derecha,200,1,,,2,
-girar_derecha,200,2,,,2,
-girar_derecha,200,3,,,2,
-girar_derecha,350,1,,,,1 pulso y falta para 90 grados; sin cifra
-girar_derecha,350,2,,,,1 pulso y falta para 90 grados; sin cifra
-girar_derecha,380,1,,,1,90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)
-girar_derecha,380,2,,,1,90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)
-girar_derecha,380,3,,,1,90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)
+girar_derecha,50,1,,,9,medido_con_rotulo_antiguo=girar_izquierda;
+girar_derecha,50,2,,,9,medido_con_rotulo_antiguo=girar_izquierda;
+girar_derecha,50,3,,,9,medido_con_rotulo_antiguo=girar_izquierda;
+girar_derecha,100,1,,,4,medido_con_rotulo_antiguo=girar_izquierda;
+girar_derecha,100,2,,,4,medido_con_rotulo_antiguo=girar_izquierda;
+girar_derecha,100,3,,,4,medido_con_rotulo_antiguo=girar_izquierda;
+girar_derecha,200,1,,,2,medido_con_rotulo_antiguo=girar_izquierda;se pasa poco (cota inferior)
+girar_derecha,200,2,,,2,medido_con_rotulo_antiguo=girar_izquierda;se pasa poco (cota inferior)
+girar_derecha,200,3,,,2,medido_con_rotulo_antiguo=girar_izquierda;se pasa poco (cota inferior)
+girar_derecha,350,1,,,,medido_con_rotulo_antiguo=girar_izquierda;1 pulso no llega a 90 grados; sin cifra
+girar_derecha,350,2,,,,medido_con_rotulo_antiguo=girar_izquierda;1 pulso no llega a 90 grados; sin cifra
+girar_derecha,380,1,,,1,medido_con_rotulo_antiguo=girar_izquierda;90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)
+girar_derecha,380,2,,,1,medido_con_rotulo_antiguo=girar_izquierda;90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)
+girar_derecha,380,3,,,1,medido_con_rotulo_antiguo=girar_izquierda;90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)
+girar_izquierda,50,1,,,10,medido_con_rotulo_antiguo=girar_derecha;
+girar_izquierda,50,2,,,10,medido_con_rotulo_antiguo=girar_derecha;
+girar_izquierda,50,3,,,10,medido_con_rotulo_antiguo=girar_derecha;
+girar_izquierda,100,1,,,4,medido_con_rotulo_antiguo=girar_derecha;
+girar_izquierda,100,2,,,4,medido_con_rotulo_antiguo=girar_derecha;
+girar_izquierda,100,3,,,4,medido_con_rotulo_antiguo=girar_derecha;
+girar_izquierda,200,1,,,2,medido_con_rotulo_antiguo=girar_derecha;
+girar_izquierda,200,2,,,2,medido_con_rotulo_antiguo=girar_derecha;
+girar_izquierda,200,3,,,2,medido_con_rotulo_antiguo=girar_derecha;
+girar_izquierda,350,1,,,,medido_con_rotulo_antiguo=girar_derecha;1 pulso y falta para 90 grados; sin cifra
+girar_izquierda,350,2,,,,medido_con_rotulo_antiguo=girar_derecha;1 pulso y falta para 90 grados; sin cifra
+girar_izquierda,380,1,,,1,medido_con_rotulo_antiguo=girar_derecha;90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)
+girar_izquierda,380,2,,,1,medido_con_rotulo_antiguo=girar_derecha;90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)
+girar_izquierda,380,3,,,1,medido_con_rotulo_antiguo=girar_derecha;90 grados perfectos con 1 pulso; repeticiones declaradas por el operador (repetido varias veces; mismo resultado)

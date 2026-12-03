@@ -1,8 +1,8 @@
 {
  "evidencia": "simulacion",
  "rotulo": "Evidencia de SIMULACIÓN (no física): tabla de pulsos placeholder, cámara pinhole aproximada y clasificador simulado que no mide la CNN.",
- "advertencia": "Simulación: NO es evidencia física. Tabla de pulsos measured, firmware simulado, cámara pinhole y clasificador simulado (no es la CNN). Valores de geometría/planes: ejemplo_simulacion.",
- "generado": "2026-12-02T22:08:13-06:00",
+ "advertencia": "Simulación: NO es evidencia física. Tabla de pulsos measured, firmware simulado, cámara pinhole y clasificador simulado (no es la CNN). Geometría y planes base: ejemplo_simulacion; el contacto por figura procede de las referencias o configuración explícita.",
+ "generado": "2026-12-02T22:38:00-06:00",
  "escenario": "ciclo_feliz",
  "descripcion_escenario": "Figura confirmada a la vista: alinear, aproximar, recoger, transportar a la estación de su FORMA, depositar y verificar visualmente.",
  "forma": "cubo",
@@ -199,7 +199,7 @@
  "resultados_actuacion": {
   "ok": 21
  },
- "duracion_s": 10.45,
+ "duracion_s": 10.28,
  "runner": {
   "estado": "completado",
   "motivo_final": "heuristica_completada",
@@ -223,9 +223,9 @@
   "entregas": {
    "1": "Cubos"
   },
-  "fotogramas": 209,
+  "fotogramas": 206,
   "stops_recibidos": 1,
-  "edad_max_percepcion_al_actuar_s": 0.04100000171456486
+  "edad_max_percepcion_al_actuar_s": 0.0470000016503036
  },
  "firmware_simulado": {
   "ordenes": {
@@ -235,7 +235,7 @@
    "health": 1,
    "heartbeat": 39,
    "servo": 3,
-   "state": 4,
+   "state": 3,
    "stop": 1
   }
  },
@@ -304,8 +304,8 @@
    "provenance": "simulacion",
    "stage": "reconocer",
    "cycle": 1,
-   "started_at": 475369.89,
-   "finished_at": 475369.89,
+   "started_at": 477157.937,
+   "finished_at": 477157.937,
    "decision": {
     "stage": "reconocer",
     "kind": "wait",
@@ -327,8 +327,8 @@
    "provenance": "simulacion",
    "stage": "reconocer",
    "cycle": 2,
-   "started_at": 475369.937,
-   "finished_at": 475369.937,
+   "started_at": 477157.968,
+   "finished_at": 477157.968,
    "decision": {
     "stage": "reconocer",
     "kind": "wait",
@@ -350,8 +350,8 @@
    "provenance": "simulacion",
    "stage": "alinear",
    "cycle": 3,
-   "started_at": 475369.968,
-   "finished_at": 475370.359,
+   "started_at": 477158.015,
+   "finished_at": 477158.39,
    "decision": {
     "stage": "alinear",
     "kind": "move",
@@ -464,13 +464,13 @@
     "pattern": "izquierda",
     "ms": 100,
     "servo": null,
-    "submitted_at": 475369.968,
-    "ack_at": 475369.968,
+    "submitted_at": 477158.015,
+    "ack_at": 477158.015,
     "observed": {
      "generation": "sim-g1",
      "frame_id": 12,
      "vision_revision": 0,
-     "received_at": 475370.3429999999,
+     "received_at": 477158.3899999999,
      "provenance": "simulacion",
      "content_digest": "41ceea4dd99e7867b49d7d7d2d97e36d"
     },
@@ -489,8 +489,8 @@
    "provenance": "simulacion",
    "stage": "aproximar",
    "cycle": 4,
-   "started_at": 475370.359,
-   "finished_at": 475370.703,
+   "started_at": 477158.406,
+   "finished_at": 477158.75,
    "decision": {
     "stage": "aproximar",
     "kind": "move",
@@ -615,13 +615,13 @@
     "pattern": "izquierda",
     "ms": 100,
     "servo": null,
-    "submitted_at": 475370.359,
-    "ack_at": 475370.359,
+    "submitted_at": 477158.406,
+    "ack_at": 477158.406,
     "observed": {
      "generation": "sim-g1",
      "frame_id": 19,
      "vision_revision": 0,
-     "received_at": 475370.6929999998,
+     "received_at": 477158.7399999998,
      "provenance": "simulacion",
      "content_digest": "5025961b63ec690232226f21dc169e1e"
     },
@@ -640,8 +640,8 @@
    "provenance": "simulacion",
    "stage": "aproximar",
    "cycle": 5,
-   "started_at": 475370.703,
-   "finished_at": 475371.109,
+   "started_at": 477158.75,
+   "finished_at": 477159.156,
    "decision": {
     "stage": "aproximar",
     "kind": "move",
@@ -739,13 +739,13 @@
     "pattern": "adelante",
     "ms": 159,
     "servo": null,
-    "submitted_at": 475370.703,
-    "ack_at": 475370.703,
+    "submitted_at": 477158.75,
+    "ack_at": 477158.75,
     "observed": {
      "generation": "sim-g1",
      "frame_id": 27,
      "vision_revision": 0,
-     "received_at": 475371.0929999997,
+     "received_at": 477159.1399999997,
      "provenance": "simulacion",
      "content_digest": "576577a39988be4c42b889c1ec19457e"
     },
@@ -764,8 +764,8 @@
    "provenance": "simulacion",
    "stage": "aproximar",
    "cycle": 6,
-   "started_at": 475371.109,
-   "finished_at": 475371.546,
+   "started_at": 477159.156,
+   "finished_at": 477159.64,
    "decision": {
     "stage": "aproximar",
     "kind": "move",
@@ -865,17 +865,17 @@
     "pattern": "adelante",
     "ms": 200,
     "servo": null,
-    "submitted_at": 475371.109,
-    "ack_at": 475371.109,
+    "submitted_at": 477159.171,
+    "ack_at": 477159.171,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 36,
+     "frame_id": 37,
      "vision_revision": 0,
-     "received_at": 475371.5429999996,
+     "received_at": 477159.6399999996,
      "provenance": "simulacion",
-     "content_digest": "ecf6425fd466bb8167705ac62daf24d8"
+     "content_digest": "2713f23304ab4bd098167f380a30a0b4"
     },
-    "ex_delta": -0.09581051808131083,
+    "ex_delta": -0.0947870933770566,
     "proximity_delta": 0.8185648491728614,
     "notes": [
      "retroalimentacion_no_calibrada",
@@ -890,8 +890,8 @@
    "provenance": "simulacion",
    "stage": "aproximar",
    "cycle": 7,
-   "started_at": 475371.546,
-   "finished_at": 475371.921,
+   "started_at": 477159.64,
+   "finished_at": 477160.015,
    "decision": {
     "stage": "aproximar",
     "kind": "move",
@@ -920,8 +920,8 @@
      "memberships": {
       "ex": {
        "izq_lejos": 0.0,
-       "izq_cerca": 0.8892166106785918,
-       "centrado": 0.12186172825354905,
+       "izq_cerca": 0.8845646802047089,
+       "centrado": 0.1269788517748202,
        "der_cerca": 0.0,
        "der_lejos": 0.0
       },
@@ -952,43 +952,43 @@
       {
        "rule_id": "avance_cerca",
        "antecedents": {
-        "ex/centrado": 0.12186172825354905,
+        "ex/centrado": 0.1269788517748202,
         "proximidad/cerca": 1.0,
         "sobrepaso/no": 1.0
        },
-       "strength": 0.12186172825354905,
+       "strength": 0.1269788517748202,
        "consequent": "adelante/muy_corta"
       },
       {
        "rule_id": "lateral_izq_cerca",
        "antecedents": {
-        "ex/izq_cerca": 0.8892166106785918
+        "ex/izq_cerca": 0.8845646802047089
        },
-       "strength": 0.8892166106785918,
+       "strength": 0.8845646802047089,
        "consequent": "izquierda/corta"
       },
       {
        "rule_id": "lateral_izq_fino",
        "antecedents": {
         "signo/izq": 1.0,
-        "ex/centrado": 0.12186172825354905
+        "ex/centrado": 0.1269788517748202
        },
-       "strength": 0.12186172825354905,
+       "strength": 0.1269788517748202,
        "consequent": "izquierda/muy_corta"
       }
      ],
      "pattern_scores": {
-      "adelante": 0.12186172825354905,
-      "izquierda": 1.011078338932141
+      "adelante": 0.1269788517748202,
+      "izquierda": 1.0115435319795292
      },
-     "centroid_ms": 33.530055222997056,
+     "centroid_ms": 33.44748794594397,
      "aggregated_summary": {
       "tope_universo_ms": 118.14351508271386,
       "tope_efectivo_ms": 118.14351508271386,
       "umbral_zona_muerta": 0.14,
       "puntos_universo": 201.0,
-      "area": 24.9870537704129,
-      "pico": 0.8892166106785918,
+      "area": 25.039060289110132,
+      "pico": 0.8845646802047089,
       "soporte_min_ms": 0.0,
       "soporte_max_ms": 58.48103996594336
      },
@@ -1005,17 +1005,17 @@
     "pattern": "izquierda",
     "ms": 100,
     "servo": null,
-    "submitted_at": 475371.546,
-    "ack_at": 475371.546,
+    "submitted_at": 477159.64,
+    "ack_at": 477159.64,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 43,
+     "frame_id": 44,
      "vision_revision": 0,
-     "received_at": 475371.8929999995,
+     "received_at": 477159.9899999995,
      "provenance": "simulacion",
-     "content_digest": "6c288446e9a137ff03e4a439436d61e7"
+     "content_digest": "210791d2a7f1abccbf00fd4f7a1f3585"
     },
-    "ex_delta": 0.1658453899451356,
+    "ex_delta": 0.16526444182682215,
     "proximity_delta": 0.18143515082713857,
     "notes": [
      "retroalimentacion_no_calibrada",
@@ -1030,8 +1030,8 @@
    "provenance": "simulacion",
    "stage": "recoger",
    "cycle": 8,
-   "started_at": 475371.921,
-   "finished_at": 475372.781,
+   "started_at": 477160.015,
+   "finished_at": 477160.875,
    "decision": {
     "stage": "recoger",
     "kind": "enable_servo",
@@ -1058,8 +1058,8 @@
      "name": "garra",
      "degrees": 60
     },
-    "submitted_at": 475371.921,
-    "ack_at": 475371.921,
+    "submitted_at": 477160.015,
+    "ack_at": 477160.015,
     "observed": null,
     "ex_delta": null,
     "proximity_delta": null,
@@ -1078,8 +1078,8 @@
    "provenance": "simulacion",
    "stage": "recoger",
    "cycle": 9,
-   "started_at": 475372.781,
-   "finished_at": 475374.062,
+   "started_at": 477160.875,
+   "finished_at": 477161.984,
    "decision": {
     "stage": "recoger",
     "kind": "servo",
@@ -1106,8 +1106,8 @@
      "name": "garra",
      "degrees": 60
     },
-    "submitted_at": 475372.781,
-    "ack_at": 475372.781,
+    "submitted_at": 477160.875,
+    "ack_at": 477160.875,
     "observed": null,
     "ex_delta": null,
     "proximity_delta": null,
@@ -1127,8 +1127,8 @@
    "provenance": "simulacion",
    "stage": "recoger",
    "cycle": 10,
-   "started_at": 475374.062,
-   "finished_at": 475374.843,
+   "started_at": 477161.984,
+   "finished_at": 477162.765,
    "decision": {
     "stage": "recoger",
     "kind": "servo",
@@ -1155,8 +1155,8 @@
      "name": "garra",
      "degrees": 45
     },
-    "submitted_at": 475374.062,
-    "ack_at": 475374.062,
+    "submitted_at": 477161.984,
+    "ack_at": 477161.984,
     "observed": null,
     "ex_delta": null,
     "proximity_delta": null,
@@ -1175,8 +1175,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 11,
-   "started_at": 475374.843,
-   "finished_at": 475375.203,
+   "started_at": 477162.765,
+   "finished_at": 477163.14,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -1306,15 +1306,15 @@
     "pattern": "izquierda",
     "ms": 100,
     "servo": null,
-    "submitted_at": 475374.843,
-    "ack_at": 475374.843,
+    "submitted_at": 477162.765,
+    "ack_at": 477162.765,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 109,
+     "frame_id": 107,
      "vision_revision": 0,
-     "received_at": 475375.19299999875,
+     "received_at": 477163.1399999988,
      "provenance": "simulacion",
-     "content_digest": "133772144b1c82b18c428cf4bb1e1e92"
+     "content_digest": "ffe0d8f87e28911abe2d138621f89bdc"
     },
     "ex_delta": 0.013200697751381718,
     "proximity_delta": 0.0,
@@ -1331,8 +1331,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 12,
-   "started_at": 475375.203,
-   "finished_at": 475375.609,
+   "started_at": 477163.14,
+   "finished_at": 477163.562,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -1462,15 +1462,15 @@
     "pattern": "izquierda",
     "ms": 150,
     "servo": null,
-    "submitted_at": 475375.203,
-    "ack_at": 475375.203,
+    "submitted_at": 477163.14,
+    "ack_at": 477163.156,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 117,
+     "frame_id": 115,
      "vision_revision": 0,
-     "received_at": 475375.59299999865,
+     "received_at": 477163.5399999987,
      "provenance": "simulacion",
-     "content_digest": "f03120c01996b6ab5959ae75901e8f79"
+     "content_digest": "df0abe1a0f86506ac24d4d65414da317"
     },
     "ex_delta": 0.0900740678018927,
     "proximity_delta": 0.0,
@@ -1487,8 +1487,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 13,
-   "started_at": 475375.625,
-   "finished_at": 475376.0,
+   "started_at": 477163.562,
+   "finished_at": 477163.968,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -1593,15 +1593,15 @@
     "pattern": "izquierda",
     "ms": 100,
     "servo": null,
-    "submitted_at": 475375.625,
-    "ack_at": 475375.625,
+    "submitted_at": 477163.562,
+    "ack_at": 477163.562,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 125,
+     "frame_id": 123,
      "vision_revision": 0,
-     "received_at": 475375.99299999856,
+     "received_at": 477163.9399999986,
      "provenance": "simulacion",
-     "content_digest": "4d8909ad448adcfb2871b3a8a6ac157e"
+     "content_digest": "6b69b312c51bd2f91eacb2acbe2e2171"
     },
     "ex_delta": 0.029661010051673764,
     "proximity_delta": 0.0,
@@ -1618,8 +1618,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 14,
-   "started_at": 475376.0,
-   "finished_at": 475376.453,
+   "started_at": 477163.984,
+   "finished_at": 477164.39,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -1724,15 +1724,15 @@
     "pattern": "izquierda",
     "ms": 150,
     "servo": null,
-    "submitted_at": 475376.015,
-    "ack_at": 475376.015,
+    "submitted_at": 477163.984,
+    "ack_at": 477163.984,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 134,
+     "frame_id": 132,
      "vision_revision": 0,
-     "received_at": 475376.44299999846,
+     "received_at": 477164.3899999985,
      "provenance": "simulacion",
-     "content_digest": "b5bd029bade31d8cb10befde069bccf9"
+     "content_digest": "cf274c35531fe977dc915336e36910e1"
     },
     "ex_delta": 0.05747310237340528,
     "proximity_delta": 0.0,
@@ -1749,8 +1749,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 15,
-   "started_at": 475376.453,
-   "finished_at": 475376.843,
+   "started_at": 477164.39,
+   "finished_at": 477164.765,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -1875,15 +1875,15 @@
     "pattern": "izquierda",
     "ms": 100,
     "servo": null,
-    "submitted_at": 475376.468,
-    "ack_at": 475376.468,
+    "submitted_at": 477164.39,
+    "ack_at": 477164.39,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 142,
+     "frame_id": 139,
      "vision_revision": 0,
-     "received_at": 475376.84299999836,
+     "received_at": 477164.7399999984,
      "provenance": "simulacion",
-     "content_digest": "84bb80ab74cba12a47a041131f42ed57"
+     "content_digest": "f0a513314ef344ca7d11b36b8c274691"
     },
     "ex_delta": 0.09252429760884126,
     "proximity_delta": 0.0,
@@ -1900,8 +1900,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 16,
-   "started_at": 475376.843,
-   "finished_at": 475377.218,
+   "started_at": 477164.765,
+   "finished_at": 477165.187,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -2026,15 +2026,15 @@
     "pattern": "izquierda",
     "ms": 100,
     "servo": null,
-    "submitted_at": 475376.843,
-    "ack_at": 475376.843,
+    "submitted_at": 477164.765,
+    "ack_at": 477164.765,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 149,
+     "frame_id": 147,
      "vision_revision": 0,
-     "received_at": 475377.1929999983,
+     "received_at": 477165.1399999983,
      "provenance": "simulacion",
-     "content_digest": "0badf39b12341504e76df015927d0e4d"
+     "content_digest": "56bce5758e788a132ee2d95532e7a525"
     },
     "ex_delta": 0.06812459250951282,
     "proximity_delta": 0.0,
@@ -2051,8 +2051,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 17,
-   "started_at": 475377.218,
-   "finished_at": 475377.671,
+   "started_at": 477165.187,
+   "finished_at": 477165.593,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -2150,15 +2150,15 @@
     "pattern": "adelante",
     "ms": 160,
     "servo": null,
-    "submitted_at": 475377.234,
-    "ack_at": 475377.234,
+    "submitted_at": 477165.187,
+    "ack_at": 477165.187,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 158,
+     "frame_id": 156,
      "vision_revision": 0,
-     "received_at": 475377.6429999982,
+     "received_at": 477165.5899999982,
      "provenance": "simulacion",
-     "content_digest": "32f4fd097d1731a02362d41c64e22643"
+     "content_digest": "3571d65aa108dd9d9f55d4505ef22d89"
     },
     "ex_delta": -0.018863671333329182,
     "proximity_delta": 0.16307680752980558,
@@ -2175,8 +2175,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 18,
-   "started_at": 475377.671,
-   "finished_at": 475378.093,
+   "started_at": 477165.593,
+   "finished_at": 477166.015,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -2274,15 +2274,15 @@
     "pattern": "adelante",
     "ms": 146,
     "servo": null,
-    "submitted_at": 475377.671,
-    "ack_at": 475377.671,
+    "submitted_at": 477165.593,
+    "ack_at": 477165.593,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 167,
+     "frame_id": 164,
      "vision_revision": 0,
-     "received_at": 475378.0929999981,
+     "received_at": 477165.9899999981,
      "provenance": "simulacion",
-     "content_digest": "b567fcb69157f89c9da2ac0c98e009c2"
+     "content_digest": "18c1d254a0de0f3f5ca0f239a91686f6"
     },
     "ex_delta": -0.032026586209360275,
     "proximity_delta": 0.3800854756253652,
@@ -2299,8 +2299,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 19,
-   "started_at": 475378.093,
-   "finished_at": 475378.421,
+   "started_at": 477166.015,
+   "finished_at": 477166.359,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -2409,15 +2409,15 @@
     "pattern": "adelante",
     "ms": 50,
     "servo": null,
-    "submitted_at": 475378.093,
-    "ack_at": 475378.093,
+    "submitted_at": 477166.015,
+    "ack_at": 477166.015,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 173,
+     "frame_id": 171,
      "vision_revision": 0,
-     "received_at": 475378.392999998,
+     "received_at": 477166.33999999805,
      "provenance": "simulacion",
-     "content_digest": "82bedf69b628d8b2c9435ed3715af498"
+     "content_digest": "4652caea72a892f7316cb2ca7cb74d91"
     },
     "ex_delta": -0.011087317855896284,
     "proximity_delta": 0.1315821940284212,
@@ -2434,8 +2434,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 20,
-   "started_at": 475378.421,
-   "finished_at": 475378.796,
+   "started_at": 477166.359,
+   "finished_at": 477166.703,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -2570,15 +2570,15 @@
     "pattern": "izquierda",
     "ms": 100,
     "servo": null,
-    "submitted_at": 475378.421,
-    "ack_at": 475378.421,
+    "submitted_at": 477166.359,
+    "ack_at": 477166.359,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 181,
+     "frame_id": 178,
      "vision_revision": 0,
-     "received_at": 475378.7929999979,
+     "received_at": 477166.68999999797,
      "provenance": "simulacion",
-     "content_digest": "b52ce214d46cb472b9bd18ad7728b1f5"
+     "content_digest": "ac54178a2d75bf803e278c351e27cb65"
     },
     "ex_delta": 0.067569779356654,
     "proximity_delta": 0.10430884075340763,
@@ -2595,8 +2595,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 21,
-   "started_at": 475378.796,
-   "finished_at": 475379.093,
+   "started_at": 477166.703,
+   "finished_at": 477167.0,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -2695,15 +2695,15 @@
     "pattern": "adelante",
     "ms": 50,
     "servo": null,
-    "submitted_at": 475378.796,
-    "ack_at": 475378.796,
+    "submitted_at": 477166.703,
+    "ack_at": 477166.703,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 187,
+     "frame_id": 184,
      "vision_revision": 0,
-     "received_at": 475379.09299999784,
+     "received_at": 477166.9899999979,
      "provenance": "simulacion",
-     "content_digest": "60f06705cdf4ccf5bf1372df59d4a189"
+     "content_digest": "a575465132f4e9729fd2893bb7cab45e"
     },
     "ex_delta": -0.006124321670343144,
     "proximity_delta": 0.14814376925866124,
@@ -2720,8 +2720,8 @@
    "provenance": "simulacion",
    "stage": "transportar",
    "cycle": 22,
-   "started_at": 475379.093,
-   "finished_at": 475379.421,
+   "started_at": 477167.0,
+   "finished_at": 477167.312,
    "decision": {
     "stage": "transportar",
     "kind": "move",
@@ -2820,15 +2820,15 @@
     "pattern": "adelante",
     "ms": 50,
     "servo": null,
-    "submitted_at": 475379.093,
-    "ack_at": 475379.093,
+    "submitted_at": 477167.0,
+    "ack_at": 477167.0,
     "observed": {
      "generation": "sim-g1",
-     "frame_id": 193,
+     "frame_id": 190,
      "vision_revision": 0,
-     "received_at": 475379.39299999777,
+     "received_at": 477167.2899999978,
      "provenance": "simulacion",
-     "content_digest": "e7d9cf709e2ce26bc0f72aab37ee8b7e"
+     "content_digest": "d5bf3c86ce5cc61934add0a386ea726d"
     },
     "ex_delta": -0.005616691368644303,
     "proximity_delta": 0.07280291280433915,
@@ -2845,8 +2845,8 @@
    "provenance": "simulacion",
    "stage": "depositar",
    "cycle": 23,
-   "started_at": 475379.421,
-   "finished_at": 475380.203,
+   "started_at": 477167.312,
+   "finished_at": 477168.109,
    "decision": {
     "stage": "depositar",
     "kind": "servo",
@@ -2873,8 +2873,8 @@
      "name": "garra",
      "degrees": 60
     },
-    "submitted_at": 475379.421,
-    "ack_at": 475379.421,
+    "submitted_at": 477167.312,
+    "ack_at": 477167.312,
     "observed": null,
     "ex_delta": null,
     "proximity_delta": null,
@@ -2893,8 +2893,8 @@
    "provenance": "simulacion",
    "stage": "verificar",
    "cycle": 24,
-   "started_at": 475380.203,
-   "finished_at": 475380.203,
+   "started_at": 477168.109,
+   "finished_at": 477168.109,
    "decision": {
     "stage": "verificar",
     "kind": "wait",
@@ -2916,8 +2916,8 @@
    "provenance": "simulacion",
    "stage": "completado",
    "cycle": 25,
-   "started_at": 475380.265,
-   "finished_at": 475380.265,
+   "started_at": 477168.156,
+   "finished_at": 477168.156,
    "decision": {
     "stage": "completado",
     "kind": "done",
@@ -2939,8 +2939,8 @@
    "provenance": "simulacion",
    "stage": "completado",
    "cycle": 25,
-   "started_at": 475380.265,
-   "finished_at": 475380.265,
+   "started_at": 477168.156,
+   "finished_at": 477168.156,
    "decision": null,
    "fuzzy": null,
    "outcome": null,

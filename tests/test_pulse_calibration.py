@@ -32,8 +32,9 @@ class CalibrationTest(unittest.TestCase):
             "adelante": ([2.1333333333333333, 6.333333333333333, 13.5, 23.566666666666666], 50),
             "izquierda": ([5/6, 5.2/3, 12.5/3, 24.5/3], 100),
             "derecha": ([0.5, 1.4, 5, 11], 100),
-            "girar_izquierda": ([10, 22.5, 45, 90], 50),
-            "girar_derecha": ([9, 22.5, 45, 90], 50),
+            # Las cifras siguen al arreglo medido, renombrado tras corregir giros.
+            "girar_izquierda": ([9, 22.5, 45, 90], 50),
+            "girar_derecha": ([10, 22.5, 45, 90], 50),
             "atras": ([], None),
         }
         for name, (means, minimum) in expected.items():
@@ -59,7 +60,7 @@ class CalibrationTest(unittest.TestCase):
                 self.assertEqual(actual, expected)
 
     def test_count_uncertainty_and_lower_bound(self):
-        p = self.data["patterns"]["girar_izquierda"]["points"]
+        p = self.data["patterns"]["girar_derecha"]["points"]
         self.assertAlmostEqual(p[0]["std"], (90/8.5 - 90/9.5)/2)
         self.assertAlmostEqual(p[2]["std"], (90/1.5 - 90/2.5)/2)
         self.assertEqual(p[3]["std"], 2)
@@ -87,6 +88,82 @@ class CalibrationTest(unittest.TestCase):
         # Misma duración, unidad incompatible con el patrón.
         with self.assertRaisesRegex(ValueError, "medida/desvio"):
             pc.build_table(good.replace("adelante", "girar_derecha"))
+
+    def test_lower_bound_follows_csv_pattern_and_duration(self):
+        bounds = [note for note in self.data["notes"] if "cota inferior" in note]
+        self.assertEqual(len(bounds), 1)
+        self.assertTrue(bounds[0].startswith("girar_derecha 200 ms:"))
+        self.assertFalse(any("girar_izquierda" in note for note in bounds))
+        # Un CSV parcial también es válido: el conversor no reasigna nombres.
+        text = ",".join(pc.COLUMNS) + "\n" + "".join(
+            f"girar_izquierda,150,{i},,,10,medido_con_rotulo_antiguo=girar_derecha;se pasa poco\n"
+            for i in range(1, 4))
+        data, _, _ = pc.build_table(text)
+        self.assertEqual(data["patterns"]["girar_izquierda"]["points"][0]["mean"], 9)
+        self.assertEqual(data["patterns"]["girar_derecha"]["points"], [])
+        bounds = [note for note in data["notes"] if "cota inferior" in note]
+        self.assertEqual(len(bounds), 1)
+        self.assertTrue(bounds[0].startswith("girar_izquierda 150 ms:"))
+        plain, _, _ = pc.build_table(text.replace("se pasa poco", "sin cota"))
+        self.assertFalse(any("cota inferior" in n for n in plain["notes"]))
+
+    def _assert_turn_trace(self, rows):
+        original = {"girar_izquierda": "girar_derecha", "girar_derecha": "girar_izquierda"}
+        turns = [row for row in rows if row["name"] in original]
+        self.assertEqual(len(turns), 28)  # Incluye las cuatro filas sin cifra de 350 ms.
+        for row in turns:
+            self.assertTrue(row["note"].startswith(
+                f"medido_con_rotulo_antiguo={original[row['name']]};"), row)
+        for name in original:
+            self.assertEqual({row["ms"] for row in turns if row["name"] == name},
+                             {50, 100, 200, 350, 380})
+
+    def test_reassigned_rows_preserve_original_label_and_detect_missing_trace(self):
+        rows = pc.read_rows(pc.CSV_PATH.read_text(encoding="utf-8"))
+        self._assert_turn_trace(rows)
+        broken = copy.deepcopy(rows)
+        row = next(r for r in broken if r["name"].startswith("girar_"))
+        row["note"] = row["note"].split(";", 1)[1]
+        with self.assertRaises(AssertionError):
+            self._assert_turn_trace(broken)
+        # La validación general no impone una migración global ni exige el prefijo:
+        # la prueba de trazabilidad de esta sesión es la que detecta su ausencia.
+        text = pc.CSV_PATH.read_text(encoding="utf-8").replace(
+            "medido_con_rotulo_antiguo=girar_derecha;", "")
+        pc.build_table(text)
+
+    def test_kinematic_names_from_wheel_polarities(self):
+        from app.config import PATTERNS
+        # Lógica de signos, no prueba de hardware. Laterales: disposición estándar
+        # de rodillos Mecanum en X, aún NO validada físicamente. Solo el error de
+        # sentido de los giros cuenta con la observación física previa del operador;
+        # la confirmación posterior de los arreglos corregidos sigue pendiente.
+        signs = (-1, 1, -1, 1)  # FL, FR, RL, RR: polaridades de avance.
+        self.assertEqual(tuple(PATTERNS["adelante"]), signs)
+        expected = {
+            "adelante": (1, 1, 1, 1), "atras": (-1, -1, -1, -1),
+            "girar_izquierda": (-1, 1, -1, 1),  # Izquierdas atrás: antihorario.
+            "girar_derecha": (1, -1, 1, -1),  # Izquierdas adelante: horario.
+            "izquierda": (-1, 1, 1, -1), "derecha": (1, -1, -1, 1),
+        }
+        for name, forward in expected.items():
+            with self.subTest(name=name):
+                self.assertEqual(tuple(wheel * sign for wheel, sign
+                                       in zip(PATTERNS[name], signs)), forward)
+
+    def test_force_twice_is_byte_identical_and_cli_refuses_without_force(self):
+        with tempfile.TemporaryDirectory() as temp:
+            dest = Path(temp)/"pulse_table.json"
+            args = ["--output", str(dest), "--force"]
+            with patch("sys.stdout"):
+                self.assertEqual(pc.main(args), 0)
+                before = dest.read_bytes()
+                self.assertEqual(pc.main(args), 0)
+            self.assertEqual(dest.read_bytes(), before)
+            with patch("sys.stdout"), patch("sys.stderr"), self.assertRaises(SystemExit) as error:
+                pc.main(["--output", str(dest)])
+            self.assertEqual(error.exception.code, 1)
+            self.assertEqual(dest.read_bytes(), before)
 
     def test_omissions_partial_drift_and_nonmonotone_minimum(self):
         data, ignored, _ = pc.build_table(csv_text(values=(2, 3)))
