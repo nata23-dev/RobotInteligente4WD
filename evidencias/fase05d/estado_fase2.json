@@ -1,0 +1,39 @@
+{
+ "nombre": "m2d-20261203",
+ "A": "A_semilla42.json",
+ "corridas": [
+  {
+   "etapa": "A",
+   "inicio_utc": "2026-12-03T18:05:45Z",
+   "fin_utc": "2026-12-03T18:13:10Z",
+   "segundos": 486.4,
+   "huella_identica": true
+  },
+  {
+   "etapa": "B",
+   "inicio_utc": "2026-12-03T18:14:43Z",
+   "fin_utc": "2026-12-03T18:23:00Z",
+   "segundos": 510.6,
+   "huella_identica": true
+  },
+  {
+   "etapa": "acuerdo-A",
+   "inicio_utc": "2026-12-03T18:23:51Z",
+   "fin_utc": "2026-12-03T18:24:03Z",
+   "segundos": 22.5,
+   "huella_identica": true
+  },
+  {
+   "etapa": "D",
+   "inicio_utc": "2026-12-03T18:24:39Z",
+   "fin_utc": "2026-12-03T18:34:03Z",
+   "segundos": 575.3,
+   "huella_identica": true
+  }
+ ],
+ "B": "B_final.json",
+ "D": [
+  "D_semilla0.json",
+  "D_semilla1.json"
+ ]
+}

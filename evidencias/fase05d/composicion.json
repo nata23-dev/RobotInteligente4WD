@@ -1,0 +1,424 @@
+{
+ "por_combinacion_y_subconjunto": {
+  "cubo rojo": {
+   "train": {
+    "fotos": 113,
+    "fotos_con_recorte": 109,
+    "recortes": 109,
+    "sin_recorte": 4,
+    "motivo:sin_recorte:sin_candidato": 1,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 3
+   },
+   "validation": {
+    "fotos": 25,
+    "sin_recorte": 5,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 5,
+    "fotos_con_recorte": 20,
+    "recortes": 20
+   },
+   "test": {
+    "fotos": 18,
+    "fotos_con_recorte": 17,
+    "recortes": 17,
+    "sin_recorte": 1,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 1
+   },
+   "margen": {
+    "fotos": 8,
+    "fotos_con_recorte": 7,
+    "recortes": 7,
+    "sin_recorte": 1,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 1
+   }
+  },
+  "cubo verde": {
+   "train": {
+    "fotos": 21,
+    "fotos_con_recorte": 5,
+    "recortes": 5,
+    "sin_recorte": 16,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 1,
+    "motivo:sin_recorte:sin_candidato": 15
+   },
+   "validation": {
+    "fotos": 3,
+    "fotos_con_recorte": 2,
+    "recortes": 2,
+    "sin_recorte": 1,
+    "motivo:sin_recorte:sin_candidato": 1
+   },
+   "test": {
+    "fotos": 27,
+    "fotos_con_recorte": 17,
+    "recortes": 17,
+    "sin_recorte": 10,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 2,
+    "motivo:sin_recorte:sin_candidato": 8
+   },
+   "margen": {
+    "fotos": 4,
+    "fotos_con_recorte": 4,
+    "recortes": 4
+   }
+  },
+  "cubo azul": {
+   "train": {
+    "fotos": 56,
+    "sin_recorte": 48,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 48,
+    "fotos_con_recorte": 8,
+    "recortes": 8
+   },
+   "validation": {
+    "fotos": 10,
+    "fotos_con_recorte": 9,
+    "recortes": 9,
+    "sin_recorte": 1,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 1
+   },
+   "test": {
+    "fotos": 17,
+    "fotos_con_recorte": 8,
+    "recortes": 8,
+    "sin_recorte": 9,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 9
+   },
+   "margen": {
+    "fotos": 4,
+    "fotos_con_recorte": 4,
+    "recortes": 4
+   }
+  },
+  "cilindro rojo": {
+   "train": {
+    "fotos": 110,
+    "fotos_con_recorte": 106,
+    "recortes": 106,
+    "sin_recorte": 4,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 4
+   },
+   "validation": {
+    "fotos": 21,
+    "fotos_con_recorte": 20,
+    "recortes": 20,
+    "sin_recorte": 1,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 1
+   },
+   "test": {
+    "fotos": 17,
+    "fotos_con_recorte": 16,
+    "recortes": 16,
+    "sin_recorte": 1,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 1
+   },
+   "margen": {
+    "fotos": 16,
+    "fotos_con_recorte": 16,
+    "recortes": 16
+   }
+  },
+  "cilindro verde": {
+   "train": {
+    "fotos": 19,
+    "sin_recorte": 15,
+    "motivo:sin_recorte:sin_candidato": 13,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 2,
+    "fotos_con_recorte": 4,
+    "recortes": 4
+   },
+   "validation": {
+    "fotos": 5,
+    "sin_recorte": 1,
+    "motivo:sin_recorte:sin_candidato": 1,
+    "fotos_con_recorte": 4,
+    "recortes": 4
+   },
+   "test": {
+    "fotos": 24,
+    "fotos_con_recorte": 15,
+    "recortes": 15,
+    "sin_recorte": 9,
+    "motivo:sin_recorte:sin_candidato": 9
+   }
+  },
+  "cilindro azul": {
+   "train": {
+    "fotos": 8,
+    "sin_recorte": 3,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 3,
+    "fotos_con_recorte": 5,
+    "recortes": 5
+   },
+   "validation": {
+    "fotos": 6,
+    "fotos_con_recorte": 6,
+    "recortes": 6
+   },
+   "test": {
+    "fotos": 22,
+    "sin_recorte": 14,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 14,
+    "fotos_con_recorte": 8,
+    "recortes": 8
+   },
+   "margen": {
+    "fotos": 4,
+    "fotos_con_recorte": 4,
+    "recortes": 4
+   }
+  },
+  "prisma_triangular rojo": {
+   "train": {
+    "fotos": 121,
+    "fotos_con_recorte": 118,
+    "recortes": 118,
+    "sin_recorte": 3,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 3
+   },
+   "validation": {
+    "fotos": 27,
+    "fotos_con_recorte": 25,
+    "recortes": 25,
+    "sin_recorte": 2,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 2
+   },
+   "test": {
+    "fotos": 16,
+    "fotos_con_recorte": 16,
+    "recortes": 16
+   },
+   "margen": {
+    "fotos": 8,
+    "fotos_con_recorte": 8,
+    "recortes": 8
+   }
+  },
+  "prisma_triangular verde": {
+   "train": {
+    "fotos": 14,
+    "sin_recorte": 5,
+    "motivo:sin_recorte:sin_candidato": 4,
+    "fotos_con_recorte": 9,
+    "recortes": 9,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 1
+   },
+   "validation": {
+    "fotos": 3,
+    "fotos_con_recorte": 1,
+    "recortes": 1,
+    "sin_recorte": 2,
+    "motivo:sin_recorte:sin_candidato": 2
+   },
+   "test": {
+    "fotos": 25,
+    "fotos_con_recorte": 5,
+    "recortes": 5,
+    "sin_recorte": 20,
+    "motivo:sin_recorte:sin_candidato": 19,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 1
+   },
+   "margen": {
+    "fotos": 4,
+    "fotos_con_recorte": 1,
+    "recortes": 1,
+    "sin_recorte": 3,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 2,
+    "motivo:sin_recorte:sin_candidato": 1
+   }
+  },
+  "prisma_triangular azul": {
+   "train": {
+    "fotos": 9,
+    "fotos_con_recorte": 8,
+    "recortes": 8,
+    "sin_recorte": 1,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 1
+   },
+   "test": {
+    "fotos": 25,
+    "sin_recorte": 21,
+    "motivo:sin_recorte:varios_candidatos_sin_dominante": 21,
+    "fotos_con_recorte": 4,
+    "recortes": 4
+   }
+  },
+  "no_objetivo": {
+   "train": {
+    "fotos": 51,
+    "fotos_con_recorte": 51,
+    "recortes": 73
+   },
+   "validation": {
+    "fotos": 7,
+    "fotos_con_recorte": 7,
+    "recortes": 9
+   },
+   "test": {
+    "fotos": 54,
+    "sin_recorte": 20,
+    "motivo:sin_recorte:sin_candidato": 20,
+    "fotos_con_recorte": 34,
+    "recortes": 58
+   },
+   "margen": {
+    "fotos": 12,
+    "fotos_con_recorte": 12,
+    "recortes": 16
+   }
+  }
+ },
+ "totales_por_subconjunto": {
+  "train": {
+   "fotos": 522,
+   "fotos_con_recorte": 423,
+   "recortes": 445,
+   "sin_recorte": 99,
+   "motivo:sin_recorte:sin_candidato": 33,
+   "motivo:sin_recorte:varios_candidatos_sin_dominante": 66
+  },
+  "validation": {
+   "fotos": 107,
+   "sin_recorte": 13,
+   "motivo:sin_recorte:varios_candidatos_sin_dominante": 9,
+   "fotos_con_recorte": 94,
+   "recortes": 96,
+   "motivo:sin_recorte:sin_candidato": 4
+  },
+  "test": {
+   "fotos": 245,
+   "fotos_con_recorte": 140,
+   "recortes": 164,
+   "sin_recorte": 105,
+   "motivo:sin_recorte:varios_candidatos_sin_dominante": 49,
+   "motivo:sin_recorte:sin_candidato": 56
+  },
+  "margen": {
+   "fotos": 60,
+   "fotos_con_recorte": 56,
+   "recortes": 60,
+   "sin_recorte": 4,
+   "motivo:sin_recorte:varios_candidatos_sin_dominante": 3,
+   "motivo:sin_recorte:sin_candidato": 1
+  }
+ },
+ "sesion_11": {
+  "cilindro rojo": {
+   "fotos": 15,
+   "con_recorte": 15
+  },
+  "cilindro verde": {
+   "fotos": 19,
+   "con_recorte": 4
+  },
+  "cubo verde": {
+   "fotos": 15,
+   "con_recorte": 0
+  },
+  "cubo rojo": {
+   "fotos": 15,
+   "con_recorte": 14
+  },
+  "prisma_triangular rojo": {
+   "fotos": 20,
+   "con_recorte": 19
+  }
+ },
+ "sesion_11_nota": "Revisada por la operadora (aceptada en bloque, sin auditoría independiente). Según la división M0d solo está en train; nunca en la prueba reservada.",
+ "combinaciones_con_pocas_fotos_de_entrenamiento": [
+  {
+   "combinacion": "cubo verde",
+   "fotos_entrenamiento_con_recorte": 5
+  },
+  {
+   "combinacion": "cubo azul",
+   "fotos_entrenamiento_con_recorte": 8
+  },
+  {
+   "combinacion": "cilindro verde",
+   "fotos_entrenamiento_con_recorte": 4
+  },
+  {
+   "combinacion": "cilindro azul",
+   "fotos_entrenamiento_con_recorte": 5
+  },
+  {
+   "combinacion": "prisma_triangular verde",
+   "fotos_entrenamiento_con_recorte": 9
+  },
+  {
+   "combinacion": "prisma_triangular azul",
+   "fotos_entrenamiento_con_recorte": 8
+  }
+ ],
+ "muestras_fuera_de_la_division": [],
+ "exclusiones_del_dataset_completo": {
+  "sin_recorte:varios_candidatos_sin_dominante": 127,
+  "rechazada": 317,
+  "sin_recorte:sin_candidato": 94
+ },
+ "sesiones_excluidas_por_revision_incompleta": [],
+ "division": {
+  "mode": "bloques",
+  "training_ready": true,
+  "reserved_test": [
+   "sesion_10"
+  ],
+  "session_subsets": {
+   "sesion_01": [
+    "train",
+    "validation"
+   ],
+   "sesion_02": [
+    "train",
+    "validation"
+   ],
+   "sesion_03": [
+    "train",
+    "validation"
+   ],
+   "sesion_04": [
+    "train",
+    "validation"
+   ],
+   "sesion_05": [
+    "train",
+    "validation"
+   ],
+   "sesion_06": [
+    "train",
+    "validation"
+   ],
+   "sesion_07": [
+    "train",
+    "validation"
+   ],
+   "sesion_08": [
+    "train",
+    "validation"
+   ],
+   "sesion_09": [
+    "train"
+   ],
+   "sesion_10": [
+    "test"
+   ],
+   "sesion_11": [
+    "train"
+   ]
+  },
+  "parameters": {
+   "bloque_fotos": 8,
+   "bloque_min_fotos": 4,
+   "margen_fotos": 2,
+   "rafaga_ventana_s": 1.5,
+   "fraccion_validacion": 0.2,
+   "min_color_eval": 10,
+   "min_color_train": 30,
+   "min_train_negatives": 10,
+   "reserved_test_auto": true
+  },
+  "corrections_digest_division": "830c41988ba575a9e3450339196f5b3354264f28a460da6da1826101f72a5b30",
+  "corrections_digest_actual": "830c41988ba575a9e3450339196f5b3354264f28a460da6da1826101f72a5b30",
+  "split_digest": "1ed40a586850feb6ef238c81cdd434a80f8523600a67fed4f69d795a8926c07e"
+ }
+}

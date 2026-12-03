@@ -1,0 +1,55 @@
+{
+ "nota_carga": "Modelo cargado: CNN m2d-20261203-final-forma-color (final_nueve) · forma y color",
+ "proveedor": "CNNShapeProvider",
+ "nivel_de_evidencia": "probado offline con el proveedor y los textos de la pestaña Automático (sin Tk, sin vídeo en vivo, sin robot); NO es una evaluación: el modelo final vio estas fotos",
+ "sin_modelo": {
+  "cnn_text": "Sin modelo CNN",
+  "target_shape_text": "Sin modelo CNN"
+ },
+ "describe": "CNN m2d-20261203-final-forma-color (final_nueve) · forma y color",
+ "cnn_text": "CNN m2d-20261203-final-forma-color · forma y color (clasifica durante la autonomía)",
+ "casos": [
+  {
+   "combinacion_verdadera": "cubo rojo",
+   "fotogramas": 5,
+   "estado_consenso": "confirmada",
+   "texto_pestana": "cubo rojo (CNN) · HSV: rojo (coincide)"
+  },
+  {
+   "combinacion_verdadera": "cilindro verde",
+   "fotogramas": 5,
+   "estado_consenso": "insuficiente",
+   "texto_pestana": "forma sin confirmar (insuficiente) (CNN)"
+  },
+  {
+   "combinacion_verdadera": "prisma_triangular azul",
+   "fotogramas": 5,
+   "estado_consenso": "incierta",
+   "texto_pestana": "forma sin confirmar (incierta) (CNN)"
+  },
+  {
+   "combinacion_verdadera": "cilindro azul",
+   "fotogramas": 5,
+   "estado_consenso": "incierta",
+   "texto_pestana": "forma sin confirmar (incierta) (CNN)"
+  },
+  {
+   "combinacion_verdadera": "no_objetivo",
+   "fotogramas": 5,
+   "estado_consenso": "insuficiente",
+   "texto_pestana": "forma sin confirmar (insuficiente) (CNN)"
+  },
+  {
+   "combinacion_verdadera": "cubo (2 fotogramas: consenso 3/5 no alcanzado)",
+   "estado_consenso": "pendiente",
+   "texto_pestana": "forma sin confirmar (pendiente) (CNN)"
+  }
+ ],
+ "acuerdo_cnn_hsv": {
+  "rojo": {
+   "coincide": 5
+  },
+  "verde": {},
+  "azul": {}
+ }
+}

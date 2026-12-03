@@ -508,3 +508,10 @@ copiar a mano el fragmento del informe (incluido `color_veto`) a
 
 Por ahora solo sintéticos (ver `evidencias/fase05d_M2/README.md`). Ninguna cifra de esta
 sección describe el rendimiento con fotos reales.
+
+**Fase 2 (03/12/2026): resultados con el dataset real** en `docs/CNN_FORMA_COLOR.md`
+(evidencias en `evidencias/fase05d/`). Resumen [prueba reservada, sesión 10, modelo de
+evaluación, semilla 42]: forma 55/164 = 33,5 % [26,8–41,1], color 106/106 = 100 %
+[96,5–100], compuesta a umbrales 5 correctas y 5 falsas confirmaciones (3,0 %) de 164.
+El modelo que carga la aplicación (`models/current` = `m2d-20261203-final-forma-color`) es
+el **modelo final, sin datos retenidos**: esas métricas pertenecen al modelo de evaluación.
