@@ -7,6 +7,7 @@ de autonomía apuntan a temporales. Evidencia: *probado en simulación* (UI).
 from __future__ import annotations
 
 import gc
+import json
 from pathlib import Path
 import tempfile
 import time
@@ -14,6 +15,7 @@ import unittest
 from unittest.mock import patch
 
 from app.application import Application
+from app import autonomy_config
 from app.autonomy_integration import describe_shape
 from app.config import defaults
 from hardware.bridge import HTTPBridge
@@ -46,6 +48,9 @@ class AutomaticTabIntegrationTest(unittest.TestCase):
         work = Path(self.temp.name)
         config = defaults()
         config["dataset_dir"] = str(work / "dataset")
+        fixture = autonomy_config.defaults()
+        fixture["pulse_table_path"] = "calibration/fixture_tabla_ausente.json"
+        (work / "ausente.json").write_text(json.dumps(fixture), encoding="utf-8")
         self.loading = patch("app.application.load", return_value=config)
         self.loading.start()
         self.network = patch.object(

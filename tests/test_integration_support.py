@@ -8,11 +8,13 @@ temporal. Evidencia: *probado en simulación* / *probado con fixtures*.
 from __future__ import annotations
 
 from pathlib import Path
+import json
 import tempfile
 import threading
 import time
 
 from app.application import Application
+from app import autonomy_config
 from app.config import defaults
 
 ACTUATIONS = ("drive", "servo", "enable")
@@ -35,6 +37,11 @@ class Harness:
         work = Path(self.temp.name)
         config = defaults()
         config["dataset_dir"] = str(work / "dataset")
+        # Este conjunto verifica el escenario histórico con tabla FICTICIA.
+        # La tabla medida versionada se prueba por separado en M7a.
+        autonomy = autonomy_config.defaults()
+        autonomy["pulse_table_path"] = "calibration/fixture_tabla_ausente.json"
+        (work / "autonomy.ausente.json").write_text(json.dumps(autonomy), encoding="utf-8")
         p0_path = work / "p0.json"
         if p0 is not None:
             p0_path.write_text(p0, encoding="utf-8")

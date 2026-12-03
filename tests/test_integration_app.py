@@ -13,6 +13,7 @@ import unittest
 from unittest import mock
 
 from app.application import Application
+from app import autonomy_config
 from app.config import defaults
 from control.controller import AutonomyBlocked
 from hardware.protocol import APIError
@@ -27,8 +28,11 @@ class ConfigLoadingTest(unittest.TestCase):
         config = defaults()
         config["dataset_dir"] = str(work / "dataset")
         autonomy = work / "autonomy.local.json"
-        if autonomy_text is not None:
-            autonomy.write_text(autonomy_text, encoding="utf-8")
+        if autonomy_text is None:
+            fixture = autonomy_config.defaults()
+            fixture["pulse_table_path"] = "calibration/fixture_tabla_ausente.json"
+            autonomy_text = json.dumps(fixture)
+        autonomy.write_text(autonomy_text, encoding="utf-8")
         app = Application(simulation=simulation, config=config, autonomy_path=autonomy,
                           telemetry_path=work / "t.jsonl", p0_path=work / "p0.json")
         self.addCleanup(app.close)
@@ -116,6 +120,9 @@ class RealCameraWithoutCalibrationTest(unittest.TestCase):
             raise APIError("network", None)
 
         with mock.patch("app.application.HTTPBridge.request", offline):
+            fixture = autonomy_config.defaults()
+            fixture["pulse_table_path"] = "calibration/fixture_tabla_ausente.json"
+            (work / "ausente.json").write_text(json.dumps(fixture), encoding="utf-8")
             app = Application(simulation=False, config=config,
                               autonomy_path=work / "ausente.json",
                               telemetry_path=work / "t.jsonl", p0_path=work / "p0.json")

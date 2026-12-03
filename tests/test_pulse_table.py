@@ -76,7 +76,7 @@ class ValidationTest(unittest.TestCase):
 
     def test_field_errors(self):
         cases = [
-            lambda d: d.update(schema_version=2),
+            lambda d: d.update(schema_version=3),
             lambda d: d.update(source="estimada"),
             lambda d: d.update(date="29/11/2026"),
             lambda d: d.update(extra=1),

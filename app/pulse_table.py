@@ -23,7 +23,7 @@ import types
 
 from app.contracts import CORE_PATTERNS, PULSE_MS_MAX, PULSE_MS_MIN
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 SOURCES = ("placeholder", "measured")
 # Traslaciones en cm; giros en grados. La deriva lateral siempre en cm.
 PATTERN_UNITS = {
@@ -86,12 +86,14 @@ def validate(data) -> dict:
     """Valida el JSON de la tabla y devuelve una copia normalizada."""
     if not isinstance(data, dict):
         raise ValueError("Tabla de pulsos: se esperaba un objeto JSON")
-    if set(data) != _TOP_KEYS:
-        missing = sorted(_TOP_KEYS - set(data))
-        unknown = sorted(set(data) - _TOP_KEYS)
-        raise ValueError(f"Tabla de pulsos: faltan {missing} / desconocidos {unknown}")
-    if type(data["schema_version"]) is not int or data["schema_version"] != SCHEMA_VERSION:
+    version = data.get("schema_version")
+    if type(version) is not int or version not in (1, SCHEMA_VERSION):
         raise ValueError("Tabla de pulsos: versión de esquema no soportada")
+    allowed = _TOP_KEYS | ({"notes"} if version == 2 else set())
+    if not _TOP_KEYS <= set(data) or not set(data) <= allowed:
+        missing = sorted(_TOP_KEYS - set(data))
+        unknown = sorted(set(data) - allowed)
+        raise ValueError(f"Tabla de pulsos: faltan {missing} / desconocidos {unknown}")
     source = data["source"]
     if source not in SOURCES:
         raise ValueError(f"source: {SOURCES}")
@@ -102,7 +104,7 @@ def validate(data) -> dict:
     except ValueError:
         raise ValueError("date: fecha AAAA-MM-DD válida") from None
     out = {
-        "schema_version": SCHEMA_VERSION,
+        "schema_version": version,
         "source": source,
         "date": data["date"],
         "operator": _optional_text(data["operator"], "operator"),
@@ -114,6 +116,12 @@ def validate(data) -> dict:
         ),
         "patterns": {},
     }
+    if "notes" in data:
+        notes = data["notes"]
+        if (not isinstance(notes, list) or len(notes) > 20
+                or any(not isinstance(n, str) or len(n) > 200 for n in notes)):
+            raise ValueError("notes: lista de hasta 20 textos de hasta 200 caracteres")
+        out["notes"] = list(notes)
     patterns = data["patterns"]
     if not isinstance(patterns, dict):
         raise ValueError("patterns: objeto patrón → mediciones")
@@ -148,14 +156,18 @@ def validate(data) -> dict:
                     f"{where}.n: entero ≥ {min_n}"
                     + (" (tabla medida: mínimo 3 repeticiones)" if source == "measured" else "")
                 )
+            unknown_drift = point["drift_mean"] is None and point["drift_std"] is None
+            if version != 2 or not unknown_drift:
+                _number(point["drift_mean"], f"{where}.drift_mean")
+                _number(point["drift_std"], f"{where}.drift_std", 0.0)
             points.append(
                 {
                     "ms": ms,
                     "n": point["n"],
                     "mean": _number(point["mean"], f"{where}.mean"),
                     "std": _number(point["std"], f"{where}.std", 0.0),
-                    "drift_mean": _number(point["drift_mean"], f"{where}.drift_mean"),
-                    "drift_std": _number(point["drift_std"], f"{where}.drift_std", 0.0),
+                    "drift_mean": None if unknown_drift else float(point["drift_mean"]),
+                    "drift_std": None if unknown_drift else float(point["drift_std"]),
                 }
             )
         minimum = entry["min_effective_ms"]
@@ -185,8 +197,8 @@ class Prediction:
     unit: str  # 'cm' | 'deg' (la deriva siempre en cm)
     mean: float
     std: float  # interpolación lineal de las desviaciones (aproximación)
-    drift_mean: float
-    drift_std: float
+    drift_mean: float | None
+    drift_std: float | None
     exact: bool  # True si ms coincide con un punto medido
     effective: bool  # ms ≥ min_effective_ms
     source: str  # 'placeholder' | 'measured'
@@ -250,7 +262,7 @@ class PulseTable:
             }
         return cls(
             {
-                "schema_version": SCHEMA_VERSION,
+                "schema_version": 1,  # El fixture histórico conserva exactamente el esquema v1.
                 "source": "placeholder",
                 "date": "2026-11-29",
                 "operator": None,
@@ -321,7 +333,8 @@ class PulseTable:
             if point["ms"] > ms:
                 low, high = points[i - 1], point
                 t = (ms - low["ms"]) / (high["ms"] - low["ms"])
-                values = {f: low[f] + t * (high[f] - low[f]) for f in fields}
+                values = {f: (None if low[f] is None or high[f] is None
+                              else low[f] + t * (high[f] - low[f])) for f in fields}
                 exact = False
                 break
         return Prediction(

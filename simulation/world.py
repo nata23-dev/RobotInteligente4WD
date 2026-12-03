@@ -157,7 +157,11 @@ class World:
         else:
             mean = prediction.mean + self.rng.gauss(
                 0.0, prediction.std + self.noise_frac * abs(prediction.mean))
-            drift = prediction.drift_mean + self.rng.gauss(0.0, prediction.drift_std + 0.05)
+            # Ausencia de medición: cero solo para integrar la pose simulada,
+            # nunca como dato medido ni como ruido inventado.
+            unknown_drift = prediction.drift_mean is None
+            drift = (0.0 if unknown_drift else prediction.drift_mean
+                     + self.rng.gauss(0.0, prediction.drift_std + 0.05))
             forward = left = turn = 0.0
             if pattern == "adelante":
                 forward, left = mean, drift
@@ -172,7 +176,8 @@ class World:
             else:
                 turn, left = -mean, drift * 0.1
             self._move(forward, left, turn)
-            effect = MotionEffect(pattern, ms, True, forward, left, turn, source)
+            effect = MotionEffect(pattern, ms, True, forward, left, turn, source,
+                                  "deriva_no_medida" if unknown_drift else "")
         self.history.append(("drive", effect))
         return effect
 

@@ -1,0 +1,221 @@
+{
+  "battery_note": "no registrada",
+  "date": "2026-12-02",
+  "effect_threshold": {
+    "cm": 0.5,
+    "deg": 2.0
+  },
+  "measurement_resolution": {
+    "cm": 0.5,
+    "deg": 1.0
+  },
+  "notes": [
+    "Giros: estimaciones por conteo de pulsos hasta 90°, sin transportador; std incluye cuantización.",
+    "Giros N=1 con nota de ángulo directo: std=2×resolución_deg=2°; no validado en lazo cerrado.",
+    "girar_izquierda 200 ms: cota inferior (se pasa poco); 45° no es un ángulo directo medido.",
+    "min_effective_ms: primer punto cuyo mean y todos los posteriores >= max(umbral, 2×resolución): 1 cm / 2°.",
+    "Rótulos de giro originales del CSV, anteriores a corregir arreglos de rueda; confirmar físicamente tras el cambio.",
+    "Deriva null: no medida. atras sin datos; no utilizable. Mediciones por un operador, no validación de lazo cerrado."
+  ],
+  "operator": "operador del proyecto",
+  "patterns": {
+    "adelante": {
+      "min_effective_ms": 50,
+      "points": [
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 2.1333333333333333,
+          "ms": 50,
+          "n": 3,
+          "std": 0.23094010767585024
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 6.333333333333333,
+          "ms": 100,
+          "n": 3,
+          "std": 0.28867513459481287
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 13.5,
+          "ms": 200,
+          "n": 3,
+          "std": 0.0
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 23.566666666666666,
+          "ms": 350,
+          "n": 3,
+          "std": 0.11547005383792475
+        }
+      ],
+      "unit": "cm"
+    },
+    "atras": {
+      "min_effective_ms": null,
+      "points": [],
+      "unit": "cm"
+    },
+    "derecha": {
+      "min_effective_ms": 100,
+      "points": [
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 0.5,
+          "ms": 50,
+          "n": 3,
+          "std": 0.0
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 1.4,
+          "ms": 100,
+          "n": 3,
+          "std": 0.6557438524302001
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 5.0,
+          "ms": 200,
+          "n": 3,
+          "std": 0.0
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 11.0,
+          "ms": 350,
+          "n": 3,
+          "std": 0.0
+        }
+      ],
+      "unit": "cm"
+    },
+    "girar_derecha": {
+      "min_effective_ms": 50,
+      "points": [
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 9.0,
+          "ms": 50,
+          "n": 3,
+          "std": 0.45112781954887193
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 22.5,
+          "ms": 100,
+          "n": 3,
+          "std": 2.8571428571428577
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 45.0,
+          "ms": 200,
+          "n": 3,
+          "std": 12.0
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 90.0,
+          "ms": 380,
+          "n": 3,
+          "std": 2.0
+        }
+      ],
+      "unit": "deg"
+    },
+    "girar_izquierda": {
+      "min_effective_ms": 50,
+      "points": [
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 10.0,
+          "ms": 50,
+          "n": 3,
+          "std": 0.5572755417956659
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 22.5,
+          "ms": 100,
+          "n": 3,
+          "std": 2.8571428571428577
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 45.0,
+          "ms": 200,
+          "n": 3,
+          "std": 12.0
+        },
+        {
+          "drift_mean": null,
+          "drift_std": null,
+          "mean": 90.0,
+          "ms": 380,
+          "n": 3,
+          "std": 2.0
+        }
+      ],
+      "unit": "deg"
+    },
+    "izquierda": {
+      "min_effective_ms": 100,
+      "points": [
+        {
+          "drift_mean": 1.0,
+          "drift_std": 0.0,
+          "mean": 0.8333333333333334,
+          "ms": 50,
+          "n": 3,
+          "std": 0.28867513459481287
+        },
+        {
+          "drift_mean": 2.0,
+          "drift_std": 0.5,
+          "mean": 1.7333333333333334,
+          "ms": 100,
+          "n": 3,
+          "std": 0.46188021535170065
+        },
+        {
+          "drift_mean": 5.0,
+          "drift_std": 0.5,
+          "mean": 4.166666666666667,
+          "ms": 200,
+          "n": 3,
+          "std": 1.2583057392117916
+        },
+        {
+          "drift_mean": 7.5,
+          "drift_std": 1.5,
+          "mean": 8.166666666666666,
+          "ms": 350,
+          "n": 3,
+          "std": 1.0408329997330663
+        }
+      ],
+      "unit": "cm"
+    }
+  },
+  "schema_version": 2,
+  "source": "measured",
+  "surface": "superficie plana; sin cuadrícula certificada"
+}
