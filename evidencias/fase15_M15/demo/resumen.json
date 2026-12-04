@@ -1,0 +1,71 @@
+{
+  "evidencia": "simulacion",
+  "rotulo": "Evidencia de SIMULACIÓN (no física): tabla de pulsos placeholder, cámara pinhole aproximada y clasificador simulado que no mide la CNN.",
+  "advertencia": "Demo reproducible en SIMULACION. No es evidencia fisica ni valida hardware real.",
+  "generado": "2026-12-03T21:05:54-06:00",
+  "comando": ".venv\\Scripts\\python.exe scripts\\demo_simulacion.py",
+  "forma": "cubo",
+  "color": "rojo",
+  "semilla": 0,
+  "tabla_pulsos": {
+    "source": "measured",
+    "date": "2026-12-03"
+  },
+  "duracion_s": 13.95,
+  "etapas_visitadas": [
+    "buscar",
+    "alinear",
+    "aproximar",
+    "recoger",
+    "transportar",
+    "depositar",
+    "verificar",
+    "completado"
+  ],
+  "capturas_png": [
+    "etapa_01_buscar.png",
+    "etapa_02_alinear.png",
+    "etapa_03_aproximar.png",
+    "etapa_04_recoger.png",
+    "etapa_05_transportar.png",
+    "etapa_06_depositar.png",
+    "etapa_07_verificar.png",
+    "etapa_08_completado.png"
+  ],
+  "runner": {
+    "estado": "completado",
+    "motivo_final": "heuristica_completada",
+    "envios": 22,
+    "pulsos_por_etapa": {
+      "buscar": 2,
+      "alinear": 1,
+      "aproximar": 6,
+      "recoger": 3,
+      "transportar": 9,
+      "depositar": 1
+    },
+    "ms_por_etapa": {
+      "buscar": 0,
+      "alinear": 50,
+      "aproximar": 516,
+      "recoger": 0,
+      "transportar": 809,
+      "depositar": 0
+    }
+  },
+  "patrones_aceptados": {
+    "girar_izquierda": 2,
+    "adelante": 13
+  },
+  "entregas": {
+    "1": "Cubos"
+  },
+  "verificacion_stop": {
+    "ejecutado": true,
+    "runner_terminal": true,
+    "estado_tras_stop": "cancelado",
+    "sesion_desarmada": true,
+    "stops_en_mundo": 1,
+    "ok": true
+  }
+}

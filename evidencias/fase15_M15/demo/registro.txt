@@ -1,0 +1,31 @@
+=== DEMO REPRODUCIBLE DE SIMULACION E2E (M15) ===
+Rotulo: SIMULACION (NO es evidencia fisica; camara pinhole y clasificador simulado no-CNN).
+Figura: cubo rojo | semilla=0
+[1/4] Aplicacion iniciada en modo simulacion (sin robot, sin red, sin dataset real).
+[2/4] Sesion autonoma armada en simulacion (tabla=measured).
+  -> Etapa 01 [BUSCAR]: Decision: enable_servo | brazo: activar base (el firmware la lleva a HOME 75°) antes de ll (PNG: etapa_01_buscar.png)
+     servo base 35 deg -> ok
+  -> Etapa 02 [ALINEAR]: Decision: move | alinear: |ex|=0.232 > 0.167 (PNG: etapa_02_alinear.png)
+  -> Etapa 03 [APROXIMAR]: Decision: move | aproximar (aproximacion): size_norm=0.110 (PNG: etapa_03_aproximar.png)
+     pulso adelante 200 ms -> ok
+     servo base 75 deg -> ok
+     pulso adelante 56 ms -> ok
+     pulso adelante 50 ms -> ok
+     pulso adelante 50 ms -> ok
+  -> Etapa 04 [RECOGER]: Decision: enable_servo | activar_garra 60° (forma cubo confirmada) (PNG: etapa_04_recoger.png)
+     servo garra 60 deg -> ok
+     servo garra 45 deg -> ok
+  -> Etapa 05 [TRANSPORTAR]: Decision: move | transportar a Cubos (marcador 0, por forma cubo) (PNG: etapa_05_transportar.png)
+     pulso adelante 200 ms -> ok
+     pulso girar_izquierda 50 ms -> sobrepaso
+     pulso adelante 152 ms -> ok
+     pulso adelante 50 ms -> ok
+     pulso adelante 50 ms -> ok
+     pulso adelante 50 ms -> ok
+     pulso adelante 50 ms -> ok
+     pulso adelante 50 ms -> ok
+  -> Etapa 06 [DEPOSITAR]: Decision: servo | depositar en Cubos: abrir_garra 60° (PNG: etapa_06_depositar.png)
+  -> Etapa 07 [VERIFICAR]: Decision: wait | verificando en el sitio (visual, no física, sin movimiento): 1 de 2 segui (PNG: etapa_07_verificar.png)
+  -> Etapa 08 [COMPLETADO]: Decision: done | completado: verificación visual en el sitio (no física, sin movimiento):  (PNG: etapa_08_completado.png)
+[3/4] Ciclo terminado: estado=completado motivo=heuristica_completada entregas={1: 'Cubos'} duracion=13.95s
+[4/4] Verificacion STOP GLOBAL: terminal=True estado=cancelado desarmada=True stops=1 -> OK
