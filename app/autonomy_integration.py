@@ -68,11 +68,13 @@ def with_motion_policy(config):
 
 
 def load_autonomy_with_measurements(path):
+    from ai.comportamiento import validate_config as validate_behavior
     from ai.fuzzy_rules import validate_config as validate_fuzzy
     from ai.heuristics import validate_config
     result = with_physical_defaults(with_motion_policy(autonomy_config.load(path)))
     validate_config(result["heuristic"])
     validate_fuzzy(result["fuzzy"])
+    validate_behavior(result["comportamiento"])  # M24b (opcional; ausente ⇒ por defecto)
     return result
 
 

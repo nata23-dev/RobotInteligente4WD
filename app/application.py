@@ -13,8 +13,8 @@ import threading
 import time
 from app.config import ROOT, LOCAL, load, save, validate, integer
 from app import autonomy_config
+from ai.comportamiento import BehaviorMachine
 from ai.fuzzy import FuzzyController
-from ai.heuristics import HeuristicMachine
 from control.arm_sequence import ArmSequencer, ArmSettings
 from ai.percept import PerceptBuilder
 from app.autonomy_integration import (
@@ -718,7 +718,10 @@ class Application:
                 cfg, self.pulse_table, self.runtime_probe, self._on_cycle_record
             )
             self.autonomy_selection = (mode_request, source)
-            decide = ArmSequencer(HeuristicMachine(cfg), ArmSettings.from_configs(cfg, self.config))
+            # M24b: comportamiento físico acordado (Anexo A). ``HeuristicMachine`` se
+            # conserva en ``ai/heuristics.py`` (su retirada queda para M24c).
+            decide = ArmSequencer(BehaviorMachine(cfg, self.pulse_table),
+                                  ArmSettings.from_configs(cfg, self.config))
             fuzzy = FuzzyController(cfg["fuzzy"])
             session = AutonomySession(mode_request, source, cfg, observation, decide)
             self.autonomy_session = session

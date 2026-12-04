@@ -345,10 +345,12 @@ class ArmSequenceTest(unittest.TestCase):
         self.assertEqual(drv.until_heuristic(machine).servo, ServoIntent("garra", 60))
 
     def test_new_cycle_goes_back_to_detection(self):
-        machine = FakeMachine([decision(S.TRANSPORTAR, ActionKind.WAIT),
+        # M24b: TRANSPORTAR ya no es etapa de agarre (va con la base en detección);
+        # DEPOSITAR sí lo es.
+        machine = FakeMachine([decision(S.DEPOSITAR, ActionKind.WAIT),
                                decision(S.BUSCAR, ActionKind.WAIT)], "cubo")
         drv = Driver(ArmSequencer(machine, settings()))
-        first = drv.until_heuristic(machine)  # detección; la heurística ya está en TRANSPORTAR
+        first = drv.until_heuristic(machine)  # detección; la heurística ya está en DEPOSITAR
         self.assertEqual(first.servo, ServoIntent("base", 75))
         d = drv.until_heuristic(machine)  # BUSCAR (nuevo ciclo) ⇒ detección
         self.assertEqual(d.servo, ServoIntent("base", 35))

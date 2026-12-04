@@ -14,8 +14,12 @@ Secuencia (datos de la operadora, 03/12/2026):
    (el firmware la lleva a HOME 75°) y ordenar 35°.
 2. **Agarre** con la base en ``arm.base_grasp_deg`` (75°, centro). Se vuelve a
    75° antes de la aproximación final (``MOVE`` con perfil ``final``) y antes de
-   cualquier orden de garra en ``RECOGER``; se mantiene durante transporte,
-   depósito y verificación. Un nuevo ciclo (``BUSCAR``) vuelve a detección.
+   cualquier orden de garra en ``RECOGER``; se mantiene durante depósito y
+   verificación. Un nuevo ciclo (``BUSCAR``) vuelve a detección.
+2b. **M24b (Anexo A, 04/12/2026):** con la pieza sujeta, la búsqueda de la
+   estación (``BUSCAR_ESTACION``) y el acercamiento a ella (``TRANSPORTAR``) van
+   con la base en DETECCIÓN (35°: la pieza se desplaza a un lado y la cámara
+   queda libre). La base vuelve a 75° en ``DEPOSITAR`` antes de abrir la garra.
 3. **Sin movimiento nuevo sin evidencia de que el anterior terminó:** tras el
    ACK de la base se exige un fotograma recibido después de ``ACK + tiempo de
    asentamiento del firmware (2°/65 ms + 200 ms; 800 ms al activar) + latencia de
@@ -58,10 +62,12 @@ BASE_HOME_DEG = 75  # HOME del firmware al activar (app/config.py lo exige)
 GRIPPER_HOME_DEG = 60  # garra abierta/HOME al activar
 GRIPPER_FULL_CLOSE_DEG = 35  # cierre total: nunca sobre una pieza en automático
 # Etapas en las que la base debe estar en la posición de agarre.
-GRASP_STAGES = (S.RECOGER, S.TRANSPORTAR, S.DEPOSITAR, S.VERIFICAR)
+GRASP_STAGES = (S.RECOGER, S.DEPOSITAR, S.VERIFICAR)
 # Etapas en las que la base vuelve a detección: inicio, nuevo ciclo u objetivo
-# nuevo (RECONOCER solo se alcanza desde BUSCAR, con la garra vacía y abierta).
-DETECT_STAGES = (S.INACTIVO, S.BUSCAR, S.RECONOCER)
+# nuevo (RECONOCER solo se alcanza desde BUSCAR, con la garra vacía y abierta) y,
+# desde M24b, la búsqueda de la estación y el acercamiento a ella con la pieza
+# sujeta (la cámara debe quedar libre).
+DETECT_STAGES = (S.INACTIVO, S.BUSCAR, S.RECONOCER, S.BUSCAR_ESTACION, S.TRANSPORTAR)
 TERMINAL_STAGES = (S.ABORTADO, S.COMPLETADO, S.PAUSADO)
 # Plazo para recibir el resultado de una orden propia (el Runner lo entrega en
 # la llamada siguiente; si no llega, algo va mal: se aborta sin reintentar).

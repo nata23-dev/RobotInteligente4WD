@@ -131,6 +131,9 @@ def defaults() -> dict:
         # Secciones opacas: las validarán M3 (difusa) y M4 (heurística).
         "fuzzy": {},
         "heuristic": {},
+        # M24b: sección opaca OPCIONAL del comportamiento físico (la valida
+        # ``ai/comportamiento.py``). Ausente ⇒ valores por defecto no calibrados.
+        "comportamiento": {},
     }
 
 
@@ -225,6 +228,10 @@ def _with_optional_keys(c):
     if isinstance(c, dict) and "schema_version" in c and "motion_policy" not in c:
         c = copy.deepcopy(c)
         c["motion_policy"] = motion_policy.defaults()
+    # M24b: ``comportamiento`` no existía antes del 04/12/2026 (misma regla).
+    if isinstance(c, dict) and "schema_version" in c and "comportamiento" not in c:
+        c = copy.deepcopy(c)
+        c["comportamiento"] = {}
     return c
 
 
@@ -303,7 +310,7 @@ def validate(c) -> dict:
 
     motion_policy.validate(c["motion_policy"])  # no muta la entrada
 
-    for section in ("fuzzy", "heuristic"):
+    for section in ("fuzzy", "heuristic", "comportamiento"):
         if not isinstance(c[section], dict):
             raise ValueError(f"{section}: se esperaba un objeto (sección opaca)")
         _opaque(c[section], section)
