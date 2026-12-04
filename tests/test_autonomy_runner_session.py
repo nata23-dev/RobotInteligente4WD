@@ -5,10 +5,15 @@ Evidencia: *probado con simulador de firmware* (``hardware.simulator``). Las
 tablas "measured" de estas pruebas son FIXTURES sintéticos, no mediciones.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 import copy
 import threading
 import time
 import unittest
+from types import SimpleNamespace
+
+from app.application import Application
+from app.autonomy_integration import make_runtime_probe
 
 from app.config import defaults
 from app.contracts import CORE_PATTERNS
@@ -145,6 +150,55 @@ class SessionTestCase(unittest.TestCase):
     def start(self, decide=None, fuzzy=None, **kw):
         return self.ctrl.start_autonomous(decide or AlignDecide(), fuzzy or ProportionalFuzzy(),
                                           self.world, **kw)
+
+
+class CaptureGateTests(SessionTestCase):
+    def setUp(self):
+        self.make(mode="propuesta", simulation=False, hardware_allowed=True,
+                  table=measured_fixture_table())
+        camera = SimpleNamespace(snapshot=lambda: {
+            "frame": SimpleNamespace(source="camara_real"), "fresh": True, "age_s": 0.0,
+        })
+        self.application = SimpleNamespace(
+            camera=camera, config=self.app, dispatcher=self.d,
+            capture_lock=self.d.capture_gate, p0_contained=True,
+        )
+        self.ctrl.runtime_probe = make_runtime_probe(self.application)
+
+    def test_dispatcher_holding_capture_gate_can_arm(self):
+        self.verify()
+        with self.d.capture_gate:
+            pass  # espera a que termine la verificación
+        result, _ = self.arm_autonomous()
+        self.assertIn("session", result)
+        self.assertEqual(len(self.history("arm")), 1)
+
+    def test_dataset_holding_capture_gate_blocks_arm(self):
+        self.verify()
+        entered = threading.Event()
+        release = threading.Event()
+
+        def write_capture(*args):
+            entered.set()
+            if not release.wait(3):
+                raise TimeoutError("No se liberó la captura de prueba")
+
+        self.application._write_capture = write_capture
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            capture = executor.submit(
+                Application._capture_now, self.application, "cubo", "rojo", "fixture"
+            )
+            try:
+                self.assertTrue(entered.wait(2))
+                report = self.ctrl._arm_gate({"estado_remoto_fresco": True})
+                self.assertEqual(report.blockers, ("captura_de_dataset_activa",))
+                authorization = self.ctrl.authorize_autonomous_arm(True)
+                with self.assertRaisesRegex(PermissionError, "durante captura"):
+                    self.ctrl.arm_autonomous(authorization).result(2)
+            finally:
+                release.set()
+            capture.result(2)
+        self.assertEqual(self.history("arm"), [])
 
 
 class ArmingTests(SessionTestCase):
