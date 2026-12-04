@@ -198,18 +198,35 @@ def _dominant(found):
     return None
 
 
-def locate(image_bgr, transform, label, color):
+def locate(image_bgr, transform, label, color, detector=None):
     """``(normalized, [(caja, origen)], motivo)`` para un original.
 
     Positivos: una caja (única o dominante). ``no_objetivo``: hasta
     ``MAX_NEGATIVE_CROPS`` cajas (todo candidato coloreado es un negativo).
+    ``detector`` opcional: ``None`` conserva el comportamiento por defecto
+    (``Perception`` con HSV + respaldo ``WIDE_RED``); si se pasa un nombre
+    (``"hsv_rangos"`` | ``"robusto"``) o un invocable ``(cfg) -> processor``,
+    se usa ese detector sin alterar el comportamiento por defecto.
     """
-    from ai.perception import Perception
+    from ai.perception import Perception, create_perception
     from app.models import Frame
 
     cfg = vision_config_for(transform)
-    result = Perception(cfg).process(Frame(0, time.monotonic(), image_bgr, 0.0, "offline",
-                                           "camara_real"))
+    if detector is None:
+        processor = Perception(cfg)
+        use_wide_red = True
+    elif callable(detector):
+        processor = detector(cfg)
+        use_wide_red = False
+    elif isinstance(detector, str):
+        cfg = copy.deepcopy(cfg)
+        cfg["detector"] = detector
+        processor = create_perception(cfg)
+        use_wide_red = detector == "hsv_rangos"
+    else:
+        raise ValueError(f"detector inválido: {detector!r}")
+    result = processor.process(Frame(0, time.monotonic(), image_bgr, 0.0, "offline",
+                                     "camara_real"))
     normalized = result.normalized
     objects = [o for o in result.observation.objects if o.valid]
     negative = label == "no_objetivo"
@@ -226,7 +243,7 @@ def locate(image_bgr, transform, label, color):
         return normalized, [(box, "percepcion" if len(found) == 1 else "percepcion_dominante")], ""
     if found:
         return normalized, [], "varios_candidatos_sin_dominante"
-    if color != "rojo":
+    if not use_wide_red or color != "rojo":
         return normalized, [], "sin_candidato"
     wide = _wide_red_boxes(normalized, cfg)
     if negative and wide:

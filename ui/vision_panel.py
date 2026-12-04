@@ -6,7 +6,7 @@ from tkinter import ttk
 import cv2
 from app.config import defaults
 from app.models import Frame
-from ai.perception import Perception
+from ai.perception import create_perception
 from ui.components.widgets import Video, label, button, set_value
 
 
@@ -268,7 +268,7 @@ class VisionPanel:
                 snap = camera.snapshot()
                 if not snap["fresh"]:
                     raise ValueError("Inicie cámara antes de previsualizar")
-                result = Perception(config["vision"]).process(snap["frame"])
+                result = create_perception(config["vision"]).process(snap["frame"])
                 self.app.event("vision_preview", (camera, result, color))
             finally:
                 self.pending = False

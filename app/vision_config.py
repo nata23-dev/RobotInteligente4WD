@@ -5,7 +5,37 @@ import math
 
 
 VALID_COLORS = ("rojo", "verde", "azul")
-_M14_VISION_DEFAULTS = ("enabled_colors",)
+VALID_DETECTORS = ("hsv_rangos", "robusto")
+_M14_VISION_DEFAULTS = ("enabled_colors", "detector", "reject", "crop_refine")
+
+
+def reject_defaults():
+    return {
+        "enabled": False,
+        "sv_floor_enabled": False,
+        "sv_floors": {
+            "rojo": [70, 50],
+            "verde": [60, 45],
+            "azul": [95, 70],
+        },
+        "local_contrast_enabled": False,
+        "min_delta_e": 14.0,
+        "border_or_oversize_enabled": False,
+        "max_candidate_area_ratio": 0.45,
+        "exclude_roi_enabled": False,
+        "exclude_roi": [0.0, 0.80, 1.0, 0.20],
+        "temporal_blue_enabled": False,
+        "blue_confirm_frames": 3,
+    }
+
+
+def crop_refine_defaults():
+    return {
+        "enabled": False,
+        "pad_ratio": 0.08,
+        "min_side_px": 16,
+        "expand_connected": True,
+    }
 
 
 def defaults():
@@ -14,6 +44,9 @@ def defaults():
         "flip_horizontal": False,
         "flip_vertical": False,
         "enabled_colors": list(VALID_COLORS),
+        "detector": "hsv_rangos",
+        "reject": reject_defaults(),
+        "crop_refine": crop_refine_defaults(),
         "digital": {
             "brightness": 0,
             "contrast": 1.0,
@@ -120,6 +153,42 @@ def validate(v, d):
         raise ValueError(
             "Colores habilitados: lista no vacía sin duplicados entre rojo, verde y azul"
         )
+    if not isinstance(v["detector"], str) or v["detector"] not in VALID_DETECTORS:
+        raise ValueError(f"Detector inválido: use uno de {VALID_DETECTORS}")
+    rej = v["reject"]
+    keys(rej, reject_defaults(), "Filtros de rechazo")
+    for bk in (
+        "enabled",
+        "sv_floor_enabled",
+        "local_contrast_enabled",
+        "border_or_oversize_enabled",
+        "exclude_roi_enabled",
+        "temporal_blue_enabled",
+    ):
+        if type(rej[bk]) is not bool:
+            raise ValueError(f"reject.{bk}: booleano requerido")
+    keys(rej["sv_floors"], VALID_COLORS, "Pisos S/V")
+    for color, pair in rej["sv_floors"].items():
+        if not isinstance(pair, list) or len(pair) != 2:
+            raise ValueError(f"reject.sv_floors.{color}: [s_min, v_min]")
+        number(pair[0], 0, 255, f"reject.sv_floors.{color}[0]", True)
+        number(pair[1], 0, 255, f"reject.sv_floors.{color}[1]", True)
+    number(rej["min_delta_e"], 0.0, 150.0, "reject.min_delta_e")
+    number(
+        rej["max_candidate_area_ratio"],
+        0.01,
+        1.0,
+        "reject.max_candidate_area_ratio",
+    )
+    check_roi(rej["exclude_roi"])
+    number(rej["blue_confirm_frames"], 1, 15, "reject.blue_confirm_frames", True)
+    cr = v["crop_refine"]
+    keys(cr, crop_refine_defaults(), "Refinamiento de recorte")
+    for bk in ("enabled", "expand_connected"):
+        if type(cr[bk]) is not bool:
+            raise ValueError(f"crop_refine.{bk}: booleano requerido")
+    number(cr["pad_ratio"], 0.0, 0.5, "crop_refine.pad_ratio")
+    number(cr["min_side_px"], 1, 512, "crop_refine.min_side_px", True)
     keys(v["digital"], defaults()["digital"], "Ajustes digitales")
     for k, lo, hi in [
         ("brightness", -40, 40),
