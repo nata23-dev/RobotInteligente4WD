@@ -300,5 +300,62 @@ class OldDetectorParityTests(unittest.TestCase):
                 np.testing.assert_array_equal(a.masks["combinada"], b.masks["combinada"])
 
 
+class FlagCombinationsSafetyAndContractTests(unittest.TestCase):
+    def test_observation_contract_and_freshness_across_flag_combinations(self):
+        from dataclasses import MISSING, fields
+        from app.models import Observation
+        from ai.vision import VisionWorker
+        from hardware.camera import Camera
+        from tests.test_dispatcher import until
+
+        # Observation no agrega campos obligatorios nuevos
+        required_obs_fields = [
+            f.name for f in fields(Observation) if f.default is MISSING and f.default_factory is MISSING
+        ]
+        self.assertEqual(required_obs_fields, [])
+
+        combos = [
+            ("hsv_rangos", ["rojo", "verde", "azul"], False, False),
+            ("hsv_rangos", ["rojo"], False, False),
+            ("hsv_rangos", ["rojo"], True, True),
+            ("robusto", ["rojo", "verde", "azul"], False, False),
+            ("robusto", ["rojo"], True, False),
+            ("robusto", ["rojo", "verde", "azul"], True, True),
+        ]
+        for det, cols, rej_on, ref_on in combos:
+            cfg = defaults()
+            cfg["vision"]["detector"] = det
+            cfg["vision"]["enabled_colors"] = list(cols)
+            cfg["vision"]["reject"]["enabled"] = rej_on
+            cfg["vision"]["reject"]["sv_floor_enabled"] = rej_on
+            cfg["vision"]["reject"]["border_or_oversize_enabled"] = rej_on
+            cfg["vision"]["crop_refine"]["enabled"] = ref_on
+            validate(cfg)
+
+            cam = Camera(cfg)
+            worker = VisionWorker(cam, cfg)
+            cam.latest = _frame(scene(), identity=1, generation="gen_a")
+            worker.start()
+            try:
+                until(lambda: worker.snapshot()["result"] is not None)
+                res = worker.snapshot()["result"]
+                self.assertEqual(res.observation.generation, "gen_a")
+                self.assertTrue(all(o.color in cols for o in res.observation.objects))
+                # Cuadro caducado -> snapshot descarta resultado (frescura intacta)
+                cam.latest = Frame(
+                    2, time.monotonic() - 5.0, scene(), 0, "gen_a", "fixture_prueba"
+                )
+                self.assertIsNone(worker.snapshot()["result"])
+                # Cambio de generación -> reinicia tracker limpiamente
+                cam.latest = _frame(scene(), identity=3, generation="gen_b")
+                until(
+                    lambda: worker.snapshot()["result"] is not None
+                    and worker.snapshot()["result"].observation.generation == "gen_b"
+                )
+            finally:
+                worker.stop()
+            self.assertFalse(worker.thread.is_alive())
+
+
 if __name__ == "__main__":
     unittest.main()
