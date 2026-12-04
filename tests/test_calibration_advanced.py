@@ -7,6 +7,7 @@ from pathlib import Path
 import tempfile
 import time
 import unittest
+from hardware.simulator import Simulator
 from unittest.mock import patch
 import cv2
 import numpy as np
@@ -355,7 +356,7 @@ class CalibrationIntegrationTests(unittest.TestCase):
         from app.application import Application
         from ui.main_window import MainWindow
 
-        self.app = Application(True)
+        self.app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
         self.window = MainWindow(self.app)
         from tests.test_ui_redesign import pump
 
@@ -571,7 +572,7 @@ class CalibrationShutdownTests(unittest.TestCase):
         from unittest.mock import Mock
 
         with patch("app.application.load", return_value=defaults()):
-            app = Application(True)
+            app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
         worker = Mock()
         worker.stop.side_effect = RuntimeError("fallo de prueba")
         app.calibration_workers.add(worker)

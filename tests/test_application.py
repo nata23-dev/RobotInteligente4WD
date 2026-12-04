@@ -7,14 +7,20 @@ from unittest.mock import patch
 from app.application import Application
 from app.config import defaults
 from app.models import Command
+from hardware.simulator import Simulator
 from tests.test_dispatcher import until
+
+
+def sim_bridges(_config):
+    sim = Simulator()
+    return sim, sim, sim, sim
 
 
 class ApplicationTests(unittest.TestCase):
     def setUp(self):
         self.load_patch = patch('app.application.load', return_value=defaults())
         self.load_patch.start()
-        self.app = Application(simulation=True)
+        self.app = Application(bridge_factory=sim_bridges)
         self.app.controller.change_mode('manual')
         self.app.controller.tick()
 

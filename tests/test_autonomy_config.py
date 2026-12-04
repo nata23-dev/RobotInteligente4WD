@@ -58,8 +58,7 @@ class DefaultsAndLoadTest(unittest.TestCase):
 
     def test_missing_file_gives_defaults_and_creates_nothing(self):
         path = self.dir / "autonomy.local.json"
-        for sim in (None, True, False):
-            self.assertEqual(ac.load(path, app_simulation=sim), ac.defaults())
+        self.assertEqual(ac.load(path), ac.defaults())
         self.assertEqual(list(self.dir.iterdir()), [])
 
     def test_load_never_writes(self):
@@ -154,7 +153,7 @@ class ValidationTest(unittest.TestCase):
                 ac.validate(self.mutate(fn))
 
     def test_valid_customization(self):
-        c = self.mutate(lambda c: c.update(mode="sombra",
+        c = self.mutate(lambda c: c.update(mode="propuesta",
                                            fuzzy={"ex": {"centro": [-0.1, 0, 0.1]}}))
         c["classifier"].update(min_crop_px=40, confidence_threshold=0.7, margin_threshold=0.2)
         out = ac.validate(c)
@@ -169,34 +168,27 @@ class ModeRulesTest(unittest.TestCase):
         c.update(mode=mode, hardware_allowed=allowed)
         return c
 
-    def test_simulacion_requires_app_simulation(self):
-        self.assertEqual(ac.validate(self.cfg("simulacion"), app_simulation=True)["mode"],
-                         "simulacion")
-        with self.assertRaises(ValueError):
-            ac.validate(self.cfg("simulacion"), app_simulation=False)
+    def test_removed_modes_are_rejected(self):
+        for mode in ("simulacion", "sombra"):
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                ac.validate(self.cfg(mode))
 
-    def test_hardware_requires_real_app_and_permission(self):
+    def test_hardware_requires_permission(self):
         with self.assertRaises(ValueError):
             ac.validate(self.cfg("hardware", allowed=False))
-        with self.assertRaises(ValueError):
-            ac.validate(self.cfg("hardware", allowed=True), app_simulation=True)
-        ac.validate(self.cfg("hardware", allowed=True), app_simulation=False)
+        self.assertEqual(ac.validate(self.cfg("hardware", allowed=True))["mode"], "hardware")
 
-    def test_propuesta_valid_in_both(self):
-        for sim in (True, False, None):
-            ac.validate(self.cfg("propuesta"), app_simulation=sim)
+    def test_propuesta_valid(self):
+        self.assertEqual(ac.validate(self.cfg("propuesta"))["mode"], "propuesta")
 
     def test_load_applies_mode_rules(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "autonomy.local.json"
-            ac.save(self.cfg("simulacion"), path)
-            self.assertEqual(ac.load(path, app_simulation=True)["mode"], "simulacion")
+            ac.save(self.cfg("propuesta"), path)
+            self.assertEqual(ac.load(path)["mode"], "propuesta")
+            path.write_text(json.dumps(self.cfg("simulacion")), encoding="utf-8")
             with self.assertRaises(ValueError):
-                ac.load(path, app_simulation=False)
-
-    def test_bad_app_simulation_type(self):
-        with self.assertRaises(ValueError):
-            ac.validate(ac.defaults(), app_simulation="si")
+                ac.load(path)
 
 
 class SaveTest(unittest.TestCase):
@@ -258,32 +250,13 @@ class GateReportTest(unittest.TestCase):
                      "estado_de_ejecucion_no_evaluado"):
             self.assertIn(code, report.blockers)
 
-    def test_mode_incompatible_with_simulation(self):
-        c = ac.defaults()
-        c["mode"] = "simulacion"
-        report = ac.gate_report(c, {"simulation": False}, PulseTable.placeholder())
-        self.assertIn("modo_simulacion_con_aplicacion_real", report.blockers)
-        report = ac.gate_report(calibrated("hardware"), {"simulation": True}, measured_table(),
-                                ALL_RUNTIME)
-        self.assertIn("modo_hardware_con_simulacion_activa", report.blockers)
-
-    def test_relaxed_in_simulation(self):
-        for mode in ("simulacion", "propuesta"):
+    def test_removed_modes_fail_closed_in_gate_report(self):
+        for mode in ("simulacion", "sombra"):
             c = ac.defaults()
             c["mode"] = mode
-            report = ac.gate_report(c, {"simulation": True}, PulseTable.placeholder())
-            self.assertEqual(report, ac.GateReport((), True), mode)
-
-    def test_simulation_still_needs_a_table(self):
-        c = ac.defaults()
-        c["mode"] = "simulacion"
-        report = ac.gate_report(c, {"simulation": True}, None)
-        self.assertEqual(report.blockers, ("tabla_pulsos_ausente",))
-
-    def test_sombra_needs_no_motion_calibration(self):
-        c = ac.defaults()
-        c["mode"] = "sombra"
-        self.assertTrue(ac.gate_report(c, {"simulation": False}, None).allowed)
+            report = ac.gate_report(c, {}, measured_table(), ALL_RUNTIME)
+            self.assertEqual(report.blockers, ("configuracion_autonomia_invalida",))
+            self.assertFalse(report.allowed)
 
     def test_fully_calibrated_hardware_allowed_only_with_runtime(self):
         cfg, app, table = calibrated("hardware"), {"simulation": False}, measured_table()
@@ -388,14 +361,9 @@ class GateReportTest(unittest.TestCase):
         self.assertEqual(r.blockers, ("x_objetivo_nulo", "agarre_sin_calibrar"))
         self.assertFalse(ac.needs_uncalibrated_note(r))
 
-    def test_other_modes_have_no_warnings(self):
-        for mode, sim in (("off", True), ("sombra", False), ("simulacion", True),
-                          ("propuesta", True)):
-            c = ac.defaults()
-            c["mode"] = mode
-            with self.subTest(mode=mode, sim=sim):
-                r = ac.gate_report(c, {"simulation": sim}, PulseTable.placeholder())
-                self.assertEqual(r.warnings, ())
+    def test_off_mode_has_no_warnings(self):
+        r = ac.gate_report(ac.defaults(), {}, PulseTable.placeholder())
+        self.assertEqual(r.warnings, ())
 
     def test_unusable_table_blocks(self):
         data = measured_table().to_jsonable()
@@ -407,12 +375,10 @@ class GateReportTest(unittest.TestCase):
     def test_invalid_inputs_fail_closed(self):
         bad = ac.defaults()
         bad["mode"] = "x"
-        self.assertEqual(ac.gate_report(bad, {"simulation": True}, None).blockers,
+        self.assertEqual(ac.gate_report(bad, {}, None).blockers,
                          ("configuracion_autonomia_invalida",))
-        self.assertEqual(ac.gate_report(ac.defaults(), {}, None).blockers,
-                         ("configuracion_aplicacion_sin_simulation",))
-        self.assertEqual(ac.gate_report(ac.defaults(), {"simulation": 1}, None).blockers,
-                         ("configuracion_aplicacion_sin_simulation",))
+        self.assertEqual(ac.gate_report(ac.defaults(), None, None).blockers,
+                         ("configuracion_aplicacion_invalida",))
 
     def test_pure(self):
         cfg = calibrated()

@@ -351,11 +351,7 @@ class Video(ttk.Frame):
                 if diagnostics is not None and new_identity:
                     diagnostics.event('displayed')
                     diagnostics.sample('displayed_age_s', time.monotonic()-f.received_at)
-            if f.source == 'simulacion':
-                # M6: esquema del mundo simulado; nunca se rotula como video recibido.
-                self.badge.set('Esquema simulado', 'warning')
-            else:
-                self.badge.set('fixture_prueba' if f.source=='fixture_prueba' else 'Video recibido', 'primary' if f.source=='fixture_prueba' else 'success')
+            self.badge.set('fixture_prueba' if f.source=='fixture_prueba' else 'Video recibido', 'primary' if f.source=='fixture_prueba' else 'success')
         if f:
             text = f'{f.image.shape[1]} × {f.image.shape[0]}    {f.fps:.1f} FPS    Frame {f.id}    Edad {snap["age_s"]*1000:.0f} ms'
         else:

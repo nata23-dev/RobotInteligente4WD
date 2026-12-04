@@ -16,6 +16,7 @@ import time
 from app.application import Application
 from app import autonomy_config
 from app.config import defaults
+from hardware.simulator import Simulator
 
 ACTUATIONS = ("drive", "servo", "enable")
 # Único STOP adicional admitido: la supervisión del despachador, que en la ventana
@@ -32,31 +33,35 @@ def own_stops(stop_calls):
 class Harness:
     """``Application`` sin ventana + hilo que emula ``MainWindow.tick`` (50 ms)."""
 
-    def __init__(self, simulation=True, p0=None):
+    def __init__(self, p0=None, *, inject_simulator=True, autonomy_overrides=None):
         self.temp = tempfile.TemporaryDirectory()
         work = Path(self.temp.name)
         config = defaults()
         config["dataset_dir"] = str(work / "dataset")
-        # Este conjunto verifica el escenario histórico con tabla FICTICIA.
-        # La tabla medida versionada se prueba por separado en M7a.
         autonomy = autonomy_config.defaults()
-        autonomy["pulse_table_path"] = "calibration/fixture_tabla_ausente.json"
-        # El escenario histórico prueba destinos incluso con error de forma:
-        # conserva cierre FICTICIO 38°. Con contactos medidos, confundir cubo
-        # con cilindro ordena 48° y ya no sujeta el cubo (contacto 45°).
-        # Los contactos reales se prueban aparte con sus figuras correspondientes.
-        autonomy["heuristic"]["grip_contact_deg"] = None
-        (work / "autonomy.ausente.json").write_text(json.dumps(autonomy), encoding="utf-8")
+        autonomy["pulse_table_path"] = "calibration/pulse_table.json"
+        if autonomy_overrides:
+            for k, v in autonomy_overrides.items():
+                if isinstance(autonomy.get(k), dict) and isinstance(v, dict):
+                    autonomy[k].update(v)
+                else:
+                    autonomy[k] = v
+        (work / "autonomy.test.json").write_text(json.dumps(autonomy), encoding="utf-8")
         p0_path = work / "p0.json"
         if p0 is not None:
             p0_path.write_text(p0, encoding="utf-8")
+        self._firmware = None
+
+        def make_bridges(_cfg):
+            self._firmware = Simulator()
+            return self._firmware, self._firmware, self._firmware, self._firmware
+
         self.app = Application(
-            simulation=simulation, config=config,
-            autonomy_path=work / "autonomy.ausente.json",
+            config=config,
+            autonomy_path=work / "autonomy.test.json",
             telemetry_path=work / "ciclos.jsonl", p0_path=p0_path,
-            # M2: sin modelo CNN explícito (temporal sin models/), para no depender de
-            # si el árbol de trabajo tiene un models/current local.
             model_root=work,
+            bridge_factory=make_bridges if inject_simulator else None,
         )
         # Cuenta las llamadas a ``Dispatcher.stop`` (STOP "propio" pedido), distintas
         # de los STOP que el hilo prioritario reenvía al firmware si la generación
@@ -92,13 +97,13 @@ class Harness:
 
     @property
     def firmware(self):
-        return self.app.firmware_simulator
+        return self._firmware
 
     def history(self):
         return [action for action, _ in list(self.firmware.history)]
 
-    def start(self, mode="simulacion", **kwargs):
-        kwargs.setdefault("confirmed", mode != "sombra")
+    def start(self, mode="propuesta", **kwargs):
+        kwargs.setdefault("confirmed", True)
         return self.app.start_autonomy(mode, **kwargs)
 
     def wait_terminal(self, session, timeout=60.0):

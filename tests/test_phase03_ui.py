@@ -31,7 +31,8 @@ class Phase03UITests(unittest.TestCase):
         ]
         for p in self.patches:
             p.start()
-        self.app = Application(True)
+        from hardware.simulator import Simulator
+        self.app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
         self.window = MainWindow(self.app)
         pump(self.window, 0.15)
 

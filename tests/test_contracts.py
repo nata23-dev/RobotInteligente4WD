@@ -87,7 +87,7 @@ def classification(**kw):
 class ConstantsTest(unittest.TestCase):
     def test_constants_match_spec(self):
         self.assertEqual(c.CONTRACT_VERSION, 1)
-        self.assertEqual(c.PROVENANCES, ("camara_real", "simulacion", "fixture_prueba"))
+        self.assertEqual(c.PROVENANCES, ("camara_real", "fixture_prueba"))
         self.assertEqual(c.CLASS_LABELS, c.SHAPES + ("no_objetivo",))
         self.assertEqual(len(c.CORE_PATTERNS), 6)
         self.assertEqual(len(c.OUTCOME_STATUSES), 9)
@@ -102,7 +102,8 @@ class ProvenanceTest(unittest.TestCase):
     def test_known_sources(self):
         self.assertEqual(c.provenance_from_frame_source("camara_real"), "camara_real")
         self.assertEqual(c.provenance_from_frame_source("fixture_prueba"), "fixture_prueba")
-        self.assertEqual(c.provenance_from_frame_source("simulacion"), "simulacion")
+        with self.assertRaises(ValueError):
+            c.provenance_from_frame_source("simulacion")
 
     def test_frame_default_source_is_mapped(self):
         from app.models import Frame
@@ -202,7 +203,7 @@ class ImmutabilityTest(unittest.TestCase):
         decision = c.Decision(c.BehaviorStage.ALINEAR, c.ActionKind.MOVE, "alineacion", 7,
                               None, caps(), None, "objetivo_desalineado")
         fz = c.FuzzyOutput("mover", c.MotionRequest("girar_izquierda", 120), trace())
-        rec = c.CycleRecord("simulacion", "simulacion", c.BehaviorStage.ALINEAR, 3, 10.0,
+        rec = c.CycleRecord("propuesta", "camara_real", c.BehaviorStage.ALINEAR, 3, 10.0,
                             10.25, decision, fz, outcome())
         data = json.loads(rec.to_json_line())
         self.assertEqual(data["contract_version"], 1)
@@ -577,11 +578,11 @@ class PortsTest(unittest.TestCase):
 
     def test_cycle_record_validation(self):
         with self.assertRaises(ValueError):
-            c.CycleRecord("manual", "simulacion", c.BehaviorStage.BUSCAR, 0, 1.0, 2.0)
+            c.CycleRecord("manual", "camara_real", c.BehaviorStage.BUSCAR, 0, 1.0, 2.0)
         with self.assertRaises(ValueError):
-            c.CycleRecord("sombra", "simulacion", c.BehaviorStage.BUSCAR, 0, 2.0, 1.0)
+            c.CycleRecord("propuesta", "camara_real", c.BehaviorStage.BUSCAR, 0, 2.0, 1.0)
         with self.assertRaises(TypeError):
-            c.CycleRecord("sombra", "simulacion", c.BehaviorStage.BUSCAR, 0, 1.0, 2.0,
+            c.CycleRecord("propuesta", "camara_real", c.BehaviorStage.BUSCAR, 0, 1.0, 2.0,
                           decision="x")
 
 

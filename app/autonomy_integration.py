@@ -42,104 +42,6 @@ ROOT = Path(__file__).resolve().parents[1]
 # (patrón ``autonomy.local.*``). Ausente ⇒ P0 NO contenido.
 P0_FLAG_PATH = ROOT / "autonomy.local.p0.json"
 
-SIMULATION_EXAMPLE_LABEL = "ejemplo_simulacion"
-
-# EJEMPLOS DE SIMULACIÓN (NO son mediciones). Coherentes con la geometría
-# FICTICIA de ``simulation/camera.py`` (320×240, 60°, cámara a 5,5 cm) y con
-# ``ai.heuristics.SIMULATION_EXAMPLES``. Ver docs/INTEGRACION_AUTONOMIA.md §4.
-SIMULATION_EXAMPLES: Mapping[str, Any] = {
-    "grip.x_target": 0.5,
-    "grip.size_norm_far": 0.16,
-    "grip.size_norm_grip": 0.30,
-    "classifier.min_crop_px": 16,
-    "heuristic.grip_plan": {"abrir": 60, "cerrar": 38},
-    "heuristic.deposit_plan": {"abrir": 60},
-    "heuristic.marker_size_norm_deposit": 0.40,
-    "heuristic.marker_size_norm_far": 0.20,
-    # Tiempos de retroalimentación más cortos que los conservadores por defecto
-    # para que la demostración no tarde minutos. Siguen marcados como NO calibrados.
-    "visual_feedback.settle_ms": 120,
-    "visual_feedback.camera_latency_ms": 60,
-    # Corrección 3.4: con rest_epsilon 0,02 (valor de M1) un pulso mínimo lejos del
-    # objeto cambia size_norm ≈ 0,01 y el Runner lo clasifica como ``sin_efecto``
-    # (dos seguidos abortan). En el mundo simulado el ruido es ≈ 0,002.
-    "visual_feedback.rest_epsilon": 0.005,
-    # Topes de etapa holgados (la geometría simulada exige más pulsos). Políticas.
-    "limits.max_pulses_per_stage": 40,
-    "limits.max_ms_per_stage": 8000,
-    "limits.cycle_timeout_s": 240,
-    # Corrección 3.4 (ver docs): con la tabla placeholder (mínimo efectivo 100 ms)
-    # el tope de ``alineacion`` (150 ms) reducido por la difusa queda por debajo del
-    # mínimo efectivo cerca del objeto ⇒ ``precision_insuficiente`` repetida. En
-    # simulación se sube el tope de etapa (no se tocan los valores de M3/M4).
-    "heuristic.profiles.alineacion.max_ms": 200,
-    "heuristic.profiles.final.max_ms": 200,
-    # Corrección 3.4: la difusa declara ``en_rango`` desde proximidad ≈ 0,83 mientras la
-    # heurística exige ``size_norm ≥ grip`` (proximidad 1). Solo en simulación se
-    # desplaza el término ``en_rango`` hacia 1 para que el último avance se ordene.
-    "fuzzy.proximity_terms": {
-        "lejos": [0.0, 0.0, 0.2, 0.45],
-        "media": [0.2, 0.45, 0.45, 0.72],
-        "cerca": [0.45, 0.72, 0.99, 1.0],
-        "en_rango": [0.995, 1.0, 1.0, 1.0],
-    },
-    "fuzzy.profiles.marcador.proximity_reduction": 0.5,
-    # Corrección 3.4: cerca del objeto el centroide (≈ 12 ms) queda por debajo de
-    # 0,25 × mínimo efectivo (100 ms, tabla placeholder) ⇒ ``zona_muerta`` aunque la
-    # heurística aún no esté en rango de agarre ⇒ aborto por difusa sin movimiento.
-    "fuzzy.negligible_fraction": 0.05,
-    # M10: la zona muerta del ejemplo ya no se fija aquí en unidades de ``ex``
-    # (antes 0,14/0,20 por el pulso LATERAL mínimo, que la autonomía ya no usa): sale
-    # de la zona muerta ANGULAR de ``app/motion_policy.py`` (5,5° + 2° de histéresis)
-    # con el campo de visión de la cámara SIMULADA (60°, geometría ficticia de
-    # ``simulation/camera.py``) ⇒ ≈ 0,17/0,23. No es el HFOV de la cámara real.
-    "motion_policy.camera_hfov_deg": 60.0,
-    # Corrección 3.4: el sobrepaso (ii) de M3 (cambio de signo de ex con proximidad
-    # previa ≥ 0,75) se dispara con una corrección lateral cerca del objeto y
-    # deshabilita ``adelante`` ⇒ sin avance posible. Solo en simulación se exige ≥ 0,98.
-    "fuzzy.overshoot": {"min_proximity": 0.98, "min_drop": 0.05},
-}
-
-
-def _set_path(config: dict, dotted: str, value) -> None:
-    parts = dotted.split(".")
-    node = config
-    for part in parts[:-1]:
-        node = node.setdefault(part, {})
-    node[parts[-1]] = copy.deepcopy(value)
-
-
-def simulation_autonomy_config(mode: str = "simulacion", overrides: Mapping | None = None) -> dict:
-    """Configuración de autonomía válida para el **mundo simulado**.
-
-    Parte de ``autonomy_config.defaults()`` (no lee ``autonomy.local.json``) y aplica
-    ``SIMULATION_EXAMPLES``. ``mode``: ``simulacion`` (por defecto), ``propuesta`` o
-    ``sombra`` sobre el mundo simulado. ``overrides``: mapeo ``"seccion.clave" →
-    valor`` para escenarios de prueba. Se valida con la aplicación en simulación.
-    Nunca se guarda en disco.
-    """
-    if mode not in ("simulacion", "propuesta", "sombra"):
-        raise ValueError("simulation_autonomy_config: modo simulacion, propuesta o sombra")
-    from ai import fuzzy_rules, heuristics  # validación de las secciones opacas
-
-    config = autonomy_config.defaults()
-    config["mode"] = mode
-    config["fuzzy"] = fuzzy_rules.default_config()
-    for key, value in SIMULATION_EXAMPLES.items():
-        _set_path(config, key, value)
-    for key, value in (overrides or {}).items():
-        _set_path(config, key, value)
-    # M10: la política de movimiento respeta lo fijado por el escenario (``overrides``).
-    explicit = {section: {key.split(".")[1] for key in (overrides or {})
-                          if key.startswith(section + ".") and key.count(".") >= 1}
-                for section in ("fuzzy", "heuristic")}
-    config, _notes = motion_policy.apply(config, explicit["fuzzy"], explicit["heuristic"])
-    config = with_physical_defaults(config)
-    config = autonomy_config.validate(config, app_simulation=True)
-    heuristics.validate_config(config["heuristic"])
-    fuzzy_rules.validate_config(config["fuzzy"])
-    return config
-
 
 def with_physical_defaults(config, path=None):
     """Los valores privados explícitos mandan; no calibra la geometría de agarre."""
@@ -147,17 +49,6 @@ def with_physical_defaults(config, path=None):
     result = copy.deepcopy(config)
     if "grip_contact_deg" not in result["heuristic"]:
         result["heuristic"]["grip_contact_deg"] = dict(load(PATH if path is None else path)["grip_contact_deg"])
-    return result
-
-
-
-
-def simulation_grip_overrides(base, overrides=None):
-    """La configuración privada de contacto/apriete también manda en simulación."""
-    result = {f"heuristic.{key}": copy.deepcopy(value)
-              for key, value in base["heuristic"].items()
-              if key in ("grip_contact_deg", "grip_squeeze_deg")}
-    result.update(overrides or {})
     return result
 
 
@@ -176,29 +67,13 @@ def with_motion_policy(config):
     return result
 
 
-def load_autonomy_with_measurements(path, app_simulation):
+def load_autonomy_with_measurements(path):
     from ai.fuzzy_rules import validate_config as validate_fuzzy
     from ai.heuristics import validate_config
-    result = with_physical_defaults(with_motion_policy(
-        autonomy_config.load(path, app_simulation=app_simulation)))
+    result = with_physical_defaults(with_motion_policy(autonomy_config.load(path)))
     validate_config(result["heuristic"])
     validate_fuzzy(result["fuzzy"])
     return result
-
-
-def example_keys(config: Mapping) -> tuple:
-    """Claves de ``config`` cuyo valor coincide con un ejemplo de simulación."""
-    keys = []
-    for dotted, value in SIMULATION_EXAMPLES.items():
-        node = config
-        try:
-            for part in dotted.split("."):
-                node = node[part]
-        except (KeyError, TypeError):
-            continue
-        if node == value:
-            keys.append(dotted)
-    return tuple(keys)
 
 
 # ---------------------------------------------------------------------------
@@ -235,30 +110,12 @@ class ShapeProvider(Protocol):
 
 
 class NoModelShapes:
-    """Implementación por defecto mientras M2 no exista: ninguna clasificación.
-
-    Devuelve un mapeo vacío ⇒ todos los tracks quedan ``sin_modelo`` y la
-    heurística espera en RECONOCER (``figura_pendiente_de_clasificacion_cnn``).
-    """
+    """Implementación por defecto cuando no hay modelo CNN cargado."""
 
     source = "sin_modelo"
 
     def __call__(self, inputs: ShapeInputs) -> Mapping:
         return {}
-
-
-class SimulationShapes:
-    """Envuelve ``SimulatedShapeSource`` (M4). **Doble de prueba**: no es la CNN."""
-
-    source = "simulado_no_cnn"
-
-    def __init__(self, source):
-        self._source = source
-
-    def __call__(self, inputs: ShapeInputs) -> Mapping:
-        if inputs.track_to_object is None or inputs.identity.provenance != "simulacion":
-            return {}  # nunca se aplica a fotogramas que no sean del mundo simulado
-        return self._source.update(inputs.identity, inputs.observation, inputs.track_to_object)
 
 
 # ---------------------------------------------------------------------------
@@ -425,8 +282,6 @@ def make_runtime_probe(app):
 
 GATE_TEXT = {
     "modo_off": "Autonomía apagada (modo off)",
-    "modo_simulacion_con_aplicacion_real": "Simulación solo con la aplicación en modo simulación",
-    "modo_hardware_con_simulacion_activa": "Hardware no disponible con la simulación activa",
     "tabla_pulsos_ausente": "Sin tabla de pulsos medida",
     "tabla_pulsos_placeholder_con_hardware_real": "Tabla de pulsos ficticia: no vale con robot real",
     "tabla_pulsos_sin_patrones_utilizables": "Tabla de pulsos sin patrones utilizables",
@@ -448,7 +303,7 @@ GATE_TEXT = {
     "sin_confirmacion_explicita_en_ui": "Falta confirmación explícita en la interfaz",
     "p0_no_resuelto_ni_contenido": "P0 sin diagnosticar (rueda al encender)",
     "configuracion_autonomia_invalida": "Configuración de autonomía inválida",
-    "configuracion_aplicacion_sin_simulation": "Configuración de la aplicación incompleta",
+    "configuracion_aplicacion_invalida": "Configuración de la aplicación incompleta",
     "retroalimentacion_no_calibrada": "Retroalimentación visual no calibrada",
 }
 
@@ -513,31 +368,20 @@ class AutonomySession:
 
     MAX_RECORDS = 5000
 
-    def __init__(self, mode, source, config, observation, live, setup, decide,
-                 scenario=None, shape=None, color=None, seed=None):
+    def __init__(self, mode, source, config, observation, decide):
         self.mode, self.source, self.config = mode, source, config
-        self.observation, self.live, self.setup, self.decide = observation, live, setup, decide
-        self.scenario, self.shape, self.color, self.seed = scenario, shape, color, seed
+        self.observation, self.decide = observation, decide
         self.runner = None
         self.error = None
         self.started_at = time.monotonic()
         self.shape_source = getattr(getattr(observation, "shapes", None), "source", "sin_modelo")
         self.records = []
-        self._fired = set()
         self._lock = threading.Lock()
 
     def on_record(self, record):
         with self._lock:
             if len(self.records) < self.MAX_RECORDS:
                 self.records.append(record)
-            events = getattr(self.setup, "stage_events", None) or {}
-            action = events.get(record.stage)
-            fire = action is not None and record.stage not in self._fired
-            if fire:
-                self._fired.add(record.stage)
-        if fire and self.live is not None:
-            # Evento del escenario de M4 (p. ej. reconexión de cámara): mundo bloqueado.
-            self.live.run_locked(action)
 
     def latest_percept(self):
         try:

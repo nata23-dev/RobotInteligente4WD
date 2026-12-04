@@ -64,7 +64,7 @@ log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TELEMETRY_PATH = ROOT / "logs" / "autonomia_ciclos.jsonl"
 
-MOTION_MODES = ("simulacion", "propuesta", "hardware")
+MOTION_MODES = ("propuesta", "hardware")
 # Salud del Runner: el Controller deja de renovar el lease si el Runner no
 # informa actividad en este plazo; el Runner informa cada ≤ 100 ms.
 RUNNER_ACTIVITY_MAX_AGE_S = 1.0
@@ -147,7 +147,6 @@ class RunnerSettings:
     ``config`` de la aplicación. Ningún valor es una medición física."""
 
     mode: str
-    app_simulation: bool
     global_max_ms: int
     max_pulses_per_stage: int
     max_ms_per_stage: int
@@ -190,7 +189,6 @@ class RunnerSettings:
             servos[name] = types.MappingProxyType({"min": int(low), "max": int(high)})
         return cls(
             mode=autonomy["mode"],
-            app_simulation=app_config["simulation"],
             global_max_ms=limits["global_max_ms"],
             max_pulses_per_stage=limits["max_pulses_per_stage"],
             max_ms_per_stage=limits["max_ms_per_stage"],
@@ -498,24 +496,15 @@ class AutonomyRunner:
         self._fuzzy = fuzzy
         self._pulse_table = pulse_table
         self._telemetry = telemetry
-        if self.mode == "sombra":
-            if motion is not None:
-                raise ValueError("Modo sombra: no recibe MotionPort")
-            self._observation = ReadOnlyObservation(observation)
-            self._motion = None
-            self._gate = None
-            self._session_ok = None
-            self._report = None
-        else:
-            if motion is None or gate is None or session_ok is None:
-                raise ValueError("Modo con movimiento: requiere MotionPort, compuertas y sesión")
-            if self.mode == "propuesta" and proposals is None:
-                raise ValueError("Modo propuesta: requiere buzón de propuestas")
-            self._observation = observation
-            self._motion = motion
-            self._gate = gate
-            self._session_ok = session_ok
-            self._report = report_activity
+        if motion is None or gate is None or session_ok is None:
+            raise ValueError("Modo con movimiento: requiere MotionPort, compuertas y sesión")
+        if self.mode == "propuesta" and proposals is None:
+            raise ValueError("Modo propuesta: requiere buzón de propuestas")
+        self._observation = observation
+        self._motion = motion
+        self._gate = gate
+        self._session_ok = session_ok
+        self._report = report_activity
         self.proposals = proposals
         self._cancel = threading.Event()
         self._cancel_reason = "cancelado"
@@ -676,8 +665,7 @@ class AutonomyRunner:
 
     def _bind_scope(self, percept):
         provenance = percept.identity.provenance
-        moves_real = self.mode in ("propuesta", "hardware") and not self.settings.app_simulation
-        if moves_real and provenance != "camara_real":
+        if self.mode in MOTION_MODES and provenance != "camara_real":
             self._abort("procedencia_no_admitida_con_robot_real")
         if provenance == "fixture_prueba" and self.mode in ("propuesta", "hardware"):
             self._abort("procedencia_fixture_no_admitida")
@@ -776,10 +764,7 @@ class AutonomyRunner:
         # haya solicitado, el Controller sigue viendo este Runner como activo.
         if self.proposals is not None:
             self.proposals.clear()
-        if self.mode == "sombra":
-            if state is RunnerState.ABORTADO:
-                self.notes.append(f"habria_abortado:{reason}")
-        elif self._motion is not None:
+        if self._motion is not None:
             # Toda terminación detiene SU sesión (el puerto ignora una ajena).
             try:
                 self._motion.stop(f"Runner autónomo {state.value}: {reason}")
@@ -863,10 +848,6 @@ class AutonomyRunner:
             return
         pattern, ms = out.motion.pattern, out.motion.ms
         self._validate_motion(decision, pattern, ms, usable)
-        if self.mode == "sombra":
-            self._record(started, decision, out, notes=("sombra_sin_envio",))
-            self._not_executed(decision, "sombra_sin_envio", self._now())
-            return
         self._check_budget(decision.stage, ms)
         if self.mode == "propuesta":
             percept = self._await_approval(
@@ -1139,10 +1120,6 @@ class AutonomyRunner:
         if kind == "servo" and not spec["min"] <= intent.degrees <= spec["max"]:
             # El rango calibrado lo valida el Runner; nunca se recorta.
             self._abort("angulo_fuera_de_limites")
-        if self.mode == "sombra":
-            self._record(started, decision, notes=("sombra_sin_envio",))
-            self._not_executed(decision, "sombra_sin_envio", self._now())
-            return
         self._check_budget(decision.stage, 0)
         if self.mode == "propuesta":
             percept = self._await_approval(percept, decision, None, kind, servo=intent)

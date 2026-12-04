@@ -119,7 +119,7 @@ class ConfigTests(unittest.TestCase):
         from app.config import ROOT
         c = json.loads((ROOT / 'config.example.json').read_text(encoding='utf-8'))
         self.assertEqual(c['api_key'], '')
-        self.assertTrue(c['simulation'])
+        self.assertNotIn('simulation', c)
         ignore = (ROOT / '.gitignore').read_text()
         for value in ('config.local.json', 'referencias_locales/', '.venv/', '*.zip', 'Robot4WD_Firmware_V1.ino'):
             self.assertIn(value, ignore)

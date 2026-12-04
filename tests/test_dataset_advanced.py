@@ -139,7 +139,8 @@ class AdvancedDatasetTests(unittest.TestCase):
 
     def test_application_rejects_remote_arm_motion_and_close(self):
         with patch("app.application.load", return_value=defaults()):
-            app = Application(True)
+            from hardware.simulator import Simulator
+        app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
         try:
             for key in ("armed", "motor_activo", "brazo_ocupado"):
                 app.dispatcher.state = {key: True}
@@ -154,7 +155,8 @@ class AdvancedDatasetTests(unittest.TestCase):
         self.assertFalse(app.vision.thread.is_alive())
 
     def test_capture_mutex_rejects_arm_without_blocking_stop(self):
-        with patch('app.application.load',return_value=defaults()):app=Application(True)
+        from hardware.simulator import Simulator
+        with patch('app.application.load',return_value=defaults()):app=Application(bridge_factory=lambda _c:(s:=Simulator(),s,s,s))
         try:
             app.capture_lock.acquire()
             app.command('arm')

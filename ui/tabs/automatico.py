@@ -1,34 +1,27 @@
-"""Automático: visor protagonista y panel de autonomía (M6).
+"""Automático: visor protagonista y panel de autonomía física.
 
 El panel muestra SOLO hechos de ``Application.autonomy_status``: etapa, razón,
-salida difusa, presupuestos, procedencia, compuertas (en español) y el rótulo de
-evidencia. Nunca ofrece el modo ``hardware`` ni muestra una forma o confianza sin
-un ``TrackShape`` confirmado con modelo ("Sin modelo CNN"). Detener = STOP global.
+salida difusa, presupuestos, procedencia y compuertas (en español). Solo ofrece
+los modos «Paso a paso» (``propuesta``) y «Automático» (``hardware``, bloqueado
+mientras falten calibraciones o P0). Detener = STOP global.
 """
 
-import math
 import threading
 import time
 import tkinter as tk
 from tkinter import ttk
 import cv2
-import numpy as np
 from app.application import UI_AUTONOMY_MODES
 from app.autonomy_integration import gate_text
-from app.contracts import COLORS, SHAPES
-from app.live_simulation import FRAME_PERIOD_S
 from app.models import Frame
-from simulation.scenarios import SCENARIOS
 from ui import theme
 from ui.components.widgets import (
     Badge, Card, EventLog, ScrollFrame, Video, button, confirm, label, set_value,
 )
 
 MODE_LABELS = {
-    "off": "Apagado",
-    "sombra": "Sombra (solo observa)",
-    "simulacion": "Simulación",
-    "propuesta": "Propuesta (aprobar cada acción)",
+    "propuesta": "Paso a paso",
+    "hardware": "Automático",
 }
 MODE_BY_LABEL = {text: mode for mode, text in MODE_LABELS.items()}
 STAGE_TEXT = {
@@ -43,52 +36,15 @@ STAGE_STRIP = tuple((key, STAGE_TEXT[key]) for key in (
 ))
 TERMINAL_RUNNER_STATES = ("completado", "abortado", "cancelado", "error")
 START_CONFIRM = {
-    "simulacion": ("Se armará una sesión AUTÓNOMA contra el firmware SIMULADO y se "
-                   "ejecutará un ciclo en el mundo simulado (no es evidencia física)."
-                   "\n\n¿Iniciar?"),
-    "propuesta": ("Se armará una sesión AUTÓNOMA. Cada acción se mostrará como propuesta "
-                  "y solo se ejecutará UN pulso por cada aprobación."
-                  "\n\n¿Iniciar?"),
+    "propuesta": ("Se armará una sesión AUTÓNOMA en el robot físico (modo Paso a paso). "
+                  "Cada acción se propondrá en pantalla y solo se ejecutará con aprobación."
+                  "\n\nCompruebe el área y tenga el STOP a mano.\n\n¿Iniciar?"),
+    "hardware": ("Se armará una sesión AUTÓNOMA en el robot físico (modo Automático). "
+                 "El robot ejecutará el ciclo completo sin aprobación por pulso."
+                 "\n\nCompruebe el área y tenga el STOP a mano.\n\n¿Iniciar?"),
 }
 PAUSE_TOOLTIP = ("Sin pausa segura en esta versión: reanudar exigiría reverificar "
                  "percepción, armado y compuertas. Use Detener (STOP) y vuelva a iniciar.")
-OBJECT_COLORS = {"rojo": theme.COLORS["danger"], "verde": theme.COLORS["success"],
-                 "azul": theme.COLORS["primary"]}
-TOP_VIEW_H = 150
-
-
-SCHEMATIC_BGR = {"rojo": (72, 72, 195), "verde": (117, 133, 57), "azul": (168, 111, 66)}
-
-
-def simulated_schematic(observation, percept, x_target, grip_roi):
-    """Imagen BGR esquemática de UNA ``Observation`` simulada: cajas de las
-    detecciones, marcadores, ROI de agarre y ``x_objetivo``. Es un dibujo de datos
-    simulados (texto ASCII: OpenCV no dibuja acentos), no una imagen de cámara."""
-    width, height = (int(v) for v in observation.dimensions)
-    image = np.full((height, width, 3), (245, 240, 236), np.uint8)
-    rx, ry, rw, rh = grip_roi
-    cv2.rectangle(image, (int(rx * width), int(ry * height)),
-                  (int((rx + rw) * width), int((ry + rh) * height)), (160, 160, 160), 1)
-    cv2.line(image, (int(x_target * width), 0), (int(x_target * width), height),
-             (190, 190, 190), 1)
-    for detection in observation.objects:
-        x, y, w, h = (int(v) for v in detection.box)
-        cv2.rectangle(image, (x, y), (x + w, y + h),
-                      SCHEMATIC_BGR.get(detection.color, (90, 90, 90)), -1)
-        if detection.track_id is not None:
-            cv2.putText(image, f"T{detection.track_id}", (x, max(10, y - 3)),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.35, (60, 60, 60), 1)
-    for marker in observation.markers:
-        try:
-            corners = np.array(marker.corners, np.int32).reshape(-1, 2)
-        except (TypeError, ValueError):
-            continue
-        cv2.polylines(image, [corners], True, (40, 40, 40), 2)
-        cv2.putText(image, f"ID {marker.id}", tuple(int(v) for v in corners[0]),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.35, (40, 40, 40), 1)
-    cv2.putText(image, "ESQUEMA SIMULADO - no es imagen de camara", (4, height - 6),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.33, (40, 90, 160), 1)
-    return image
 
 
 class Tooltip:
@@ -175,35 +131,21 @@ class AutomaticTab(ttk.Frame):
         self.side_scroll.pack(fill="both", expand=True)
         body = self.side_scroll.body
         label(body, "Autonomía", font=("Segoe UI", 12, "bold")).pack(anchor="w")
-        # Selector de modo: SIN "hardware" (se activa solo por archivo, fuera de la UI).
+        # Selector de modo físico: «Paso a paso» (propuesta) y «Automático» (hardware).
         row = ttk.Frame(body, style="Surface.TFrame")
         row.pack(fill="x", pady=(6, 2))
         label(row, "Modo").pack(side="left")
-        self.mode_var = tk.StringVar(value=MODE_LABELS["off"])
+        initial_mode = app.autonomy_selection[0]
+        if initial_mode not in MODE_LABELS:
+            initial_mode = "propuesta"
+        self.mode_var = tk.StringVar(value=MODE_LABELS[initial_mode])
         self.mode_select = ttk.Combobox(
             row, textvariable=self.mode_var, values=[MODE_LABELS[m] for m in UI_AUTONOMY_MODES],
             state="readonly", width=24,
         )
         self.mode_select.pack(side="right")
         self.mode_select.bind("<<ComboboxSelected>>", lambda e: self.select_mode())
-        # Opciones del mundo simulado (solo con la aplicación en simulación).
-        self.sim_options = ttk.Frame(body, style="Surface.TFrame")
-        self.shape_var = tk.StringVar(value="cubo")
-        self.color_var = tk.StringVar(value="rojo")
-        self.scenario_var = tk.StringVar(value="ciclo_feliz")
-        for text, var, values, width in (
-            ("Figura", self.shape_var, SHAPES, 17),
-            ("Color", self.color_var, COLORS, 17),
-            ("Escenario", self.scenario_var, sorted(SCENARIOS), 17),
-        ):
-            line = ttk.Frame(self.sim_options, style="Surface.TFrame")
-            line.pack(fill="x", pady=1)
-            label(line, text, style="Muted.TLabel").pack(side="left")
-            ttk.Combobox(line, textvariable=var, values=list(values), state="readonly",
-                         width=width).pack(side="right")
-        if app.config["simulation"]:
-            self.sim_options.pack(fill="x", pady=(2, 4))
-        self.evidence = Badge(body, "Autonomía apagada", "neutral")
+        self.evidence = Badge(body, "Robot físico · desarmado", "neutral")
         self.evidence.pack(anchor="w", pady=(4, 6))
         self.stage_strip = ttk.Frame(body, style="Surface.TFrame")
         self.stage_strip.pack(fill="x", pady=(0, 6))
@@ -242,10 +184,6 @@ class AutomaticTab(ttk.Frame):
         self.reject = button(buttons, "Rechazar", lambda: self.answer_proposal(False),
                              style="Compact.TButton", state="disabled")
         self.reject.pack(side="left", fill="x", expand=True, padx=(2, 0))
-        # Vista cenital SOLO del mundo simulado (verdad terreno simulada).
-        self.top_view = tk.Canvas(body, height=TOP_VIEW_H, highlightthickness=1,
-                                  highlightbackground=theme.COLORS["border"],
-                                  bg=theme.COLORS["surface_secondary"])
         self.details = Card(self, padding=6)
         self.details.grid(row=1, column=0, sticky="ew", pady=(6, 0))
         self.details.grid_remove()
@@ -320,7 +258,7 @@ class AutomaticTab(ttk.Frame):
         return shape_text
 
     def selected_mode(self):
-        return MODE_BY_LABEL.get(self.mode_var.get(), "off")
+        return MODE_BY_LABEL.get(self.mode_var.get(), "propuesta")
 
     def _background(self, name, work):
         """Ejecuta ``work`` fuera del hilo de Tk; cualquier error ⇒ evento claro."""
@@ -347,23 +285,14 @@ class AutomaticTab(ttk.Frame):
 
     def start_cycle(self):
         mode = self.selected_mode()
-        if mode == "off":
+        if mode not in START_CONFIRM:
             return
-        confirmed = False
-        if mode in ("simulacion", "propuesta"):
-            text = START_CONFIRM[mode]
-            if self.app.config["simulation"] is not True:
-                text += "\n\nAplicación con robot REAL: compruebe el área y tenga el STOP a mano."
-            confirmed = confirm("Iniciar autonomía", text, parent=self) is True
-            if not confirmed:
-                self.app.event("info", "Inicio de autonomía cancelado por el operador")
-                return
-        options = {}
-        if self.app.config["simulation"]:
-            options = dict(shape=self.shape_var.get(), color=self.color_var.get(),
-                           scenario=self.scenario_var.get())
+        confirmed = confirm("Iniciar autonomía", START_CONFIRM[mode], parent=self) is True
+        if not confirmed:
+            self.app.event("info", "Inicio de autonomía cancelado por el operador")
+            return
         self._background("Inicio de autonomía", lambda: self.app.start_autonomy(
-            mode, confirmed=confirmed, **options))
+            mode, confirmed=confirmed))
 
     def emergency_stop(self):
         """Detener = STOP global (siempre operativo; no espera a ningún hilo)."""
@@ -409,7 +338,7 @@ class AutomaticTab(ttk.Frame):
         self._status_dirty = False
         self._last_status = now
         try:
-            status = self.app.autonomy_status()
+            status = self.app.autonomy_status(selected_mode=self.selected_mode())
             self._render(status)
         except Exception as exc:  # noqa: BLE001 - la UI no cae por el panel
             set_value(self.status_var, f"Estado de autonomía no disponible ({exc})")
@@ -419,16 +348,11 @@ class AutomaticTab(ttk.Frame):
         session = status["session"]
         runner = status["runner"]
         last = status["last"]
-        mode = status["mode"]
-        # Rótulo de evidencia: nunca se presenta la simulación como física.
-        if session is not None and session["provenance"] == "simulacion":
-            self.evidence.set("SIMULACIÓN · no es evidencia física", "warning")
-        elif mode == "off":
-            self.evidence.set("Autonomía apagada", "neutral")
-        elif mode == "sombra":
-            self.evidence.set("Sombra · solo observa, sin órdenes", "primary")
+        mode = status["selection"]
+        if mode in MODE_LABELS:
+            self.evidence.set(f"Modo {MODE_LABELS[mode]}", "primary")
         else:
-            self.evidence.set(f"Modo {MODE_LABELS.get(mode, mode)}", "primary")
+            self.evidence.set("Robot físico · desarmado", "neutral")
         stage = (last or {}).get("stage") if runner else None
         for key, cell in self.stage_labels.items():
             current = key == stage
@@ -482,11 +406,8 @@ class AutomaticTab(ttk.Frame):
         gate_lines = [f"✕ {gate_text(c)}" for c in gates["blockers"]]
         gate_lines += [f"• {gate_text(c)} (se comprueba al iniciar)" for c in gates["at_start"]]
         gate_lines += [f"! {gate_text(c)}" for c in gates["warnings"]]
-        if session is not None and session["provenance"] == "simulacion":
-            gate_lines.append(f"! {gate_text('retroalimentacion_no_calibrada')}")
         set_value(self.gates_var, "\n".join(gate_lines) or "Sin bloqueos para este modo.")
         self._render_proposal()
-        self._render_world(status["world"])
         if runner is not None:
             set_value(self.cycle_var, f"Ciclo {last['cycle'] if last else 0} · "
                                       f"{STAGE_TEXT.get(stage, stage or 'sin etapa')}")
@@ -514,48 +435,6 @@ class AutomaticTab(ttk.Frame):
         self.approve.state(["!disabled"])
         self.reject.state(["!disabled"])
 
-    def _render_world(self, world):
-        canvas = self.top_view
-        if world is None:
-            if canvas.winfo_manager():
-                canvas.pack_forget()
-            return
-        if not canvas.winfo_manager():
-            canvas.pack(fill="x", pady=(8, 0))
-        canvas.delete("all")
-        width = max(120, canvas.winfo_width())
-        points = [(x, y) for _, _, x, y in world["stations"]]
-        points += [(o[3], o[4]) for o in world["objects"]]
-        points.append(world["pose"][:2])
-        xs, ys = [p[0] for p in points], [p[1] for p in points]
-        span = max(max(xs) - min(xs), max(ys) - min(ys), 0.5) * 1.15
-        cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
-        scale = min(width, TOP_VIEW_H) / span
-
-        def to_px(x, y):
-            return width / 2 + (x - cx) * scale, TOP_VIEW_H / 2 - (y - cy) * scale
-
-        for _, name, x, y in world["stations"]:
-            px, py = to_px(x, y)
-            canvas.create_rectangle(px - 5, py - 5, px + 5, py + 5,
-                                    outline=theme.COLORS["primary"])
-            canvas.create_text(px, py + 11, text=name.split()[0], fill=theme.MUTED,
-                               font=theme.FONTS["small"])
-        for _, shape, color, x, y, state, hidden in world["objects"]:
-            if state == "garra" or hidden:
-                continue
-            px, py = to_px(x, y)
-            fill = OBJECT_COLORS.get(color, theme.MUTED)
-            canvas.create_oval(px - 4, py - 4, px + 4, py + 4, fill=fill, outline="")
-        x, y, theta = world["pose"]
-        px, py = to_px(x, y)
-        rad = math.radians(theta)
-        canvas.create_oval(px - 7, py - 7, px + 7, py + 7, outline=theme.COLORS["text_primary"])
-        canvas.create_line(px, py, px + 12 * math.cos(rad), py - 12 * math.sin(rad),
-                           fill=theme.COLORS["text_primary"], width=2)
-        canvas.create_text(4, 4, anchor="nw", text="Vista cenital simulada",
-                           fill=theme.MUTED, font=theme.FONTS["small"])
-
     def select_view(self):
         self.video.processed = self.view.get() != "Original"
         self.video.empty_state = None
@@ -578,34 +457,9 @@ class AutomaticTab(ttk.Frame):
             self.main.columnconfigure(1, weight=1, uniform="supervision")
         self.expand_button.configure(text="Restaurar" if self.expanded else "Ampliar")
 
-    def _show_schematic(self, snap, live):
-        """Con un ciclo en el mundo simulado: esquema de las detecciones SIMULADAS
-        (la cámara simulada no produce imagen). Rotulado; nunca es video real."""
-        try:
-            view = live.latest_view()
-        except Exception:  # noqa: BLE001 - el visor no debe romper la UI
-            view = (None,)
-        if view[0] is None:
-            return False
-        obs = view[0]
-        frame = Frame(obs.frame_id, obs.received_at, simulated_schematic(*view),
-                      1.0 / FRAME_PERIOD_S, f"{obs.generation}:esquema", "simulacion")
-        self.video.processed = False
-        self.video.update_frame(dict(snap, frame=frame, fresh=True, status="simulacion",
-                                     age_s=max(0.0, time.monotonic() - obs.received_at)))
-        set_value(self.video.metrics,
-                  f"ESQUEMA SIMULADO (no es imagen de cámara) · fotograma #{obs.frame_id} · "
-                  f"{len(obs.objects)} detecciones · {len(obs.markers)} marcadores")
-        return True
-
     def update_video(self, snap):
         from ui.video_source import original_snapshot
         self.video.diagnostics = getattr(self.app.camera, 'diagnostics', None)
-
-        session = self.app.autonomy_session
-        if session is not None and session.live is not None and session.live.alive:
-            if self._show_schematic(snap, session.live):
-                return
         v = self.app.vision.snapshot()
         r = v["result"]
         mode = self.view.get()

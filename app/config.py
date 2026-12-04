@@ -48,7 +48,6 @@ PATTERNS = {
 
 def defaults():
     return {
-        "simulation": True,
         "robot_url": "",
         "camera_url": "",
         "api_key": "",
@@ -184,10 +183,13 @@ def check_servo_target(c, name, degree):
 
 def validate(c):
     c = migrate_arm(vision_config.migrate(c))
+    if "simulation" in c:
+        if type(c["simulation"]) is not bool:
+            raise ValueError("simulation debe ser booleano")
+        c = copy.deepcopy(c)
+        c.pop("simulation", None)
     if set(c) != set(defaults()):
         raise ValueError("Faltan campos o hay campos desconocidos en configuración")
-    if type(c["simulation"]) is not bool:
-        raise ValueError("simulation debe ser booleano")
     url(c["robot_url"], "ESP32")
     if c["robot_url"] and urlsplit(c["robot_url"]).path not in ("", "/"):
         raise ValueError("ESP32: indicar solamente origen HTTP")

@@ -45,10 +45,12 @@ EFFECT_PER_100MS = {
 }
 
 
-def autonomy_cfg(mode="simulacion", **sections):
+def autonomy_cfg(mode="hardware", **sections):
     """Configuración de autonomía válida con esperas cortas para pruebas."""
     cfg = autonomy_config.defaults()
     cfg["mode"] = mode
+    if mode == "hardware" and "hardware_allowed" not in sections:
+        cfg["hardware_allowed"] = True
     cfg["visual_feedback"].update(settle_ms=0, camera_latency_ms=0)
     for name, values in sections.items():
         if isinstance(cfg.get(name), dict):
@@ -58,7 +60,7 @@ def autonomy_cfg(mode="simulacion", **sections):
     return autonomy_config.validate(cfg)
 
 
-def settings(mode="simulacion", app=None, **sections):
+def settings(mode="hardware", app=None, **sections):
     app = app or app_defaults()
     return RunnerSettings.from_configs(autonomy_cfg(mode, **sections), app)
 
@@ -72,7 +74,7 @@ class FakeWorld:
     """Escena sintética con un objetivo. La cámara publica fotogramas cada
     ``period`` segundos; ``latency`` retrasa el contenido (frames atrasados)."""
 
-    def __init__(self, ex=0.4, size=0.3, period=0.02, provenance="simulacion",
+    def __init__(self, ex=0.4, size=0.3, period=0.02, provenance="camara_real",
                  generation="g1", latency=0.0, clock=time.monotonic):
         self.lock = threading.Lock()
         self.clock = clock
@@ -302,7 +304,7 @@ def gate_ok(warnings=()):
     return lambda facts: GateReport((), True, tuple(warnings))
 
 
-def build_runner(mode="simulacion", world=None, motion=None, decide=None, fuzzy=None,
+def build_runner(mode="hardware", world=None, motion=None, decide=None, fuzzy=None,
                  gate=None, session=None, records=None, activity=None, cfg=None, app=None):
     """Runner con dobles; ``session`` es un dict mutable {'ok': bool}."""
     app = app or app_defaults()
@@ -311,12 +313,11 @@ def build_runner(mode="simulacion", world=None, motion=None, decide=None, fuzzy=
     session = session if session is not None else {"ok": True}
     kwargs = dict(settings=s, decide=decide or AlignDecide(), fuzzy=fuzzy or ProportionalFuzzy(),
                   observation=world, pulse_table=PulseTable.placeholder(),
-                  telemetry=(records.append if records is not None else None))
-    if mode != "sombra":
-        kwargs.update(motion=motion, gate=gate or gate_ok(),
-                      session_ok=lambda: session["ok"],
-                      report_activity=activity,
-                      proposals=ProposalBox() if mode == "propuesta" else None)
+                  telemetry=(records.append if records is not None else None),
+                  motion=motion, gate=gate or gate_ok(),
+                  session_ok=lambda: session["ok"],
+                  report_activity=activity,
+                  proposals=ProposalBox() if mode == "propuesta" else None)
     return AutonomyRunner(**kwargs)
 
 

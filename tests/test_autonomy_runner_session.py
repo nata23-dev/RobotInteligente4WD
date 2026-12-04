@@ -75,36 +75,46 @@ class WorldBridge:
 
 
 class SessionTestCase(unittest.TestCase):
-    mode = "simulacion"
-    simulation = True
+    mode = "hardware"
 
     def setUp(self):
         self.make()
 
-    def make(self, mode=None, simulation=None, probe=None, table=None, provenance=None,
-             **sections):
+    def make(self, mode=None, simulation=None, probe="default", table="default", provenance=None,
+             calibrated_defaults=True, **sections):
         mode = mode or self.mode
-        simulation = self.simulation if simulation is None else simulation
         app = defaults()
-        app["simulation"] = simulation
         self.app = app
         self.sim = Simulator()
-        self.world = FakeWorld(provenance=provenance or ("simulacion" if simulation else "camara_real"))
+        self.world = FakeWorld(provenance=provenance or "camara_real")
         self.world.start()
         self.d = Dispatcher(WorldBridge(self.sim, self.world, app["patterns"]), self.sim, app)
         self.records = []
-        if mode == "hardware":
+        if mode in ("hardware", "propuesta") and calibrated_defaults:
             sections.setdefault("hardware_allowed", True)
+            if mode == "hardware":
+                sections.setdefault("visual_feedback", {
+                    "settle_ms": 0, "camera_latency_ms": 0,
+                    "settle_calibrated": True, "camera_latency_calibrated": True,
+                    "rest_calibrated": True,
+                })
+                sections.setdefault("grip", {
+                    "x_target": 0.5, "size_norm_far": 0.16, "size_norm_grip": 0.30,
+                    "calibrated": True,
+                })
+                sections.setdefault("classifier", {"min_crop_px": 24})
         if "hardware_allowed" in sections:
             allowed = sections.pop("hardware_allowed")
             cfg = autonomy_cfg("off", **sections)
             cfg["mode"], cfg["hardware_allowed"] = mode, allowed
         else:
             cfg = autonomy_cfg(mode, **sections)
+        actual_probe = ALL_TRUE_PROBE if probe == "default" else probe
+        actual_table = measured_fixture_table() if table == "default" else table
         self.ctrl = Controller(
             self.d, autonomy=cfg,
-            pulse_table=table if table is not None else PulseTable.placeholder(),
-            runtime_probe=probe, telemetry=self.records.append,
+            pulse_table=actual_table,
+            runtime_probe=actual_probe, telemetry=self.records.append,
         )
         self.executed = []
         original = self.d._execute
@@ -148,6 +158,8 @@ class SessionTestCase(unittest.TestCase):
         return [p for a, p in self.sim.history if a == action]
 
     def start(self, decide=None, fuzzy=None, **kw):
+        if self.ctrl.autonomy["mode"] == "hardware":
+            kw.setdefault("confirmed", True)
         return self.ctrl.start_autonomous(decide or AlignDecide(), fuzzy or ProportionalFuzzy(),
                                           self.world, **kw)
 
@@ -296,18 +308,17 @@ class ArmingTests(SessionTestCase):
             with self.assertRaises(AutonomyBlocked):
                 self.ctrl.authorize_autonomous_arm(value)
 
-    def test_shadow_and_off_never_arm(self):
-        for mode in ("sombra", "off"):
-            self.tearDown()
-            self.make(mode=mode)
-            self.verify()
-            with self.assertRaises(AutonomyBlocked):
-                self.ctrl.authorize_autonomous_arm(True)
-            # Aun con un testigo emitido por debajo, la compuerta lo bloquea.
-            auth = self.d.safety.issue_arm_authorization(5)
-            with self.assertRaisesRegex(PermissionError, "modo_autonomia_no_arma"):
-                self.ctrl.arm_autonomous(auth).result(2)
-            self.assertEqual(self.history("arm"), [])
+    def test_off_never_arms(self):
+        self.tearDown()
+        self.make(mode="off")
+        self.verify()
+        with self.assertRaises(AutonomyBlocked):
+            self.ctrl.authorize_autonomous_arm(True)
+        # Aun con un testigo emitido por debajo, la compuerta lo bloquea.
+        auth = self.d.safety.issue_arm_authorization(5)
+        with self.assertRaisesRegex(PermissionError, "modo_autonomia_no_arma"):
+            self.ctrl.arm_autonomous(auth).result(2)
+        self.assertEqual(self.history("arm"), [])
 
     def test_real_robot_gate_blocks_without_hardware_allowed(self):
         self.tearDown()
@@ -332,25 +343,27 @@ class ArmingTests(SessionTestCase):
 
     def test_real_robot_gate_rejects_placeholder_table(self):
         self.tearDown()
-        self.make(mode="propuesta", simulation=False, probe=ALL_TRUE_PROBE,
-                  hardware_allowed=True)
+        self.make(mode="propuesta", probe=ALL_TRUE_PROBE,
+                  table=PulseTable.placeholder(), hardware_allowed=True)
         self.verify()
         with self.assertRaisesRegex(PermissionError, "tabla_pulsos_placeholder_con_hardware_real"):
             self.arm_autonomous()
 
     def test_hardware_mode_blocked_while_uncalibrated(self):
         self.tearDown()
-        self.make(mode="hardware", simulation=False, probe=ALL_TRUE_PROBE,
-                  table=measured_fixture_table())
+        self.make(mode="hardware", probe=ALL_TRUE_PROBE,
+                  table=measured_fixture_table(), calibrated_defaults=False, hardware_allowed=True)
         self.verify()
         with self.assertRaisesRegex(PermissionError, "settle_sin_calibrar"):
             self.arm_autonomous()
         self.assertEqual(self.history("arm"), [])
 
-    def test_simulation_mode_requires_app_simulation(self):
-        with self.assertRaises(ValueError):
-            self.ctrl.__class__(Dispatcher(Simulator(), Simulator(), dict(defaults(), simulation=False)),
-                                autonomy=autonomy_cfg("simulacion"))
+    def test_removed_modes_rejected_by_controller(self):
+        for bad_mode in ("simulacion", "sombra"):
+            cfg = autonomy_cfg("off")
+            cfg["mode"] = bad_mode
+            with self.assertRaises(ValueError):
+                self.ctrl.__class__(Dispatcher(Simulator(), Simulator(), defaults()), autonomy=cfg)
 
     def test_default_controller_is_off(self):
         d = Dispatcher(Simulator(), Simulator(), defaults())
@@ -527,24 +540,6 @@ class OwnershipTests(SessionTestCase):
 
 
 class ModeTests(SessionTestCase):
-    def test_shadow_with_foreign_manual_session(self):
-        self.tearDown()
-        self.make(mode="sombra")
-        self.ctrl.change_mode("manual")
-        self.verify()
-        self.submit("arm")
-        before = len(self.executed)
-        runner = self.start(decide=AlignDecide(decisions=[move(), move(), abort("prueba")]))
-        runner.join(5)
-        self.assertIs(runner.state, RunnerState.ABORTADO)
-        self.assertIn("habria_abortado:heuristica:prueba", runner.notes)
-        own = [x for x in self.executed[before:] if x[2] == "autonomo" or x[1] != "heartbeat"]
-        self.assertEqual(own, [])  # cero órdenes del Runner
-        self.assertEqual(self.history("drive"), [])
-        self.assertEqual(self.d.safety.session_owner, "manual")  # sesión ajena intacta
-        self.assertTrue(self.sim.request("state")["armed"])
-        self.assertIsNone(runner._report)  # no toca controller_at
-
     def test_propuesta_through_controller(self):
         self.tearDown()
         self.make(mode="propuesta")
@@ -583,9 +578,9 @@ class ModeTests(SessionTestCase):
 
     def test_real_robot_runner_rejects_non_camera_provenance(self):
         self.tearDown()
-        self.make(mode="propuesta", simulation=False, probe=ALL_TRUE_PROBE,
+        self.make(mode="propuesta", probe=ALL_TRUE_PROBE,
                   table=measured_fixture_table(), hardware_allowed=True,
-                  provenance="simulacion")
+                  provenance="fixture_prueba")
         self.verify()
         self.arm_autonomous()
         runner = self.start()
@@ -605,7 +600,7 @@ class ModeTests(SessionTestCase):
         self.verify()
         self.arm_autonomous()  # compuertas completas (con fixtures) abiertas
         with self.assertRaisesRegex(AutonomyBlocked, "confirmación"):
-            self.start()
+            self.start(confirmed=False)
         runner = self.start(decide=AlignDecide(decisions=[wait()] * 10000), confirmed=True)
         self.assertFalse(runner.terminal)
         runner.cancel()

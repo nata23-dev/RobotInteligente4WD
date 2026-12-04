@@ -26,17 +26,12 @@ from ai.percept import PerceptBuilder
 from app import autonomy_config
 from app.autonomy_integration import (
     GATE_TEXT,
-    SIMULATION_EXAMPLE_LABEL,
-    SIMULATION_EXAMPLES,
     NoModelShapes,
-    SimulationShapes,
     VisionObservationPort,
     describe_shape,
-    example_keys,
     frame_digest,
     gate_text,
     load_p0_flag,
-    simulation_autonomy_config,
 )
 from app.contracts import (
     ActionKind,
@@ -50,7 +45,6 @@ from app.contracts import (
     TrackShape,
 )
 from app.config import defaults as app_defaults
-from app.live_simulation import WorldCoupledSimulator
 from app.models import Frame, Observation
 from control.autonomy import RunnerSettings
 from hardware.simulator import Simulator
@@ -86,12 +80,11 @@ class MarkerProximityTest(unittest.TestCase):
         self.assertIsNone(self.proximity(0.5, 0.4, 0.3))
 
     def test_runner_settings_read_heuristic_keys(self):
-        cfg = simulation_autonomy_config("simulacion")
+        cfg = autonomy_config.defaults()
+        cfg["heuristic"] = {"marker_size_norm_far": 0.2, "marker_size_norm_deposit": 0.4}
         settings = RunnerSettings.from_configs(cfg, app_defaults())
-        self.assertEqual(settings.marker_size_norm_far,
-                         SIMULATION_EXAMPLES["heuristic.marker_size_norm_far"])
-        self.assertEqual(settings.marker_size_norm_deposit,
-                         SIMULATION_EXAMPLES["heuristic.marker_size_norm_deposit"])
+        self.assertEqual(settings.marker_size_norm_far, 0.2)
+        self.assertEqual(settings.marker_size_norm_deposit, 0.4)
         base = RunnerSettings.from_configs(autonomy_config.defaults(), app_defaults())
         self.assertIsNone(base.marker_size_norm_far)
         self.assertIsNone(base.marker_size_norm_deposit)
@@ -132,44 +125,13 @@ def scene(provenance, *, ex=0.0, size=0.2, shape_state="confirmada"):
     return Percept(identity, (target,), (marker,), 1.0)
 
 
-class SimulationConfigTest(unittest.TestCase):
-    def test_examples_are_labelled_and_valid_for_every_mode(self):
-        self.assertEqual(SIMULATION_EXAMPLE_LABEL, "ejemplo_simulacion")
-        for mode in ("simulacion", "propuesta", "sombra"):
-            cfg = simulation_autonomy_config(mode)
-            self.assertEqual(cfg["mode"], mode)
-            self.assertEqual(set(example_keys(cfg)), set(SIMULATION_EXAMPLES))
-            hz.validate_config(cfg["heuristic"])
-            fuzzy_rules.validate_config(cfg["fuzzy"])
-            FuzzyController(cfg["fuzzy"])
-            HeuristicMachine(cfg)
-
-    def test_rejects_hardware_and_off(self):
-        for mode in ("hardware", "off", "x"):
-            with self.assertRaises(ValueError):
-                simulation_autonomy_config(mode)
-
-    def test_examples_never_written_to_disk(self):
-        with tempfile.TemporaryDirectory() as temp:
-            before = sorted(Path(temp).rglob("*"))
-            simulation_autonomy_config("simulacion")
-            self.assertEqual(sorted(Path(temp).rglob("*")), before)
-        self.assertFalse((ROOT / "autonomy.local.json").exists()
-                         and SIMULATION_EXAMPLE_LABEL in
-                         (ROOT / "autonomy.local.json").read_text(encoding="utf-8"))
-
-    def test_defaults_are_untouched(self):
+class RealCameraConfigTest(unittest.TestCase):
+    def test_defaults_are_uncalibrated_and_real_camera_waits(self):
         before = copy.deepcopy(autonomy_config.defaults())
-        simulation_autonomy_config("simulacion", {"limits.max_pulses_per_stage": 3})
-        self.assertEqual(autonomy_config.defaults(), before)
         self.assertFalse(before["heuristic"])  # sección opaca: sin planes de garra
         self.assertIsNone(before["grip"]["size_norm_far"])
         self.assertEqual(before["mode"], "off")
-
-    def test_examples_are_refused_with_real_camera(self):
-        """Los ejemplos SOLO valen con procedencia simulación: con ``camara_real``
-        la heurística no los usa y espera (o aborta) por calibración ausente."""
-        machine = HeuristicMachine(simulation_autonomy_config("simulacion"))
+        machine = HeuristicMachine(before)
         reasons = set()
         for i in range(6):
             decision = machine(scene("camara_real", size=0.25), None, 10.0 + i * 0.1)
@@ -179,7 +141,7 @@ class SimulationConfigTest(unittest.TestCase):
         self.assertTrue(any("sin_calibrar" in r for r in reasons if r), reasons)
 
     def test_real_camera_with_null_values_waits_and_fuzzy_has_no_data(self):
-        cfg = autonomy_config.validate(dict(autonomy_config.defaults(), mode="sombra"))
+        cfg = autonomy_config.validate(dict(autonomy_config.defaults(), mode="propuesta"))
         machine = HeuristicMachine(cfg)
         fuzzy = FuzzyController(fuzzy_rules.default_config())
         decisions = [machine(scene("camara_real", size=0.25), None, 10.0 + i * 0.1)
@@ -338,11 +300,6 @@ class VisionObservationPortTest(unittest.TestCase):
     def test_shape_providers_never_invent(self):
         self.assertEqual(NoModelShapes()(None), {})
         self.assertEqual(NoModelShapes().source, "sin_modelo")
-        provider = SimulationShapes(object())
-        self.assertEqual(provider.source, "simulado_no_cnn")
-        self.vision.publish(1)
-        port = VisionObservationPort(self.vision, CountingBuilder(), provider)
-        port.latest_percept()  # camara_real: el proveedor simulado no aporta nada
 
     def test_describe_shape(self):
         self.assertEqual(describe_shape(None), "Sin modelo CNN")
@@ -389,75 +346,26 @@ class P0FlagAndGateTextTest(unittest.TestCase):
 
     # Códigos de autonomy_config.gate_report y del Controller (M5).
     GATE_CODES = (
-        "modo_off", "modo_simulacion_con_aplicacion_real", "modo_hardware_con_simulacion_activa",
+        "modo_off",
         "tabla_pulsos_ausente", "tabla_pulsos_placeholder_con_hardware_real",
         "tabla_pulsos_sin_patrones_utilizables", "hardware_no_permitido", "settle_sin_calibrar",
         "latencia_camara_sin_calibrar", "reposo_visual_sin_calibrar", "x_objetivo_nulo",
         "agarre_sin_calibrar", "min_crop_px_nulo", "estado_de_ejecucion_no_evaluado",
         "estado_de_ejecucion_invalido", "estado_de_ejecucion_con_claves_desconocidas",
-        "configuracion_autonomia_invalida", "configuracion_aplicacion_sin_simulation",
+        "configuracion_autonomia_invalida", "configuracion_aplicacion_invalida",
         "sesion_no_armada", "estado_remoto_no_fresco_o_en_movimiento",
         "sin_confirmacion_explicita_en_ui",
     )
 
     def test_every_gate_code_has_spanish_text(self):
         source = (ROOT / "app" / "autonomy_config.py").read_text(encoding="utf-8")
-        for code in self.GATE_CODES[:18]:
+        for code in self.GATE_CODES[:16]:
             self.assertIn(f'"{code}"', source)  # la lista sigue al código real
         for code in self.GATE_CODES:
             self.assertIn(code, GATE_TEXT)
             self.assertNotEqual(gate_text(code), code)
         self.assertIn("retroalimentacion_no_calibrada", GATE_TEXT)
         self.assertEqual(gate_text("codigo_nuevo"), "codigo nuevo")  # legible, sin inventar
-
-
-# ---------------------------------------------------------------------------
-# Discrepancia del firmware simulado (reportada; corregida solo en la subclase)
-# ---------------------------------------------------------------------------
-
-
-class FakeClock:
-    def __init__(self):
-        self.t = 0.0
-
-    def __call__(self):
-        return self.t
-
-
-def settle_time(cls, degrees=22, poll=0.25):
-    """Tiempo hasta ``busy() == False`` girando la garra ``degrees`` con consultas
-    cada ``poll`` s (cadencia del heartbeat), como ocurre con el despachador."""
-    clock = FakeClock()
-    sim = cls(clock=clock)
-    sim.armed, sim.heartbeat_at = True, 0.0
-    sim.attached["garra"] = True
-    sim.angle["garra"], sim.target["garra"] = 60, 60 - degrees
-    sim.settle_until["garra"] = 0.0
-    sim.last_step = 0.0
-    while clock.t < 5:
-        clock.t = round(clock.t + poll, 6)
-        sim.heartbeat_at = clock.t
-        with sim.lock:
-            sim._tick()
-            if not sim.busy():
-                return clock.t
-    return None
-
-
-class SimulatorStepClockTest(unittest.TestCase):
-    CONTRACT_S = 11 * 0.065 + 0.2  # ceil(22/2) pasos × 65 ms + 200 ms (Runner M5)
-
-    def test_original_simulator_exceeds_the_servo_contract(self):
-        # Hallazgo de M6 (se informa con propuesta; hardware/simulator.py no se toca).
-        self.assertGreater(settle_time(Simulator), self.CONTRACT_S + 0.25)
-
-    def test_world_coupled_simulator_meets_the_contract(self):
-        self.assertLessEqual(settle_time(WorldCoupledSimulator), self.CONTRACT_S + 0.25)
-
-    def test_without_world_it_behaves_like_the_firmware_simulator(self):
-        sim = WorldCoupledSimulator()
-        self.assertIsNone(sim.world_link)
-        self.assertEqual(sim.request("state")["armed"], False)
 
 
 if __name__ == "__main__":

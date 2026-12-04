@@ -11,7 +11,6 @@ from unittest.mock import patch
 from app import autonomy_config
 from app.pulse_table import PulseTable
 from scripts import pulse_calibration as pc
-from simulation.world import World
 
 
 def csv_text(name="adelante", ms=100, values=(2, 3, 4), drift=""):
@@ -27,7 +26,7 @@ class CalibrationTest(unittest.TestCase):
         self.assertEqual(pc.OUTPUT_PATH.read_bytes(), pc.serialize(self.data).encode("utf-8"))
         table = PulseTable.load(pc.OUTPUT_PATH)
         self.assertEqual(table.source, "measured")
-        self.assertTrue(table.allowed_for(False))
+        self.assertTrue(table.allowed_for())
         expected = {
             "adelante": ([2.1333333333333333, 6.333333333333333, 13.5, 23.566666666666666], 50),
             "izquierda": ([5/6, 5.2/3, 12.5/3, 24.5/3], 100),
@@ -51,16 +50,13 @@ class CalibrationTest(unittest.TestCase):
         self.assertEqual(len(self.warnings), 3)  # derecha 200/350 ms y atras 350 ms idénticos
         self.assertEqual(len(self.ignored), 6)  # cuatro filas y dos puntos sin cifras
 
-    def test_signs_against_apply_drive(self):
-        for name, expected in (("adelante", -2), ("atras", -2),
+    def test_signs_in_built_table(self):
+        for name, expected in (("adelante", -2), ("atras", 2),
                                ("izquierda", 2), ("derecha", 2)):
             with self.subTest(name=name):
                 data, _, _ = pc.build_table(csv_text(name=name, drift="2"))
-                world = World([], [], table=PulseTable(data), noise_frac=0)
-                with patch.object(world.rng, "gauss", return_value=0):
-                    effect = world.apply_drive(name, 100)
-                actual = effect.left_cm if name in ("adelante", "atras") else effect.forward_cm
-                self.assertEqual(actual, expected)
+                effect = PulseTable(data).predict(name, 100)
+                self.assertEqual(effect.drift_mean, expected)
 
     def test_count_uncertainty_and_lower_bound(self):
         p = self.data["patterns"]["girar_derecha"]["points"]
@@ -238,11 +234,6 @@ class CalibrationTest(unittest.TestCase):
         t = PulseTable(data)
         self.assertIsNone(t.predict("adelante", 150).drift_mean)
         self.assertIsNone(t.predict("adelante", 100).drift_std)
-        w = World([], [], table=t)
-        effect = w.apply_drive("adelante", 100)
-        self.assertTrue(effect.moved)
-        self.assertEqual(effect.left_cm, 0)
-        self.assertEqual(effect.note, "deriva_no_medida")
         for change in ({"drift_mean": 0}, {"drift_std": 0}):
             broken = copy.deepcopy(data)
             broken["patterns"]["adelante"]["points"][1].update(change)

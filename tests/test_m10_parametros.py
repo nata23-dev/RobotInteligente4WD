@@ -18,8 +18,7 @@ import unittest
 from ai.fuzzy import FuzzyController
 from ai.heuristics import HeuristicMachine
 from app import autonomy_config, motion_policy
-from app.autonomy_integration import (load_autonomy_with_measurements,
-                                      simulation_autonomy_config)
+from app.autonomy_integration import load_autonomy_with_measurements, with_motion_policy, with_physical_defaults
 from app.config import (ARM_DEFAULTS, BASE_LOGICAL_RANGE, ROOT, check_servo_target, defaults,
                         load, save, servo_limits, validate)
 from app.contracts import (ActionKind, ActuationOutcome, BehaviorStage, Decision, FuzzyOutput,
@@ -28,7 +27,6 @@ from app.pulse_table import PulseTable
 from control.arm_sequence import (NOT_EXECUTED_REASON, ArmSequencer, ArmSettings,
                                   base_settle_s, grip_close_angles)
 from control.autonomy import RunnerSettings, RunnerState
-from simulation.alignment import summarize, sweep
 from tests.test_autonomy_runner_support import (TRACE, AlignDecide, FakeWorld,
                                                 ProportionalFuzzy, SpyMotion, autonomy_cfg,
                                                 build_runner, move)
@@ -189,13 +187,14 @@ class ArmConfigMigrationTest(unittest.TestCase):
 
     def test_arm_settings_validate_against_the_logical_range(self):
         app = defaults()
-        s = ArmSettings.from_configs(simulation_autonomy_config(), app)
+        cfg = with_physical_defaults(with_motion_policy(autonomy_config.defaults()))
+        s = ArmSettings.from_configs(cfg, app)
         self.assertEqual((s.detect_deg, s.grasp_deg), (35, 75))
         self.assertEqual(dict(s.grip_close_by_shape), CLOSES)
         app["servos"]["base"]["max"] = 110
         app["arm"]["base_grasp_deg"] = 100  # el archivo lo admitiría (max 110)…
         with self.assertRaisesRegex(ValueError, "35–90"):  # …pero Python no
-            ArmSettings.from_configs(simulation_autonomy_config(), app)
+            ArmSettings.from_configs(cfg, app)
 
 
 # ---------------------------------------------------------------------------
@@ -263,7 +262,7 @@ def settings(latency_s=0.5, closes=None):
 class Driver:
     """Alimenta el secuenciador con fotogramas nuevos y resultados ``ok``."""
 
-    def __init__(self, seq, prov="simulacion"):
+    def __init__(self, seq, prov="camara_real"):
         self.seq, self.t, self.fid, self.prov = seq, 100.0, 0, prov
         self.outcome = None
         self.log = []
@@ -373,22 +372,11 @@ class ArmSequenceTest(unittest.TestCase):
                             99.0)
         self.assertIs(seq(pct(ident(1, 100.0)), stray, 100.0).kind, ActionKind.ABORT)
 
-    def test_not_executed_base_order_aborts_but_shadow_continues(self):
+    def test_not_executed_base_order_aborts(self):
         seq = ArmSequencer(FakeMachine(), settings())
         d1 = seq(pct(ident(1, 100.0)), None, 100.0)
         seq.on_not_executed(d1, "propuesta_rechazada", 100.1)
         self.assertIs(seq(pct(ident(2, 100.2)), None, 100.2).kind, ActionKind.ABORT)
-        machine = FakeMachine()
-        shadow = ArmSequencer(machine, settings())
-        t = 100.0
-        for i in range(4):
-            d = shadow(pct(ident(i + 1, t)), None, t)
-            if d.servo is not None:
-                shadow.on_not_executed(d, "sombra_sin_envio", t)
-            t += 0.1
-        self.assertTrue(machine.calls)  # la sombra sigue observando
-        self.assertEqual(shadow.notes, ["base_no_enviada_en_sombra:75",
-                                        "base_no_enviada_en_sombra:35"])
 
     def test_heuristic_not_executed_is_forwarded(self):
         machine = FakeMachine()
@@ -407,7 +395,7 @@ class ArmSequenceTest(unittest.TestCase):
 class GripCloseRulesTest(unittest.TestCase):
     """Cierre solo con forma confirmada, con SU ángulo, nunca 35° sobre una pieza."""
 
-    def run_close(self, degrees, label="cubo", stage=S.RECOGER, prov="simulacion",
+    def run_close(self, degrees, label="cubo", stage=S.RECOGER, prov="camara_real",
                   closes=None):
         close = decision(stage, ActionKind.SERVO, servo=ServoIntent("garra", degrees))
         enable = decision(S.RECOGER, ActionKind.ENABLE_SERVO, servo=ServoIntent("garra", 60))
@@ -444,12 +432,10 @@ class GripCloseRulesTest(unittest.TestCase):
         self.assertIs(d.kind, ActionKind.ABORT)
         self.assertIn("cierre_total_prohibido", d.abort_reason)
 
-    def test_real_camera_without_shape_angle_aborts_simulation_example_allowed(self):
+    def test_real_camera_without_shape_angle_aborts(self):
         d, _ = self.run_close(38, label="cubo", prov="camara_real", closes={})
         self.assertIs(d.kind, ActionKind.ABORT)
         self.assertIn("cierre_sin_angulo_por_figura", d.abort_reason)
-        d, _ = self.run_close(38, label="cubo", prov="simulacion", closes={})
-        self.assertEqual(d.servo, ServoIntent("garra", 38))  # ejemplo rotulado de simulación
 
     def test_close_angles_come_from_contact_minus_squeeze(self):
         self.assertEqual(grip_close_angles({"grip_contact_deg": CLOSES}), CLOSES)
@@ -458,7 +444,9 @@ class GripCloseRulesTest(unittest.TestCase):
         self.assertEqual(grip_close_angles({"grip_contact_deg": None}), {})
 
     def test_real_heuristic_never_closes_an_unconfirmed_shape(self):
-        cfg = simulation_autonomy_config()
+        cfg = with_physical_defaults(with_motion_policy(autonomy_config.defaults()))
+        cfg["grip"] = {"x_target": 0.5, "size_norm_far": 0.16, "size_norm_grip": 0.30, "calibrated": True}
+        cfg["heuristic"].update(grip_plan={"abrir": 60, "cerrar": 38}, deposit_plan={"abrir": 60})
         machine = SpyMachine(HeuristicMachine(cfg))
         drv = Driver(ArmSequencer(machine, ArmSettings.from_configs(cfg, defaults())))
         drv.until_heuristic(machine)
@@ -481,8 +469,7 @@ class GripCloseRulesTest(unittest.TestCase):
 
 class MotionPolicyTest(unittest.TestCase):
     def test_no_lateral_pattern_in_any_automatic_profile(self):
-        configs = [simulation_autonomy_config(),
-                   load_autonomy_with_measurements(Path("no_existe.json"), True)]
+        configs = [load_autonomy_with_measurements(Path("no_existe.json"))]
         for cfg in configs:
             for name, entry in cfg["heuristic"]["profiles"].items():
                 with self.subTest(profile=name):
@@ -497,7 +484,7 @@ class MotionPolicyTest(unittest.TestCase):
             path = Path(directory) / "autonomy.json"
             path.write_text(json.dumps(private), encoding="utf-8")
             with self.assertLogs("app.autonomy_integration", level="INFO") as logs:
-                cfg = load_autonomy_with_measurements(path, True)
+                cfg = load_autonomy_with_measurements(path)
             self.assertEqual(cfg["heuristic"]["profiles"]["final"]["patterns"], ["adelante"])
             self.assertIn("laterales retirados", "".join(logs.output))
         only = autonomy_config.defaults()
@@ -540,12 +527,15 @@ class MotionPolicyTest(unittest.TestCase):
         cfg, notes = motion_policy.apply(autonomy_config.defaults())
         self.assertNotIn("dead_zone", cfg["fuzzy"])
         self.assertTrue(any("zona_muerta_angular_inactiva" in n for n in notes))
-        sim = simulation_autonomy_config()
+        base_hfov = autonomy_config.defaults()
+        base_hfov["motion_policy"]["camera_hfov_deg"] = 60.0
+        applied, _ = motion_policy.apply(base_hfov)
         enter = round(motion_policy.deg_to_ex(5.5, 60.0), 4)
-        self.assertEqual(sim["fuzzy"]["dead_zone"]["enter"], enter)
-        self.assertEqual(sim["heuristic"]["ex_tolerance"], enter)
-        explicit = simulation_autonomy_config(overrides={"fuzzy.dead_zone":
-                                                         {"enter": 0.3, "exit": 0.35}})
+        self.assertEqual(applied["fuzzy"]["dead_zone"]["enter"], enter)
+        self.assertEqual(applied["heuristic"]["ex_tolerance"], enter)
+        base_exp = copy.deepcopy(base_hfov)
+        base_exp["fuzzy"]["dead_zone"] = {"enter": 0.3, "exit": 0.35}
+        explicit, _ = motion_policy.apply(base_exp, explicit_fuzzy={"dead_zone"})
         self.assertEqual(explicit["fuzzy"]["dead_zone"], {"enter": 0.3, "exit": 0.35})
 
     def test_policy_section_validation_and_old_files(self):
@@ -561,50 +551,16 @@ class MotionPolicyTest(unittest.TestCase):
                 autonomy_config.validate(c)
 
     def test_final_profile_misalignment_goes_back_to_rotation(self):
-        cfg = simulation_autonomy_config()
-        h = cfg["heuristic"]
+        from ai import fuzzy_rules, heuristics
+        base = autonomy_config.defaults()
+        base["fuzzy"] = fuzzy_rules.default_config()
+        base["motion_policy"]["camera_hfov_deg"] = 60.0
+        cfg, _ = motion_policy.apply(base)
+        h = heuristics.validate_config(cfg["heuristic"])
         centred = cfg["fuzzy"]["ex_terms"]["centrado"][3]
         self.assertLessEqual(h["realign_ex"], centred)
         self.assertLess(h["grip_ex_tolerance"], h["realign_ex"])
         self.assertLessEqual(h["ex_tolerance"], h["grip_ex_tolerance"])
-
-
-class AlignmentSimulationTest(unittest.TestCase):
-    """Convergencia sin oscilación con la tabla MEDIDA (simulación, no física)."""
-
-    @classmethod
-    def setUpClass(cls):
-        cls.table = PulseTable.load(MEASURED_TABLE)
-        cls.thetas = tuple(t for t in range(-60, 61, 4) if t != 0)
-
-    def run_sweep(self, dz):
-        cfg = simulation_autonomy_config(overrides={"motion_policy.dead_zone_deg": dz})
-        return sweep(self.thetas, range(4), table=self.table,
-                     fuzzy=FuzzyController(cfg["fuzzy"]),
-                     ex_tolerance=cfg["heuristic"]["ex_tolerance"], max_ms=200)
-
-    def test_default_dead_zone_converges_without_limit_cycles(self):
-        runs = self.run_sweep(motion_policy.DEFAULT_DEAD_ZONE_DEG)
-        summary = summarize(runs)
-        self.assertEqual(summary["convergen"], summary["corridas"], summary)
-        self.assertLessEqual(summary["max_cambios_de_signo"], 2)  # a lo sumo un sobrepaso
-        self.assertLessEqual(summary["max_pulsos"], 5)
-        self.assertLessEqual(summary["con_oscilacion_(>=2_cambios_de_signo)"],
-                             0.02 * summary["corridas"])
-        for run in runs:  # todas las órdenes fueron giros
-            self.assertTrue(all(p in ("girar_izquierda", "girar_derecha")
-                                for _, p, _, _ in run.trace))
-
-    def test_without_angular_dead_zone_it_oscillates(self):
-        cfg = simulation_autonomy_config()
-        reference = dict(cfg["fuzzy"], dead_zone={"enter": 0.02, "exit": 0.04})
-        runs = sweep(self.thetas, range(4), table=self.table,
-                     fuzzy=FuzzyController(reference), ex_tolerance=0.02, max_ms=200)
-        summary = summarize(runs)
-        default = summarize(self.run_sweep(motion_policy.DEFAULT_DEAD_ZONE_DEG))
-        self.assertGreater(summary["con_oscilacion_(>=2_cambios_de_signo)"],
-                           5 * max(1, default["con_oscilacion_(>=2_cambios_de_signo)"]))
-        self.assertLess(summary["convergen"], summary["corridas"])
 
 
 # ---------------------------------------------------------------------------
@@ -688,54 +644,6 @@ class GripGeometryTest(unittest.TestCase):
 # ---------------------------------------------------------------------------
 # 5. Extremo a extremo en simulación con la tabla medida y los cierres medidos
 # ---------------------------------------------------------------------------
-
-
-class MeasuredEndToEndTest(unittest.TestCase):
-    """Aplicación real en simulación (firmware simulado): base 35 → 75 antes de
-    la garra, cierre por figura y ningún lateral. Evidencia: SIMULACIÓN."""
-
-    def test_three_shapes_with_measured_table_and_closes(self):
-        from tests.test_integration_support import Harness
-
-        def one(shape):
-            h = Harness()
-            try:
-                h.app.autonomy_base["heuristic"].pop("grip_contact_deg", None)  # ⇒ medidos
-                h.app.pulse_table = PulseTable.load(MEASURED_TABLE)
-                session = h.start("simulacion", shape=shape)
-                h.wait_terminal(session, 120)
-                return (session.runner.state.value, session.runner.finish_reason,
-                        session.live.world.deliveries(), list(h.firmware.history),
-                        list(session.records))
-            finally:
-                h.close()
-
-        lateral = ([1, 1, -1, -1], [-1, -1, 1, 1])
-        # Ejecución secuencial: tres Application en tiempo real a la vez compiten por
-        # el GIL bajo la carga de la suite completa (sin debilitar ninguna aserción).
-        results = [one(s) for s in CLOSES]
-        for (shape, close), (state, reason, deliveries, history, records) in zip(
-                CLOSES.items(), results):
-            with self.subTest(shape=shape):
-                self.assertEqual(state, "completado", reason)
-                self.assertEqual(len(deliveries), 1)
-                servos = [(a, p.get("nombre"), p.get("grado")) for a, p in history
-                          if a in ("servo", "enable")]
-                self.assertEqual(servos[:3], [("enable", "base", None), ("servo", "base", 35),
-                                              ("servo", "base", 75)])
-                self.assertIn(("servo", "garra", close), servos)
-                self.assertFalse([p for a, p in history if a == "servo"
-                                  and p.get("nombre") == "garra" and p.get("grado") < close])
-                drives = [[p[k] for k in ("fl", "fr", "rl", "rr")] for a, p in history
-                          if a == "drive"]
-                self.assertTrue(drives)
-                self.assertFalse([d for d in drives if d in lateral])
-                # Toda aproximación final EJECUTADA ocurre con la base ya en 75°.
-                grasp_at = next(i for i, r in enumerate(records) if r.outcome
-                                and r.outcome.servo == ServoIntent("base", 75))
-                finals = [i for i, r in enumerate(records) if r.decision is not None
-                          and r.decision.profile == "final" and r.outcome is not None]
-                self.assertTrue(all(i > grasp_at for i in finals), (grasp_at, finals))
 
 
 if __name__ == "__main__":

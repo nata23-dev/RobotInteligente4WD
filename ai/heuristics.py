@@ -75,21 +75,6 @@ TERMINAL = (S.ABORTADO, S.COMPLETADO, S.PAUSADO)
 MOVE_PROFILES = ("reconocimiento", "alineacion", "aproximacion", "final", "marcador")
 # Rango físico de la garra (firmware): el Runner vuelve a validar con config["servos"].
 GRIPPER_RANGE = (35, 60)
-NO_SIM = "simulacion"
-
-# EJEMPLOS DE SIMULACIÓN: NO son mediciones. Solo se usan con procedencia
-# "simulacion" cuando el parámetro real es nulo, y la Decision lo rotula con
-# "[ejemplo_simulacion]". Con cámara real ⇒ WAIT explícito.
-SIMULATION_EXAMPLES = types.MappingProxyType(
-    {
-        "size_norm_far": 0.16,
-        "size_norm_grip": 0.30,
-        "marker_size_norm_deposit": 0.40,
-        "grip_plan": types.MappingProxyType({"abrir": 60, "cerrar": 38}),
-        "deposit_plan": types.MappingProxyType({"abrir": 60}),
-    }
-)
-EXAMPLE_TAG = " [ejemplo_simulacion]"
 
 # ---------------------------------------------------------------------------
 # Configuración (sección opaca "heuristic" de autonomy.local.json)
@@ -756,10 +741,6 @@ def _fresh_for_action(state, percept):
     return state.last_action_at is None or percept.identity.received_at > state.last_action_at
 
 
-def _is_sim(percept):
-    return percept.identity.provenance == NO_SIM
-
-
 # ---------------------------------------------------------------------------
 # Emisión de actuaciones (I2, I7)
 # ---------------------------------------------------------------------------
@@ -949,10 +930,9 @@ def _reconocer(state, percept, now, params):
         return _recognition_exhausted(state, now, params, "incierta_estable")
     if shape.state == "sin_modelo":
         return state, _wait(state, "figura_pendiente_de_clasificacion_cnn: sin modelo")
-    # Acercamiento de reconocimiento: solo en simulación y con recorte pequeño.
-    if not _is_sim(percept):
-        return state, _wait(state, "esperando_consenso: acercamiento de reconocimiento "
-                                   "deshabilitado con cámara real")
+    # Acercamiento de reconocimiento: deshabilitado con cámara real en esta base (M24b).
+    return state, _wait(state, "esperando_consenso: acercamiento de reconocimiento "
+                               "deshabilitado con cámara real")
     approach = params.h("recognition_approach")
     if not approach["enabled"] or params.min_crop_px is None:
         return state, _wait(state, "esperando_consenso: sin acercamiento (min_crop_px nulo o "
@@ -1008,15 +988,6 @@ def _alinear(state, percept, now, params):
 
 def _grip_geometry(percept, params):
     far, grip = params.size_norm_far, params.size_norm_grip
-    if _is_sim(percept):
-        tag = ""
-        if far is None:
-            far, tag = SIMULATION_EXAMPLES["size_norm_far"], EXAMPLE_TAG
-        if grip is None:
-            grip, tag = SIMULATION_EXAMPLES["size_norm_grip"], EXAMPLE_TAG
-        if far >= grip:
-            return None
-        return far, grip, tag
     if far is None or grip is None or not params.grip_calibrated:
         return None
     return far, grip, ""
@@ -1064,8 +1035,6 @@ def _servo_plan(percept, params, key):
     plan = params.h(key)
     if plan is not None:
         return plan, ""
-    if _is_sim(percept):
-        return SIMULATION_EXAMPLES[key], EXAMPLE_TAG
     return None, ""
 
 
@@ -1133,8 +1102,6 @@ def _deposit_range(percept, params):
     value = params.h("marker_size_norm_deposit")
     if value is not None:
         return value, ""
-    if _is_sim(percept):
-        return SIMULATION_EXAMPLES["marker_size_norm_deposit"], EXAMPLE_TAG
     return None, ""
 
 
@@ -1308,7 +1275,7 @@ def not_executed(state, decision, reason, now, params):
     )
     if not matches:
         return replace(state, notes=_note(state, f"no_ejecutada_ignorada(sin_orden):{reason}"))
-    no_motion = state.no_motion if reason.startswith("sombra") else state.no_motion + 1
+    no_motion = state.no_motion + 1
     state = replace(
         state, pending=None, released=True, not_executed_reason=reason, no_motion=no_motion,
         not_executed_count=state.not_executed_count + 1,

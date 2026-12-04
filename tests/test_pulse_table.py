@@ -164,20 +164,16 @@ class PredictTest(unittest.TestCase):
 
 
 class PlaceholderTest(unittest.TestCase):
-    def test_placeholder_only_in_simulation(self):
+    def test_placeholder_rejected_in_physical_app(self):
         t = PulseTable.placeholder()
         self.assertEqual(t.source, "placeholder")
         self.assertIn("FICTICIA", t.to_jsonable()["battery_note"])
-        self.assertTrue(t.allowed_for(True))
-        self.assertFalse(t.allowed_for(False))
+        self.assertFalse(t.allowed_for())
         self.assertEqual(t.usable_patterns(), CORE_PATTERNS)
-        with self.assertRaises(TypeError):
-            t.allowed_for(None)
 
-    def test_measured_allowed_everywhere(self):
+    def test_measured_allowed(self):
         t = PulseTable(table())
-        self.assertTrue(t.allowed_for(True))
-        self.assertTrue(t.allowed_for(False))
+        self.assertTrue(t.allowed_for())
 
 
 class LoadTest(unittest.TestCase):

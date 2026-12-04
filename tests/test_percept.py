@@ -110,9 +110,9 @@ class FormulaTest(unittest.TestCase):
 
 class IdentityAndShapeTest(unittest.TestCase):
     def test_identity_uses_reception_time_and_provenance(self):
-        p = PerceptBuilder().build(obs(received_at=55.5, frame_id=9, revision=2), "simulacion",
+        p = PerceptBuilder().build(obs(received_at=55.5, frame_id=9, revision=2), "camara_real",
                                    {}, content_digest="ab12")
-        self.assertEqual(p.identity, ObservationIdentity("g1", 9, 2, 55.5, "simulacion", "ab12"))
+        self.assertEqual(p.identity, ObservationIdentity("g1", 9, 2, 55.5, "camara_real", "ab12"))
 
     def test_default_sin_modelo_never_invents(self):
         t = PerceptBuilder().build(obs([det()]), "fixture_prueba", {}).targets[0]
@@ -138,7 +138,7 @@ class IdentityAndShapeTest(unittest.TestCase):
             "otra_revision": {1: confirmed_shape(ObservationIdentity("g1", 1, 5, 100.0,
                                                                       "fixture_prueba"))},
             "otra_procedencia": {1: confirmed_shape(ObservationIdentity("g1", 1, 0, 100.0,
-                                                                         "simulacion"))},
+                                                                         "camara_real"))},
         }
         for name, shapes in cases.items():
             with self.subTest(name):
@@ -185,10 +185,10 @@ class ConfirmedFramesTest(unittest.TestCase):
         b = PerceptBuilder()
         b.build(obs([det()], frame_id=1), "fixture_prueba", {})
         b.build(obs([det()], frame_id=2), "fixture_prueba", {})
-        self.assertEqual(b.build(obs([det()], frame_id=3), "simulacion", {})
+        self.assertEqual(b.build(obs([det()], frame_id=3), "camara_real", {})
                          .targets[0].confirmed_frames, 1)
         b.reset()
-        self.assertEqual(b.build(obs([det()], frame_id=4), "simulacion", {})
+        self.assertEqual(b.build(obs([det()], frame_id=4), "camara_real", {})
                          .targets[0].confirmed_frames, 1)
 
     def test_min_confirmed_filter(self):

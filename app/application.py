@@ -26,11 +26,8 @@ from app.autonomy_integration import (
     load_p0_flag,
     load_autonomy_with_measurements,
     make_runtime_probe,
-    simulation_autonomy_config,
-    simulation_grip_overrides,
     summarize_record,
 )
-from app.live_simulation import WorldCoupledSimulator, build_live_scenario
 from app.models import Command
 from app.pulse_table import PulseTable
 from control.autonomy import MOTION_MODES, JsonlTelemetry
@@ -60,18 +57,20 @@ def setup_logging():
     return listener
 
 
-# Modos de autonomía que la interfaz ofrece en esta fase (M6): ``hardware`` NO.
-UI_AUTONOMY_MODES = ("off", "sombra", "simulacion", "propuesta")
-# Fuentes de observación: cámara real (VisionWorker) o mundo simulado (M4).
-SOURCE_CAMERA, SOURCE_WORLD = "camara", "mundo_simulado"
+# Modos de autonomía que la interfaz ofrece: «Paso a paso» (propuesta) y «Automático» (hardware).
+UI_AUTONOMY_MODES = ("propuesta", "hardware")
+# Fuente única de observación: cámara real (VisionWorker).
+SOURCE_CAMERA = "camara"
 
 
 class Application:
-    def __init__(self, simulation=None, *, config=None, autonomy_path=None,
-                 telemetry_path=None, p0_path=None, model_root=None):
-        self.config = copy.deepcopy(config) if config is not None else load()
-        if simulation is not None:
-            self.config["simulation"] = simulation
+    def __init__(self, *, config=None, autonomy_path=None,
+                 telemetry_path=None, p0_path=None, model_root=None,
+                 bridge_factory=None):
+        self.config = validate(copy.deepcopy(config)) if config is not None else load()
+        # Solo para pruebas automáticas: permite inyectar un simulador de firmware
+        # sin que la aplicación conozca ni importe hardware.simulator.
+        self._bridge_factory = bridge_factory
         # M6: rutas inyectables (las pruebas usan directorios temporales).
         self.autonomy_path = autonomy_config.LOCAL if autonomy_path is None else Path(autonomy_path)
         self.p0_path = P0_FLAG_PATH if p0_path is None else Path(p0_path)
@@ -104,15 +103,9 @@ class Application:
 
     def _compose(self):
         c = copy.deepcopy(self.config)
-        # M6: al recomponer (cambio de configuración) se cierra la sesión simulada
-        # anterior; su Runner ya se canceló en Dispatcher.close (close_hooks de M5).
         self._close_session()
-        self.firmware_simulator = None
-        if c["simulation"]:
-            # Mismo firmware simulado de siempre; además puede reflejar en el mundo
-            # simulado de M4 las órdenes ACEPTADAS (solo durante una sesión simulada).
-            bridge = stop_bridge = self.firmware_simulator = WorldCoupledSimulator()
-            recovery_bridge = heartbeat_bridge = bridge
+        if self._bridge_factory is not None:
+            bridge, stop_bridge, recovery_bridge, heartbeat_bridge = self._bridge_factory(c)
         else:
             bridge, stop_bridge = HTTPBridge(c), HTTPBridge(c, purpose="stop")
             recovery_bridge = HTTPBridge(c, purpose="recovery")
@@ -330,43 +323,42 @@ class Application:
     def capture_guard(self):
         if self.closing.is_set() or self.reconfiguring or self.lifecycle_failed:
             raise PermissionError("Captura cancelada por cierre o reconfiguración")
-        if not self.config["simulation"]:
-            with self.dispatcher.safety.lock:
-                state = self.dispatcher.state
-                age = time.monotonic() - self.dispatcher.state_confirmed_at
-                if (
-                    not self.dispatcher.safety.connected
-                    or self.dispatcher.closed.is_set()
-                    or not self.dispatcher.worker.is_alive()
-                    or not 0 <= age <= 0.75
-                    or not isinstance(state, dict)
-                    or any(
-                        state.get(k) is not False
-                        for k in (
-                            "armed",
-                            "motor_activo",
-                            "brazo_ocupado",
-                            "maintenance",
-                        )
+        with self.dispatcher.safety.lock:
+            state = self.dispatcher.state
+            age = time.monotonic() - self.dispatcher.state_confirmed_at
+            if (
+                not self.dispatcher.safety.connected
+                or self.dispatcher.closed.is_set()
+                or not self.dispatcher.worker.is_alive()
+                or not 0 <= age <= 0.75
+                or not isinstance(state, dict)
+                or any(
+                    state.get(k) is not False
+                    for k in (
+                        "armed",
+                        "motor_activo",
+                        "brazo_ocupado",
+                        "maintenance",
                     )
-                ):
-                    self.burst.cancel.set()
-                    reasons = []
-                    if not self.dispatcher.safety.connected:
-                        reasons.append("sin conexión verificada al ESP32")
-                    if self.dispatcher.closed.is_set() or not self.dispatcher.worker.is_alive():
-                        reasons.append("trabajador de control detenido")
-                    if not 0 <= age <= 0.75:
-                        reasons.append("estado remoto caducado (máximo 0,75 s)")
-                    if not isinstance(state, dict):
-                        reasons.append("estado remoto desconocido")
-                    else:
-                        reasons.extend(f"{k} no confirmado en False" for k in (
-                            "armed", "motor_activo", "brazo_ocupado", "maintenance"
-                        ) if state.get(k) is not False)
-                    raise PermissionError(
-                        "Hardware integrado: " + "; ".join(reasons)
-                    )
+                )
+            ):
+                self.burst.cancel.set()
+                reasons = []
+                if not self.dispatcher.safety.connected:
+                    reasons.append("sin conexión verificada al ESP32")
+                if self.dispatcher.closed.is_set() or not self.dispatcher.worker.is_alive():
+                    reasons.append("trabajador de control detenido")
+                if not 0 <= age <= 0.75:
+                    reasons.append("estado remoto caducado (máximo 0,75 s)")
+                if not isinstance(state, dict):
+                    reasons.append("estado remoto desconocido")
+                else:
+                    reasons.extend(f"{k} no confirmado en False" for k in (
+                        "armed", "motor_activo", "brazo_ocupado", "maintenance"
+                    ) if state.get(k) is not False)
+                raise PermissionError(
+                    "Hardware integrado: " + "; ".join(reasons)
+                )
         state = self.dispatcher.state or {}
         if (
             state.get("armed")
@@ -514,7 +506,7 @@ class Application:
                         ms,
                         measurement,
                         unit,
-                        "simulacion" if self.config["simulation"] else "real",
+                        "real",
                     ]
                 )
             self.event(
@@ -580,7 +572,7 @@ class Application:
         self.autonomy_notes = []
         self.p0_contained, self.p0_note = load_p0_flag(self.p0_path)
         try:
-            base = load_autonomy_with_measurements(self.autonomy_path, app_simulation=c["simulation"])
+            base = load_autonomy_with_measurements(self.autonomy_path)
         except (OSError, ValueError) as exc:
             base = autonomy_config.defaults()
             self._autonomy_note(
@@ -588,7 +580,7 @@ class Application:
             )
         self.autonomy_base = base
         self.pulse_table = self._load_pulse_table(c, base)
-        self.autonomy_selection = (base["mode"], self.default_autonomy_source(base["mode"]))
+        self.autonomy_selection = (base["mode"], SOURCE_CAMERA)
         self.runtime_probe = make_runtime_probe(self)
         try:
             self.controller.configure_autonomy(
@@ -629,85 +621,79 @@ class Application:
             self.event("error", note)
 
     def _load_pulse_table(self, c, base):
-        """Tabla medida si existe y es válida; ``placeholder`` SOLO en simulación;
-        en otro caso ``None`` (sin tabla medida no hay movimiento autónomo real)."""
+        """Tabla medida si existe y es válida; en otro caso ``None`` (nunca placeholder)."""
         path = Path(base["pulse_table_path"])
         path = path if path.is_absolute() else ROOT / path
         if path.exists():
             try:
-                return PulseTable.load(path)
+                table = PulseTable.load(path)
+                if table.source == "measured":
+                    return table
+                self._autonomy_note("error", "Tabla de pulsos no medida, ignorada")
             except (OSError, ValueError) as exc:
                 self._autonomy_note("error", f"Tabla de pulsos inválida, ignorada ({exc})")
-        return PulseTable.placeholder() if c["simulation"] is True else None
+        return None
 
     def default_autonomy_source(self, mode):
-        """Con la app en simulación, ``simulacion``/``propuesta`` usan el mundo
-        simulado; ``sombra`` observa la cámara (o el mundo, si se pide)."""
-        if self.config["simulation"] and mode in ("simulacion", "propuesta"):
-            return SOURCE_WORLD
         return SOURCE_CAMERA
 
     def _check_selection(self, mode, source):
-        if mode == "hardware":
-            raise AutonomyBlocked(
-                "El modo hardware no se ofrece en la interfaz en esta fase "
-                "(se activa por archivo, con compuertas físicas cerradas)"
-            )
-        if mode not in UI_AUTONOMY_MODES:
+        if mode not in ("off",) + UI_AUTONOMY_MODES:
             raise AutonomyBlocked(f"Modo de autonomía desconocido: {mode!r}")
-        if source not in (SOURCE_CAMERA, SOURCE_WORLD):
+        if source != SOURCE_CAMERA:
             raise AutonomyBlocked(f"Fuente de observación desconocida: {source!r}")
-        if source == SOURCE_WORLD and not self.config["simulation"]:
-            raise AutonomyBlocked("El mundo simulado solo con la aplicación en modo simulación")
-        if mode == "simulacion" and source != SOURCE_WORLD:
-            raise AutonomyBlocked("El modo simulación solo opera sobre el mundo simulado")
 
-    def autonomy_config_for(self, mode, source, overrides=None):
-        """Configuración validada para ``mode``. Sobre el mundo simulado se usan los
-        EJEMPLOS de simulación (nunca con ``camara_real``); con cámara, la base."""
+    def autonomy_config_for(self, mode, source=SOURCE_CAMERA, overrides=None):
+        """Configuración validada para ``mode`` sobre el robot físico."""
         self._check_selection(mode, source)
-        if source == SOURCE_WORLD and mode != "off":
-            return simulation_autonomy_config(mode, simulation_grip_overrides(self.autonomy_base, overrides))
         cfg = copy.deepcopy(self.autonomy_base)
         cfg["mode"] = mode
-        return autonomy_config.validate(cfg, app_simulation=self.config["simulation"])
+        if mode == "hardware" and not cfg["hardware_allowed"]:
+            # Permite seleccionar «Automático» en la UI para mostrar sus compuertas
+            # bloqueadas; las compuertas y validate() siguen bloqueando el arranque.
+            return cfg
+        return autonomy_config.validate(cfg)
 
     def select_autonomy_mode(self, mode, source=None):
         """Selección desde la UI: detiene antes la autonomía activa y reconfigura el
         Controller (las compuertas mostradas corresponden al modo elegido)."""
-        source = source or self.default_autonomy_source(mode)
+        source = source or SOURCE_CAMERA
         self._check_selection(mode, source)
         with self.autonomy_lock:
             if self.autonomy_starting:
                 raise AutonomyBlocked("Inicio de autonomía en curso; espere")
         self.stop_autonomy("Cambio de modo de autonomía", wait=True)
         cfg = self.autonomy_config_for(mode, source)
+        if mode == "hardware" and not cfg["hardware_allowed"]:
+            # No se puede validar mode='hardware' con hardware_allowed=False; el
+            # Controller queda en 'off' y autonomy_gate_view informa el bloqueo.
+            self.controller.configure_autonomy(
+                None, self.pulse_table, self.runtime_probe, self._on_cycle_record
+            )
+            self.autonomy_selection = (mode, source)
+            return cfg
         self.controller.configure_autonomy(
             cfg, self.pulse_table, self.runtime_probe, self._on_cycle_record
         )
         self.autonomy_selection = (mode, source)
         return cfg
 
-    def start_autonomy(self, mode_request, *, confirmed=False, source=None,
-                       scenario="ciclo_feliz", shape="cubo", color="rojo", seed=0,
-                       overrides=None):
-        """Inicia un ciclo autónomo (la UI lo llama desde un hilo propio).
+    def start_autonomy(self, mode_request, *, confirmed=False, source=None, overrides=None):
+        """Inicia un ciclo autónomo físico (la UI lo llama desde un hilo propio).
 
-        ``sombra``: solo lectura (cero ``submit``/``stop``). ``simulacion`` y
-        ``propuesta``: exigen ``confirmed=True`` (confirmación explícita del
-        operador), verifican si hace falta, emiten la autorización de un solo uso y
-        arman como ``autonomo`` antes de arrancar el Runner. ``hardware`` ⇒
-        ``AutonomyBlocked``. Ante cualquier fallo del arranque: STOP de la sesión
-        autónoma propia.
+        ``propuesta`` («Paso a paso») y ``hardware`` («Automático»): exigen
+        ``confirmed=True``, verifican si hace falta, emiten la autorización de un
+        solo uso y arman como ``autonomo`` antes de arrancar el Runner.
+        Ante cualquier fallo del arranque: STOP de la sesión autónoma propia.
         """
-        if mode_request not in UI_AUTONOMY_MODES[1:]:
+        if mode_request not in UI_AUTONOMY_MODES:
             self._check_selection(mode_request, SOURCE_CAMERA)
-            raise AutonomyBlocked("Elija sombra, simulación o propuesta para iniciar")
+            raise AutonomyBlocked("Elija «Paso a paso» o «Automático» para iniciar")
         if self.closing.is_set() or self.reconfiguring or self.lifecycle_failed:
             raise AutonomyBlocked("Aplicación cerrando o reconfigurándose")
-        if mode_request in MOTION_MODES and confirmed is not True:
+        if confirmed is not True:
             raise AutonomyBlocked("Se requiere confirmación explícita del operador")
-        source = source or self.default_autonomy_source(mode_request)
+        source = source or SOURCE_CAMERA
         self._check_selection(mode_request, source)
         with self.autonomy_lock:
             runner = self.controller.runner
@@ -719,60 +705,38 @@ class Application:
         session = None
         try:
             self._close_session()
-            live = setup = None
-            if source == SOURCE_WORLD:
-                live, setup, scenario_over = build_live_scenario(
-                    scenario, shape=shape, color=color, seed=seed,
-                    patterns=self.config["patterns"],
-                )
-                # Runner y mundo deben consultar la MISMA tabla antes de iniciar hilos.
-                # Evita simular efectos placeholder con mínimos de una tabla medida.
-                live.world.table = self.pulse_table
-                scenario_over.update(simulation_grip_overrides(self.autonomy_base, overrides))
-                cfg = simulation_autonomy_config(mode_request, scenario_over)
-                observation = live
-            else:
-                cfg = self.autonomy_config_for(mode_request, source, overrides)
-                x_target = cfg["grip"]["x_target"]
-                builder = PerceptBuilder(
-                    x_target=0.5 if x_target is None else x_target,
-                    grip_roi=tuple(self.config["vision"]["grip_roi"]),
-                )
-                observation = VisionObservationPort(self.vision, builder, self.shape_provider)
+            cfg = self.autonomy_config_for(mode_request, source, overrides)
+            if mode_request == "hardware" and not cfg["hardware_allowed"]:
+                raise AutonomyBlocked("Compuertas bloqueadas: hardware_no_permitido")
+            x_target = cfg["grip"]["x_target"]
+            builder = PerceptBuilder(
+                x_target=0.5 if x_target is None else x_target,
+                grip_roi=tuple(self.config["vision"]["grip_roi"]),
+            )
+            observation = VisionObservationPort(self.vision, builder, self.shape_provider)
             self.controller.configure_autonomy(
                 cfg, self.pulse_table, self.runtime_probe, self._on_cycle_record
             )
             self.autonomy_selection = (mode_request, source)
-            # M10: la heurística va envuelta en la secuencia del brazo (base en
-            # detección → agarre; cierre solo con forma confirmada y su ángulo).
             decide = ArmSequencer(HeuristicMachine(cfg), ArmSettings.from_configs(cfg, self.config))
             fuzzy = FuzzyController(cfg["fuzzy"])
-            session = AutonomySession(
-                mode_request, source, cfg, observation, live, setup, decide,
-                scenario if live else None, shape if live else None,
-                color if live else None, seed if live else None,
-            )
+            session = AutonomySession(mode_request, source, cfg, observation, decide)
             self.autonomy_session = session
-            if live is not None:
-                if self.firmware_simulator is None:
-                    raise AutonomyBlocked("Sin firmware simulado para el mundo simulado")
-                self.firmware_simulator.attach(live)
-                live.start()
-            if mode_request in MOTION_MODES:
-                gates = self.autonomy_gate_view()
-                if gates["blockers"]:
-                    # Se rechaza ANTES de verificar o armar: nada sale hacia el robot.
-                    raise AutonomyBlocked("Compuertas bloqueadas: " + ", ".join(gates["blockers"]))
-                try:
-                    if not self.dispatcher.safety.connected:
-                        self.dispatcher.submit(Command("verify")).result(3)
-                    auth = self.controller.authorize_autonomous_arm(True)
-                    self.controller.arm_autonomous(auth).result(3)
-                except PermissionError as exc:
-                    raise AutonomyBlocked(str(exc)) from None
-            session.runner = self.controller.start_autonomous(decide, fuzzy, observation)
-            self.event("info", f"Autonomía iniciada: modo {mode_request}"
-                       + (" (SIMULACIÓN, no es evidencia física)" if live else ""))
+            gates = self.autonomy_gate_view()
+            if gates["blockers"]:
+                # Se rechaza ANTES de verificar o armar: nada sale hacia el robot.
+                raise AutonomyBlocked("Compuertas bloqueadas: " + ", ".join(gates["blockers"]))
+            try:
+                if not self.dispatcher.safety.connected:
+                    self.dispatcher.submit(Command("verify")).result(3)
+                auth = self.controller.authorize_autonomous_arm(True)
+                self.controller.arm_autonomous(auth).result(3)
+            except PermissionError as exc:
+                raise AutonomyBlocked(str(exc)) from None
+            session.runner = self.controller.start_autonomous(
+                decide, fuzzy, observation, confirmed=confirmed
+            )
+            self.event("info", f"Autonomía iniciada: modo {mode_request}")
             return session
         except BaseException as exc:
             if session is not None:
@@ -794,13 +758,6 @@ class Application:
         self._close_session(keep=True)
 
     def _close_session(self, keep=False):
-        session = self.autonomy_session
-        if session is None:
-            return
-        if session.live is not None:
-            if self.firmware_simulator is not None:
-                self.firmware_simulator.detach(session.live)
-            session.live.close()
         if not keep:
             self.autonomy_session = None
 
@@ -828,7 +785,7 @@ class Application:
             session.on_record(record)
         self.event("autonomy", record.stage.value)
 
-    def autonomy_gate_view(self):
+    def autonomy_gate_view(self, mode=None):
         """Compuertas del modo seleccionado con los hechos que la app ya conoce.
         Las claves que solo existen al armar se listan aparte (no se suponen)."""
         d = self.dispatcher
@@ -840,25 +797,43 @@ class Application:
             d.communication.stop_state == "Pendiente de confirmación"
         )
         runtime["sin_stop_pendiente"] = not stop_pending
-        report = self.controller.gate_report(runtime)
+        target_mode = self.autonomy_selection[0] if mode is None else mode
+        if target_mode == "hardware" and not self.autonomy_base["hardware_allowed"]:
+            # Evalúa todas las compuertas reales de hardware (calibraciones, P0, tabla…)
+            # además de hardware_no_permitido para que la UI muestre la lista completa.
+            probe_cfg = copy.deepcopy(self.autonomy_base)
+            probe_cfg["mode"] = "hardware"
+            probe_cfg["hardware_allowed"] = True
+            full = autonomy_config.gate_report(probe_cfg, self.config, self.pulse_table, runtime)
+            blockers_all = ("hardware_no_permitido",) + tuple(
+                c for c in full.blockers if c != "hardware_no_permitido"
+            )
+            report = autonomy_config.GateReport(blockers_all, False, full.warnings)
+        elif target_mode != self.controller.autonomy["mode"] and target_mode in UI_AUTONOMY_MODES:
+            probe_cfg = copy.deepcopy(self.autonomy_base)
+            probe_cfg["mode"] = target_mode
+            report = autonomy_config.gate_report(probe_cfg, self.config, self.pulse_table, runtime)
+        else:
+            report = self.controller.gate_report(runtime)
         at_start = tuple(c for c in report.blockers if c in GATES_CHECKED_AT_START)
         blockers = tuple(c for c in report.blockers if c not in GATES_CHECKED_AT_START)
         return {"blockers": blockers, "at_start": at_start, "warnings": report.warnings,
                 "allowed_now": not blockers}
 
-    def autonomy_status(self):
+    def autonomy_status(self, selected_mode=None):
         """Estado para la interfaz, construido solo con hechos (sin inventar)."""
         snap = self.controller.autonomy_snapshot()
         session = self.autonomy_session
         mode, source = self.autonomy_selection
+        effective_selection = selected_mode if (selected_mode in UI_AUTONOMY_MODES and mode == "off") else mode
         status = {
             "mode": snap["mode"],
-            "selection": mode,
+            "selection": effective_selection,
             "source": session.source if session else source,
             "runner": snap["runner"],
             "starting": self.autonomy_starting,
             "authorization_pending": snap["authorization_pending"],
-            "gates": self.autonomy_gate_view(),
+            "gates": self.autonomy_gate_view(mode=effective_selection),
             "pulse_table": None if self.pulse_table is None else self.pulse_table.source,
             "p0": (self.p0_contained, self.p0_note),
             "session": None,
@@ -871,13 +846,10 @@ class Application:
             status["last"] = summarize_record(records[0])
         if session is not None:
             status["session"] = {
-                "mode": session.mode, "source": session.source, "scenario": session.scenario,
-                "shape": session.shape, "color": session.color, "error": session.error,
+                "mode": session.mode, "source": session.source, "error": session.error,
                 "shape_source": session.shape_source,
-                "provenance": "simulacion" if session.live else "camara_real",
+                "provenance": "camara_real",
             }
-            if session.live is not None:
-                status["world"] = session.live.snapshot()
             status["target"] = session.target_view(status["last"])
         return status
 

@@ -110,11 +110,10 @@ class ProviderTest(unittest.TestCase):
         self.assertIn("fallo simulado", p.last_error)
         self.assertEqual(p.events[-1][0], "error")
 
-    def test_no_image_or_simulation_returns_empty(self):
+    def test_no_image_returns_empty(self):
         image, box = scene("cubo")
         p = provider()
         self.assertEqual(p(inputs(None, [detection(box)])), {})
-        self.assertEqual(p(inputs(image, [detection(box)], prov="simulacion")), {})
 
     def test_invalid_or_untracked_objects_skipped(self):
         image, box = scene("cubo")

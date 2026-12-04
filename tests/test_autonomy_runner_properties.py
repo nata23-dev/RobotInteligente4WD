@@ -142,7 +142,7 @@ class LoggedMotion(SpyMotion):
         super().stop(reason)
 
 
-def run_seed(seed, mode="simulacion"):
+def run_seed(seed, mode="hardware"):
     rng = random.Random(seed)  # lógica: heurística, difusa y firmware
     log = EventLog()
     # El mundo usa su propio generador: su hilo no altera la secuencia lógica.
@@ -153,7 +153,7 @@ def run_seed(seed, mode="simulacion"):
                                      "max_ms_per_stage": 1000, "max_lost_frames": 3,
                                      "max_no_effect": 3})
     decide = RandomDecide(rng, log)
-    runner = build_runner(mode=mode, world=world, motion=motion if mode != "sombra" else None,
+    runner = build_runner(mode=mode, world=world, motion=motion,
                           decide=decide, fuzzy=RandomFuzzy(rng), cfg=cfg)
     world.start()
     try:
@@ -244,14 +244,6 @@ class PropertyTests(unittest.TestCase):
         # Las semillas ejercitan órdenes reales y varios motivos de término.
         self.assertGreater(submitted, 15)
         self.assertGreaterEqual(len(reasons), 3)
-
-    def test_random_shadow_never_submits_or_stops(self):
-        for seed in SEEDS[:3]:
-            with self.subTest(seed=seed):
-                runner, events, cfg, motion = run_seed(seed, mode="sombra")
-                self.assertTrue(runner.terminal)
-                self.assertEqual([e for e in events if e[0] in ("submit", "stop")], [])
-                self.assertEqual(motion.calls, [])
 
 
 if __name__ == "__main__":

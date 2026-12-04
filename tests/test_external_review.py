@@ -162,7 +162,8 @@ class CaptureAdmissionTests(unittest.TestCase):
     def setUp(self):
         self.loader = patch("app.application.load", return_value=defaults())
         self.loader.start()
-        self.app = Application(True)
+        from hardware.simulator import Simulator
+        self.app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
 
     def tearDown(self):
         self.app.close()
@@ -170,7 +171,6 @@ class CaptureAdmissionTests(unittest.TestCase):
 
     def test_unknown_disconnected_stale_and_known_hardware(self):
         app = self.app
-        app.config["simulation"] = False
         d = app.dispatcher
         with self.assertRaises(PermissionError):
             app.capture_guard()
@@ -200,8 +200,9 @@ class CaptureAdmissionTests(unittest.TestCase):
         with self.assertRaises(PermissionError):
             app.capture_guard()
 
-    def test_simulation_explicit_without_remote_state(self):
-        self.app.capture_guard()
+    def test_capture_rejected_without_remote_state(self):
+        with self.assertRaises(PermissionError):
+            self.app.capture_guard()
         self.assertEqual(self.app.dispatcher.bridge.history, [])
 
     def test_direct_dispatcher_arm_rejected_while_capture_reserved(self):
@@ -280,7 +281,6 @@ class CaptureAdmissionTests(unittest.TestCase):
 
     def test_unknown_state_cancels_active_burst(self):
         app = self.app
-        app.config["simulation"] = False
         d = app.dispatcher
         d.safety.connected = True
         d.state = {
@@ -455,7 +455,8 @@ class OriginalIndependenceUITests(unittest.TestCase):
             with patch("app.application.load", return_value=c), patch.object(
                 HTTPBridge, "request", side_effect=AssertionError("Hardware prohibido")
             ):
-                app = Application(True)
+                from hardware.simulator import Simulator
+                app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
                 w = MainWindow(app)
                 try:
                     with patch.object(

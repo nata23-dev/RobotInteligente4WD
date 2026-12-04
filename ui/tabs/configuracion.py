@@ -100,11 +100,7 @@ class ConfigTab(ttk.Frame):
                 ttk.Checkbutton(
                     form,
                     variable=var,
-                    text=(
-                        "Simulación (desmarcar para hardware real)"
-                        if path == "simulation"
-                        else "Activar"
-                    ),
+                    text="Activar",
                 )
                 if kind is bool
                 else ttk.Entry(
@@ -126,7 +122,6 @@ class ConfigTab(ttk.Frame):
                 ("robot_url", "Dirección HTTP del ESP32", str),
                 ("camera_url", "URL del video", str),
                 ("api_key", "Clave API local", str),
-                ("simulation", "Equipo de destino", bool),
                 ("timeout_s", "Timeout HTTP (s)", float),
                 ("heartbeat_s", "Heartbeat (s)", float),
             ],
@@ -425,13 +420,6 @@ class ConfigTab(ttk.Frame):
 
     def save(self):
         config = self.read()
-        if config["simulation"] != self.app.config["simulation"]:
-            if not confirm(
-                "Cambiar equipo de destino",
-                "¿Confirma cambiar explícitamente entre simulación y hardware real? Se requiere nueva verificación y armado.",
-                self,
-            ):
-                return
         self.app.update_config(config)
         set_value(self.feedback, "Validación correcta. Aplicando con robot desarmado…")
 

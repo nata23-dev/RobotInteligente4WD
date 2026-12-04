@@ -1,7 +1,7 @@
-"""Pestaña Automático integrada (M6 §6) con Tk real y red física bloqueada.
+"""Pestaña Automático integrada (aplicación física) con Tk real y red física bloqueada.
 
-La aplicación corre en simulación; el dataset, la telemetría y la configuración
-de autonomía apuntan a temporales. Evidencia: *probado en simulación* (UI).
+El simulador de firmware se inyecta únicamente dentro de la prueba mediante
+``bridge_factory``; nunca existe modo simulación en la aplicación ni en la UI.
 """
 
 from __future__ import annotations
@@ -19,6 +19,8 @@ from app import autonomy_config
 from app.autonomy_integration import describe_shape
 from app.config import defaults
 from hardware.bridge import HTTPBridge
+from hardware.simulator import Simulator
+from tests.test_integration_app import _attach_fresh_camera
 from tests.test_integration_support import ACTUATIONS
 from ui.main_window import MainWindow
 from ui.tabs.automatico import MODE_LABELS, PAUSE_TOOLTIP
@@ -49,8 +51,12 @@ class AutomaticTabIntegrationTest(unittest.TestCase):
         config = defaults()
         config["dataset_dir"] = str(work / "dataset")
         fixture = autonomy_config.defaults()
-        fixture["pulse_table_path"] = "calibration/fixture_tabla_ausente.json"
-        (work / "ausente.json").write_text(json.dumps(fixture), encoding="utf-8")
+        fixture["hardware_allowed"] = True
+        fixture["pulse_table_path"] = "calibration/pulse_table.json"
+        (work / "autonomy.json").write_text(json.dumps(fixture), encoding="utf-8")
+        (work / "p0.json").write_text(
+            json.dumps({"p0_contenido": True, "nota": "fixture de prueba"}), encoding="utf-8"
+        )
         self.loading = patch("app.application.load", return_value=config)
         self.loading.start()
         self.network = patch.object(
@@ -58,8 +64,14 @@ class AutomaticTabIntegrationTest(unittest.TestCase):
             side_effect=AssertionError("Hardware real prohibido en prueba UI"),
         )
         self.network.start()
-        self.app = Application(simulation=True, autonomy_path=work / "ausente.json",
-                               telemetry_path=work / "t.jsonl", p0_path=work / "p0.json")
+        self.sim = Simulator()
+        self.app = Application(
+            autonomy_path=work / "autonomy.json",
+            telemetry_path=work / "t.jsonl",
+            p0_path=work / "p0.json",
+            bridge_factory=lambda _c: (self.sim, self.sim, self.sim, self.sim),
+        )
+        _attach_fresh_camera(self.app)
         self.window = MainWindow(self.app)
         self.auto = self.window.auto
         pump(self.window)
@@ -74,7 +86,7 @@ class AutomaticTabIntegrationTest(unittest.TestCase):
     # -- utilidades --------------------------------------------------------------
 
     def history(self):
-        return [a for a, _ in list(self.app.firmware_simulator.history)]
+        return [a for a, _ in list(self.sim.history)]
 
     def choose(self, mode):
         self.auto.mode_var.set(MODE_LABELS[mode])
@@ -94,80 +106,54 @@ class AutomaticTabIntegrationTest(unittest.TestCase):
 
     # -- pruebas ---------------------------------------------------------------
 
-    def test_creation_without_hardware_and_with_disabled_buttons(self):
+    def test_only_paso_a_paso_and_automatico_modes_and_no_simulation_controls(self):
         values = [str(v) for v in self.auto.mode_select.cget("values")]
-        self.assertEqual(values, [MODE_LABELS[m] for m in ("off", "sombra", "simulacion",
-                                                            "propuesta")])
-        self.assertFalse(any("hardware" in v.lower() for v in values))
-        self.auto.refresh_autonomy(force=True)
-        self.assertIn("disabled", self.auto.start.state())  # modo off
+        self.assertEqual(values, ["Paso a paso", "Automático"])
+        self.assertFalse(hasattr(self.auto, "sim_options"))
+        self.assertFalse(hasattr(self.auto, "top_view"))
         self.assertIn("disabled", self.auto.pause.state())  # sin pausa segura
         self.assertIn("disabled", self.auto.approve.state())
         self.assertIn("disabled", self.auto.reject.state())
         self.assertIn("Sin pausa segura", PAUSE_TOOLTIP)
-        self.assertIn("Autonomía apagada", self.auto.gates_var.get())
+        self.assertEqual(self.window.connection.cget("text"), "Sin conexión con el robot")
         self.assertEqual(self.history(), [])
 
-    def test_choosing_simulation_shows_gates_and_enables_start(self):
-        self.choose("simulacion")
-        self.assertEqual(self.app.controller.autonomy["mode"], "simulacion")
+    def test_automatico_blocked_while_uncalibrated_and_paso_a_paso_allowed(self):
+        self.choose("hardware")
+        self.assertIn("disabled", self.auto.start.state())
+        self.assertIn("calibrar", self.auto.gates_var.get().lower())
+        self.choose("propuesta")
+        self.assertEqual(self.app.controller.autonomy["mode"], "propuesta")
         self.assertNotIn("disabled", self.auto.start.state())
-        self.assertNotIn("Autonomía apagada", self.auto.gates_var.get())
         self.assertEqual(self.history(), [])
 
     def test_start_requires_explicit_confirmation(self):
-        asked = self.start_with_confirmation("simulacion", answer=False)
+        asked = self.start_with_confirmation("propuesta", answer=False)
         asked.assert_called_once()
         self.assertIsNone(self.runner())
         self.assertEqual(self.history(), [])
 
-    def test_simulated_cycle_runs_labelled_and_detener_stops_it(self):
-        self.start_with_confirmation("simulacion")
-        self.assertIsNotNone(self.runner())
-        self.assertTrue(pump_until(self.window, lambda: "drive" in self.history()))
-        self.auto.refresh_autonomy(force=True)
-        self.assertIn("SIMULACIÓN", self.auto.evidence.cget("text"))
-        self.assertIn("simulacion", self.auto.status_var.get())
-        self.assertIn("clasificador simulado", self.auto.context.get())
-        self.assertIn("retroalimentación", self.auto.gates_var.get().lower())
-        self.assertIn("disabled", self.auto.start.state())  # ya hay un ciclo activo
-        # El visor muestra el ESQUEMA simulado rotulado, nunca "Video recibido".
-        self.auto.update_video(self.app.camera.snapshot())
-        self.assertEqual(self.auto.video.badge.cget("text"), "Esquema simulado")
-        self.assertIn("ESQUEMA SIMULADO", self.auto.video.metrics.get())
-        calls = []
-        original = self.app.dispatcher.stop
-        self.app.dispatcher.stop = lambda reason="": (calls.append(reason), original(reason))
-        self.auto.stop.invoke()
-        self.assertTrue(calls)
-        self.assertTrue(pump_until(self.window, lambda: self.runner().terminal, 5))
-        self.assertFalse(self.app.dispatcher.safety.session)
-        count = len(self.history())
-        pump(self.window, 0.4)
-        self.assertFalse([a for a in self.history()[count:] if a in ACTUATIONS])
-
     def test_global_stop_button_cancels_runner(self):
-        self.start_with_confirmation("simulacion")
-        self.assertTrue(pump_until(self.window, lambda: "drive" in self.history()))
+        self.start_with_confirmation("propuesta")
+        self.assertTrue(pump_until(self.window, lambda: self.app.controller.pending_proposal() is not None))
         self.window.stop_button.invoke()
         self.assertTrue(pump_until(self.window, lambda: self.runner().terminal, 5))
         self.assertIn(self.runner().state.value, ("cancelado", "abortado"))
 
     def test_tab_change_cancels_runner(self):
-        self.start_with_confirmation("simulacion")
-        self.assertTrue(pump_until(self.window, lambda: "drive" in self.history()))
+        self.start_with_confirmation("propuesta")
+        self.assertTrue(pump_until(self.window, lambda: self.app.controller.pending_proposal() is not None))
         self.window.navigate(1)
         self.assertTrue(pump_until(self.window, lambda: self.runner().terminal, 5))
         self.assertEqual(self.runner().state.value, "cancelado")
 
     def test_window_close_stops_runner(self):
-        self.start_with_confirmation("simulacion")
-        self.assertTrue(pump_until(self.window, lambda: "drive" in self.history()))
-        runner, live = self.runner(), self.app.autonomy_session.live
+        self.start_with_confirmation("propuesta")
+        self.assertTrue(pump_until(self.window, lambda: self.app.controller.pending_proposal() is not None))
+        runner = self.runner()
         self.window.close()
         self.assertTrue(pump_until(self.window, lambda: self.app.closed, 6))
         self.assertTrue(runner.terminal)
-        self.assertFalse(live.alive)
 
     def test_proposal_buttons_one_pulse_per_approval(self):
         self.start_with_confirmation("propuesta")
@@ -189,10 +175,9 @@ class AutomaticTabIntegrationTest(unittest.TestCase):
     def test_target_without_model_says_sin_modelo_cnn(self):
         real = self.app.autonomy_status
 
-        def status():
-            out = real()
-            out["session"] = {"mode": "sombra", "source": "camara", "scenario": None,
-                              "shape": None, "color": None, "error": None,
+        def status(selected_mode=None):
+            out = real(selected_mode=selected_mode)
+            out["session"] = {"mode": "propuesta", "source": "camara", "error": None,
                               "shape_source": "sin_modelo", "provenance": "camara_real"}
             out["target"] = {"provenance": "camara_real", "frame_id": 3, "targets": 1,
                              "markers": 0, "track_id": 4, "color": "rojo", "ex": 0.1,

@@ -8,12 +8,10 @@ import unittest
 
 from ai import heuristics
 from app import autonomy_config
-from app.autonomy_integration import (with_physical_defaults, load_autonomy_with_measurements,
-                                      simulation_grip_overrides, simulation_autonomy_config)
+from app.autonomy_integration import with_physical_defaults, load_autonomy_with_measurements
 from app.physical_measurements import load, PATH
 from app.pulse_table import PulseTable
-from simulation.world import World, SimObject
-from tests.test_heuristics import ident, pct, tgt, recoger_state, sim_config
+from tests.test_heuristics import ident, pct, tgt, recoger_state, real_config
 
 
 class PhysicalTest(unittest.TestCase):
@@ -49,7 +47,7 @@ class PhysicalTest(unittest.TestCase):
                 with self.subTest(data=d), self.assertRaisesRegex(ValueError, 'medidas_fisicas'):
                     load(p)
 
-    def test_shape_closing_in_heuristic_and_simulator(self):
+    def test_shape_closing_in_heuristic(self):
         contacts = dict(load()['grip_contact_deg'])
         for shape, contact in contacts.items():
             with self.subTest(shape=shape):
@@ -57,26 +55,16 @@ class PhysicalTest(unittest.TestCase):
                 p = pct(idn, [tgt(idn, label=shape, size=.32, roi=True)])
                 state = recoger_state(idn, label=shape, servo_step=2)
                 for squeeze in (0, 2):
-                    params = heuristics.params_from_config(sim_config(
-                        grip_contact_deg=contacts, grip_squeeze_deg=squeeze))
+                    params = heuristics.params_from_config(real_config(
+                        grip_contact_deg=contacts, grip_squeeze_deg=squeeze,
+                        grip_plan={'abrir': 60, 'cerrar': 38}))
                     _, decision = heuristics.step(state, p, None, 200.05, params)
                     self.assertEqual(decision.servo.degrees, contact-squeeze)
                     self.assertNotIn('agarre confirmado', decision.reason.lower())
-                world = World([SimObject(1, shape, 'rojo', 15, 0)], [])
-                world.enable_servo('garra')
-                world.set_servo('garra', contact+1)
-                self.assertIsNone(world.held())
-                world.set_servo('garra', contact)
-                self.assertEqual(world.held().shape, shape)
-                world.set_servo('garra', 60)
-                world.set_servo('garra', 38)  # ejemplo histórico sigue cerrando
-                self.assertIsNotNone(world.held())
-        _, legacy = heuristics.step(state, p, None, 200.05, heuristics.params_from_config(None))
-        self.assertEqual(legacy.servo.degrees, 38)
         real = dataclasses.replace(p, identity=ident(10, 200, prov='camara_real'), targets=())
         # Plan nulo en real exige espera explícita incluso con contactos conocidos.
         _, decision = heuristics.step(dataclasses.replace(state, scope=real.identity.scope), real,
-                                     None, 200.05, heuristics.params_from_config(sim_config(grip_contact_deg=contacts)))
+                                     None, 200.05, heuristics.params_from_config(real_config(grip_contact_deg=contacts, grip_plan=None)))
         self.assertIn('grip_plan nulo', decision.reason)
 
     def test_strict_value_errors(self):
@@ -107,16 +95,14 @@ class PhysicalTest(unittest.TestCase):
             private = copy.deepcopy(base)
             private['heuristic']['grip_contact_deg'] = value
             self.assertEqual(with_physical_defaults(private)['heuristic']['grip_contact_deg'], value)
-        result = simulation_autonomy_config(overrides=simulation_grip_overrides(private))
-        self.assertEqual(result['heuristic']['grip_contact_deg'], {'cubo': 44})
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)/'fixture.json'
             p.write_text(json.dumps(private), encoding='utf-8')
-            self.assertEqual(load_autonomy_with_measurements(p, True)['heuristic']['grip_contact_deg'], {'cubo': 44})
+            self.assertEqual(load_autonomy_with_measurements(p)['heuristic']['grip_contact_deg'], {'cubo': 44})
             with self.assertRaisesRegex(ValueError, 'medidas_fisicas'):
                 with_physical_defaults(base, Path(directory)/'ausente.json')
         cfg.update(mode='propuesta')
-        report = autonomy_config.gate_report(cfg, {'simulation': False},
+        report = autonomy_config.gate_report(cfg, {},
                                             PulseTable.load(PATH.parent/'pulse_table.json'))
         self.assertIn('x_objetivo_nulo', report.warnings)
         self.assertIn('agarre_sin_calibrar', report.warnings)

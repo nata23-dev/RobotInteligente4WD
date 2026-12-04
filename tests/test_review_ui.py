@@ -400,7 +400,8 @@ class HookIntegrationTests(unittest.TestCase):
             with patch("app.application.load", return_value=config), patch.object(
                 HTTPBridge, "request", side_effect=AssertionError("Hardware prohibido")
             ), patch.object(Camera, "_open", side_effect=AssertionError("Cámara prohibida")):
-                app = Application(True)
+                from hardware.simulator import Simulator
+                app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
                 window = MainWindow(app)
                 try:
                     pump(window, 0.1)

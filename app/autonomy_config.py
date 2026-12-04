@@ -228,9 +228,8 @@ def _with_optional_keys(c):
     return c
 
 
-def validate(c, app_simulation=None) -> dict:
-    """Valida y devuelve una copia profunda. ``app_simulation`` (bool o None)
-    activa además las reglas de coherencia con ``config["simulation"]``."""
+def validate(c) -> dict:
+    """Valida y devuelve una copia profunda."""
     reference = defaults()
     c = _with_optional_keys(c)
     _keys(c, reference, "Configuración de autonomía")
@@ -312,28 +311,21 @@ def validate(c, app_simulation=None) -> dict:
     mode = c["mode"]
     if mode == "hardware" and not c["hardware_allowed"]:
         raise ValueError("mode 'hardware' exige hardware_allowed: true")
-    if app_simulation is not None:
-        if type(app_simulation) is not bool:
-            raise ValueError("app_simulation: booleano o None")
-        if mode == "simulacion" and not app_simulation:
-            raise ValueError("mode 'simulacion' solo con la simulación de la aplicación activa")
-        if mode == "hardware" and app_simulation:
-            raise ValueError("mode 'hardware' solo con la simulación de la aplicación inactiva")
     return copy.deepcopy(c)
 
 
-def load(path=LOCAL, app_simulation=None) -> dict:
+def load(path=LOCAL) -> dict:
     """Carga y valida. Archivo ausente ⇒ ``defaults()``. Nunca escribe."""
     path = Path(path)
     if path.name in _PROTECTED_NAMES:
         raise ValueError(f"{path.name} no es una configuración de autonomía")
     if not path.exists():
-        return validate(defaults(), app_simulation)
+        return validate(defaults())
     try:
         data = json.loads(path.read_text(encoding="utf-8-sig"))
     except json.JSONDecodeError as exc:
         raise ValueError(f"Configuración de autonomía: JSON inválido ({exc.msg})") from None
-    return validate(data, app_simulation)
+    return validate(data)
 
 
 def save(c, path=LOCAL) -> None:
@@ -387,13 +379,13 @@ def needs_uncalibrated_note(report: GateReport) -> bool:
 def gate_report(cfg, app_config, pulse_table, runtime=None) -> GateReport:
     """Enumera todas las razones por las que el modo de ``cfg`` no puede operar.
 
-    ``app_config``: mapeo con al menos ``simulation`` (bool), p. ej. el de
-    ``app.config.load()``. ``pulse_table``: ``PulseTable`` o ``None``.
+    ``app_config``: mapeo de configuración de la aplicación física (p. ej. el de
+    ``app.config.load()``). ``pulse_table``: ``PulseTable`` o ``None``.
     ``runtime``: mapeo opcional ``RUNTIME_CHECKS`` → bool, aportado por el
-    Runner/UI; con robot real, su ausencia o un valor distinto de ``True``
-    bloquean (falla cerrada). Las calibraciones de ``CALIBRATION_WARNINGS``
-    bloquean en ``hardware`` y son advertencias en ``propuesta`` con robot
-    real. Función pura: no lee archivos ni toca hardware.
+    Runner/UI; su ausencia o un valor distinto de ``True`` bloquean (falla
+    cerrada). Las calibraciones de ``CALIBRATION_WARNINGS`` bloquean en
+    ``hardware`` y son advertencias en ``propuesta``. Función pura: no lee
+    archivos ni toca hardware.
     """
     blockers = []
     warnings = []
@@ -409,34 +401,23 @@ def gate_report(cfg, app_config, pulse_table, runtime=None) -> GateReport:
         cfg = validate(cfg)
     except ValueError:
         return GateReport(("configuracion_autonomia_invalida",), False)
-    if not isinstance(app_config, Mapping) or type(app_config.get("simulation")) is not bool:
-        return GateReport(("configuracion_aplicacion_sin_simulation",), False)
-    simulation = app_config["simulation"]
+    if not isinstance(app_config, Mapping):
+        return GateReport(("configuracion_aplicacion_invalida",), False)
     mode = cfg["mode"]
 
     if mode == "off":
         return GateReport(("modo_off",), False)
-    if mode == "simulacion" and not simulation:
-        block("modo_simulacion_con_aplicacion_real")
-    if mode == "hardware" and simulation:
-        block("modo_hardware_con_simulacion_activa")
-    if mode == "sombra":
-        # Sombra solo observa (ObservationPort): no requiere calibraciones de movimiento.
-        return report()
 
-    real = not simulation
-    moves_real_robot = real and mode in ("propuesta", "hardware")
-
-    # Tabla de pulsos.
+    # Tabla de pulsos (aplicación física: nunca se acepta placeholder).
     if pulse_table is None:
         block("tabla_pulsos_ausente")
     else:
-        if pulse_table.source == "placeholder" and real:
+        if pulse_table.source == "placeholder":
             block("tabla_pulsos_placeholder_con_hardware_real")
         if not pulse_table.usable_patterns():
             block("tabla_pulsos_sin_patrones_utilizables")
 
-    if moves_real_robot:
+    if mode in ("propuesta", "hardware"):
         if not cfg["hardware_allowed"]:
             block("hardware_no_permitido")
         visual, grip = cfg["visual_feedback"], cfg["grip"]

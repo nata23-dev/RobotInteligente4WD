@@ -34,7 +34,9 @@ class ApplicationModelLoadingTest(unittest.TestCase):
             model(target)
         config = defaults()
         config["dataset_dir"] = str(work / "dataset")
-        app = Application(simulation=True, config=config, autonomy_path=work / "ausente.json",
+        from hardware.simulator import Simulator
+        app = Application(config=config, autonomy_path=work / "ausente.json",
+                          bridge_factory=lambda _c: (s := Simulator(), s, s, s),
                           telemetry_path=work / "t.jsonl", p0_path=work / "p0.json",
                           model_root=work)
         self.addCleanup(app.close)

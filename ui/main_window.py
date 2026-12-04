@@ -296,31 +296,23 @@ class MainWindow(tk.Tk):
         d = self.app.dispatcher
         s = d.safety.snapshot()
         comm = d.communication_snapshot()
-        sim = self.app.config["simulation"]
-        self.badge.set(
-            "Modo simulación" if sim else "Hardware real",
-            "warning" if sim else "primary",
-        )
+        self.badge.set("Robot físico", "primary")
         compact = {
-            "Sin verificar": "Sin verificar",
+            "Sin verificar": "Sin conexión con el robot",
             "Conectando": "Conectando",
             "Conectado": "Conectado",
             "Conexión inestable": "Conexión inestable",
-            "Comunicación perdida": "Sin comunicación",
+            "Comunicación perdida": "Sin conexión con el robot",
             "Reconectando": "Reconectando",
             "Conexión recuperada / desarmado": "Recuperado/desarmado",
             "Estado remoto desconocido": "Estado desconocido",
         }
         self.connection.set(
-            "Simulador listo" if sim and s["connected"] else compact[comm["state"]],
+            compact[comm["state"]],
             (
-                "primary"
-                if sim and s["connected"]
-                else (
-                    "success"
-                    if s["connected"]
-                    else "warning" if d.recovery_enabled else "neutral"
-                )
+                "success"
+                if s["connected"]
+                else "warning" if d.recovery_enabled else "neutral"
             ),
         )
         danger = (
@@ -369,8 +361,7 @@ class MainWindow(tk.Tk):
             s["mode"]
         ]
         text = (
-            f'{"Simulador" if sim else "ESP32"}: {compact[comm["state"]]}  ·  Cámara: {cam["status"]}  ·  Modo: {mode}\nFW {d.health.get("version","—")} / API {d.health.get("api_version","—")} · {firmware_state}  ·  {resolution} / {fps} FPS  ·  p95 {p95} ms'
-            + (" (sim.)" if sim else "")
+            f'ESP32: {compact[comm["state"]]}  ·  Cámara: {cam["status"]}  ·  Modo: {mode}\nFW {d.health.get("version","—")} / API {d.health.get("api_version","—")} · {firmware_state}  ·  {resolution} / {fps} FPS  ·  p95 {p95} ms'
             + f'  ·  Errores {metrics["errors"]}'
         )
         set_value(self.status, text)

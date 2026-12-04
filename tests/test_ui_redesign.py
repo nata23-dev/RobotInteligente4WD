@@ -83,7 +83,8 @@ class UIIntegrationTests(unittest.TestCase):
             side_effect=AssertionError("Hardware real prohibido en prueba UI"),
         )
         self.network.start()
-        self.app = Application(simulation=True)
+        from hardware.simulator import Simulator
+        self.app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
         self.window = MainWindow(self.app)
         pump(self.window)
 

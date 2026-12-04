@@ -164,7 +164,7 @@ class CycleTests(RunnerTestCase):
     def test_global_max_ms_caps_every_pulse(self):
         w = self.world()
         m = SpyMotion(world=w)
-        cfg = autonomy_cfg("simulacion", limits={"global_max_ms": 150, "max_ms_per_stage": 3000})
+        cfg = autonomy_cfg("hardware", limits={"global_max_ms": 150, "max_ms_per_stage": 3000})
         f = ProportionalFuzzy(override=[FuzzyOutput("mover", MotionRequest("girar_derecha", 180), TRACE)])
         r = self.run_to_end(self.runner(world=w, motion=m, fuzzy=f, cfg=cfg))
         self.assertEqual(r.finish_reason, "duracion_fuera_de_tope")
@@ -173,13 +173,13 @@ class CycleTests(RunnerTestCase):
     def test_stage_budgets(self):
         w = self.world(ex=1.5)
         m = SpyMotion(world=w)
-        cfg = autonomy_cfg("simulacion", limits={"max_pulses_per_stage": 3})
+        cfg = autonomy_cfg("hardware", limits={"max_pulses_per_stage": 3})
         r = self.run_to_end(self.runner(world=w, motion=m, cfg=cfg))
         self.assertEqual(r.finish_reason, "presupuesto_de_pulsos_agotado")
         self.assertEqual(len(m.drives()), 3)
         w2 = self.world(ex=1.5)
         m2 = SpyMotion(world=w2)
-        cfg2 = autonomy_cfg("simulacion", limits={"max_ms_per_stage": 450, "global_max_ms": 200})
+        cfg2 = autonomy_cfg("hardware", limits={"max_ms_per_stage": 450, "global_max_ms": 200})
         r2 = self.run_to_end(self.runner(world=w2, motion=m2, cfg=cfg2))
         self.assertEqual(r2.finish_reason, "presupuesto_de_ms_agotado")
         self.assertLessEqual(sum(args[1] for _, _, args in m2.drives()), 450)
@@ -187,7 +187,7 @@ class CycleTests(RunnerTestCase):
     def test_cycle_timeout_aborts(self):
         w = self.world()
         m = SpyMotion(world=w)
-        cfg = autonomy_cfg("simulacion", limits={"cycle_timeout_s": 1})
+        cfg = autonomy_cfg("hardware", limits={"cycle_timeout_s": 1})
         d = AlignDecide(decisions=[wait()] * 1000)
         r = self.run_to_end(self.runner(world=w, motion=m, decide=d, cfg=cfg), timeout=5)
         self.assertEqual(r.finish_reason, "tiempo_de_ciclo_agotado")
@@ -198,7 +198,7 @@ class FeedbackTests(RunnerTestCase):
         w = self.world(latency=0.12)
         m = SpyMotion(world=w)
         d = AlignDecide()
-        cfg = autonomy_cfg("simulacion", visual_feedback={"settle_ms": 80, "camera_latency_ms": 150})
+        cfg = autonomy_cfg("hardware", visual_feedback={"settle_ms": 80, "camera_latency_ms": 150})
         self.run_to_end(self.runner(world=w, motion=m, decide=d, cfg=cfg))
         outcomes = d.outcomes()
         self.assertTrue(outcomes)
@@ -226,7 +226,7 @@ class FeedbackTests(RunnerTestCase):
         self.worlds.append(w)
         m = SpyMotion(world=w)
         d = AlignDecide()
-        cfg = autonomy_cfg("simulacion", limits={"max_lost_frames": 2, "max_percept_age_s": 0.1})
+        cfg = autonomy_cfg("hardware", limits={"max_lost_frames": 2, "max_percept_age_s": 0.1})
         r = self.run_to_end(self.runner(world=w, motion=m, decide=d, cfg=cfg))
         self.assertEqual(r.finish_reason, "percepcion_perdida")
         self.assertEqual(d.calls, [])
@@ -497,28 +497,6 @@ class ServoTests(RunnerTestCase):
         self.assertEqual(m.calls, [])
 
 
-class ShadowTests(RunnerTestCase):
-    def test_shadow_sends_nothing_and_never_stops(self):
-        w = self.world()
-        d = AlignDecide(decisions=[move(), servo("base", 80), move(), abort("prueba")])
-        r = self.run_to_end(self.runner(mode="sombra", world=w, decide=d))
-        self.assertIs(r.state, RunnerState.ABORTADO)
-        self.assertIn("habria_abortado:heuristica:prueba", r.notes)
-        self.assertEqual(d.not_executed, ["sombra_sin_envio"] * 3)
-        self.assertIsNone(r._motion)
-        self.assertIsInstance(r._observation, ReadOnlyObservation)
-        for name in ("submit_drive", "submit_servo", "enable_servo", "stop"):
-            self.assertFalse(hasattr(r._observation, name))
-
-    def test_shadow_rejects_motion_port(self):
-        from control.autonomy import AutonomyRunner
-        from tests.test_autonomy_runner_support import settings
-        with self.assertRaises(ValueError):
-            AutonomyRunner(settings=settings("sombra"), decide=AlignDecide(),
-                           fuzzy=ProportionalFuzzy(), observation=FakeWorld(),
-                           pulse_table=None, motion=SpyMotion())
-
-
 class ProposalTests(RunnerTestCase):
     def proposal_runner(self, world, motion, decide, warnings=("settle_sin_calibrar",)):
         from tests.test_autonomy_runner_support import gate_ok
@@ -617,8 +595,8 @@ class TelemetryTests(RunnerTestCase):
             self.assertGreaterEqual(len(lines), 2)
             for line in lines:
                 data = json.loads(line)
-                self.assertEqual(data["mode"], "simulacion")
-                self.assertEqual(data["provenance"], "simulacion")
+                self.assertEqual(data["mode"], "hardware")
+                self.assertEqual(data["provenance"], "camara_real")
                 self.assertEqual(data["contract_version"], 1)
                 self.assertNotIn("api_key", line)
                 self.assertNotIn("image", line)

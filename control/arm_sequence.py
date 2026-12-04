@@ -274,10 +274,8 @@ class ArmSequencer:
                 return self._abort(f"cierre_inconsistente: {label} exige {closes[label]}°, "
                                    f"se pidió {degrees}°")
             return None
-        if percept is None or percept.identity.provenance != "simulacion":
-            return self._abort(f"cierre_sin_angulo_por_figura: {label} sin ángulo de cierre "
-                               "configurado (no se usa un plan genérico sobre una pieza)")
-        return None  # solo simulación: plan de EJEMPLO rotulado por la heurística
+        return self._abort(f"cierre_sin_angulo_por_figura: {label} sin ángulo de cierre "
+                           "configurado (no se usa un plan genérico sobre una pieza)")
 
     def __call__(self, percept, last_outcome, now) -> Decision:
         with self._lock:
@@ -344,14 +342,6 @@ class ArmSequencer:
             order = self._pending
             if order is not None and decision is order.decision:
                 self._pending = None
-                if str(reason).startswith("sombra"):
-                    # Modo sombra: nada se envía; la secuencia se registra como simulada.
-                    self.notes.append(f"base_no_enviada_en_sombra:{order.servo.degrees}")
-                    if order.kind is ActionKind.ENABLE_SERVO:
-                        self._enabled, self._commanded = True, BASE_HOME_DEG
-                    else:
-                        self._commanded = order.servo.degrees
-                    return
                 self._abort_reason = self._abort_reason or (
                     f"orden_de_base_no_ejecutada: {reason} (sin reintento)")
                 return

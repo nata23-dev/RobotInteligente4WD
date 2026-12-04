@@ -579,7 +579,7 @@ class ApplicationRecoveryTests(unittest.TestCase):
         c = defaults()
         c["api_key"] = "fixture-credencial-no-publicar"
         with patch("app.application.load", return_value=c):
-            app = Application(True)
+            app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
         try:
             with tempfile.TemporaryDirectory() as directory, patch(
                 "app.application.ROOT", Path(directory)
@@ -615,7 +615,7 @@ class ApplicationRecoveryTests(unittest.TestCase):
             c = defaults()
             c["dataset_dir"] = directory
             with patch("app.application.load", return_value=c):
-                app = Application(True)
+                app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
             window = MainWindow(app)
             try:
                 app.dispatcher.submit(Command("verify")).result(1)
@@ -644,7 +644,7 @@ class ApplicationRecoveryTests(unittest.TestCase):
 
     def test_reconfigure_cancels_old_recovery_and_capture_remains_blocked(self):
         with patch("app.application.load", return_value=defaults()):
-            app = Application(True)
+            app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
         old = app.dispatcher
         reader = FaultBridge(old.bridge)
         old.recovery_bridge = reader
@@ -658,10 +658,8 @@ class ApplicationRecoveryTests(unittest.TestCase):
             reader.block["health"] = (entered, release)
             old.next_retry = 0
             self.assertTrue(entered.wait(1))
-            app.config["simulation"] = False
             with self.assertRaises(PermissionError):
                 app.capture_guard()
-            app.config["simulation"] = True
             with patch("app.application.save"):
                 app.update_config(defaults())
                 self.assertTrue(old.recovery_suspended.is_set())

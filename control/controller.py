@@ -82,9 +82,7 @@ class Controller:
                 if self._runner_active() or safety.session_owner == OWNER_AUTONOMOUS:
                     raise PermissionError("Detenga la autonomía antes de reconfigurarla")
             cfg = autonomy if autonomy is not None else autonomy_config.defaults()
-            self.autonomy = autonomy_config.validate(
-                cfg, app_simulation=self.dispatcher.config["simulation"]
-            )
+            self.autonomy = autonomy_config.validate(cfg)
             self.pulse_table = pulse_table
             self.runtime_probe = runtime_probe
             self.telemetry = telemetry
@@ -272,15 +270,6 @@ class Controller:
                 raise AutonomyBlocked('Despachador cerrado')
             settings = RunnerSettings.from_configs(self.autonomy, self.dispatcher.config)
             telemetry = self.telemetry or JsonlTelemetry()
-            if mode == 'sombra':
-                # Solo lectura: sin MotionPort, sin stop, sin tocar controller_at.
-                runner = AutonomyRunner(
-                    settings=settings, decide=decide, fuzzy=fuzzy,
-                    observation=observation, pulse_table=self.pulse_table,
-                    telemetry=telemetry,
-                )
-                self.runner, self.proposals = runner, None
-                return runner.start()
             if safety.mode != 'automatico':
                 raise AutonomyBlocked('Movimiento autónomo solo en modo Automático')
             if mode == 'hardware' and confirmed is not True:

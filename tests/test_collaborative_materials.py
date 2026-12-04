@@ -16,7 +16,7 @@ class CollaborativeMaterialsTests(unittest.TestCase):
         for name in ('config.local.json','vision_profiles.local.json','ui.local.json','.venv-train/a.py','.tools/backups/a.json','firmware/secrets.h','.env','respaldo.zip'):
             self.assertTrue(private_path(name,policy='collaborative'),name)
     def test_shared_config_valid_safe_and_relative(self):
-        c=validate(json.loads((ROOT/'calibration/config.compartida.json').read_text(encoding='utf-8-sig')));self.assertTrue(c['simulation']);self.assertEqual(c['api_key'],'');self.assertFalse(Path(c['dataset_dir']).is_absolute());self.assertEqual(c['vision']['rotation'],270)
+        c=validate(json.loads((ROOT/'calibration/config.compartida.json').read_text(encoding='utf-8-sig')));self.assertNotIn('simulation',c);self.assertEqual(c['api_key'],'');self.assertFalse(Path(c['dataset_dir']).is_absolute());self.assertEqual(c['vision']['rotation'],270)
     def test_shared_profiles_have_original(self):
         from ai.profiles import Profiles
         c=json.loads((ROOT/'calibration/config.compartida.json').read_text(encoding='utf-8-sig'));p=Profiles(c['vision'],ROOT/'calibration/vision_profiles.compartidos.json');self.assertIn('Original',p.data);self.assertTrue(p.data['Original']['protected'])

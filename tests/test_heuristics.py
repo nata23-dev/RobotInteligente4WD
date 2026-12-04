@@ -14,7 +14,6 @@ import unittest
 
 from ai import heuristics as hz
 from ai.heuristics import (
-    SIMULATION_EXAMPLES,
     HeuristicMachine,
     HeuristicState,
     default_config,
@@ -49,7 +48,7 @@ OTHER_MODEL = ModelIdentity("v2", "b" * 64, "pp1-0011223344556677")
 ACTIONS = (ActionKind.MOVE, ActionKind.SERVO, ActionKind.ENABLE_SERVO)
 
 
-def ident(fid, t, prov="simulacion", gen="g1", rev=0, digest=None):
+def ident(fid, t, prov="camara_real", gen="g1", rev=0, digest=None):
     return ObservationIdentity(gen, fid, rev, t, prov, digest)
 
 
@@ -102,17 +101,27 @@ def auto_outcome(decision, at):
     return servo_outcome(decision, at)
 
 
-def sim_config(**heuristic):
+def real_config(**heuristic):
     c = autonomy_config.defaults()
-    c["heuristic"] = heuristic
+    c["grip"] = {"x_target": 0.5, "size_norm_far": 0.16, "size_norm_grip": 0.30, "calibrated": True}
+    base_h = {
+        "grip_plan": {"abrir": 60, "cerrar": 38},
+        "deposit_plan": {"abrir": 60},
+        "marker_size_norm_deposit": 0.40,
+    }
+    base_h.update(heuristic)
+    c["heuristic"] = base_h
     return c
+
+
+sim_config = real_config
 
 
 class Harness:
     """Alimenta la máquina con fotogramas nuevos y resultados ``ok`` automáticos."""
 
-    def __init__(self, config=None, prov="simulacion", model=None):
-        self.params = params_from_config(config, model)
+    def __init__(self, config=None, prov="camara_real", model=None):
+        self.params = params_from_config(real_config() if config is None else config, model)
         self.state = initial_state()
         self.t, self.fid, self.prov, self.gen = 100.0, 0, prov, "g1"
         self.decision = None
@@ -197,7 +206,6 @@ class TransitionTest(unittest.TestCase):
                                                              ActionKind.ENABLE_SERVO)]
                 self.assertEqual([(d.kind, d.servo.degrees) for d in servos[:3]], [
                     (ActionKind.ENABLE_SERVO, 60), (ActionKind.SERVO, 60), (ActionKind.SERVO, 38)])
-                self.assertTrue(all("[ejemplo_simulacion]" in d.reason for d in servos))
                 markers = {d.marker_id for d in h.history if d.stage is S.TRANSPORTAR
                            and d.kind is ActionKind.MOVE}
                 self.assertEqual(markers, {hz_marker(label)})
@@ -289,7 +297,7 @@ class GripMatrixTest(unittest.TestCase):
     """RECOGER imposible sin consenso válido: se quita una condición cada vez."""
 
     def setUp(self):
-        self.params = params_from_config(None)
+        self.params = params_from_config(real_config())
         self.idn = ident(10, 200.0)
 
     def decide(self, targets, state=None, params=None, now=200.05):
@@ -299,7 +307,7 @@ class GripMatrixTest(unittest.TestCase):
     def test_all_conditions_met(self):
         _, d = self.decide([tgt(self.idn, ex=0.05, size=0.32, roi=True)])
         self.assertIs(d.kind, ActionKind.ENABLE_SERVO)
-        self.assertEqual(d.servo, ServoIntent("garra", SIMULATION_EXAMPLES["grip_plan"]["abrir"]))
+        self.assertEqual(d.servo, ServoIntent("garra", 60))
 
     def test_each_missing_condition_blocks(self):
         idn = self.idn
@@ -311,7 +319,7 @@ class GripMatrixTest(unittest.TestCase):
             "otro_track": [tgt(idn, tid=2, **good)],
             "sin_objetivo": [],
             "etiqueta_distinta": [tgt(idn, label="cilindro", **good)],
-            "obsoleta": [tgt(idn, shape=TrackShape(1, "g1", 0, "simulacion", MODEL, "confirmada",
+            "obsoleta": [tgt(idn, shape=TrackShape(1, "g1", 0, "camara_real", MODEL, "confirmada",
                                                    "cubo", None, 1, 1, 40, (old,)), **good)],
             "otro_modelo": [tgt(idn, shape=tshape(idn, model=OTHER_MODEL), **good)],
             "sin_fuentes_sin_modelo": [tgt(idn, state="sin_modelo", **good)],
@@ -325,7 +333,7 @@ class GripMatrixTest(unittest.TestCase):
                 self.assertNotIn(d.kind, ACTIONS, d.reason)
 
     def test_expected_model_mismatch_blocks(self):
-        params = params_from_config(None, OTHER_MODEL)
+        params = params_from_config(real_config(), OTHER_MODEL)
         _, d = self.decide([tgt(self.idn, ex=0.05, size=0.32, roi=True)], params=params)
         self.assertIs(d.kind, ActionKind.WAIT)
         self.assertIn("modelo_distinto", d.reason)
@@ -340,82 +348,30 @@ class GripMatrixTest(unittest.TestCase):
 
 class RecognitionApproachTest(unittest.TestCase):
     def cfg(self, min_crop=30, **heuristic):
-        c = sim_config(**heuristic)
+        c = real_config(**heuristic)
         c["classifier"]["min_crop_px"] = min_crop
         return c
 
-    def test_only_in_simulation_with_small_crop(self):
-        h = Harness(self.cfg())
-        d = h.tick(lambda idn: ([tgt(idn, state="insuficiente", crop=20)], []))
-        self.assertEqual((d.stage, d.kind, d.profile), (S.RECONOCER, ActionKind.MOVE,
-                                                         "reconocimiento"))
-        self.assertEqual(d.caps.allowed_patterns, ("adelante",))
-        self.assertLessEqual(d.caps.max_ms, 120)
+    def test_disabled_with_real_camera_and_fixture(self):
         for prov in ("camara_real", "fixture_prueba"):
             h = Harness(self.cfg(), prov=prov)
             d = h.tick(lambda idn: ([tgt(idn, state="insuficiente", crop=20)], []))
             self.assertIs(d.kind, ActionKind.WAIT, prov)
             self.assertIn("cámara real", d.reason)
-        h = Harness(self.cfg(min_crop=None))
-        d = h.tick(lambda idn: ([tgt(idn, state="pendiente", crop=20)], []))
-        self.assertIs(d.kind, ActionKind.WAIT)
-        h = Harness(self.cfg())
-        d = h.tick(lambda idn: ([tgt(idn, state="pendiente", crop=30)], []))
-        self.assertIs(d.kind, ActionKind.WAIT)
         h = Harness(self.cfg())
         d = h.tick(lambda idn: ([tgt(idn, state="sin_modelo", crop=20)], []))
         self.assertIn("pendiente_de_clasificacion", d.reason)
 
-    def test_crop_from_box_when_shape_has_none(self):
-        h = Harness(self.cfg())
-        d = h.tick(lambda idn: ([tgt(idn, state="pendiente", crop=0, box=(0, 0, 25, 12))], []))
-        self.assertIs(d.kind, ActionKind.MOVE)
-
-    def test_budget_and_abandon(self):
-        for policy, expected in (("abortar", S.ABORTADO), ("lista_negra", S.BUSCAR)):
-            with self.subTest(policy):
-                h = Harness(self.cfg(on_recognition_exhausted=policy,
-                                     recognition_approach={"max_pulses": 3}))
-                moves = 0
-                for _ in range(10):
-                    d = h.tick(lambda idn: ([tgt(idn, state="insuficiente", crop=20)], []))
-                    moves += d.kind is ActionKind.MOVE
-                    if h.state.stage is not S.RECONOCER:
-                        break
-                self.assertEqual(moves, 3)
-                self.assertIs(h.state.stage, expected)
-                if policy == "lista_negra":
-                    self.assertIn(1, h.state.blacklist)
-                    d = h.tick(lambda idn: ([tgt(idn, state="insuficiente", crop=20)], []))
-                    self.assertTrue(d.reason.startswith("sin_candidatos"))
-                else:
-                    self.assertIn("(I4)", d.abort_reason)
-
-    def test_ms_budget(self):
-        h = Harness(self.cfg(recognition_approach={"max_ms_total": 200, "max_pulses": 10}))
-        caps = []
-        for _ in range(6):
-            d = h.tick(lambda idn: ([tgt(idn, state="insuficiente", crop=20)], []))
-            if d.kind is ActionKind.MOVE:
-                caps.append(d.caps.max_ms)
-        self.assertLessEqual(sum(caps), 200)
-        self.assertIs(h.state.stage, S.ABORTADO)
-
-    def test_cancellations(self):
-        h = Harness(self.cfg())
-        d = h.tick(lambda idn: ([tgt(idn, 1, state="insuficiente", crop=20, size=0.1),
-                                 tgt(idn, 2, state="insuficiente", crop=20, size=0.095)], []))
-        self.assertIn("ambiguedad", d.reason)
+    def test_uncertain_stable_and_stale_percept(self):
         h = Harness(self.cfg(uncertain_stable_frames=3))
         for _ in range(3):
             d = h.tick(lambda idn: ([tgt(idn, state="incierta", crop=20)], []))
         self.assertIs(h.state.stage, S.ABORTADO)
         self.assertIn("incierta_estable", d.abort_reason)
-        # Percepción obsoleta: espera, no mueve.
         h = Harness(self.cfg())
         idn = h.frame()
-        state, d = step(h.state, pct(idn, [tgt(idn, state="insuficiente", crop=20)]), None,
-                        idn.received_at + 5.0, h.params)
+        _, d = step(h.state, pct(idn, [tgt(idn, state="insuficiente", crop=20)]), None,
+                    idn.received_at + 5.0, h.params)
         self.assertIs(d.kind, ActionKind.WAIT)
         self.assertIn("obsoleta", d.reason)
 
@@ -440,7 +396,7 @@ class RealCameraWaitTest(unittest.TestCase):
 
     def test_uncalibrated_geometry(self):
         for prov in ("camara_real", "fixture_prueba"):
-            h = Harness(prov=prov)
+            h = Harness(autonomy_config.defaults(), prov=prov)
             d = self.run_until(h, lambda idn: ([tgt(idn, ex=0.0)], []), S.APROXIMAR)
             self.assertIs(d.kind, ActionKind.WAIT)
             self.assertTrue(d.reason.startswith("geometria_de_agarre_sin_calibrar"))
@@ -544,7 +500,7 @@ class OutcomeTableTest(unittest.TestCase):
 
     def test_servo_requires_outcome(self):
         idn = ident(10, 200.0)
-        params = params_from_config(None)
+        params = params_from_config(real_config())
         state, d = step(recoger_state(idn), pct(idn, [tgt(idn, ex=0.0, size=0.32, roi=True)]),
                         None, 200.05, params)
         self.assertIs(d.kind, ActionKind.ENABLE_SERVO)
@@ -561,7 +517,7 @@ class OutcomeTableTest(unittest.TestCase):
 
     def test_servo_failure_aborts(self):
         idn = ident(10, 200.0)
-        params = params_from_config(None)
+        params = params_from_config(real_config())
         state, d = step(recoger_state(idn), pct(idn, [tgt(idn, ex=0.0, size=0.32, roi=True)]),
                         None, 200.05, params)
         idn2 = ident(11, 200.3)
@@ -635,7 +591,7 @@ class TerminalAndScopeTest(unittest.TestCase):
                 def build(idn, change=change):
                     return [tgt(idn, ex=0.5)], []
 
-                idn = ident(h.fid + 1, h.t + 0.2, prov=change.get("prov", "simulacion"),
+                idn = ident(h.fid + 1, h.t + 0.2, prov=change.get("prov", "camara_real"),
                             gen=change.get("gen", "g1"), rev=change.get("rev", 0))
                 state, d = step(h.state, pct(idn, [tgt(idn, ex=0.5)]),
                                 drive_outcome(h.decision, h.t + 0.06), h.t + 0.25, h.params)
@@ -704,12 +660,12 @@ class DestinationTest(unittest.TestCase):
                 held = [tgt(idn, ex=0.0, size=0.35, roi=True, label=label, color=color)]
                 right = hz_marker(label)
                 wrong = [mk(m, size=0.2) for m in range(3) if m != right]
-                _, d = step(st, pct(idn, held, wrong), None, 200.05, params_from_config(None))
+                _, d = step(st, pct(idn, held, wrong), None, 200.05, params_from_config(real_config()))
                 self.assertIs(d.kind, ActionKind.WAIT)
                 self.assertIn("marcador_destino_no_visible", d.reason)
                 impostor = [mk(right + 10, size=0.3, station=STATIONS[(right + 1) % 3])]
                 _, d = step(st, pct(idn, held, wrong + impostor + [mk(right, size=0.2)]), None,
-                            200.05, params_from_config(None))
+                            200.05, params_from_config(real_config()))
                 self.assertEqual((d.kind, d.marker_id), (ActionKind.MOVE, right))
 
 
@@ -818,7 +774,7 @@ class RandomWorld:
         self.colors = colors
         self.color_map = color_map or {}
         self.t, self.fid = 100.0, 0
-        self.gen, self.rev, self.prov = "g1", 0, "simulacion"
+        self.gen, self.rev, self.prov = "g1", 0, "camara_real"
         self.labels = {}
 
     def color(self, tid):
@@ -833,7 +789,7 @@ class RandomWorld:
         if r.random() < 0.005:
             self.rev = r.choice((0, 1))
         if r.random() < 0.004:
-            self.prov = r.choice(("simulacion", "camara_real"))
+            self.prov = r.choice(("fixture_prueba", "camara_real"))
         if r.random() < 0.04:
             return None
         late = r.random() < 0.03
@@ -888,7 +844,7 @@ class RandomWorld:
 
 
 NOT_EXECUTED_REASONS = ("difusa:zona_muerta", "difusa:en_rango", "difusa:precision_insuficiente",
-                        "objetivo_ausente_en_percepcion", "sombra_sin_envio",
+                        "objetivo_ausente_en_percepcion",
                         "propuesta_rechazada", "propuesta_invalidada_por_revalidacion")
 
 
@@ -916,7 +872,7 @@ def run_random(seed, steps=1200, config=None, color_map=None, hook_rate=0.1):
         state, decision, decided_at = new_state, new_decision, now
         if state.stage in (S.ABORTADO, S.COMPLETADO, S.PAUSADO) and world.rng.random() < 0.05:
             state, decision = initial_state(), None  # reset() explícito
-            world.gen, world.rev, world.prov = "g1", 0, "simulacion"
+            world.gen, world.rev, world.prov = "g1", 0, "camara_real"
     return params, log
 
 
@@ -935,7 +891,7 @@ class InvariantsTest(unittest.TestCase):
             self.check(params, log)
             reached |= {entry[5].stage for entry in log}
             profiles |= {entry[5].profile for entry in log}
-        self.assertIn("reconocimiento", profiles)  # el acercamiento también se ejercita
+        self.assertTrue({"alineacion", "aproximacion", "final", "marcador"} <= profiles)
         self.assertTrue(any(entry[6] for entry in log))  # el gancho también se ejercita
         # Las secuencias deben ejercitar las etapas profundas para que I3/I8 signifiquen algo.
         for stage in (S.RECONOCER, S.ALINEAR, S.APROXIMAR, S.RECOGER, S.TRANSPORTAR,
@@ -998,8 +954,6 @@ class InvariantsTest(unittest.TestCase):
                 self.assertLessEqual(stage_ms[d.stage], params.max_ms_per_stage)
                 self.assertLessEqual(stage_pulses[d.stage], params.max_pulses_per_stage)
                 if d.profile == "reconocimiento":
-                    # Acercamiento: solo simulación, recorte pequeño, nunca otra forma.
-                    self.assertEqual(percept.identity.provenance, "simulacion")
                     self.assertLessEqual(after.approach_pulses,
                                          params.h("recognition_approach")["max_pulses"])
                     self.assertLessEqual(after.approach_ms,
@@ -1078,8 +1032,7 @@ class NotExecutedTest(unittest.TestCase):
     def test_dead_zone_widens_alignment_band(self):
         for reason, stage in (("difusa:zona_muerta", S.APROXIMAR),
                               ("difusa:en_rango", S.APROXIMAR),
-                              ("objetivo_ausente_en_percepcion", S.ALINEAR),
-                              ("sombra_sin_envio", S.ALINEAR)):
+                              ("objetivo_ausente_en_percepcion", S.ALINEAR)):
             with self.subTest(reason):
                 h, d = self.aligned()
                 h.state = not_executed(h.state, d, reason, h.t + 0.1, h.params)
@@ -1121,17 +1074,9 @@ class NotExecutedTest(unittest.TestCase):
                 d = h.tick(lambda idn: ([tgt(idn, ex=0.6)], []), outcome=None)
                 self.assertEqual(d.abort_reason.split(":")[0], code)
 
-    def test_shadow_mode_does_not_count_as_failure(self):
-        h, d = self.aligned(sim_config(max_no_motion=2))
-        for _ in range(6):
-            h.state = not_executed(h.state, d, "sombra_sin_envio", h.t + 0.1, h.params)
-            d = h.tick(lambda idn: ([tgt(idn, ex=0.6)], []), outcome=None)
-            self.assertIs(d.kind, ActionKind.MOVE)
-        self.assertEqual((h.state.no_motion, h.state.not_executed_count), (0, 6))
-
     def test_servo_not_executed_does_not_advance_grip(self):
         idn = ident(10, 200.0)
-        params = params_from_config(None)
+        params = params_from_config(real_config())
         state, d = step(recoger_state(idn), pct(idn, [tgt(idn, ex=0.0, size=0.32, roi=True)]),
                         None, 200.05, params)
         self.assertIs(d.kind, ActionKind.ENABLE_SERVO)

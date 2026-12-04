@@ -48,7 +48,7 @@ CONTRACT_VERSION = 1
 # Constantes
 # ---------------------------------------------------------------------------
 
-PROVENANCES = ("camara_real", "simulacion", "fixture_prueba")
+PROVENANCES = ("camara_real", "fixture_prueba")
 SHAPES = ("cubo", "cilindro", "prisma_triangular")
 CLASS_LABELS = SHAPES + ("no_objetivo",)
 UNKNOWN_LABEL = "desconocido"
@@ -84,7 +84,7 @@ OUTCOME_STATUSES = (
     "frame_invalido",
 )
 # Modos de autonomía (los valida app/autonomy_config.py; CycleRecord los usa).
-AUTONOMY_MODES = ("off", "sombra", "simulacion", "propuesta", "hardware")
+AUTONOMY_MODES = ("off", "propuesta", "hardware")
 SERVO_NAMES = ("garra", "base")
 OUTCOME_KINDS = ("drive", "servo", "enable")
 # Duraciones de pulso admitidas por la aplicación (app/config.py: 50–700 ms).
@@ -109,7 +109,6 @@ VALIDITY_CODES = (
 _FRAME_SOURCES = {
     "camara_real": "camara_real",
     "fixture_prueba": "fixture_prueba",
-    "simulacion": "simulacion",
 }
 
 _HEX = re.compile(r"[0-9a-f]+")

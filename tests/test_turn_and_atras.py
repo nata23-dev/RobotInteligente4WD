@@ -27,10 +27,7 @@ from app.contracts import (
     ObservationIdentity,
     TrackShape,
 )
-from app.live_simulation import LiveSimWorld
 from app.pulse_table import PulseTable
-from simulation.camera import SimCamera
-from simulation.world import Pose, SimObject, Station, World
 
 
 PULSE_TABLE_PATH = config.ROOT / "calibration" / "pulse_table.json"
@@ -64,18 +61,12 @@ class TurnSignAndPatternTests(unittest.TestCase):
         self.assertEqual((fl, rl), (1, 1))
         self.assertEqual((fr_, rr), (-1, -1))
 
-    def test_public_configs_and_live_sim_mapping_match_patterns(self):
+    def test_public_configs_match_patterns(self):
         for rel in ("config.example.json", "calibration/config.compartida.json"):
             data = json.loads((config.ROOT / rel).read_text(encoding="utf-8-sig"))
             for name in ("adelante", "atras", "girar_izquierda", "girar_derecha"):
                 with self.subTest(file=rel, pattern=name):
                     self.assertEqual(data["patterns"][name], config.PATTERNS[name])
-
-        world = World([], [], seed=0)
-        camera = SimCamera(world, seed=0)
-        live = LiveSimWorld(world, camera, lambda _inputs: {}, config.defaults()["patterns"])
-        for name in CORE_PATTERNS:
-            self.assertEqual(live.names[tuple(config.PATTERNS[name])], name)
 
     def test_runner_settings_preserves_turn_and_atras_wheel_vectors(self):
         from app import autonomy_config
@@ -99,35 +90,6 @@ class EndToEndTurnCoherenceTests(unittest.TestCase):
         }
         self.fuzzy = FuzzyController()
 
-    def _percept_from_world(self, world: World, now: float, shape_label: str = "cubo"):
-        camera = SimCamera(world, jitter_px=0.0, confirm_frames=1, seed=0)
-        frame = camera.capture(now)
-        self.assertIsNotNone(frame)
-        obs = frame.observation
-        identity = ObservationIdentity(
-            obs.generation, obs.frame_id, obs.vision_revision,
-            obs.received_at, "simulacion", frame.content_digest,
-        )
-        model = ModelIdentity("sim-test", "0" * 64, "sim-prep")
-        shapes = {}
-        for det in obs.objects:
-            shapes[det.track_id] = TrackShape(
-                track_id=det.track_id,
-                generation=identity.generation,
-                vision_revision=identity.vision_revision,
-                provenance=identity.provenance,
-                model=model,
-                state="confirmada",
-                label=shape_label,
-                confidence=0.95,
-                frames_agree=3,
-                frames_seen=3,
-                crop_px=40,
-                sources=(identity,),
-            )
-        builder = PerceptBuilder(x_target=0.5)
-        return builder.build(obs, "simulacion", shapes, frame.content_digest)
-
     def test_error_sign_to_fuzzy_turn_pattern_and_wheel_polarity(self):
         # ex < 0 (objeto a la izquierda) -> girar_izquierda -> [1, 1, 1, 1]
         # ex > 0 (objeto a la derecha)   -> girar_derecha   -> [-1, -1, -1, -1]
@@ -148,110 +110,6 @@ class EndToEndTurnCoherenceTests(unittest.TestCase):
                 side = "izq" if ex < 0 else "der"
                 self.assertEqual(fr.SIGN_TO_PATTERN[side]["giro"], expected_pattern)
 
-    def test_heuristic_fuzzy_pattern_world_reduces_horizontal_error_both_sides(self):
-        # Objeto a la izquierda (y > 0) ⇒ ex < 0 ⇒ girar_izquierda ⇒ theta aumenta ⇒ |ex| baja.
-        # Objeto a la derecha   (y < 0) ⇒ ex > 0 ⇒ girar_derecha   ⇒ theta baja    ⇒ |ex| baja.
-        params = heuristics.params_from_config(None)
-        cases = [
-            ("izquierda", +22.0, -1, "girar_izquierda", [1, 1, 1, 1], +1),
-            ("derecha", -22.0, +1, "girar_derecha", [-1, -1, -1, -1], -1),
-        ]
-        for label, obj_y, expected_ex_sign, expected_pattern, expected_wheels, expected_turn_sign in cases:
-            with self.subTest(side=label):
-                world = World(
-                    objects=[SimObject(1, "cubo", "rojo", 55.0, obj_y)],
-                    stations=[Station(0, "Cubos", 120.0, 0.0)],
-                    pose=Pose(0.0, 0.0, 0.0),
-                    table=self.table,
-                    noise_frac=0.0,
-                    seed=0,
-                )
-                percept_before = self._percept_from_world(world, now=10.0)
-                self.assertEqual(len(percept_before.targets), 1)
-                target_before = percept_before.targets[0]
-                self.assertGreater(target_before.ex * expected_ex_sign, 0.4)
-
-                # Heurística en ALINEAR: emite MOVE con perfil alineacion y giros permitidos.
-                state = heuristics.replace(
-                    heuristics.initial_state(),
-                    stage=BehaviorStage.ALINEAR,
-                    cycle_started_at=9.0,
-                    stage_started_at=9.0,
-                    scope=percept_before.identity.scope,
-                    target_track=target_before.track_id,
-                    target_label="cubo",
-                )
-                _, decision = heuristics.step(state, percept_before, None, 10.0, params)
-                self.assertEqual(decision.kind, ActionKind.MOVE)
-                self.assertEqual(decision.profile, "alineacion")
-                self.assertIn(expected_pattern, decision.caps.allowed_patterns)
-
-                # Difusa con las caps de la heurística (restringidas a giros o con el error grande):
-                fi = FuzzyInput(
-                    decision.profile,
-                    target_before.ex,
-                    None,
-                    decision.caps,
-                    self.min_eff,
-                    None,
-                )
-                out = self.fuzzy(fi)
-                self.assertEqual(out.status, "mover")
-                self.assertEqual(out.motion.pattern, expected_pattern)
-                self.assertEqual(config.PATTERNS[out.motion.pattern], expected_wheels)
-
-                # Aplicar en el mundo simulado con la tabla medida y reobservar:
-                effect = world.apply_drive(out.motion.pattern, out.motion.ms)
-                self.assertTrue(effect.moved)
-                self.assertGreater(effect.turn_deg * expected_turn_sign, 0.0)
-
-                percept_after = self._percept_from_world(world, now=11.0)
-                self.assertEqual(len(percept_after.targets), 1)
-                target_after = percept_after.targets[0]
-                self.assertLess(abs(target_after.ex), abs(target_before.ex))
-
-    def test_heuristic_transport_marker_turn_coherence_both_sides(self):
-        params = heuristics.params_from_config(None)
-        cases = [
-            ("marcador_izq", +35.0, -1, "girar_izquierda", [1, 1, 1, 1]),
-            ("marcador_der", -35.0, +1, "girar_derecha", [-1, -1, -1, -1]),
-        ]
-        for label, station_y, ex_sign, expected_pattern, expected_wheels in cases:
-            with self.subTest(side=label):
-                held_obj = SimObject(1, "cubo", "rojo", 14.0, 0.0, state="garra")
-                world = World(
-                    objects=[held_obj],
-                    stations=[Station(0, "Cubos", 85.0, station_y)],
-                    pose=Pose(0.0, 0.0, 0.0),
-                    table=self.table,
-                    noise_frac=0.0,
-                    seed=0,
-                )
-                percept = self._percept_from_world(world, now=20.0)
-                self.assertEqual(len(percept.markers), 1)
-                marker = percept.markers[0]
-                self.assertGreater(marker.ex * ex_sign, 0.4)
-
-                state = heuristics.replace(
-                    heuristics.initial_state(),
-                    stage=BehaviorStage.TRANSPORTAR,
-                    cycle_started_at=19.0,
-                    stage_started_at=19.0,
-                    scope=percept.identity.scope,
-                    target_track=percept.targets[0].track_id,
-                    target_label="cubo",
-                )
-                _, decision = heuristics.step(state, percept, None, 20.0, params)
-                self.assertEqual(decision.kind, ActionKind.MOVE)
-                self.assertEqual(decision.profile, "marcador")
-                self.assertIn(expected_pattern, decision.caps.allowed_patterns)
-
-                fi = FuzzyInput(decision.profile, marker.ex, 0.2, decision.caps, self.min_eff, None)
-                out = self.fuzzy(fi)
-                self.assertEqual(out.status, "mover")
-                self.assertEqual(out.motion.pattern, expected_pattern)
-                self.assertEqual(config.PATTERNS[out.motion.pattern], expected_wheels)
-
 
 class AtrasPulseTableTests(unittest.TestCase):
     """(c) Tabla de pulsos medida para ``atras``: carga, monotonía y no extrapolación."""
@@ -263,7 +121,7 @@ class AtrasPulseTableTests(unittest.TestCase):
     def test_atras_measured_points_stats_and_metadata(self):
         self.assertEqual(self.table.source, "measured")
         self.assertEqual(self.table.date, "2026-12-03")
-        self.assertTrue(self.table.allowed_for(False))
+        self.assertTrue(self.table.allowed_for())
         self.assertIn("atras", self.table.usable_patterns())
         self.assertEqual(self.table.unit("atras"), "cm")
         self.assertEqual(self.table.min_effective_ms("atras"), 50)
@@ -348,13 +206,6 @@ class AtrasPulseTableTests(unittest.TestCase):
         self.assertEqual(out.motion.pattern, "atras")
         self.assertGreaterEqual(out.motion.ms, 50)
         self.assertLessEqual(out.motion.ms, 250)
-
-        world = World([], [], pose=Pose(50.0, 0.0, 0.0), table=self.table, noise_frac=0.0, seed=0)
-        effect = world.apply_drive("atras", out.motion.ms)
-        self.assertTrue(effect.moved)
-        self.assertLess(effect.forward_cm, 0.0)
-        self.assertEqual(effect.note, "deriva_no_medida")
-        self.assertLess(world.pose.x, 50.0)
 
 
 if __name__ == "__main__":

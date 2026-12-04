@@ -347,11 +347,9 @@ class PulseTable:
             **values,
         )
 
-    def allowed_for(self, app_simulation) -> bool:
-        """``placeholder`` solo con simulación activa; ``measured`` siempre."""
-        if type(app_simulation) is not bool:
-            raise TypeError("app_simulation: booleano")
-        return self.source == "measured" or app_simulation
+    def allowed_for(self) -> bool:
+        """En la aplicación física solo se permite una tabla ``measured``."""
+        return self.source == "measured"
 
     def to_jsonable(self) -> dict:
         def plain(v):
