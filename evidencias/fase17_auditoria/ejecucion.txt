@@ -1,0 +1,17 @@
+Base 355fdd1383094adc7bc4dcf64ee0a712f5c816ab
+base-oficial-1 exit=0
+base-oficial-2 exit=0
+aisladas-1 exit=0
+aisladas-2 exit=0
+aisladas-3 exit=0
+git apply --check 01_regresion_compuerta_captura.diff OK
+suite-01_regresion_compuerta_captura exit=0
+git apply --check 02_future_fuera_del_candado.diff OK
+suite-02_future_fuera_del_candado exit=0
+git apply --check 03_snapshot_en_orden.diff OK
+suite-03_snapshot_en_orden exit=0
+git apply --check 04_cnn_masa_nula.diff OK
+suite-04_cnn_masa_nula exit=0
+git apply --check 05_diagnostico_supervisor.diff OK
+suite-05_diagnostico_supervisor exit=0
+FIN

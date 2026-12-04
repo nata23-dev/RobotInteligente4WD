@@ -16,7 +16,7 @@ El bloqueo de armado por el propio candado del despachador ya está corregido en
 
 ## Hallazgos priorizados
 
-Las líneas se refieren a la base fijada. Los cinco parches de esta tabla son independientes. Consulte [la evidencia de ejecución](../evidencias/fase17_auditoria/) para el estado de la suite de cada uno.
+Las líneas se refieren a la base fijada. Los cinco parches de esta tabla son independientes. Los resultados de cada suite están en la sección de verificación.
 
 | Severidad | Hallazgo y escenario | Evidencia | Cambio mínimo |
 |---|---|---|---|
@@ -35,6 +35,24 @@ Las líneas se refieren a la base fijada. Los cinco parches de esta tabla son in
 - **Admisión y STOP.** [`submit`](../control/command_dispatcher.py#L72) encola bajo `capture_gate` y el [worker](../control/command_dispatcher.py#L519) intenta el mismo candado sin esperar. Por lectura existe una segunda ventana si el worker se despierta entre el encolado y la liberación del candado de admisión. También hay lecturas no atómicas de `active` y del candado en la sonda; durante el armado la sonda se llama desde el mismo trabajador, con titularidad estable. Se difiere el cambio de admisión o de titularidad hasta una prueba de interleaving de productor, worker y captura. STOP ya tiene vía independiente de la cola, invalida la generación local y verifica estado lógico remoto.
 - **Temporizadores.** [Configuración](../app/config.py#L55), [heartbeat](../control/command_dispatcher.py#L490), [supervisión](../control/communication.py#L10), [HTTP](../hardware/bridge.py#L16) y [vigencia del firmware de referencia](../firmware/Robot4WD_Firmware_V1/Robot4WD_Firmware_V1.ino#L41). El heartbeat de 0,25 s y el límite local de 0,75 s dejan unos 0,50 s desde el instante nominal para planificación y ACK. La cola espera hasta 25 ms, descarta secuenciadas con más de 300 ms y comparte worker con la E/S síncrona. La sesión remota de 1.200 ms amplía la tolerancia del firmware, mientras el host solicita STOP antes. El lease del controlador por defecto es 0,65 s y la verificación del supervisor ocurre cada 50 ms. Hipótesis para Wi-Fi inestable o carga: una orden lenta y un ACK tardío pueden activar STOP aunque el firmware aún conserve sesión. Falta medir latencia y carga del equipo de demostración. Mantener los límites hasta tener trazas que distingan las causas.
 - **Pruebas existentes.** [Lecturas simultáneas](../tests/test_integration_units.py#L281) ejercita ocho lectores con una sola foto. Esa prueba no cubre el orden inverso entre fotos distintas. [Armado de sesión](../tests/test_autonomy_runner_session.py#L135) usa con frecuencia una sonda de hechos constantes y [las pruebas de la aplicación](../tests/test_integration_app.py#L97) cubrían candado externo, pero faltaba el armado que evalúa la sonda desde el propio despachador. Las dos pruebas de interfaz con historial de inestabilidad se ejecutan por separado con su resultado y tiempo publicados. Se preservan las pruebas existentes.
+
+## Resultados de verificación
+
+La suite oficial se ejecutó con `scripts/check_software.py` y el intérprete `C:\RobotInteligente4WD\.venv\Scripts\python.exe`. El verificador restringió la red a loopback y bloqueó la cámara física. La primera ejecución directa se interrumpió por reinicio y queda fuera de los totales. Después se completaron dos bases oficiales y cinco suites, cada una con un único parche sobre el árbol desprendido de `355fdd1`.
+
+| Ejecución | Ejecutadas | Aprobadas | Omitidas | Fallos | Errores | Segundos |
+|---|---:|---:|---:|---:|---:|---:|
+| [Base 1](../evidencias/fase17_auditoria/base-oficial-1/unittest_summary.json) | 1147 | 1129 | 18 | 0 | 0 | 467.516 |
+| [Base 2](../evidencias/fase17_auditoria/base-oficial-2/unittest_summary.json) | 1147 | 1129 | 18 | 0 | 0 | 465.797 |
+| [Parche 01](../evidencias/fase17_auditoria/suite-01_regresion_compuerta_captura/unittest_summary.json) | 1149 | 1131 | 18 | 0 | 0 | 451.047 |
+| [Parche 02](../evidencias/fase17_auditoria/suite-02_future_fuera_del_candado/unittest_summary.json) | 1148 | 1130 | 18 | 0 | 0 | 448.5 |
+| [Parche 03](../evidencias/fase17_auditoria/suite-03_snapshot_en_orden/unittest_summary.json) | 1148 | 1130 | 18 | 0 | 0 | 438.703 |
+| [Parche 04](../evidencias/fase17_auditoria/suite-04_cnn_masa_nula/unittest_summary.json) | 1148 | 1130 | 18 | 0 | 0 | 427.813 |
+| [Parche 05](../evidencias/fase17_auditoria/suite-05_diagnostico_supervisor/unittest_summary.json) | 1148 | 1130 | 18 | 0 | 0 | 432.016 |
+
+Las 18 omisiones de cada pasada son pruebas de entrenamiento que requieren TensorFlow, ausente del intérprete solicitado. Las dos pruebas históricamente inestables quedaron en verde en todas las suites. También pasaron juntas en las tres ejecuciones aisladas de la base ([1](../evidencias/fase17_auditoria/aisladas-1.txt), [2](../evidencias/fase17_auditoria/aisladas-2.txt), [3](../evidencias/fase17_auditoria/aisladas-3.txt)).
+
+Los cinco parches pasaron `git apply --check` sobre la base publicada y se revirtieron individualmente al concluir cada suite. La [bitácora de ejecución](../evidencias/fase17_auditoria/ejecucion.txt) conserva el orden y los códigos de salida. Las pruebas focalizadas y sus contrapruebas están en [la carpeta de evidencias](../evidencias/fase17_auditoria/). El resultado demuestra el comportamiento de software con fixtures y simulación. La respuesta física de cámara, Wi-Fi, actuadores y agarre queda pendiente.
 
 ## Aplicar o revertir un parche
 
