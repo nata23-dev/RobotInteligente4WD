@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "zip_name": "RobotInteligente4WD.zip",
+  "evidencias_max_file_bytes": 524288,
+  "exclude_patterns": [
+    "config.local.json",
+    "autonomy.local.json",
+    "autonomy.local.*",
+    "vision_profiles.local.json",
+    "ui.local.json",
+    "*.local.*",
+    ".venv/**",
+    ".venv-train/**",
+    ".runtime/**",
+    ".tools/**",
+    "logs/**",
+    "models/_cache_recortes/**",
+    "models/*-explo-*/**",
+    "*.zip",
+    "**/__pycache__/**",
+    "**/*.pyc",
+    ".git/**",
+    "recursos/historico/**",
+    "firmware/historico_recuperado/**",
+    "evidencias/fase05e/galerias/**",
+    "docs/RELEVO_*.md"
+  ],
+  "01_Documentacion": {
+    "git_files": [
+      "ESTADO_PROYECTO_ROBOT_INTELIGENTE.md",
+      "docs/ARQUITECTURA.md",
+      "docs/CALIBRACION_FISICA_2026_12_02.md",
+      "docs/CONTRATO_API.md",
+      "docs/PLAN_DE_PRUEBAS_FISICAS.md",
+      "docs/CNN_FORMA_COLOR.md",
+      "docs/CNN_COLAB.md",
+      "docs/SIMULACION_E2E_FINAL.md",
+      "docs/PARAMETROS_GARRA_Y_MOVIMIENTO.md",
+      "docs/PERFIL_HSV_PROPUESTO.md",
+      "docs/HSV_MEJORES_PRACTICAS.md",
+      "docs/ENTREGA.md"
+    ]
+  },
+  "02_Diagramas_y_Esquematicos": {
+    "git_files": [
+      "calibration/hardware.compartido.json"
+    ]
+  },
+  "03_Codigos_Fuente": {
+    "01_Heuristica": [
+      "ai/heuristics.py",
+      "ai/percept.py",
+      "control/autonomy.py",
+      "control/safety.py",
+      "control/arm_sequence.py",
+      "app/motion_policy.py",
+      "app/grip_geometry.py",
+      "simulation/**",
+      "scripts/demo_simulacion.py",
+      "scripts/campana_simulacion.py",
+      "scripts/run_simulated_cycle.py",
+      "docs/HEURISTICA_Y_SIMULACION.md",
+      "docs/AUTONOMIA_RUNNER.md",
+      "docs/SIMULACION_E2E_FINAL.md",
+      "docs/PARAMETROS_GARRA_Y_MOVIMIENTO.md"
+    ],
+    "02_Procesamiento_de_Imagenes": [
+      "ai/vision.py",
+      "ai/perception.py",
+      "ai/profiles.py",
+      "ai/calibration.py",
+      "ai/transforms.py",
+      "ai/preprocess.py",
+      "ai/color_robusto.py",
+      "ai/color_check.py",
+      "app/vision_config.py",
+      "dataset/capture.py",
+      "docs/CALIBRACION_HSV.md",
+      "docs/VISION_Y_DATASET_FASE03.md",
+      "docs/PERFIL_HSV_PROPUESTO.md",
+      "docs/HSV_MEJORES_PRACTICAS.md"
+    ],
+    "03_Redes_Neuronales": [
+      "training/**",
+      "ai/cnn_classifier.py",
+      "ai/classifier.py",
+      "ai/cnn_provider.py",
+      "ai/shape_consensus.py",
+      "colab/entrenar_cnn_forma_color.ipynb",
+      "training/colab_*.py",
+      "training/recorte_robusto.py",
+      "scripts/train_cnn.py",
+      "scripts/eval_cnn.py",
+      "scripts/train_forma_color_fase2.py",
+      "scripts/verificar_modelo_forma_color.py",
+      "scripts/evaluar_sesion_externa.py",
+      "scripts/exportar_data_carpetas.py",
+      "scripts/importar_modelo_colab.py",
+      "scripts/generar_cuaderno_colab.py",
+      "docs/CNN.md",
+      "docs/CNN_FORMA_COLOR.md",
+      "docs/CNN_COLAB.md"
+    ],
+    "04_Logica_Difusa": [
+      "ai/fuzzy.py",
+      "ai/fuzzy_rules.py",
+      "scripts/export_fuzzy_curves.py",
+      "docs/LOGICA_DIFUSA.md"
+    ],
+    "05_Integracion_del_Sistema": [
+      "main.py",
+      "README.md",
+      "ESTADO_PROYECTO_ROBOT_INTELIGENTE.md",
+      "app/**",
+      "control/**",
+      "hardware/**",
+      "ui/**",
+      "dataset/*.py",
+      "ai/**",
+      "simulation/**",
+      "training/**",
+      "colab/**",
+      "scripts/**",
+      "tests/**",
+      "calibration/**",
+      "firmware/Robot4WD_Firmware_V1/**",
+      "firmware/README.md",
+      "requirements.txt",
+      "requirements-lock.txt",
+      "requirements-train.txt",
+      "INSTALAR.bat",
+      "INICIAR_APLICACION.bat",
+      "config.example.json",
+      "docs/**",
+      "entrega/mapa_entrega.json",
+      "entrega/README_plantilla.txt"
+    ]
+  },
+  "05_Evidencias": {
+    "git_files": [
+      "evidencias/README.md",
+      "evidencias/fase05d/**",
+      "evidencias/fase06_M3/**",
+      "evidencias/fase07a_M4/**",
+      "evidencias/fase07b_M5/**",
+      "evidencias/fase08a_M6/**",
+      "evidencias/fase08b_M7a/**",
+      "evidencias/fase10_hsv/**",
+      "evidencias/fase11_giro/**",
+      "evidencias/fase12_parametros/**",
+      "evidencias/fase13*/**",
+      "evidencias/fase15_M15/**",
+      "evidencias/ui_fase01_1/*.png"
+    ],
+    "exclude_patterns": [
+      "evidencias/fase05e/galerias/**",
+      "evidencias/**/suite*/unittest.txt",
+      "*.zip"
+    ]
+  }
+}
