@@ -23,9 +23,14 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from control.arm_sequence import ArmSequencer, ArmSettings  # noqa: E402
 from simulation.campaign import run_campaign  # noqa: E402
 
 DEFAULT_OUTPUT = ROOT / "evidencias" / "fase15_M15"
+
+
+def _wrap_with_arm(heuristic, autonomy_cfg, app_cfg):
+    return ArmSequencer(heuristic, ArmSettings.from_configs(autonomy_cfg, app_cfg))
 
 
 def render_markdown(report: dict, tag: str) -> str:
@@ -128,7 +133,7 @@ def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(errors="replace")
 
-    report = run_campaign()
+    report = run_campaign(wrap_decide=_wrap_with_arm)
     report["generado"] = datetime.now().astimezone().isoformat(timespec="seconds")
     report["tag"] = args.tag
 

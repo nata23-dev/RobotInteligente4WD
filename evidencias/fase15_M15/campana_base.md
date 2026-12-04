@@ -1,6 +1,6 @@
 # Campaña de simulación E2E — base
 
-> **Nivel de evidencia:** SIMULACIÓN únicamente (generado 2026-12-03T21:01:19-06:00). Tabla de pulsos `measured` (2026-12-03). **No es evidencia física** ni valida hardware real, cámara real ni CNN.
+> **Nivel de evidencia:** SIMULACIÓN únicamente (generado 2026-12-03T21:17:47-06:00). Tabla de pulsos `measured` (2026-12-03). **No es evidencia física** ni valida hardware real, cámara real ni CNN.
 
 ## Qué simula y qué NO simula
 

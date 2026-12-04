@@ -52,27 +52,23 @@ from app.contracts import (
 )
 from app.motion_policy import AUTONOMOUS_FORBIDDEN_PATTERNS
 from app.pulse_table import PulseTable
-from control.arm_sequence import (
-    ArmSequencer,
-    ArmSettings,
-    GRIPPER_FULL_CLOSE_DEG,
-)
-from control.autonomy import (
-    OBSERVATION_TIMEOUT_S,
-    SERVO_ENABLE_SETTLE_S,
-    SERVO_FINAL_SETTLE_S,
-    SERVO_MARGIN_S,
-    SERVO_STEP_DEG,
-    SERVO_STEP_S,
-)
 from simulation.camera import SimCamera
-from simulation.ports import SimulatedPorts
+from simulation.ports import (
+    SERVO_ENABLE_S,
+    SERVO_FINAL_S,
+    SERVO_STEP_S,
+    SimulatedPorts,
+)
 from simulation.scenarios import default_stations
 from simulation.shapes import SimulatedShapeSource
 from simulation.world import MotionEffect, Pose, SimClock, SimObject, World
 
 ROOT = Path(__file__).resolve().parents[1]
 MEASURED_TABLE_PATH = ROOT / "calibration" / "pulse_table.json"
+OBSERVATION_TIMEOUT_S = 2.0
+SERVO_STEP_DEG = 2
+SERVO_MARGIN_S = 0.05
+GRIPPER_FULL_CLOSE_DEG = 35
 
 
 @dataclass(frozen=True)
@@ -277,11 +273,13 @@ class CampaignConductor:
         table: PulseTable | None = None,
         model: NonlinearModelParams | None = None,
         max_steps: int = 2500,
+        wrap_decide=None,
     ):
         self.case = case
         self.table = table or PulseTable.load(MEASURED_TABLE_PATH)
         self.model = model or NonlinearModelParams()
         self.max_steps = max_steps
+        self._wrap_decide = wrap_decide
 
         # Configuración real de simulación (incluye M10: motion_policy + grip_contact_deg).
         overrides = dict(case.overrides)
@@ -329,10 +327,12 @@ class CampaignConductor:
             self.world, self.camera, self.shapes, self.clock, frame_period_s=0.05
         )
 
-        # Stack real: HeuristicMachine + ArmSequencer + FuzzyController.
+        # Stack real: HeuristicMachine (+ envoltorio opcional de brazo inyectado) + FuzzyController.
         self.heuristic = HeuristicMachine(self.config)
-        self.arm_settings = ArmSettings.from_configs(self.config, self.app_config)
-        self.decide = ArmSequencer(self.heuristic, self.arm_settings)
+        if self._wrap_decide is not None:
+            self.decide = self._wrap_decide(self.heuristic, self.config, self.app_config)
+        else:
+            self.decide = self.heuristic
         self.fuzzy = FuzzyController(self.config["fuzzy"])
 
         self.usable = tuple(self.table.usable_patterns())
@@ -680,9 +680,11 @@ class CampaignConductor:
                     h_state = self.heuristic.state
                     if h_state.target_label not in SHAPES:
                         self._violations.append("I3:cierre_sin_forma_confirmada")
-                    if self.decide.commanded_base_deg != self.arm_settings.grasp_deg:
+                    expected_grasp = self.app_config.get("arm", {}).get("base_grasp_deg", 75)
+                    cmd_base = getattr(self.decide, "commanded_base_deg", None)
+                    if cmd_base is not None and cmd_base != expected_grasp:
                         self._violations.append(
-                            f"M10:cierre_con_base_{self.decide.commanded_base_deg}"
+                            f"M10:cierre_con_base_{cmd_base}"
                         )
                     t = percept.target(h_state.target_track) if percept else None
                     if t is None or t.shape.state != "confirmada" or not t.in_grip_roi:
@@ -698,14 +700,14 @@ class CampaignConductor:
                 if decision.kind is ActionKind.ENABLE_SERVO:
                     ack = self.ports.enable_servo(intent.name).result()
                     kind = "enable"
-                    settle = SERVO_ENABLE_SETTLE_S
+                    settle = SERVO_ENABLE_S
                     self._servo_ref[intent.name] = ack.servo[1] if ack.servo else None
                 else:
                     prev_deg = self._servo_ref.get(intent.name)
                     ack = self.ports.submit_servo(intent.name, intent.degrees).result()
                     kind = "servo"
                     delta = 55 if prev_deg is None else abs(intent.degrees - prev_deg)
-                    settle = math.ceil(delta / SERVO_STEP_DEG) * SERVO_STEP_S + SERVO_FINAL_SETTLE_S
+                    settle = math.ceil(delta / SERVO_STEP_DEG) * SERVO_STEP_S + SERVO_FINAL_S
                     if ack.accepted:
                         self._servo_ref[intent.name] = intent.degrees
                 # Avanzar margen + latencia para que ArmSequencer reciba fotograma válido.
@@ -925,12 +927,16 @@ def run_campaign(
     cases: list[CampaignCase] | None = None,
     table: PulseTable | None = None,
     model: NonlinearModelParams | None = None,
+    wrap_decide=None,
 ) -> dict:
     """Ejecuta toda la campaña y devuelve un resumen estructurado JSON-serializable."""
     cases = cases if cases is not None else build_default_campaign()
     table = table or PulseTable.load(MEASURED_TABLE_PATH)
     model = model or NonlinearModelParams()
-    results = [CampaignConductor(c, table=table, model=model).run() for c in cases]
+    results = [
+        CampaignConductor(c, table=table, model=model, wrap_decide=wrap_decide).run()
+        for c in cases
+    ]
 
     completable = [r for r in results if not r.expected_safe_abort]
     abort_expected = [r for r in results if r.expected_safe_abort]
