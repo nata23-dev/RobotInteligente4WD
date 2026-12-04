@@ -4,11 +4,16 @@ import copy
 import math
 
 
+VALID_COLORS = ("rojo", "verde", "azul")
+_M14_VISION_DEFAULTS = ("enabled_colors",)
+
+
 def defaults():
     return {
         "rotation": 0,
         "flip_horizontal": False,
         "flip_vertical": False,
+        "enabled_colors": list(VALID_COLORS),
         "digital": {
             "brightness": 0,
             "contrast": 1.0,
@@ -105,6 +110,16 @@ def validate(v, d):
     for k in ("flip_horizontal", "flip_vertical"):
         if type(v[k]) is not bool:
             raise ValueError(k + ": booleano requerido")
+    ec = v["enabled_colors"]
+    if (
+        not isinstance(ec, list)
+        or not 1 <= len(ec) <= len(VALID_COLORS)
+        or any(not isinstance(c, str) or c not in VALID_COLORS for c in ec)
+        or len(set(ec)) != len(ec)
+    ):
+        raise ValueError(
+            "Colores habilitados: lista no vacía sin duplicados entre rojo, verde y azul"
+        )
     keys(v["digital"], defaults()["digital"], "Ajustes digitales")
     for k, lo, hi in [
         ("brightness", -40, 40),
@@ -219,17 +234,35 @@ def migrate(config):
     if c.get("schema_version") == 2 and isinstance(c.get("vision"), dict):
         v = c["vision"]
         base = defaults()
-        added = {"interval_meta", "search_roi", "filters", "tracking", "profile_name"}
+        v2_added = {"interval_meta", "search_roi", "filters", "tracking", "profile_name"}
+        m14_set = set(_M14_VISION_DEFAULTS)
+        all_added = v2_added | m14_set
+        missing = set(base) - set(v)
         # Solo admitir el schema anterior completo, no reparar configuraciones rotas.
-        if set(v) not in (set(base), set(base) - added):
+        if not (
+            set(v) <= set(base)
+            and (
+                missing <= m14_set
+                or missing == v2_added
+                or missing == all_added
+                or (v2_added <= missing and missing <= all_added)
+            )
+        ):
             return c
         if not isinstance(v.get("overlays"), dict):
             return c
-        for k in added:
+        for k in all_added:
             v.setdefault(k, copy.deepcopy(base[k]))
         for k in ("search", "discarded", "regions"):
             v["overlays"].setdefault(k, base["overlays"][k])
         c["schema_version"] = 3
+    if c.get("schema_version") == 3 and isinstance(c.get("vision"), dict):
+        v = c["vision"]
+        base = defaults()
+        missing = set(base) - set(v)
+        if set(v) <= set(base) and missing and missing <= set(_M14_VISION_DEFAULTS):
+            for k in missing:
+                v[k] = copy.deepcopy(base[k])
     return c
 
 

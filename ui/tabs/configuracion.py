@@ -382,6 +382,7 @@ class ConfigTab(ttk.Frame):
         self.show_pattern()
         self.loading = False
         self.vision_panel.sync_orientation()
+        self.vision_panel.sync_enabled_colors()
 
     def show_pattern(self):
         self.loading = True
@@ -419,6 +420,7 @@ class ConfigTab(ttk.Frame):
             for key in keys[:-1]:
                 obj = obj[int(key) if isinstance(obj, list) else key]
             obj[int(keys[-1]) if isinstance(obj, list) else keys[-1]] = value
+        self.vision_panel.apply_enabled_colors_to(config)
         return validate(config)
 
     def save(self):

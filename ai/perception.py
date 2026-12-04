@@ -187,8 +187,12 @@ class Perception:
         x1, y1 = min(w, int((sx + sw) * w)), min(h, int((sy + sh) * h))
         roi_mask = np.zeros((h, w), np.uint8)
         roi_mask[y0:y1, x0:x1] = 255
+        enabled_colors = set(c.get("enabled_colors", ("rojo", "verde", "azul")))
         for color, ranges in c["hsv"].items():
             mask = np.zeros((h, w), np.uint8)
+            if color not in enabled_colors:
+                masks[color] = mask
+                continue
             for index, r in enumerate(ranges):
                 if not c["interval_meta"][color][index]["enabled"]:
                     continue

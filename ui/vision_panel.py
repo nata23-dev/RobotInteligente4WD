@@ -57,6 +57,36 @@ class VisionPanel:
         button(
             p, "Calibrador de colores…", self.open_calibrator, style="Primary.TButton"
         ).pack(anchor="w", pady=8)
+        p_colors = tab.section(
+            "Visión artificial",
+            "Colores habilitados · filtro de percepción",
+            "target",
+        )
+        label(
+            p_colors,
+            "Para la demostración se recomienda solo rojo. Los colores desmarcados se ignoran por completo (sin máscara, sin candidatos ni cajas). Aplicar requiere robot desarmado y en reposo.",
+            style="Muted.TLabel",
+            wraplength=650,
+        ).pack(anchor="w", pady=(0, 6))
+        colors_row = ttk.Frame(p_colors, style="Surface.TFrame")
+        colors_row.pack(fill="x", pady=4)
+        self.enabled_color_vars = {}
+        self.enabled_color_widgets = {}
+        for color_key, color_label in (
+            ("rojo", "Rojo"),
+            ("verde", "Verde"),
+            ("azul", "Azul"),
+        ):
+            var = tk.BooleanVar(value=True)
+            self.enabled_color_vars[color_key] = var
+            cb = ttk.Checkbutton(colors_row, text=color_label, variable=var)
+            cb.pack(side="left", padx=(0, 16))
+            self.enabled_color_widgets[color_key] = cb
+        button(
+            p_colors,
+            "Aplicar colores (solo en reposo)",
+            lambda: tab.run(self.apply_enabled_colors),
+        ).pack(anchor="w", pady=(6, 2))
         p = tab.section(
             "Visión artificial",
             "Ajustes digitales locales · no aumentan resolución",
@@ -315,6 +345,41 @@ class VisionPanel:
                 ),
                 "Original (0°)",
             )
+        )
+
+    def sync_enabled_colors(self):
+        enabled = set(
+            self.tab.draft.get("vision", {}).get(
+                "enabled_colors", ["rojo", "verde", "azul"]
+            )
+        )
+        for color_key, var in self.enabled_color_vars.items():
+            var.set(color_key in enabled)
+
+    def read_enabled_colors(self):
+        selected = [
+            color_key
+            for color_key in ("rojo", "verde", "azul")
+            if self.enabled_color_vars[color_key].get()
+        ]
+        if not selected:
+            raise ValueError(
+                "Colores habilitados: seleccione al menos un color"
+            )
+        return selected
+
+    def apply_enabled_colors_to(self, config):
+        config["vision"]["enabled_colors"] = self.read_enabled_colors()
+
+    def apply_enabled_colors(self):
+        selected = self.read_enabled_colors()
+        profile = copy.deepcopy(self.app.config["vision"])
+        profile["enabled_colors"] = selected
+        self.app.update_vision(profile)
+        self.tab.draft["vision"]["enabled_colors"] = list(selected)
+        set_value(
+            self.tab.feedback,
+            f"Colores habilitados aplicados en reposo: {', '.join(selected)}.",
         )
 
     def open_calibrator(self):
