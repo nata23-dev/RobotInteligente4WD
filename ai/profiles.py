@@ -59,7 +59,7 @@ class Profiles:
     def select(self, name, base):
         if name not in self.data:
             raise ValueError("Perfil inexistente")
-        result = copy.deepcopy(base)
+        result = vision_config.migrate_vision(copy.deepcopy(base))
         result.update(copy.deepcopy(self.data[name]["tuning"]))
         result["profile_name"] = name
         vision_config.validate(result, vision_config.dataset_defaults())

@@ -32,11 +32,11 @@ class VisionWorker:
     """Un resultado, sin cola de frames; no conoce el despachador."""
 
     def __init__(self, camera, config, processor=None):
-        from ai.perception import Perception
+        from ai.perception import create_perception
 
         self.camera = camera
         self.config = config
-        self.processor = processor or Perception(config["vision"])
+        self.processor = processor or create_perception(config["vision"])
         self.cancel = threading.Event()
         self.lock = threading.Lock()
         self.thread = None
@@ -80,9 +80,9 @@ class VisionWorker:
                 self.pending_profile = None
                 revision = self.revision
             if profile is not None:
-                from ai.perception import Perception
+                from ai.perception import create_perception
 
-                self.processor = Perception(profile)
+                self.processor = create_perception(profile)
                 previous = None
             snap = self.camera.snapshot()
             frame = snap["frame"]
