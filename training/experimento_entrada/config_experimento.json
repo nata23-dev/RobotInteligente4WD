@@ -1,0 +1,267 @@
+{
+  "experiment_id": "M22_entrada_cnn_v1",
+  "declared_before_execution": true,
+  "description": "Experimento controlado: imagen completa vs recortes vs ventana de contexto (CNN desde cero, protocolo LOSO, aumento/ruido y Grad-CAM).",
+  "classes": [
+    "cubo",
+    "cilindro",
+    "prisma_triangular",
+    "no_objetivo"
+  ],
+  "colors": [
+    "rojo",
+    "verde",
+    "azul"
+  ],
+  "data_policy": {
+    "source_filter": "camara_real",
+    "review_state_filter": "aceptada",
+    "include_negatives": true,
+    "external_session": "sesion_11",
+    "external_session_notes": "Prueba externa (luz de demostracion). Se mide UNA SOLA VEZ al final. Limitacion declarada: sin color azul y sin negativos (no_objetivo=0).",
+    "consumed_sessions_note": "sesion_10 ya fue consumida en M2d/M11b; se incluye en el pool de desarrollo LOSO rotulada explicitamente como consumida.",
+    "min_crop_px": 24,
+    "aspect_range": [
+      0.35,
+      2.85
+    ],
+    "crop_margin_default": 0.12,
+    "context_window_k": 2.0
+  },
+  "preprocessing_base": {
+    "channels": "rgb",
+    "pad": "constant",
+    "interpolation": "area",
+    "normalization": "per_crop",
+    "edges": "sobel",
+    "color_stream": "rgb_unit"
+  },
+  "architecture": {
+    "from_scratch_only": true,
+    "pretrained_allowed": false,
+    "capacity": 3,
+    "dropout": 0.3,
+    "base_64": {
+      "input_shape": [
+        64,
+        64,
+        6
+      ],
+      "blocks": [
+        48,
+        96,
+        192
+      ],
+      "spatial_before_gap": [
+        8,
+        8
+      ],
+      "approx_params": 212068,
+      "last_conv_layer": "conv2"
+    },
+    "adapted_128": {
+      "input_shape": [
+        128,
+        128,
+        6
+      ],
+      "blocks": [
+        48,
+        96,
+        192,
+        192
+      ],
+      "spatial_before_gap": [
+        8,
+        8
+      ],
+      "approx_params": 544580,
+      "last_conv_layer": "conv3",
+      "justification": "Un bloque convolucional adicional (192 filtros + BN + ReLU + MaxPool 2x2) iguala la resolucion espacial 8x8 previa al GlobalAveragePooling2D y mantiene el mismo mapa espacial para Grad-CAM."
+    }
+  },
+  "training": {
+    "protocol": "LOSO",
+    "seeds": [
+      42,
+      1337,
+      2026
+    ],
+    "epochs": 80,
+    "early_stopping_patience": 15,
+    "early_stopping_monitor": "val_loss",
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "optimizer": "adam",
+    "class_weight": "inverse_frequency",
+    "val_fraction_within_train_sessions": 0.15,
+    "val_split_note": "En cada pliegue LOSO, la sesion dejada fuera NUNCA se usa para parada temprana ni ajuste de temperatura; se reserva un 15% por bloques de las sesiones de entrenamiento para parada temprana y calibracion de temperatura T*."
+  },
+  "augmentation": {
+    "gaussian_noise_sigma_range": [
+      0.01,
+      0.05
+    ],
+    "gaussian_noise_prob": 0.5,
+    "salt_pepper_prob_range": [
+      0.002,
+      0.015
+    ],
+    "salt_pepper_apply_prob": 0.3,
+    "brightness_delta_range": [
+      -0.12,
+      0.12
+    ],
+    "contrast_range": [
+      0.8,
+      1.2
+    ],
+    "gamma_range": [
+      0.8,
+      1.25
+    ],
+    "hue_delta_deg_cv_range": [
+      -8,
+      8
+    ],
+    "saturation_scale_range": [
+      0.85,
+      1.15
+    ],
+    "shift_frac_range": [
+      -0.06,
+      0.06
+    ],
+    "zoom_range": [
+      0.9,
+      1.1
+    ],
+    "rotation_deg_range": [
+      -12.0,
+      12.0
+    ],
+    "blur_prob": 0.3,
+    "blur_sigma_range": [
+      0.3,
+      1.0
+    ],
+    "keep_figure_unclipped": true
+  },
+  "reproduction_m11b": {
+    "reference_dir": "colab/m11b_evaluado",
+    "reference_zip": "colab/Data_colab.zip",
+    "expected_val_n": 200,
+    "expected_val_accuracy": 0.745,
+    "expected_val_macro_f1": 0.7126375416697996,
+    "expected_ext_s11_n": 56,
+    "expected_ext_s11_accuracy": 0.7857142857142857,
+    "tolerance_abs": 0.005,
+    "abort_on_mismatch": true
+  },
+  "variants": [
+    {
+      "id": "C_completa_64_aug",
+      "group": "C",
+      "folder": "C_completa_64",
+      "input_size": 64,
+      "augmentation": true,
+      "depends_on_hsv": false,
+      "priority": 1,
+      "est_minutes_t4": 7,
+      "description": "Imagen completa orientada como la app, rellena a cuadrado sin deformar, 64x64x6, CON aumento y ruido."
+    },
+    {
+      "id": "A_recorte_actual_sin_aug",
+      "group": "A",
+      "folder": "A_recorte_actual",
+      "input_size": 64,
+      "augmentation": false,
+      "depends_on_hsv": true,
+      "priority": 2,
+      "est_minutes_t4": 5,
+      "description": "Referencia A: recorte actual del localizador HSV (preprocesado M11b), 64x64x6, SIN aumento."
+    },
+    {
+      "id": "A_recorte_actual_aug",
+      "group": "A",
+      "folder": "A_recorte_actual",
+      "input_size": 64,
+      "augmentation": true,
+      "depends_on_hsv": true,
+      "priority": 3,
+      "est_minutes_t4": 6,
+      "description": "Ablacion de A: recorte actual, 64x64x6, CON el mismo aumento y ruido."
+    },
+    {
+      "id": "C_completa_64_sin_aug",
+      "group": "C",
+      "folder": "C_completa_64",
+      "input_size": 64,
+      "augmentation": false,
+      "depends_on_hsv": false,
+      "priority": 4,
+      "est_minutes_t4": 6,
+      "description": "Ablacion de C: imagen completa 64x64x6 SIN aumento."
+    },
+    {
+      "id": "E_contexto_64_aug",
+      "group": "E",
+      "folder": "E_contexto_64",
+      "input_size": 64,
+      "augmentation": true,
+      "depends_on_hsv": true,
+      "priority": 5,
+      "est_minutes_t4": 6,
+      "description": "Ventana de contexto cuadrada de lado 2.0x centrada en centroide del candidato HSV, 64x64x6, CON aumento."
+    },
+    {
+      "id": "B_recorte_m14_aug",
+      "group": "B",
+      "folder": "B_recorte_m14",
+      "input_size": 64,
+      "augmentation": true,
+      "depends_on_hsv": true,
+      "priority": 6,
+      "est_minutes_t4": 6,
+      "description": "Recorte refinado M14 (PerceptionRobusta + crop_refine), 64x64x6, CON aumento."
+    },
+    {
+      "id": "D_completa_128_aug",
+      "group": "D",
+      "folder": "D_completa_128",
+      "input_size": 128,
+      "augmentation": true,
+      "depends_on_hsv": false,
+      "priority": 7,
+      "est_minutes_t4": 15,
+      "description": "Imagen completa orientada, rellena a cuadrado sin deformar, 128x128x6 (4 bloques), CON aumento y ruido."
+    }
+  ],
+  "interpretability": {
+    "methods": [
+      "gradcam",
+      "patch_occlusion"
+    ],
+    "sample_seed": 42,
+    "correct_per_class": 3,
+    "errors_per_class": 3,
+    "occlusion_patch_64": 8,
+    "occlusion_stride_64": 8,
+    "occlusion_patch_128": 16,
+    "occlusion_stride_128": 16,
+    "m18_annotations_relpath": "evidencias/fase18_anotaciones/anotaciones.jsonl",
+    "fallback_box_declaration": "Si anotaciones.jsonl de M18 no existe, se usa la caja del detector HSV/M14 y se declara explicitamente en cada reporte."
+  },
+  "decision_criteria": {
+    "reference_variant": "A_recorte_actual_sin_aug",
+    "bootstrap_resamples": 2000,
+    "bootstrap_ci": 0.95,
+    "paired_p_max": 0.05,
+    "max_cyl_cube_confusion_worsening": 0.02,
+    "max_no_objetivo_fc_worsening": 0.02,
+    "min_gradcam_energy_in_figure_box": 0.5,
+    "min_gradcam_concentration_ratio": 1.2,
+    "require_common_subset_confirmation": true,
+    "external_s11_decides": false
+  }
+}

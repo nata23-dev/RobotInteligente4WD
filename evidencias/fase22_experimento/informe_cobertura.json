@@ -1,0 +1,322 @@
+{
+  "experiment_id": "M22_entrada_cnn_v1",
+  "dataset_root": "C:\\RobotInteligente4WD_wt\\Datos\\dataset",
+  "total_accepted_camara_real": 1834,
+  "total_desarrollo": 1750,
+  "total_externa_s11": 84,
+  "common_subset_total_photos": 947,
+  "skipped_records": {
+    "revision_rechazada": 317
+  },
+  "m18_annotations_loaded": 0,
+  "box_annotation_declaration": "hsv_actual_o_m14_fallback (anotaciones.jsonl M18 no encontradas)",
+  "leakage_audit": {
+    "original_overlap": 0,
+    "sha256_overlap": 0,
+    "block_overlap": 0,
+    "session_overlap": 0,
+    "cross_session_blocks": 0,
+    "only_accepted_real": true,
+    "external_session": "sesion_11",
+    "dev_sessions": [
+      "sesion_01",
+      "sesion_02",
+      "sesion_03",
+      "sesion_04",
+      "sesion_05",
+      "sesion_06",
+      "sesion_07",
+      "sesion_08",
+      "sesion_09",
+      "sesion_10",
+      "sesion_12",
+      "sesion_13"
+    ],
+    "ext_sessions": [
+      "sesion_11"
+    ]
+  },
+  "coverage_by_variant": {
+    "A_recorte_actual": {
+      "total": 1078,
+      "coverage_rate": 0.5878,
+      "desarrollo_n": 1027,
+      "desarrollo_by_class": {
+        "cilindro": 305,
+        "cubo": 284,
+        "no_objetivo": 129,
+        "prisma_triangular": 309
+      },
+      "desarrollo_by_session": {
+        "sesion_01": 36,
+        "sesion_02": 88,
+        "sesion_03": 29,
+        "sesion_04": 102,
+        "sesion_05": 90,
+        "sesion_06": 19,
+        "sesion_07": 36,
+        "sesion_08": 22,
+        "sesion_09": 18,
+        "sesion_10": 129,
+        "sesion_12": 236,
+        "sesion_13": 222
+      },
+      "desarrollo_by_color": {
+        "azul": 313,
+        "rojo": 647,
+        "sin_color": 10,
+        "verde": 57
+      },
+      "externa_s11_n": 51,
+      "externa_s11_by_class": {
+        "cilindro": 19,
+        "cubo": 14,
+        "prisma_triangular": 18
+      },
+      "externa_s11_by_color": {
+        "rojo": 47,
+        "verde": 4
+      },
+      "common_subset_desarrollo_n": 896,
+      "common_subset_externa_s11_n": 51,
+      "losses": {
+        "aspecto_invalido": 28,
+        "menor_min_crop_px": 89,
+        "sin_candidato": 417,
+        "varios_candidatos_sin_dominante": 222
+      },
+      "box_annotation_sources": {
+        "hsv_actual": 1078
+      }
+    },
+    "B_recorte_m14": {
+      "total": 1430,
+      "coverage_rate": 0.7797,
+      "desarrollo_n": 1366,
+      "desarrollo_by_class": {
+        "cilindro": 387,
+        "cubo": 352,
+        "no_objetivo": 182,
+        "prisma_triangular": 445
+      },
+      "desarrollo_by_session": {
+        "sesion_01": 52,
+        "sesion_02": 105,
+        "sesion_03": 30,
+        "sesion_04": 116,
+        "sesion_05": 93,
+        "sesion_06": 22,
+        "sesion_07": 24,
+        "sesion_08": 38,
+        "sesion_09": 18,
+        "sesion_10": 214,
+        "sesion_12": 318,
+        "sesion_13": 336
+      },
+      "desarrollo_by_color": {
+        "azul": 323,
+        "rojo": 737,
+        "sin_color": 10,
+        "verde": 296
+      },
+      "externa_s11_n": 64,
+      "externa_s11_by_class": {
+        "cilindro": 25,
+        "cubo": 19,
+        "prisma_triangular": 20
+      },
+      "externa_s11_by_color": {
+        "rojo": 50,
+        "verde": 14
+      },
+      "common_subset_desarrollo_n": 896,
+      "common_subset_externa_s11_n": 51,
+      "losses": {
+        "aspecto_invalido": 9,
+        "menor_min_crop_px": 23,
+        "sin_candidato": 174,
+        "varios_candidatos_sin_dominante": 198
+      },
+      "box_annotation_sources": {
+        "m14_robusto": 1430
+      }
+    },
+    "C_completa_64": {
+      "total": 1834,
+      "coverage_rate": 1.0,
+      "desarrollo_n": 1750,
+      "desarrollo_by_class": {
+        "cilindro": 498,
+        "cubo": 521,
+        "no_objetivo": 201,
+        "prisma_triangular": 530
+      },
+      "desarrollo_by_session": {
+        "sesion_01": 105,
+        "sesion_02": 111,
+        "sesion_03": 31,
+        "sesion_04": 133,
+        "sesion_05": 97,
+        "sesion_06": 24,
+        "sesion_07": 47,
+        "sesion_08": 39,
+        "sesion_09": 18,
+        "sesion_10": 245,
+        "sesion_12": 440,
+        "sesion_13": 460
+      },
+      "desarrollo_by_color": {
+        "azul": 502,
+        "rojo": 783,
+        "sin_color": 11,
+        "verde": 454
+      },
+      "externa_s11_n": 84,
+      "externa_s11_by_class": {
+        "cilindro": 34,
+        "cubo": 30,
+        "prisma_triangular": 20
+      },
+      "externa_s11_by_color": {
+        "rojo": 50,
+        "verde": 34
+      },
+      "common_subset_desarrollo_n": 896,
+      "common_subset_externa_s11_n": 51,
+      "losses": {},
+      "box_annotation_sources": {
+        "hsv_actual": 1078,
+        "m14_robusto": 483,
+        "sin_caja": 273
+      }
+    },
+    "D_completa_128": {
+      "total": 1834,
+      "coverage_rate": 1.0,
+      "desarrollo_n": 1750,
+      "desarrollo_by_class": {
+        "cilindro": 498,
+        "cubo": 521,
+        "no_objetivo": 201,
+        "prisma_triangular": 530
+      },
+      "desarrollo_by_session": {
+        "sesion_01": 105,
+        "sesion_02": 111,
+        "sesion_03": 31,
+        "sesion_04": 133,
+        "sesion_05": 97,
+        "sesion_06": 24,
+        "sesion_07": 47,
+        "sesion_08": 39,
+        "sesion_09": 18,
+        "sesion_10": 245,
+        "sesion_12": 440,
+        "sesion_13": 460
+      },
+      "desarrollo_by_color": {
+        "azul": 502,
+        "rojo": 783,
+        "sin_color": 11,
+        "verde": 454
+      },
+      "externa_s11_n": 84,
+      "externa_s11_by_class": {
+        "cilindro": 34,
+        "cubo": 30,
+        "prisma_triangular": 20
+      },
+      "externa_s11_by_color": {
+        "rojo": 50,
+        "verde": 34
+      },
+      "common_subset_desarrollo_n": 896,
+      "common_subset_externa_s11_n": 51,
+      "losses": {},
+      "box_annotation_sources": {
+        "hsv_actual": 1078,
+        "m14_robusto": 483,
+        "sin_caja": 273
+      }
+    },
+    "E_contexto_64": {
+      "total": 1078,
+      "coverage_rate": 0.5878,
+      "desarrollo_n": 1027,
+      "desarrollo_by_class": {
+        "cilindro": 305,
+        "cubo": 284,
+        "no_objetivo": 129,
+        "prisma_triangular": 309
+      },
+      "desarrollo_by_session": {
+        "sesion_01": 36,
+        "sesion_02": 88,
+        "sesion_03": 29,
+        "sesion_04": 102,
+        "sesion_05": 90,
+        "sesion_06": 19,
+        "sesion_07": 36,
+        "sesion_08": 22,
+        "sesion_09": 18,
+        "sesion_10": 129,
+        "sesion_12": 236,
+        "sesion_13": 222
+      },
+      "desarrollo_by_color": {
+        "azul": 313,
+        "rojo": 647,
+        "sin_color": 10,
+        "verde": 57
+      },
+      "externa_s11_n": 51,
+      "externa_s11_by_class": {
+        "cilindro": 19,
+        "cubo": 14,
+        "prisma_triangular": 18
+      },
+      "externa_s11_by_color": {
+        "rojo": 47,
+        "verde": 4
+      },
+      "common_subset_desarrollo_n": 896,
+      "common_subset_externa_s11_n": 51,
+      "losses": {
+        "sin_candidato": 417,
+        "sin_candidato_hsv": 117,
+        "varios_candidatos_sin_dominante": 222
+      },
+      "box_annotation_sources": {
+        "hsv_actual": 1078
+      }
+    }
+  },
+  "dataset_hashes_before": {
+    "dataset": {
+      "sha256": "9b152efe16fb987eae39e0cb3240aad1c2792ae9bfb5d168d6e55469b1bc823c",
+      "files": 2824,
+      "bytes": 160048551
+    },
+    "metadata": {
+      "sha256": "d1c126975cadeb2f03ddeaab2e71873fe9999685251117fdb3638b08c88602c5",
+      "files": 6,
+      "bytes": 6493547
+    }
+  },
+  "dataset_hashes_after": {
+    "dataset": {
+      "sha256": "9b152efe16fb987eae39e0cb3240aad1c2792ae9bfb5d168d6e55469b1bc823c",
+      "files": 2824,
+      "bytes": 160048551
+    },
+    "metadata": {
+      "sha256": "d1c126975cadeb2f03ddeaab2e71873fe9999685251117fdb3638b08c88602c5",
+      "files": 6,
+      "bytes": 6493547
+    }
+  },
+  "readonly_verified": true,
+  "zip_path": "C:\\RobotInteligente4WD_wt\\ExperimentoCNN\\salida_experimento_m22\\exp22_datos_entrada.zip",
+  "zip_sha256": "971d898dd5756050f09b163c863e59fbc28048566c422ee8a270d09093e51d89",
+  "zip_bytes": 72900319
+}
