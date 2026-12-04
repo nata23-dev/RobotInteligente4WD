@@ -29,7 +29,8 @@ def classification(model, **changes):
 
 class ContractCompatibilityTest(unittest.TestCase):
     def test_version_not_bumped_and_fields_appended_last(self):
-        self.assertEqual(C.CONTRACT_VERSION, 1)
+        # M2d no subió la versión; M24b la subió a 2 (aprobada el 04/12/2026).
+        self.assertEqual(C.CONTRACT_VERSION, 2)
         names = [f.name for f in dataclasses.fields(ModelIdentity)]
         self.assertEqual(names, ["version", "sha256", "preprocessing_id", "color_classes"])
         names = [f.name for f in dataclasses.fields(ShapeClassification)]

@@ -597,7 +597,7 @@ class TelemetryTests(RunnerTestCase):
                 data = json.loads(line)
                 self.assertEqual(data["mode"], "hardware")
                 self.assertEqual(data["provenance"], "camara_real")
-                self.assertEqual(data["contract_version"], 1)
+                self.assertEqual(data["contract_version"], 2)
                 self.assertNotIn("api_key", line)
                 self.assertNotIn("image", line)
             last = json.loads(lines[-1])

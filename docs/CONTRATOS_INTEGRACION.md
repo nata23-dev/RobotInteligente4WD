@@ -1,4 +1,21 @@
-# Contratos de integración v1 (módulo M1)
+# Contratos de integración v1 (módulo M1) · ampliación v2 (M24b)
+
+> **Contrato v2 (M24b, aprobado por la operadora el 04/12/2026).** `CONTRACT_VERSION = 2`, ampliación
+> aditiva y retrocompatible (la construcción posicional v1 sigue funcionando):
+>
+> - `ActionKind.PULSE` («pulso fijo»): `Decision(..., caps=MotionCaps, motion=MotionRequest(pattern, ms))`,
+>   sin `profile`. Patrones admitidos `PULSE_PATTERNS = (girar_derecha, atras, adelante)`; nunca laterales
+>   ni `girar_izquierda`. `motion.pattern ∈ caps.allowed_patterns` y `motion.ms ≤ caps.max_ms`. El Runner
+>   lo revalida: tabla medida sin extrapolar (`predict(...) is not None`), `≤ global_max_ms`,
+>   `≥ min_effective_ms`, presupuestos por etapa, aprobación en «Paso a paso» y compuertas/sesión justo
+>   antes de enviar. Resultado: `evidence="solo_tiempo"` con el fotograma posterior en `observed` y la
+>   nota `pulso_fijo_efecto_no_clasificado_por_el_runner` (un ACK no prueba movimiento).
+> - `ActionKind.MOVE` queda **intacto** (difusa, `track_id` o `marker_id`).
+> - `BehaviorStage.BUSCAR_ESTACION`: búsqueda del ArUco de destino con la pieza sujeta.
+> - `Decision.alternatives` (tupla, máx. `MAX_ALTERNATIVES = 5`): alternativas seguras ordenadas para
+>   «Paso a paso»; solo en decisiones de actuación, sin anidamiento. `Decision.options` = principal +
+>   alternativas.
+> - `read_telemetry_line(line)`: lee registros JSONL v1 y v2 (`READABLE_CONTRACT_VERSIONS = (1, 2)`).
 
 **Estado:** implementado y probado con fixtures sintéticos (`CONTRACT_VERSION = 1`; corrección M1.1
 del 29/11/2026: `GateReport.warnings`, claves de runtime normativas y estado `pendiente` en el

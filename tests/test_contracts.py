@@ -86,7 +86,7 @@ def classification(**kw):
 
 class ConstantsTest(unittest.TestCase):
     def test_constants_match_spec(self):
-        self.assertEqual(c.CONTRACT_VERSION, 1)
+        self.assertEqual(c.CONTRACT_VERSION, 2)  # M24b: contrato v2 aprobado (04/12/2026)
         self.assertEqual(c.PROVENANCES, ("camara_real", "fixture_prueba"))
         self.assertEqual(c.CLASS_LABELS, c.SHAPES + ("no_objetivo",))
         self.assertEqual(len(c.CORE_PATTERNS), 6)
@@ -206,7 +206,7 @@ class ImmutabilityTest(unittest.TestCase):
         rec = c.CycleRecord("propuesta", "camara_real", c.BehaviorStage.ALINEAR, 3, 10.0,
                             10.25, decision, fz, outcome())
         data = json.loads(rec.to_json_line())
-        self.assertEqual(data["contract_version"], 1)
+        self.assertEqual(data["contract_version"], 2)
         self.assertEqual(data["stage"], "alinear")
         self.assertEqual(data["decision"]["kind"], "move")
         self.assertEqual(data["fuzzy"]["motion"]["ms"], 120)
@@ -478,7 +478,7 @@ class DecisionTest(unittest.TestCase):
 
     def test_stage_is_distinct_from_existing(self):
         from ai.heuristics import Stage
-        self.assertEqual(len(c.BehaviorStage), 12)
+        self.assertEqual(len(c.BehaviorStage), 13)  # v2 (M24b): + BUSCAR_ESTACION
         self.assertIsNot(c.BehaviorStage, Stage)
 
 

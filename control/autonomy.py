@@ -16,6 +16,14 @@ Detener → imagen nueva válida → Corregir.
 * Un ACK no prueba movimiento; un ángulo solicitado no es una posición medida;
   cerrar la garra no confirma agarre. Las estimaciones visuales se rotulan
   como estimaciones, no como mediciones físicas.
+* Contrato v2 (M24b): ``ActionKind.PULSE`` es un «pulso fijo» cuyo patrón y
+  duración decide el comportamiento (giro de búsqueda, retroceso de
+  verificación o tras soltar, acercamiento corto). El Runner lo valida otra vez
+  (defensa en profundidad): solo ``PULSE_PATTERNS`` (nunca laterales), tabla
+  medida sin extrapolar, ``≤ global_max_ms``, ``≥ min_effective_ms``, mismos
+  presupuestos, aprobación en «Paso a paso» y compuertas/sesión revalidadas justo
+  antes de enviar. Tras el pulso exige la misma evidencia temporal (fotograma
+  posterior válido, no congelado) antes de decidir otra vez.
 """
 
 from __future__ import annotations
@@ -45,6 +53,7 @@ from app.contracts import (
     CORE_PATTERNS,
     PULSE_MS_MAX,
     PULSE_MS_MIN,
+    PULSE_PATTERNS,
     ActionKind,
     ActuationOutcome,
     BehaviorStage,
@@ -86,6 +95,10 @@ NOTE_NO_POSITION = "sin_retroalimentacion_de_posicion"
 NOTE_ANGLE_NOT_MEASURED = "angulo_solicitado_no_medido"
 NOTE_GRIP_NOT_CONFIRMED = "agarre_no_confirmado"
 NOTE_WORST_CASE_SETTLE = "asentamiento_peor_caso_sin_referencia"
+# v2: el Runner no clasifica el efecto de un pulso fijo (no hay objetivo que
+# seguir); solo garantiza un fotograma posterior válido. La estimación visual
+# del efecto, si hace falta, la hace el comportamiento y la rotula como tal.
+NOTE_FIXED_PULSE = "pulso_fijo_efecto_no_clasificado_por_el_runner"
 
 
 # ---------------------------------------------------------------------------
@@ -806,6 +819,8 @@ class AutonomyRunner:
             return
         if kind is ActionKind.MOVE:
             self._move(percept, decision, started)
+        elif kind is ActionKind.PULSE:
+            self._pulse(percept, decision, started)
         else:
             self._servo(percept, decision, started)
 
@@ -919,6 +934,120 @@ class AutonomyRunner:
             or ms < minimum
         ):
             self._abort("duracion_fuera_de_tope")
+
+    # -- pulso fijo (contrato v2) ---------------------------------------------
+
+    def _validate_pulse(self, decision, pattern, ms):
+        """Defensa en profundidad del pulso fijo: nunca se recorta ni se corrige."""
+        s = self.settings
+        if pattern in AUTONOMOUS_FORBIDDEN_PATTERNS:
+            self._abort("patron_lateral_prohibido_en_automatico")
+        table = self._pulse_table
+        if (
+            pattern not in PULSE_PATTERNS
+            or pattern not in s.patterns
+            or pattern not in decision.caps.allowed_patterns
+            or table is None
+            or pattern not in table.usable_patterns()
+        ):
+            self._abort("patron_no_permitido")
+        minimum = table.min_effective_ms(pattern)
+        if (
+            type(ms) is not int
+            or ms > decision.caps.max_ms
+            or ms > s.max_pulse_ms
+            or ms < max(PULSE_MS_MIN, s.pulse_min_ms)
+            or minimum is None
+            or ms < minimum
+        ):
+            self._abort("duracion_fuera_de_tope")
+        if table.predict(pattern, ms) is None:
+            # Fuera de los puntos medidos: nunca se extrapola.
+            self._abort("pulso_fuera_del_rango_medido")
+
+    def _pulse(self, percept, decision, started):
+        pattern, ms = decision.motion.pattern, decision.motion.ms
+        self._validate_pulse(decision, pattern, ms)
+        self._check_budget(decision.stage, ms)
+        if self.mode == "propuesta":
+            percept = self._await_approval(percept, decision, None, "drive", pattern=pattern, ms=ms)
+            if percept is None:
+                self._record(started, decision, notes=("propuesta_no_ejecutada",))
+                return
+        note = self._presend(percept)
+        submitted_at = self._now()
+        self._count(decision.stage, ms)
+        future = self._motion.submit_drive(pattern, ms)
+        ack, error = self._await_ack(future)
+        notes = ((UNCALIBRATED_FEEDBACK_NOTE,) if note else ()) + (NOTE_FIXED_PULSE,)
+        if error is not None:
+            outcome = self._failed_outcome(
+                "drive", error, submitted_at, notes, pattern=pattern, ms=ms
+            )
+            self._after_failure(started, decision, None, outcome, error)
+            return
+        self._rejections = 0
+        outcome = self._observe_pulse(percept, pattern, ms, submitted_at, notes)
+        self._deliver(started, decision, None, outcome)
+        if outcome.status == "timeout":
+            self._abort("sin_retroalimentacion_visual_valida")
+        if outcome.status in ("video_congelado", "frame_invalido"):
+            self._abort(outcome.status)
+        # Tras un pulso fijo la histéresis de la difusa no se arrastra.
+        self._last_motion = None
+        self._last_target_key = None
+        # El fotograma observado puede reutilizarse para la siguiente decisión.
+        self._last_frame_id = outcome.observed.frame_id - 1
+
+    def _observe_pulse(self, percept0, pattern, ms, submitted_at, notes):
+        """Evidencia temporal tras un pulso fijo: dos fotogramas válidos (mismo
+        ámbito, no congelados, frescos) recibidos después de ACK + duración +
+        asentamiento + latencia. Sin ellos ⇒ timeout (y aborto)."""
+        s = self.settings
+        ack_at = max(submitted_at, self._now())
+        threshold = ack_at + (ms + s.settle_ms + s.camera_latency_ms) / 1000.0
+        deadline = threshold + OBSERVATION_TIMEOUT_S
+        scope = percept0.identity.scope
+        last_id = percept0.identity.frame_id
+        previous_digest = percept0.identity.content_digest
+        identical = 1
+        valid_frames = 0
+
+        def outcome(status, evidence, observed=None):
+            return ActuationOutcome(
+                kind="drive", accepted=True, status=status, evidence=evidence,
+                pattern=pattern, ms=ms, servo=None, submitted_at=submitted_at,
+                ack_at=ack_at, observed=observed, ex_delta=None, proximity_delta=None,
+                notes=tuple(notes),
+            )
+
+        while True:
+            self._check()
+            self._activity()
+            if self._now() > deadline:
+                return outcome("timeout", "solo_tiempo")
+            p = self._latest()
+            if p is None or p.identity.frame_id <= last_id:
+                self._cancel.wait(WAIT_SLICE_S)
+                continue
+            last_id = p.identity.frame_id
+            ident = p.identity
+            if ident.scope != scope or ident.content_digest is None:
+                return outcome("frame_invalido", "ninguna")
+            if ident.content_digest == previous_digest:
+                identical += 1
+                if identical >= s.frozen_frames:
+                    return outcome("video_congelado", "ninguna")
+                continue
+            identical = 1
+            previous_digest = ident.content_digest
+            if ident.received_at < threshold or not self._fresh(p, self._now()):
+                valid_frames = 0
+                continue
+            valid_frames += 1
+            if valid_frames >= 2:
+                # Evidencia de TIEMPO con fotograma posterior: no prueba el efecto.
+                return outcome("ok", "solo_tiempo", ident)
 
     def _check_budget(self, stage, ms):
         s = self.settings

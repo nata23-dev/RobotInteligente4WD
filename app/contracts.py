@@ -23,6 +23,21 @@ SIN subir ``CONTRACT_VERSION``): campos opcionales al final, con valor por defec
 ``None``, ``ShapeClassification.color`` y ``ModelIdentity.color_classes``. Todo
 consumidor v1 y todo modelo de solo forma funcionan igual que antes (pruebas en
 ``tests/test_m2d_contracts.py``).
+
+Versión 2 (M24b, aprobada por la operadora el 04/12/2026), ampliación aditiva:
+
+* ``ActionKind.PULSE``: «pulso fijo» con ``Decision.motion = MotionRequest(pattern,
+  ms)`` obligatorio y ``MotionCaps`` validado. Solo ``PULSE_PATTERNS``
+  (``girar_derecha``, ``atras``, ``adelante``; nunca laterales). La duración sale
+  de la tabla de pulsos medida sin extrapolar (lo revalida el Runner). ``MOVE``
+  queda intacto.
+* ``BehaviorStage.BUSCAR_ESTACION``: búsqueda del ArUco de destino con la pieza
+  sujeta (base del brazo en detección).
+* ``Decision.alternatives``: alternativas seguras ordenadas para «Paso a paso».
+  Solo se ofrecen si la operadora rechaza la principal; cada una pasa por las
+  mismas validaciones que una decisión normal.
+* Los campos nuevos van al final y con valor por defecto: la construcción
+  posicional v1 sigue funcionando. ``read_telemetry_line`` lee registros v1 y v2.
 """
 
 from __future__ import annotations
@@ -42,7 +57,9 @@ from typing import Protocol
 
 import numpy as np
 
-CONTRACT_VERSION = 1
+CONTRACT_VERSION = 2
+# Versiones de telemetría (CycleRecord JSONL) que se siguen leyendo.
+READABLE_CONTRACT_VERSIONS = (1, 2)
 
 # ---------------------------------------------------------------------------
 # Constantes
@@ -90,6 +107,10 @@ OUTCOME_KINDS = ("drive", "servo", "enable")
 # Duraciones de pulso admitidas por la aplicación (app/config.py: 50–700 ms).
 PULSE_MS_MIN = 50
 PULSE_MS_MAX = 700
+# v2: patrones admitidos en un «pulso fijo» (ActionKind.PULSE). Nunca laterales.
+PULSE_PATTERNS = ("girar_derecha", "atras", "adelante")
+# v2: máximo de alternativas que acompañan a una decisión en «Paso a paso».
+MAX_ALTERNATIVES = 5
 VALIDITY_CODES = (
     "ok",
     "sin_modelo",
@@ -714,6 +735,8 @@ class BehaviorStage(str, Enum):
     APROXIMAR = "aproximar"
     RECOGER = "recoger"
     TRANSPORTAR = "transportar"
+    # v2 (M24b): buscar el ArUco de la estación con la pieza sujeta.
+    BUSCAR_ESTACION = "buscar_estacion"
     DEPOSITAR = "depositar"
     VERIFICAR = "verificar"
     COMPLETADO = "completado"
@@ -722,6 +745,8 @@ class BehaviorStage(str, Enum):
 
 class ActionKind(str, Enum):
     MOVE = "move"
+    # v2 (M24b): pulso fijo medido (patrón y ms decididos por el comportamiento).
+    PULSE = "pulse"
     SERVO = "servo"
     ENABLE_SERVO = "enable_servo"
     WAIT = "wait"
@@ -770,6 +795,9 @@ class Decision(Contract):
     servo: ServoIntent | None
     reason: str
     abort_reason: str | None = None
+    # v2: pulso fijo (solo PULSE) y alternativas ordenadas («Paso a paso»).
+    motion: "MotionRequest | None" = None
+    alternatives: tuple = ()
 
     def __post_init__(self):
         _instance(self, "stage", BehaviorStage)
@@ -781,13 +809,28 @@ class Decision(Contract):
         _instance(self, "servo", ServoIntent, optional=True)
         _text(self, "reason")
         _text(self, "abort_reason", optional=True)
+        _instance(self, "motion", MotionRequest, optional=True)
         if self.kind is ActionKind.MOVE:
             if self.profile is None or self.caps is None:
                 raise ValueError("MOVE: requiere profile y caps")
             if self.track_id is None and self.marker_id is None:
                 raise ValueError("MOVE: requiere track_id o marker_id")
+        elif self.kind is ActionKind.PULSE:
+            if self.profile is not None:
+                raise ValueError("PULSE: sin profile (la difusa no interviene)")
+            if self.caps is None or self.motion is None:
+                raise ValueError("PULSE: requiere caps y motion (patrón y ms)")
+            if self.motion.pattern not in PULSE_PATTERNS:
+                raise ValueError(f"PULSE: patrón no admitido {self.motion.pattern!r}; "
+                                 f"solo {PULSE_PATTERNS} (nunca laterales)")
+            if self.motion.pattern not in self.caps.allowed_patterns:
+                raise ValueError("PULSE: el patrón no está en caps.allowed_patterns")
+            if self.motion.ms > self.caps.max_ms:
+                raise ValueError("PULSE: motion.ms supera caps.max_ms")
         elif self.profile is not None or self.caps is not None:
-            raise ValueError("profile y caps solo se admiten en MOVE")
+            raise ValueError("profile y caps solo se admiten en MOVE o PULSE")
+        if self.kind is not ActionKind.PULSE and self.motion is not None:
+            raise ValueError("motion solo se admite en PULSE")
         if self.kind in (ActionKind.SERVO, ActionKind.ENABLE_SERVO):
             if self.servo is None:
                 raise ValueError(f"{self.kind.name}: requiere servo")
@@ -798,6 +841,26 @@ class Decision(Contract):
                 raise ValueError("ABORT: requiere abort_reason")
         elif self.abort_reason is not None:
             raise ValueError("abort_reason solo se admite en ABORT")
+        _tuple_of(self, "alternatives", Decision)
+        if self.alternatives:
+            if self.kind not in ACTUATION_KINDS:
+                raise ValueError("alternatives: solo acompañan a una decisión de actuación")
+            if len(self.alternatives) > MAX_ALTERNATIVES:
+                raise ValueError(f"alternatives: como máximo {MAX_ALTERNATIVES}")
+            for alt in self.alternatives:
+                if alt.kind not in ACTUATION_KINDS:
+                    raise ValueError("alternatives: cada alternativa debe ser una actuación")
+                if alt.alternatives:
+                    raise ValueError("alternatives: una alternativa no lleva alternativas")
+
+    @property
+    def options(self) -> tuple:
+        """Principal seguida de sus alternativas (orden de propuesta)."""
+        return (self,) + tuple(self.alternatives)
+
+
+# Decisiones que ordenan algo al robot (las únicas que admiten alternativas).
+ACTUATION_KINDS = (ActionKind.MOVE, ActionKind.PULSE, ActionKind.SERVO, ActionKind.ENABLE_SERVO)
 
 
 # ---------------------------------------------------------------------------
@@ -1045,3 +1108,28 @@ class CycleRecord(Contract):
 
     def to_json_line(self) -> str:
         return json.dumps(self.to_jsonable(), ensure_ascii=False, sort_keys=True)
+
+
+def read_telemetry_line(line: str) -> dict:
+    """Lee una línea JSONL de ``CycleRecord`` (v1 o v2) como diccionario plano.
+
+    Los registros v1 no tienen ``decision.motion`` ni ``decision.alternatives``:
+    se completan con ``None`` y ``[]`` para que un lector trate ambas versiones
+    igual. Una versión desconocida o un JSON inválido ⇒ ``ValueError``.
+    """
+    if not isinstance(line, str):
+        raise TypeError("line: texto JSON")
+    try:
+        data = json.loads(line)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Telemetría: JSON inválido ({exc.msg})") from None
+    if not isinstance(data, dict):
+        raise ValueError("Telemetría: se esperaba un objeto")
+    version = data.get("contract_version")
+    if isinstance(version, bool) or version not in READABLE_CONTRACT_VERSIONS:
+        raise ValueError(f"Telemetría: versión de contrato no soportada {version!r}")
+    decision = data.get("decision")
+    if isinstance(decision, dict):
+        decision.setdefault("motion", None)
+        decision.setdefault("alternatives", [])
+    return data
