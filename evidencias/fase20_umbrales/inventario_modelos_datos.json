@@ -1,0 +1,83 @@
+{
+  "etapa": 1,
+  "datos_commit": "42174b08f21adf8316f80ca919d06e598150a36a",
+  "split_sessions_json": {
+    "valid": false,
+    "reason": "Etiquetas modificadas; regenerar división",
+    "used": false
+  },
+  "dataset_summary": {
+    "manifest_rows": 2151,
+    "build_samples_final_nueve_accepted": 1275,
+    "excluded": {
+      "rechazada": 317,
+      "sin_recorte:sin_candidato": 417,
+      "sin_recorte:varios_candidatos_sin_dominante": 222
+    }
+  },
+  "models": [
+    {
+      "dir": "current",
+      "version": "colab-m11b-final-v1",
+      "identical_to": "colab-m11b-final-v1",
+      "artifact_sha256": "802a0f53de1b06938ab1670958fc9598ac591fa68db169893150a5e776f58b81",
+      "created_utc": "2026-12-04T05:03:09.816561+00:00",
+      "trained_sessions": ["sesion_01", "sesion_02", "sesion_03", "sesion_04", "sesion_05", "sesion_06", "sesion_07", "sesion_08", "sesion_09", "sesion_10", "sesion_11", "sesion_12", "sesion_13"],
+      "no_holdout": true,
+      "valid_eval_partitions": [],
+      "evaluable_without_leakage": false
+    },
+    {
+      "dir": "colab-m11b-final-v1",
+      "version": "colab-m11b-final-v1",
+      "artifact_sha256": "802a0f53de1b06938ab1670958fc9598ac591fa68db169893150a5e776f58b81",
+      "created_utc": "2026-12-04T05:03:09.816561+00:00",
+      "trained_sessions": ["sesion_01", "sesion_02", "sesion_03", "sesion_04", "sesion_05", "sesion_06", "sesion_07", "sesion_08", "sesion_09", "sesion_10", "sesion_11", "sesion_12", "sesion_13"],
+      "no_holdout": true,
+      "valid_eval_partitions": [],
+      "evaluable_without_leakage": false
+    },
+    {
+      "dir": "m2d-20261203-eval-s42-forma-color",
+      "version": "m2d-20261203-eval-s42-forma-color",
+      "artifact_sha256": "55fdfa8ab3ee15a7e7489309d89b68886f483e6f7eb450be3aa439166b96ff60",
+      "created_utc": "2026-12-03T18:13:03Z",
+      "trained_sessions": ["train_blocks(sesion_01..sesion_09)", "sesion_11"],
+      "no_holdout": false,
+      "valid_eval_partitions": ["validation_bloques_s01_s08 (n=96)", "test_s10 (n=164, ya consumida en M2d)", "sesion_12 (n=263)", "sesion_13 (n=247)"],
+      "evaluable_without_leakage": true
+    },
+    {
+      "dir": "m2d-20261203-final-forma-color",
+      "version": "m2d-20261203-final-forma-color",
+      "identical_to": "current_prev_antes_colab",
+      "artifact_sha256": "402ef99def6114eb28f6de6026048bff7684472796576b4131c117a84a27b7e6",
+      "created_utc": "2026-12-03T18:22:56Z",
+      "trained_sessions": ["sesion_01", "sesion_02", "sesion_03", "sesion_04", "sesion_05", "sesion_06", "sesion_07", "sesion_08", "sesion_09", "sesion_10", "sesion_11"],
+      "no_holdout": true,
+      "valid_eval_partitions": ["sesion_12 (n=263)", "sesion_13 (n=247)"],
+      "evaluable_without_leakage": true
+    },
+    {
+      "dir": "current_prev_antes_colab",
+      "version": "m2d-20261203-final-forma-color",
+      "identical_to": "m2d-20261203-final-forma-color",
+      "artifact_sha256": "402ef99def6114eb28f6de6026048bff7684472796576b4131c117a84a27b7e6",
+      "created_utc": "2026-12-03T18:22:56Z",
+      "trained_sessions": ["sesion_01", "sesion_02", "sesion_03", "sesion_04", "sesion_05", "sesion_06", "sesion_07", "sesion_08", "sesion_09", "sesion_10", "sesion_11"],
+      "no_holdout": true,
+      "valid_eval_partitions": ["sesion_12 (n=263)", "sesion_13 (n=247)"],
+      "evaluable_without_leakage": true
+    },
+    {
+      "dir": "_m2d_fase2",
+      "runnable": false,
+      "note": "Solo CSVs de predicciones (D-s0, D-s1); sin pesos ejecutables."
+    },
+    {
+      "dir": "_m2e/loso",
+      "runnable": false,
+      "note": "Solo predicciones OOF LOSO (.npz/.json) para sesion_01..09 y sesion_11; sin pesos ejecutables. Única fuente sin fuga para sesion_11 (n=52)."
+    }
+  ]
+}
