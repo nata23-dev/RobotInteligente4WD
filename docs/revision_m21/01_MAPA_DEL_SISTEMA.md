@@ -315,4 +315,25 @@ Todas las ramas fueron inspeccionadas mediante `git log` y `git diff --stat HEAD
 | `feat/fase-09-entrega` | M09 | 2 (`5a1bf8c`) | No | Empaquetador reproducible `scripts/build_delivery.py` (1 782 L), `entrega/mapa_entrega.json`, `entrega/README_plantilla.txt` y pruebas | **Bajo** (solo toca `README.md` + archivos nuevos; habrá que actualizar `mapa_entrega.json` tras integrar M14/M17/M18/M19/M20). |
 | `feat/fase-16-limpieza` | M16 | 3 (`f98b879`) | No | Elimina 3 archivos muertos (`ai/classifier.py`, `scripts/benchmark_capture_audit.py`, `scripts/validate_video_pipeline.py`) y crea `docs/INDICE.md` | **Ninguno** con las demás ramas (solo borra 3 archivos sin consumidores y añade 2 docs). |
 | `feat/fase-13-colab` | M11/M11b | 12 (`71f088e`) | No | Flujo anterior de exportación/importación Colab (`training/colab_*.py`, `training/recorte_robusto.py`) y propuesta de perfil HSV inactivo | **Superado parcialmente** por M14 (exportador de recortes) y M20 (`training/colab_v2/`). Conviene rescatar solo `training/colab_import.py` si hace falta importar pesos `.keras` → `weights.npz`/`model.onnx`, evitando duplicar cuadernos. |
-| `data/dataset-2026-12-04` | Datos | — (`61c17b2`) | Rama de datos (solo lectura) | Dataset real (2 824 archivos en `dataset/`), `models/` (180 archivos) y `colab/` (resultados de entrenamiento en Drive) | No se fusiona con ramas de código (rama independiente de datos). |
+| `feat/fase-22-experimento-entrada-cnn` | M22 | 2 (`cbbbad2`) | No | Experimento controlado de entrada CNN + Grad-CAM (`training/experimento_entrada/`, `scripts/exportar_experimento_entrada.py`, `docs/EXPERIMENTO_ENTRADA_CNN.md`) | **Ninguno** (100% archivos nuevos: 10 archivos, 4 567 líneas). |
+| `data/dataset-2026-12-04` | Datos | 3 (`61c17b2`) | Rama de datos (solo lectura) | Dataset real (2 824 archivos en `dataset/`), `models/` (180 archivos) y `colab/` (resultados de entrenamiento en Drive) | No se fusiona con ramas de código (rama independiente de datos). |
+
+### 6.1 Auditoría exhaustiva de las 35 ramas remotas (`git branch -r` + `git merge-base --is-ancestor`)
+
+Verificación directa ejecutada contra `origin/feat/fase-09-integracion` (`355fdd1`) (**[verificado ejecutando]**):
+
+- **Total de ramas remotas (excluyendo `HEAD`):** **35**
+  - **24 ramas YA contenidas** en `origin/feat/fase-09-integracion` (`merge-base --is-ancestor` = 0):
+    `origin/main` (`4bd6ba6`), `origin/ui/fase-01-1` (`46e20f8`), `origin/docs/contexto-agentes` (`73a0ce9`), `origin/feat/fase-03-vision` (`73a0ce9`), `origin/feat/fase-04-base` (`7860a96`), `origin/feat/fase-04-contratos` (`4dffc48`), `origin/feat/fase-04-inventario-dataset` (`31681fb`), `origin/feat/fase-04-revision-etiquetas` (`afaf651`), `origin/feat/fase-04-split-color` (`ecd1e89`), `origin/feat/fase-04-split-negativos` (`7860a96`), `origin/feat/fase-05-cnn` (`8fde885`), `origin/feat/fase-05c-mejoras` (`b7f1fb1`), `origin/feat/fase-05d-forma-color` (`6946cdd`), `origin/feat/fase-06-difusa` (`a608b6d`), `origin/feat/fase-07a-heuristica` (`79e3164`), `origin/feat/fase-07b-autonomia` (`8d67768`), `origin/feat/fase-08a-integracion` (`f6d8a0f`), `origin/feat/fase-08b-calibracion-hw` (`3c886ec`), `origin/feat/fase-09-integracion` (`355fdd1`), `origin/feat/fase-10-hsv-auditoria` (`0232573`), `origin/feat/fase-11-giro-atras` (`fa254cc`), `origin/feat/fase-12-parametros` (`e5cd282`), `origin/feat/fase-15-simulacion-e2e` (`1c44dea`), `origin/fix/auditoria-camara-dataset` (`f509c9e`).
+  - **11 ramas con commits propios SIN integrar en `feat/fase-09-integracion`:**
+    1. `origin/feat/fase-16-limpieza` (`f98b879`, +3 commits): limpieza de 3 archivos muertos + `docs/INDICE.md`.
+    2. `origin/audit/m17` (`627f02f`, +6 commits): auditoría de ruta crítica + 5 parches `.diff` + pruebas independientes.
+    3. `origin/feat/fase-14-percepcion-robusta` (`f561717`, +8 commits): `enabled_colors`, `PerceptionRobusta`, filtros, `crop_refine` y exportador Colab.
+    4. `origin/feat/fase-18-anotador-y-captura` (`a4e8b65`, +4 commits): anotador Tkinter de cajas, evaluador IoU, matriz de cobertura y plan de captura.
+    5. `origin/feat/fase-19-asistente-calibracion` (`cd44a28`, +6 commits): asistente CLI/GUI de calibración física y escritura segura.
+    6. `origin/feat/fase-20-umbrales-cnn` (`6a4feb2`, +6 commits): evaluación calibración CNN, barrido de umbrales y Colab v2.
+    7. `origin/feat/fase-09-entrega` (`5a1bf8c`, +2 commits): empaquetador reproducible `scripts/build_delivery.py` del ZIP de rúbrica.
+    8. `origin/feat/fase-13-colab` (`71f088e`, +12 commits): flujo previo Colab M11/M11b (parcialmente superado por M14+M20; útil `colab_import.py`).
+    9. `origin/feat/fase-22-experimento-entrada-cnn` (`cbbbad2`, +2 commits): experimento de representaciones de entrada CNN + Grad-CAM + cuaderno Colab (10 archivos nuevos).
+    10. `origin/data/dataset-2026-12-04` (`61c17b2`, +3 commits): rama independiente de datos/modelos/Colab (no se fusiona con código).
+    11. `origin/audit/m21-revision-integral` (esta rama): auditoría integral M21 (solo `docs/revision_m21/` y `evidencias/fase21_revision/`).
