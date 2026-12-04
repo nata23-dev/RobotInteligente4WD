@@ -19,6 +19,29 @@ def until(predicate, timeout=2):
     raise AssertionError('No se cumplió la condición dentro del plazo')
 
 
+class DispatcherCompletionTests(unittest.TestCase):
+    def test_completion_callback_can_submit_followup(self):
+        sim = Simulator()
+        dispatcher = Dispatcher(sim, sim, defaults())
+        controller = Controller(dispatcher)
+        controller.change_mode("manual")
+        controller.tick()
+        completed = dispatcher.submit(Command("verify"))
+        followups = []
+        callback_done = threading.Event()
+
+        def follow_up(_):
+            followups.append(dispatcher.submit(Command("verify")))
+            callback_done.set()
+
+        completed.add_done_callback(follow_up)
+        self.addCleanup(dispatcher.close)
+        dispatcher.start()
+        completed.result(2)
+        self.assertTrue(callback_done.wait(2))
+        followups[0].result(2)
+
+
 class DispatcherSupervisorTests(unittest.TestCase):
     def test_supervisor_distinguishes_worker_lease_and_heartbeat(self):
         for alive, controller_age, heartbeat_age, reason in (

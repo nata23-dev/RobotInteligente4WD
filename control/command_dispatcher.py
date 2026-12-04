@@ -527,6 +527,7 @@ class Dispatcher:
                     )
                     continue
                 self.active = True
+                error = None
                 try:
                     if gen != self.safety.generation:
                         raise PermissionError(
@@ -537,14 +538,17 @@ class Dispatcher:
                     start = time.monotonic()
                     result = self._execute(gen, command)
                     self.response_ms = (time.monotonic() - start) * 1000
-                    future.set_result(result)
-                    log.info("Orden %s completada", command.action)
                 except Exception as exc:
                     self._failure(exc)
-                    future.set_exception(exc)
+                    error = exc
                 finally:
                     self.active = False
                     self.capture_gate.release()
+                if error is not None:
+                    future.set_exception(error)
+                else:
+                    future.set_result(result)
+                    log.info("Orden %s completada", command.action)
             except PermissionError:
                 # Lectura cancelada por STOP/cambio de modo/configuración.
                 continue
