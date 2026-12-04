@@ -643,7 +643,10 @@ class CNNClassifier:
         probs = probs[0]
         # Renormaliza en float64 para que la suma sea 1 dentro de la tolerancia del contrato.
         probs = np.clip(probs, 0.0, 1.0)
-        probs = probs / probs.sum()
+        shape_mass = probs.sum()
+        if shape_mass <= 0:
+            raise RuntimeError("Salida de forma sin masa de probabilidad positiva")
+        probs = probs / shape_mass
         label, confidence, margin, accepted, reason = self.decide(probs)
         details = {"shape_label": label, "shape_confidence": confidence,
                    "shape_margin": margin, "color_probs": None, "color_candidate": None,
@@ -651,7 +654,10 @@ class CNNClassifier:
         color = None
         if colors is not None:
             color_probs = np.clip(colors[0], 0.0, 1.0)
-            color_probs = color_probs / color_probs.sum()
+            color_mass = color_probs.sum()
+            if color_mass <= 0:
+                raise RuntimeError("Salida de color sin masa de probabilidad positiva")
+            color_probs = color_probs / color_mass
             details["color_probs"] = {c: float(v) for c, v in zip(self.color_classes, color_probs)}
             if accepted and label in SHAPES:
                 best, c_conf, c_margin, c_ok, c_reason = self.decide_color(color_probs)

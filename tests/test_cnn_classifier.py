@@ -13,6 +13,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+import warnings
 
 import numpy as np
 
@@ -210,6 +212,18 @@ class InferenceTest(unittest.TestCase):
         self.assertTrue(out.model.same_as(self.clf.identity))
         self.assertGreaterEqual(out.inference_ms, 0.0)
         self.assertEqual(out.confidence, max(out.probs.values()))
+
+    def test_zero_probability_mass_is_reported_before_normalization(self):
+        zero = np.zeros((1, len(CLASS_LABELS)))
+        one = np.full((1, len(CLASS_LABELS)), 1 / len(CLASS_LABELS))
+        for shape, color, head in ((zero, None, "forma"),
+                                   (one, np.zeros((1, 3)), "color")):
+            with self.subTest(head=head), patch.object(
+                self.clf, "predict_heads", return_value=(shape, color)
+            ), warnings.catch_warnings():
+                warnings.simplefilter("error", RuntimeWarning)
+                with self.assertRaisesRegex(RuntimeError, f"Salida de {head} sin masa"):
+                    self.clf.classify(request())
 
     def test_deterministic(self):
         a, b = self.clf.classify(request(seed=3)), self.clf.classify(request(seed=3))
