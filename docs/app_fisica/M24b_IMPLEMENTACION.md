@@ -85,3 +85,26 @@ Los límites del Runner (`limits.max_pulses_per_stage = 20`, `max_ms_per_stage =
 `cycle_timeout_s = 300`) no se han cambiado. Un ciclo con descartes puede necesitar más de 8 giros de
 200 ms en `buscar` (1 600 ms cada vuelta) y, en «Paso a paso», más de 300 s: si se agotan, el Runner
 **aborta de forma segura**. Ajustarlos es decisión de la operadora en `autonomy.local.json`.
+
+## 3. «Paso a paso» con alternativas (Etapa 3)
+
+* Cada decisión de actuación lleva su **motivo** y hasta 5 **alternativas seguras** ordenadas
+  (`Decision.alternatives`). Ejemplos: acercamiento de reconocimiento ⇒ girar 45° para buscar otra;
+  `MOVE` ⇒ mismo perfil con el pulso más corto medido, ir a otra figura reconocida, girar y buscar;
+  verificación de agarre ⇒ las otras dos clasificaciones.
+* Runner (`control/autonomy.py`): prepara la acción concreta (difusa, validación, presupuesto) y la
+  propone; **Rechazar** propone la siguiente alternativa preparable con la imagen más reciente
+  («Alternativa i de k»); agotadas ⇒ la orden se informa como no ejecutada (`propuesta_rechazada`) y la
+  máquina vuelve a decidir con una imagen nueva. Caducada ⇒ `propuesta_caducada` y se vuelve a proponer
+  con una imagen nueva. **Ni rechazar ni caducar detienen el ciclo ni cuentan como fallo de movimiento.**
+  La aprobación es de un solo uso y se revalida (imagen fresca, mismo objetivo) antes de enviar; el
+  latido y el informe de actividad siguen durante la espera; STOP/Esc cancelan al instante. Aprobar una
+  alternativa la adopta mediante `on_alternative`; si la máquina no la reconoce, el Runner aborta sin
+  enviar.
+* `ArmSequencer`: conserva solo alternativas que no exigen mover la base y cumplen las reglas de
+  cierre; una orden de base rechazada/caducada se vuelve a proponer (no se envió: no es reenvío).
+* `limits.approval_ttl_s` por defecto pasa de 5 s a **30 s** (rango validado 0,5–60 s).
+* Pestaña Automático: cámara primero; franja de etapas con «Buscar estación»; propuesta con etapa,
+  acción, **motivo**, «Alternativa i de k», caducidad y botones Aprobar/Rechazar; **último resultado** del
+  ciclo (`completado`, `sin_figuras`, `estacion_no_encontrada`, `abortado` con su motivo); recordatorio
+  del procedimiento P0 en el panel y en la confirmación de inicio.

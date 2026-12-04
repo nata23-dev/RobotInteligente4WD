@@ -355,6 +355,9 @@ class Proposal:
     servo: ServoIntent | None
     reason: str
     frame_id: int
+    # M24b (Etapa 3): «Alternativa index+1 de total» (0 = la propuesta principal).
+    index: int = 0
+    total: int = 1
 
 
 class ProposalBox:
@@ -469,6 +472,19 @@ class _Finish(Exception):
     def __init__(self, state: RunnerState, reason: str):
         super().__init__(reason)
         self.state, self.reason = state, reason
+
+
+@dataclass(frozen=True)
+class _Plan:
+    """Acción concreta preparada (aún sin enviar)."""
+
+    decision: Decision
+    kind: str  # 'drive' | 'servo' | 'enable'
+    pattern: str | None
+    ms: int | None
+    servo: ServoIntent | None
+    target: "_Target | None"
+    fuzzy: FuzzyOutput | None
 
 
 @dataclass
@@ -817,27 +833,60 @@ class AutonomyRunner:
         if kind is ActionKind.WAIT:
             self._record(started, decision)
             return
-        if kind is ActionKind.MOVE:
-            self._move(percept, decision, started)
-        elif kind is ActionKind.PULSE:
-            self._pulse(percept, decision, started)
+        self._actuate(percept, decision, started)
+
+    # -- actuación: preparar → (aprobar) → ejecutar ---------------------------
+
+    def _actuate(self, percept, decision, started):
+        """Prepara la acción concreta de ``decision``; en «Paso a paso» la propone
+        (y, si la operadora la rechaza, sus alternativas en orden); la ejecuta."""
+        plan = self._prepare(percept, decision, started, primary=True)
+        if plan is None:
+            return
+        if self.mode == "propuesta":
+            percept, plan = self._approve(percept, decision, plan, started)
+            if plan is None:
+                return
+        self._execute(percept, plan, started)
+
+    def _prepare(self, percept, decision, started, primary):
+        if decision.kind is ActionKind.MOVE:
+            return self._prepare_move(percept, decision, started, primary)
+        if decision.kind is ActionKind.PULSE:
+            return self._prepare_pulse(decision)
+        return self._prepare_servo(decision)
+
+    def _execute(self, percept, plan, started):
+        if plan.kind == "drive" and plan.decision.kind is ActionKind.MOVE:
+            self._execute_move(percept, plan, started)
+        elif plan.kind == "drive":
+            self._execute_pulse(percept, plan, started)
         else:
-            self._servo(percept, decision, started)
+            self._execute_servo(percept, plan, started)
 
     # -- movimiento ----------------------------------------------------------
 
-    def _move(self, percept, decision, started):
-        s = self.settings
+    def _prepare_move(self, percept, decision, started, primary):
+        """Objetivo + difusa + validación + presupuesto. ``None`` si no hay pulso.
+
+        Para la decisión principal, un objetivo ausente o una difusa que no mueve
+        se registran e informan a la heurística (como siempre). Para una
+        alternativa simplemente no se propone."""
         target = self._target(percept, decision)
         if target is None:
-            self._record(started, decision, notes=("objetivo_ausente_en_percepcion",))
-            self._not_executed(decision, "objetivo_ausente_en_percepcion", started)
-            self._lost_frame("objetivo_perdido_repetidamente")
-            return
-        self._lost = 0
-        if target.key != self._last_target_key:
-            self._last_motion = None  # la histéresis no se arrastra entre objetivos
-            self._last_target_key = target.key
+            if primary:
+                self._record(started, decision, notes=("objetivo_ausente_en_percepcion",))
+                self._not_executed(decision, "objetivo_ausente_en_percepcion", started)
+                self._lost_frame("objetivo_perdido_repetidamente")
+            return None
+        if primary:
+            self._lost = 0
+            if target.key != self._last_target_key:
+                self._last_motion = None  # la histéresis no se arrastra entre objetivos
+                self._last_target_key = target.key
+            last = self._last_motion
+        else:
+            last = self._last_motion if target.key == self._last_target_key else None
         usable = self._pulse_table.usable_patterns() if self._pulse_table is not None else ()
         try:
             fuzzy_input = FuzzyInput(
@@ -846,7 +895,7 @@ class AutonomyRunner:
                 proximity=target.proximity,
                 caps=decision.caps,
                 min_effective_ms={p: self._pulse_table.min_effective_ms(p) for p in usable},
-                last=self._last_motion,
+                last=last,
             )
         except (TypeError, ValueError):
             self._abort("entrada_difusa_invalida")
@@ -858,20 +907,22 @@ class AutonomyRunner:
             self._abort("salida_difusa_invalida")
         if out.status != "mover":
             # zona_muerta / en_rango / precision_insuficiente / sin_datos ⇒ no se mueve.
-            self._record(started, decision, out, notes=(f"difusa:{out.status}",))
-            self._not_executed(decision, f"difusa:{out.status}", self._now())
-            return
+            if primary:
+                self._record(started, decision, out, notes=(f"difusa:{out.status}",))
+                self._not_executed(decision, f"difusa:{out.status}", self._now())
+            return None
         pattern, ms = out.motion.pattern, out.motion.ms
         self._validate_motion(decision, pattern, ms, usable)
         self._check_budget(decision.stage, ms)
-        if self.mode == "propuesta":
-            percept = self._await_approval(
-                percept, decision, target, "drive", pattern=pattern, ms=ms
-            )
-            if percept is None:
-                self._record(started, decision, out, notes=("propuesta_no_ejecutada",))
-                return
-            target = self._target(percept, decision)
+        return _Plan(decision, "drive", pattern, ms, None, target, out)
+
+    def _execute_move(self, percept, plan, started):
+        s = self.settings
+        decision, out, pattern, ms = plan.decision, plan.fuzzy, plan.pattern, plan.ms
+        target = plan.target
+        if target.key != self._last_target_key:  # alternativa aprobada con otro objetivo
+            self._last_motion = None
+            self._last_target_key = target.key
         note = self._presend(percept)
         before = (percept, target)
         submitted_at = self._now()
@@ -965,15 +1016,14 @@ class AutonomyRunner:
             # Fuera de los puntos medidos: nunca se extrapola.
             self._abort("pulso_fuera_del_rango_medido")
 
-    def _pulse(self, percept, decision, started):
+    def _prepare_pulse(self, decision):
         pattern, ms = decision.motion.pattern, decision.motion.ms
         self._validate_pulse(decision, pattern, ms)
         self._check_budget(decision.stage, ms)
-        if self.mode == "propuesta":
-            percept = self._await_approval(percept, decision, None, "drive", pattern=pattern, ms=ms)
-            if percept is None:
-                self._record(started, decision, notes=("propuesta_no_ejecutada",))
-                return
+        return _Plan(decision, "drive", pattern, ms, None, None, None)
+
+    def _execute_pulse(self, percept, plan, started):
+        decision, pattern, ms = plan.decision, plan.pattern, plan.ms
         note = self._presend(percept)
         submitted_at = self._now()
         self._count(decision.stage, ms)
@@ -1240,7 +1290,7 @@ class AutonomyRunner:
 
     # -- servos (sin retroalimentación de posición) --------------------------
 
-    def _servo(self, percept, decision, started):
+    def _prepare_servo(self, decision):
         intent = decision.servo
         spec = self.settings.servos.get(intent.name)
         kind = "enable" if decision.kind is ActionKind.ENABLE_SERVO else "servo"
@@ -1250,11 +1300,11 @@ class AutonomyRunner:
             # El rango calibrado lo valida el Runner; nunca se recorta.
             self._abort("angulo_fuera_de_limites")
         self._check_budget(decision.stage, 0)
-        if self.mode == "propuesta":
-            percept = self._await_approval(percept, decision, None, kind, servo=intent)
-            if percept is None:
-                self._record(started, decision, notes=("propuesta_no_ejecutada",))
-                return
+        return _Plan(decision, kind, None, None, intent, None, None)
+
+    def _execute_servo(self, percept, plan, started):
+        decision, intent, kind = plan.decision, plan.servo, plan.kind
+        spec = self.settings.servos[intent.name]
         note = self._presend(percept)
         notes = [NOTE_NO_POSITION, NOTE_ANGLE_NOT_MEASURED]
         if intent.name == "garra":
@@ -1307,25 +1357,76 @@ class AutonomyRunner:
         )
         self._deliver(started, decision, None, outcome)
 
-    # -- propuesta -----------------------------------------------------------
+    # -- propuesta («Paso a paso») ---------------------------------------------
 
-    def _await_approval(self, percept, decision, target, kind, pattern=None, ms=None, servo=None):
-        """Publica la propuesta y espera UNA aprobación humana. Tras aprobar se
-        revalida la percepción; devuelve el fotograma revalidado o ``None``
-        si la propuesta se rechazó, caducó o dejó de describir la escena."""
+    def _approve(self, percept, decision, plan, started):
+        """Propone la principal y, tras cada rechazo, la siguiente alternativa
+        preparable. Devuelve ``(fotograma revalidado, plan aprobado)`` o
+        ``(None, None)``. Rechazar o caducar NUNCA aborta ni cuenta como fallo
+        de movimiento: se informa como no ejecutada y la heurística vuelve a
+        decidir con una imagen nueva. La aprobación es de un solo uso."""
+        hook = getattr(self._decide, "on_alternative", None)
+        alternatives = tuple(decision.alternatives) if hook is not None else ()
+        total = 1 + len(alternatives)
+        index, current, shown = 0, plan, percept
+        while True:
+            verdict, proposal = self._propose(shown, current, index, total)
+            if verdict == "aprobada":
+                break
+            if verdict == "caducada":
+                self._not_executed(decision, "propuesta_caducada", self._now())
+                self._record(started, decision, notes=("propuesta_no_ejecutada",
+                                                       "propuesta_caducada"))
+                return None, None
+            # Rechazada: siguiente alternativa preparable (con la imagen más reciente).
+            current = None
+            while index + 1 < total and current is None:
+                index += 1
+                latest = self._latest()
+                if latest is not None and self._fresh(latest, self._now()):
+                    shown = latest
+                current = self._prepare(shown, alternatives[index - 1], started, primary=False)
+            if current is None:
+                self._not_executed(decision, "propuesta_rechazada", self._now())
+                self._record(started, decision, notes=("propuesta_no_ejecutada",
+                                                       "propuesta_rechazada"))
+                return None, None
+        latest = self._revalidate(current, proposal)
+        if latest is None:
+            self._not_executed(decision, "propuesta_invalidada_por_revalidacion", self._now())
+            self._record(started, decision, notes=("propuesta_no_ejecutada",))
+            return None, None
+        if index > 0:
+            try:
+                adopted = hook(current.decision, self._now())
+            except Exception as exc:
+                self._abort(f"excepcion_en_decide:{type(exc).__name__}")
+            if adopted is False:
+                self._abort("alternativa_no_reconocida_por_la_heuristica")
+        if current.target is not None:
+            found = self._target(latest, current.decision)
+            current = _Plan(current.decision, current.kind, current.pattern, current.ms,
+                            current.servo, found, current.fuzzy)
+        return latest, current
+
+    def _propose(self, percept, plan, index, total):
+        """Publica UNA propuesta y espera la decisión humana (latido y actividad
+        siguen; STOP/cancelación la cortan al instante)."""
         s = self.settings
         now = self._now()
         proposal = Proposal(
             id=secrets.token_hex(12),
             created_at=now,
             expires_at=now + s.approval_ttl_s,
-            stage=decision.stage,
-            kind=kind,
-            pattern=pattern,
-            ms=ms,
-            servo=servo,
-            reason=decision.reason,
+            stage=plan.decision.stage,
+            kind=plan.kind,
+            pattern=plan.pattern,
+            ms=plan.ms,
+            servo=plan.servo,
+            reason=plan.decision.reason,
             frame_id=percept.identity.frame_id,
+            index=index,
+            total=total,
         )
         self.proposals.publish(proposal)
         self.state = RunnerState.ESPERANDO_APROBACION
@@ -1334,17 +1435,18 @@ class AutonomyRunner:
                 self._check()
                 self._activity()
                 verdict = self.proposals.take(proposal.id)
-                if verdict == "aprobada":
-                    break
-                if verdict in ("rechazada", "caducada"):
-                    self._not_executed(decision, f"propuesta_{verdict}", self._now())
-                    return None
+                if verdict != "pendiente":
+                    return verdict, proposal
                 self._cancel.wait(WAIT_SLICE_S)
         finally:
             self.proposals.clear()
             if self.state is RunnerState.ESPERANDO_APROBACION:
                 self.state = RunnerState.EJECUTANDO
-        # Revalidación posterior a la confirmación: la escena debe seguir igual.
+
+    def _revalidate(self, plan, proposal):
+        """Tras aprobar, la escena debe seguir igual (fotograma fresco no anterior
+        a la propuesta y, si hay objetivo, en la misma posición). ``None`` si no."""
+        s = self.settings
         latest = self._latest()
         now = self._now()
         valid = (
@@ -1352,15 +1454,15 @@ class AutonomyRunner:
             and self._fresh(latest, now)
             and latest.identity.frame_id >= proposal.frame_id
         )
+        target = plan.target
         if valid and target is not None:
-            current = self._target(latest, decision)
+            current = self._target(latest, plan.decision)
             valid = (
                 current is not None
                 and abs(current.ex - target.ex) < s.rest_epsilon
                 and abs(current.size_norm - target.size_norm) < s.rest_epsilon
             )
         if not valid:
-            self._not_executed(decision, "propuesta_invalidada_por_revalidacion", now)
             return None
         self._last_frame_id = max(self._last_frame_id, latest.identity.frame_id)
         return latest

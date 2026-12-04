@@ -357,8 +357,11 @@ def summarize_record(record) -> dict:
         "marker_id": d.marker_id if d else None,
         "caps_max_ms": d.caps.max_ms if d and d.caps else None,
         "fuzzy_status": f.status if f else None,
-        "pattern": f.motion.pattern if f and f.motion else None,
-        "ms": f.motion.ms if f and f.motion else None,
+        # M24b: un PULSE trae su patrón y duración en la decisión (sin difusa).
+        "pattern": (f.motion.pattern if f and f.motion
+                    else d.motion.pattern if d and d.motion else None),
+        "ms": f.motion.ms if f and f.motion else d.motion.ms if d and d.motion else None,
+        "alternatives": len(d.alternatives) if d else 0,
         "outcome": o.status if o else None,
         "evidence": o.evidence if o else None,
         "notes": tuple(record.notes) + (tuple(o.notes) if o else ()),

@@ -26,21 +26,35 @@ MODE_LABELS = {
 MODE_BY_LABEL = {text: mode for mode, text in MODE_LABELS.items()}
 STAGE_TEXT = {
     "buscar": "Buscar", "reconocer": "Reconocer", "alinear": "Alinear",
-    "aproximar": "Aproximar", "recoger": "Recoger", "transportar": "Transportar",
+    "aproximar": "Aproximar", "recoger": "Recoger", "buscar_estacion": "Buscar estación",
+    "transportar": "Transportar",
     "depositar": "Depositar", "verificar": "Verificar", "completado": "Completado",
     "abortado": "Abortado", "inactivo": "Inactivo", "pausado": "Pausado",
 }
 STAGE_STRIP = tuple((key, STAGE_TEXT[key]) for key in (
     "buscar", "reconocer", "alinear", "aproximar",
-    "recoger", "transportar", "depositar", "verificar",
+    "recoger", "buscar_estacion", "transportar", "depositar",
 ))
+# M24b: recordatorio del procedimiento con el que la operadora contiene P0.
+P0_REMINDER = ("Antes de iniciar (P0): encender el robot con las ruedas en el aire, esperar a "
+               "que la rueda se detenga y solo entonces apoyarlo en el suelo.")
+RESULT_TEXT = {
+    "completado": "Completado: pieza soltada en su estación (depósito no verificado "
+                  "físicamente)",
+    "sin_figuras": "Sin figuras: 360° sin encontrar piezas no descartadas",
+    "estacion_no_encontrada": "Estación no encontrada: detenido sujetando la pieza",
+    "abortado": "Abortado",
+}
 TERMINAL_RUNNER_STATES = ("completado", "abortado", "cancelado", "error")
 START_CONFIRM = {
     "propuesta": ("Se armará una sesión AUTÓNOMA en el robot físico (modo Paso a paso). "
-                  "Cada acción se propondrá en pantalla y solo se ejecutará con aprobación."
+                  "Cada acción se propondrá en pantalla y solo se ejecutará con aprobación; "
+                  "si la rechaza se propondrá la siguiente alternativa."
+                  "\n\n" + P0_REMINDER +
                   "\n\nCompruebe el área y tenga el STOP a mano.\n\n¿Iniciar?"),
     "hardware": ("Se armará una sesión AUTÓNOMA en el robot físico (modo Automático). "
                  "El robot ejecutará el ciclo completo sin aprobación por pulso."
+                 "\n\n" + P0_REMINDER +
                  "\n\nCompruebe el área y tenga el STOP a mano.\n\n¿Iniciar?"),
 }
 PAUSE_TOOLTIP = ("Sin pausa segura en esta versión: reanudar exigiría reverificar "
@@ -170,6 +184,11 @@ class AutomaticTab(ttk.Frame):
         self.gates_label = label(body, textvariable=self.gates_var, wraplength=230,
                                  justify="left", style="Muted.TLabel")
         self.gates_label.pack(anchor="w", fill="x")
+        label(body, P0_REMINDER, wraplength=230, justify="left",
+              style="Muted.TLabel").pack(anchor="w", fill="x", pady=(6, 0))
+        self.result_var = tk.StringVar(value="Último resultado: ninguno en esta sesión")
+        label(body, textvariable=self.result_var, wraplength=230,
+              justify="left").pack(anchor="w", fill="x", pady=(6, 0))
         # Propuesta: UNA acción concreta por aprobación (un solo uso, con caducidad).
         self.proposal_box = ttk.Frame(body, style="Surface.TFrame")
         self.proposal_box.pack(fill="x", pady=(8, 0))
@@ -408,6 +427,12 @@ class AutomaticTab(ttk.Frame):
         gate_lines += [f"! {gate_text(c)}" for c in gates["warnings"]]
         set_value(self.gates_var, "\n".join(gate_lines) or "Sin bloqueos para este modo.")
         self._render_proposal()
+        behavior = status.get("behavior")
+        if behavior and behavior.get("result"):
+            text = RESULT_TEXT.get(behavior["result"], behavior["result"])
+            reason = behavior.get("reason") or ""
+            set_value(self.result_var, f"Último resultado: {text}"
+                                       + (f"\n{reason}" if reason else ""))
         if runner is not None:
             set_value(self.cycle_var, f"Ciclo {last['cycle'] if last else 0} · "
                                       f"{STAGE_TEXT.get(stage, stage or 'sin etapa')}")
@@ -429,8 +454,14 @@ class AutomaticTab(ttk.Frame):
                   else f"{proposal.kind} {proposal.servo.name} {proposal.servo.degrees}°"
                   if proposal.servo else proposal.kind)
         remaining = max(0.0, proposal.expires_at - time.monotonic())
-        set_value(self.proposal_var, f"Propuesta ({STAGE_TEXT.get(proposal.stage.value, '')}): "
-                                     f"{action}\n{proposal.reason} · caduca en {remaining:.0f} s")
+        index, total = getattr(proposal, "index", 0), getattr(proposal, "total", 1)
+        which = "propuesta principal" if index == 0 else "alternativa"
+        if total > 1:
+            which += f" · Alternativa {index + 1} de {total}"
+        set_value(self.proposal_var,
+                  f"Propuesta ({STAGE_TEXT.get(proposal.stage.value, '')}, {which}): "
+                  f"{action}\nMotivo: {proposal.reason}\nCaduca en {remaining:.0f} s · "
+                  "Rechazar propone la siguiente alternativa (no detiene el ciclo)")
         self._proposal_id = proposal.id
         self.approve.state(["!disabled"])
         self.reject.state(["!disabled"])

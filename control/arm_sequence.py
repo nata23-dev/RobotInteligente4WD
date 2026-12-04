@@ -34,13 +34,19 @@ Reglas de seguridad añadidas (defensa en profundidad, además de I3 de M4):
   ángulo. Con cámara real, sin ángulo para la forma ⇒ ``ABORT`` (nunca se usa el
   cierre total de 35° ni un plan genérico sobre una pieza).
 * Nunca se reintenta: un resultado de base rechazado, cancelado o sin ACK ⇒
-  ``ABORT`` terminal; una orden de base no ejecutada (propuesta rechazada) ⇒
-  ``ABORT``. En modo sombra (sin envío) la secuencia se da por simulada.
+  ``ABORT`` terminal. **M24b (Etapa 3):** una orden de base que la operadora
+  rechaza o deja caducar en «Paso a paso» NO se envió: no aborta; se vuelve a
+  proponer con una imagen nueva (no es un reenvío). Cualquier otra orden de base
+  no ejecutada ⇒ ``ABORT``.
+* «Paso a paso» con alternativas: las alternativas de la heurística solo se
+  conservan si NO exigen mover la base y, si cierran la garra, cumplen las
+  mismas reglas de cierre; ``on_alternative`` se reenvía a la heurística.
 """
 
 from __future__ import annotations
 
 from collections.abc import Mapping
+import dataclasses
 from dataclasses import dataclass
 import math
 import threading
@@ -255,13 +261,14 @@ class ArmSequencer:
         self._ready_at = ack + settle + SERVO_MARGIN_S + self.settings.camera_latency_s
         return None
 
-    def _close_guard(self, decision, percept):
-        """Cierre de garra solo con forma confirmada y su ángulo (I3 + M10).
+    def _close_problem(self, decision):
+        """Motivo por el que ``decision`` no puede cerrar la garra (o ``None``).
 
         Un cierre es una orden de garra MENOR que el último objetivo de garra
         aceptado (tras activar, HOME 60°). Abrir (depositar, soltar) nunca se bloquea.
         """
-        if decision.kind is not ActionKind.SERVO or decision.servo is None                 or decision.servo.name != GRIPPER:
+        if decision.kind is not ActionKind.SERVO or decision.servo is None \
+                or decision.servo.name != GRIPPER:
             return None
         degrees = decision.servo.degrees
         reference = self._gripper if self._gripper is not None else GRIPPER_HOME_DEG
@@ -269,19 +276,45 @@ class ArmSequencer:
             return None
         label = getattr(self.state, "target_label", None)
         if decision.stage is not S.RECOGER or label not in SHAPES:
-            return self._abort("cierre_sin_forma_confirmada: la garra no se cierra sin forma "
-                               "confirmada")
+            return "cierre_sin_forma_confirmada: la garra no se cierra sin forma confirmada"
         if degrees <= GRIPPER_FULL_CLOSE_DEG:
-            return self._abort(f"cierre_total_prohibido: {degrees}° es el cierre total; nunca "
-                               "se ordena sobre una pieza en automático")
+            return (f"cierre_total_prohibido: {degrees}° es el cierre total; nunca se ordena "
+                    "sobre una pieza en automático")
         closes = self.settings.grip_close_by_shape
         if label in closes:
             if degrees != closes[label]:
-                return self._abort(f"cierre_inconsistente: {label} exige {closes[label]}°, "
-                                   f"se pidió {degrees}°")
+                return (f"cierre_inconsistente: {label} exige {closes[label]}°, se pidió "
+                        f"{degrees}°")
             return None
-        return self._abort(f"cierre_sin_angulo_por_figura: {label} sin ángulo de cierre "
-                           "configurado (no se usa un plan genérico sobre una pieza)")
+        return (f"cierre_sin_angulo_por_figura: {label} sin ángulo de cierre configurado (no "
+                "se usa un plan genérico sobre una pieza)")
+
+    def _close_guard(self, decision, percept):
+        """Cierre de garra solo con forma confirmada y su ángulo (I3 + M10)."""
+        problem = self._close_problem(decision)
+        return None if problem is None else self._abort(problem)
+
+    def _required_base(self, decision) -> int:
+        """Posición de base que exigiría ``decision`` (sin cambiar el estado)."""
+        committed = self._committed or self._needs_grasp(decision)
+        if decision.stage in DETECT_STAGES:
+            committed = False
+        if decision.stage in GRASP_STAGES:
+            committed = True
+        return self.settings.grasp_deg if committed else self.settings.detect_deg
+
+    def _safe_alternatives(self, decision):
+        """Solo alternativas que no muevan la base ni violen las reglas de cierre."""
+        if not decision.alternatives:
+            return decision
+        kept = tuple(
+            alt for alt in decision.alternatives
+            if self._required_base(alt) == self._commanded and self._close_problem(alt) is None
+        )
+        if len(kept) == len(decision.alternatives):
+            return decision
+        self.notes.append(f"alternativas_filtradas:{len(decision.alternatives) - len(kept)}")
+        return dataclasses.replace(decision, alternatives=kept)
 
     def __call__(self, percept, last_outcome, now) -> Decision:
         with self._lock:
@@ -339,18 +372,35 @@ class ArmSequencer:
                 if hook is not None:
                     hook(decision, "brazo:cierre_bloqueado", now)
                 return guard
+            decision = self._safe_alternatives(decision)
             self.last_decision = decision
             return decision
 
     def on_not_executed(self, decision, reason, now) -> None:
-        """Gancho del Runner. Las órdenes propias no ejecutadas no se reintentan."""
+        """Gancho del Runner. Una orden de base rechazada o caducada en «Paso a
+        paso» no se envió: se volverá a proponer con una imagen nueva. Cualquier
+        otra orden propia no ejecutada termina la secuencia (sin reintento)."""
         with self._lock:
             order = self._pending
-            if order is not None and decision is order.decision:
+            if order is not None and (decision is order.decision or decision == order.decision):
                 self._pending = None
+                if str(reason).startswith("propuesta_"):
+                    self.notes.append(f"base_no_aprobada:{reason}")
+                    return
                 self._abort_reason = self._abort_reason or (
                     f"orden_de_base_no_ejecutada: {reason} (sin reintento)")
                 return
             hook = getattr(self._machine, "on_not_executed", None)
             if hook is not None:
                 hook(decision, reason, now)
+
+    def on_alternative(self, decision, now) -> bool:
+        """«Paso a paso»: la operadora aprobó una alternativa de la heurística."""
+        with self._lock:
+            if self._abort_reason is not None:
+                return False
+            hook = getattr(self._machine, "on_alternative", None)
+            if hook is None or self._required_base(decision) != self._commanded \
+                    or self._close_problem(decision) is not None:
+                return False
+            return bool(hook(decision, now))

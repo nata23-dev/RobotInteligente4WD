@@ -843,6 +843,7 @@ class Application:
             "last": None,
             "target": None,
             "world": None,
+            "behavior": None,
         }
         records = list(self.autonomy_records)[-1:]
         if records:
@@ -854,6 +855,15 @@ class Application:
                 "provenance": "camara_real",
             }
             status["target"] = session.target_view(status["last"])
+            # M24b: resultado del comportamiento físico (hechos de la máquina).
+            machine = getattr(session.decide, "machine", None)
+            if machine is not None and hasattr(machine, "result"):
+                st = getattr(machine, "state", None)
+                status["behavior"] = {
+                    "result": machine.result,
+                    "reason": getattr(st, "result_reason", None),
+                    "stage": machine.stage.value,
+                }
         return status
 
     def close(self):

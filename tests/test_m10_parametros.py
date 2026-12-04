@@ -377,8 +377,19 @@ class ArmSequenceTest(unittest.TestCase):
     def test_not_executed_base_order_aborts(self):
         seq = ArmSequencer(FakeMachine(), settings())
         d1 = seq(pct(ident(1, 100.0)), None, 100.0)
-        seq.on_not_executed(d1, "propuesta_rechazada", 100.1)
+        seq.on_not_executed(d1, "orden_no_ejecutada_por_otro_motivo", 100.1)
         self.assertIs(seq(pct(ident(2, 100.2)), None, 100.2).kind, ActionKind.ABORT)
+
+    def test_rejected_or_expired_base_proposal_is_proposed_again(self):
+        # M24b (Etapa 3): rechazar o dejar caducar una propuesta no detiene el ciclo;
+        # la orden no se envió, así que volver a proponerla no es un reenvío.
+        for reason in ("propuesta_rechazada", "propuesta_caducada"):
+            with self.subTest(reason=reason):
+                seq = ArmSequencer(FakeMachine(), settings())
+                d1 = seq(pct(ident(1, 100.0)), None, 100.0)
+                seq.on_not_executed(d1, reason, 100.1)
+                d2 = seq(pct(ident(2, 100.2)), None, 100.2)
+                self.assertEqual((d2.kind, d2.servo), (d1.kind, d1.servo))
 
     def test_heuristic_not_executed_is_forwarded(self):
         machine = FakeMachine()

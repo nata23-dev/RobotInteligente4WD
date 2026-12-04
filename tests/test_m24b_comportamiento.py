@@ -459,6 +459,36 @@ class FullCycleTest(unittest.TestCase):
         self.assertLessEqual(events.count("no_sujeta_cerca") + events.count("no_sujeta_lejos"), 3)
 
 
+class OperatorCorrectionTest(unittest.TestCase):
+    def test_operator_corrects_held_to_not_held_near_through_arm_sequencer(self):
+        # Etapa 3: con umbrales sin calibrar la verificación se propone; la operadora
+        # elige la alternativa «NO sujeta, cerca» y la máquina abre y vuelve a cerrar.
+        world = SceneWorld([cube(bearing=8.0, size=0.18)], stations=((0, 90.0, 0.12),))
+        drv = Driver(world, arm=True)
+        d = drv.run(stop=lambda x: "SUJETA" in x.reason)
+        drv.outcome = None
+        near = next(a for a in d.alternatives if "cerca" in a.reason)
+        self.assertTrue(drv.decide.on_alternative(near, drv.t))
+        drv.outcome = drv._execute(near, None)
+        drv.log.append((near, drv.base))
+        drv.run()
+        events = [e for e in drv.machine.events if e["evento"] == "agarre"]
+        self.assertEqual(events[0]["clasificacion"], "no_sujeta_cerca")
+        closes = [x for x, _ in drv.log if x.servo and x.servo.name == "garra"
+                  and x.servo.degrees == 45 and "intento" in x.reason]
+        self.assertEqual(len(closes), 2)
+        self.assertEqual(drv.machine.result, "completado")
+
+    def test_sequencer_drops_alternatives_that_need_a_base_change(self):
+        world = SceneWorld([cube(bearing=8.0, size=0.18)], stations=((0, 90.0, 0.12),))
+        drv = Driver(world, arm=True)
+        drv.run()
+        for d, base in drv.log:
+            for alt in d.alternatives:
+                if d.stage in (S.RECOGER, S.DEPOSITAR):
+                    self.assertNotIn(alt.stage, (S.BUSCAR, S.RECONOCER, S.BUSCAR_ESTACION))
+
+
 class MissingCalibrationTest(unittest.TestCase):
     def test_missing_grip_geometry_waits_without_aborting(self):
         drv = Driver(SceneWorld([cube()]), cfg=config(grip=False))

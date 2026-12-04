@@ -92,7 +92,9 @@ def defaults() -> dict:
             "max_consecutive_rejections": 2,
             "max_lost_frames": 5,
             "max_percept_age_s": 0.8,
-            "approval_ttl_s": 5.0,
+            # M24b: tiempo razonable para que una persona lea y apruebe en «Paso a paso»
+            # (rango validado 0,5–60 s).
+            "approval_ttl_s": 30.0,
             "arm_authorization_ttl_s": 5.0,
         },
         # Valores conservadores marcados como no calibrados.
