@@ -1,0 +1,6 @@
+test_completion_callback_can_submit_followup (tests.test_dispatcher.DispatcherCompletionTests.test_completion_callback_can_submit_followup) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.043s
+
+OK

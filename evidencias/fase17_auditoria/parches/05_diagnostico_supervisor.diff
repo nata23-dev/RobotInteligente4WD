@@ -1,0 +1,73 @@
+diff --git a/control/command_dispatcher.py b/control/command_dispatcher.py
+index 8187a94..df0df27 100644
+--- a/control/command_dispatcher.py
++++ b/control/command_dispatcher.py
+@@ -564,15 +564,19 @@ class Dispatcher:
+     def _supervise(self):
+         while not self.closed.wait(0.05):
+             with self.safety.lock:
+-                unhealthy = bool(self.safety.session) and (
+-                    not self.worker.is_alive()
+-                    or time.monotonic() - self.safety.controller_at
+-                    > self.config["controller_lease_s"]
+-                    or time.monotonic() - self.last_heartbeat
+-                    > HEARTBEAT_CONFIRMATION_LIMIT_S
+-                )
+-            if unhealthy:
+-                self.stop("Controlador sin señal de salud")
++                if not self.safety.session:
++                    continue
++                now = time.monotonic()
++                reason = None
++                if not self.worker.is_alive():
++                    reason = "Trabajador del despachador detenido"
++                elif now - self.safety.controller_at > self.config["controller_lease_s"]:
++                    reason = "Controlador sin señal de salud"
++                elif now - self.last_heartbeat > HEARTBEAT_CONFIRMATION_LIMIT_S:
++                    reason = "Heartbeat remoto sin confirmación reciente"
++            if reason:
++                self.stop(reason)
++                log.warning("Supervisor solicitó STOP: %s", reason)
+ 
+     def close(self):
+         # Primero se señalan los ganchos (cancelar el Runner); no deben bloquear.
+diff --git a/tests/test_dispatcher.py b/tests/test_dispatcher.py
+index b27888a..62f0b98 100644
+--- a/tests/test_dispatcher.py
++++ b/tests/test_dispatcher.py
+@@ -2,6 +2,7 @@ from concurrent.futures import CancelledError
+ import threading
+ import time
+ import unittest
++from unittest.mock import Mock, patch
+ from app.config import defaults
+ from app.models import Command
+ from control.command_dispatcher import Dispatcher
+@@ -18,6 +19,27 @@ def until(predicate, timeout=2):
+     raise AssertionError('No se cumplió la condición dentro del plazo')
+ 
+ 
++class DispatcherSupervisorTests(unittest.TestCase):
++    def test_supervisor_distinguishes_worker_lease_and_heartbeat(self):
++        for alive, controller_age, heartbeat_age, reason in (
++            (False, 0.0, 0.0, "Trabajador del despachador detenido"),
++            (True, 1.0, 0.0, "Controlador sin señal de salud"),
++            (True, 0.0, 1.0, "Heartbeat remoto sin confirmación reciente"),
++        ):
++            with self.subTest(reason=reason):
++                sim = Simulator()
++                dispatcher = Dispatcher(sim, sim, defaults())
++                dispatcher.safety.session = 1
++                dispatcher.safety.controller_at = 10.0 - controller_age
++                dispatcher.last_heartbeat = 10.0 - heartbeat_age
++                dispatcher.closed.wait = Mock(side_effect=[False, True])
++                dispatcher.worker.is_alive = Mock(return_value=alive)
++                dispatcher.stop = Mock()
++                with patch("control.command_dispatcher.time.monotonic", return_value=10.0):
++                    dispatcher._supervise()
++                dispatcher.stop.assert_called_once_with(reason)
++
++
+ class DispatcherTests(unittest.TestCase):
+     def setUp(self):
+         self.sim = Simulator()

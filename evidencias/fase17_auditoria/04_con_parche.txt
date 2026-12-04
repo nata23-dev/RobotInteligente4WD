@@ -1,0 +1,6 @@
+test_zero_probability_mass_is_reported_before_normalization (tests.test_cnn_classifier.InferenceTest.test_zero_probability_mass_is_reported_before_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+OK

@@ -1,0 +1,60 @@
+diff --git a/ai/cnn_classifier.py b/ai/cnn_classifier.py
+index 78f4f27..e707922 100644
+--- a/ai/cnn_classifier.py
++++ b/ai/cnn_classifier.py
+@@ -643,7 +643,10 @@ class CNNClassifier:
+         probs = probs[0]
+         # Renormaliza en float64 para que la suma sea 1 dentro de la tolerancia del contrato.
+         probs = np.clip(probs, 0.0, 1.0)
+-        probs = probs / probs.sum()
++        shape_mass = probs.sum()
++        if shape_mass <= 0:
++            raise RuntimeError("Salida de forma sin masa de probabilidad positiva")
++        probs = probs / shape_mass
+         label, confidence, margin, accepted, reason = self.decide(probs)
+         details = {"shape_label": label, "shape_confidence": confidence,
+                    "shape_margin": margin, "color_probs": None, "color_candidate": None,
+@@ -651,7 +654,10 @@ class CNNClassifier:
+         color = None
+         if colors is not None:
+             color_probs = np.clip(colors[0], 0.0, 1.0)
+-            color_probs = color_probs / color_probs.sum()
++            color_mass = color_probs.sum()
++            if color_mass <= 0:
++                raise RuntimeError("Salida de color sin masa de probabilidad positiva")
++            color_probs = color_probs / color_mass
+             details["color_probs"] = {c: float(v) for c, v in zip(self.color_classes, color_probs)}
+             if accepted and label in SHAPES:
+                 best, c_conf, c_margin, c_ok, c_reason = self.decide_color(color_probs)
+diff --git a/tests/test_cnn_classifier.py b/tests/test_cnn_classifier.py
+index fa9ccb9..e693b99 100644
+--- a/tests/test_cnn_classifier.py
++++ b/tests/test_cnn_classifier.py
+@@ -13,6 +13,8 @@ import subprocess
+ import sys
+ import tempfile
+ import unittest
++from unittest.mock import patch
++import warnings
+ 
+ import numpy as np
+ 
+@@ -211,6 +213,18 @@ class InferenceTest(unittest.TestCase):
+         self.assertGreaterEqual(out.inference_ms, 0.0)
+         self.assertEqual(out.confidence, max(out.probs.values()))
+ 
++    def test_zero_probability_mass_is_reported_before_normalization(self):
++        zero = np.zeros((1, len(CLASS_LABELS)))
++        one = np.full((1, len(CLASS_LABELS)), 1 / len(CLASS_LABELS))
++        for shape, color, head in ((zero, None, "forma"),
++                                   (one, np.zeros((1, 3)), "color")):
++            with self.subTest(head=head), patch.object(
++                self.clf, "predict_heads", return_value=(shape, color)
++            ), warnings.catch_warnings():
++                warnings.simplefilter("error", RuntimeWarning)
++                with self.assertRaisesRegex(RuntimeError, f"Salida de {head} sin masa"):
++                    self.clf.classify(request())
++
+     def test_deterministic(self):
+         a, b = self.clf.classify(request(seed=3)), self.clf.classify(request(seed=3))
+         self.assertEqual(dict(a.probs), dict(b.probs))

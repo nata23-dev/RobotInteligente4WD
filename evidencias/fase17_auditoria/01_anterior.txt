@@ -1,0 +1,32 @@
+test_dataset_holding_capture_gate_blocks_arm (tests.test_autonomy_runner_session.CaptureGateTests.test_dataset_holding_capture_gate_blocks_arm) ... ok
+test_dispatcher_holding_capture_gate_can_arm (tests.test_autonomy_runner_session.CaptureGateTests.test_dispatcher_holding_capture_gate_can_arm) ... ERROR
+
+======================================================================
+ERROR: test_dispatcher_holding_capture_gate_can_arm (tests.test_autonomy_runner_session.CaptureGateTests.test_dispatcher_holding_capture_gate_can_arm)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\RobotInteligente4WD_wt\M17-Anterior\tests\test_autonomy_runner_session.py", line 168, in test_dispatcher_holding_capture_gate_can_arm
+    result, _ = self.arm_autonomous()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\RobotInteligente4WD_wt\M17-Anterior\tests\test_autonomy_runner_session.py", line 143, in arm_autonomous
+    return self.ctrl.arm_autonomous(auth).result(2), auth
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "C:\RobotInteligente4WD_wt\M17-Anterior\control\command_dispatcher.py", line 538, in _run
+    result = self._execute(gen, command)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\RobotInteligente4WD_wt\M17-Anterior\tests\test_autonomy_runner_session.py", line 112, in spy
+    return original(gen, command)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\RobotInteligente4WD_wt\M17-Anterior\control\command_dispatcher.py", line 376, in _execute
+    raise PermissionError(
+PermissionError: Armado autónomo bloqueado por compuertas: captura_de_dataset_activa
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.076s
+
+FAILED (errors=1)

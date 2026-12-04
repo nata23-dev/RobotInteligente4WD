@@ -1,0 +1,6 @@
+test_waiting_reader_does_not_restore_an_old_frame (tests.test_integration_units.VisionObservationPortTest.test_waiting_reader_does_not_restore_an_old_frame) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.054s
+
+OK

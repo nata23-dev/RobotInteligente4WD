@@ -1,0 +1,19 @@
+test_completion_callback_can_submit_followup (tests.test_dispatcher.DispatcherCompletionTests.test_completion_callback_can_submit_followup) ... ERROR
+
+======================================================================
+ERROR: test_completion_callback_can_submit_followup (tests.test_dispatcher.DispatcherCompletionTests.test_completion_callback_can_submit_followup)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\RobotInteligente4WD_wt\M17-Pruebas\tests\test_dispatcher.py", line 41, in test_completion_callback_can_submit_followup
+    followups[0].result(2)
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+PermissionError: Orden descartada durante captura
+
+----------------------------------------------------------------------
+Ran 1 test in 0.036s
+
+FAILED (errors=1)

@@ -1,0 +1,36 @@
+test_zero_probability_mass_is_reported_before_normalization (tests.test_cnn_classifier.InferenceTest.test_zero_probability_mass_is_reported_before_normalization) ... 
+  test_zero_probability_mass_is_reported_before_normalization (tests.test_cnn_classifier.InferenceTest.test_zero_probability_mass_is_reported_before_normalization) (head='forma') ... ERROR
+  test_zero_probability_mass_is_reported_before_normalization (tests.test_cnn_classifier.InferenceTest.test_zero_probability_mass_is_reported_before_normalization) (head='color') ... ERROR
+
+======================================================================
+ERROR: test_zero_probability_mass_is_reported_before_normalization (tests.test_cnn_classifier.InferenceTest.test_zero_probability_mass_is_reported_before_normalization) (head='forma')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\RobotInteligente4WD_wt\M17-Pruebas\tests\test_cnn_classifier.py", line 226, in test_zero_probability_mass_is_reported_before_normalization
+    self.clf.classify(request())
+  File "C:\RobotInteligente4WD_wt\M17-Pruebas\ai\cnn_classifier.py", line 633, in classify
+    return self.classify_detailed(request)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\RobotInteligente4WD_wt\M17-Pruebas\ai\cnn_classifier.py", line 646, in classify_detailed
+    probs = probs / probs.sum()
+            ~~~~~~^~~~~~~~~~~~~
+RuntimeWarning: invalid value encountered in divide
+
+======================================================================
+ERROR: test_zero_probability_mass_is_reported_before_normalization (tests.test_cnn_classifier.InferenceTest.test_zero_probability_mass_is_reported_before_normalization) (head='color')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\RobotInteligente4WD_wt\M17-Pruebas\tests\test_cnn_classifier.py", line 226, in test_zero_probability_mass_is_reported_before_normalization
+    self.clf.classify(request())
+  File "C:\RobotInteligente4WD_wt\M17-Pruebas\ai\cnn_classifier.py", line 633, in classify
+    return self.classify_detailed(request)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\RobotInteligente4WD_wt\M17-Pruebas\ai\cnn_classifier.py", line 654, in classify_detailed
+    color_probs = color_probs / color_probs.sum()
+                  ~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~
+RuntimeWarning: invalid value encountered in divide
+
+----------------------------------------------------------------------
+Ran 1 test in 0.050s
+
+FAILED (errors=2)

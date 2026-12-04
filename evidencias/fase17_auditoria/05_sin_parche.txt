@@ -1,0 +1,38 @@
+test_supervisor_distinguishes_worker_lease_and_heartbeat (tests.test_dispatcher.DispatcherSupervisorTests.test_supervisor_distinguishes_worker_lease_and_heartbeat) ... 
+  test_supervisor_distinguishes_worker_lease_and_heartbeat (tests.test_dispatcher.DispatcherSupervisorTests.test_supervisor_distinguishes_worker_lease_and_heartbeat) (reason='Trabajador del despachador detenido') ... FAIL
+  test_supervisor_distinguishes_worker_lease_and_heartbeat (tests.test_dispatcher.DispatcherSupervisorTests.test_supervisor_distinguishes_worker_lease_and_heartbeat) (reason='Heartbeat remoto sin confirmación reciente') ... FAIL
+
+======================================================================
+FAIL: test_supervisor_distinguishes_worker_lease_and_heartbeat (tests.test_dispatcher.DispatcherSupervisorTests.test_supervisor_distinguishes_worker_lease_and_heartbeat) (reason='Trabajador del despachador detenido')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\RobotInteligente4WD_wt\M17-Pruebas\tests\test_dispatcher.py", line 40, in test_supervisor_distinguishes_worker_lease_and_heartbeat
+    dispatcher.stop.assert_called_once_with(reason)
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 961, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 949, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: mock('Trabajador del despachador detenido')
+  Actual: mock('Controlador sin señal de salud')
+
+======================================================================
+FAIL: test_supervisor_distinguishes_worker_lease_and_heartbeat (tests.test_dispatcher.DispatcherSupervisorTests.test_supervisor_distinguishes_worker_lease_and_heartbeat) (reason='Heartbeat remoto sin confirmación reciente')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\RobotInteligente4WD_wt\M17-Pruebas\tests\test_dispatcher.py", line 40, in test_supervisor_distinguishes_worker_lease_and_heartbeat
+    dispatcher.stop.assert_called_once_with(reason)
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 961, in assert_called_once_with
+    return self.assert_called_with(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py", line 949, in assert_called_with
+    raise AssertionError(_error_message()) from cause
+AssertionError: expected call not found.
+Expected: mock('Heartbeat remoto sin confirmación reciente')
+  Actual: mock('Controlador sin señal de salud')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=2)

@@ -1,0 +1,7 @@
+test_dataset_holding_capture_gate_blocks_arm (tests.test_autonomy_runner_session.CaptureGateTests.test_dataset_holding_capture_gate_blocks_arm) ... ok
+test_dispatcher_holding_capture_gate_can_arm (tests.test_autonomy_runner_session.CaptureGateTests.test_dispatcher_holding_capture_gate_can_arm) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.065s
+
+OK

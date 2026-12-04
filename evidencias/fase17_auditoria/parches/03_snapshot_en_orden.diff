@@ -1,0 +1,85 @@
+diff --git a/app/autonomy_integration.py b/app/autonomy_integration.py
+index 2092c10..6aeadd3 100644
+--- a/app/autonomy_integration.py
++++ b/app/autonomy_integration.py
+@@ -315,12 +315,12 @@ class VisionObservationPort:
+         return getattr(self._vision, "latest", None)
+ 
+     def latest_percept(self):
+-        result = self._result()
+-        if result is None:
+-            return None
+-        frame, observation = result.frame, result.observation
+-        key = (frame.generation, frame.id, observation.vision_revision)
+         with self._lock:
++            result = self._result()
++            if result is None:
++                return None
++            frame, observation = result.frame, result.observation
++            key = (frame.generation, frame.id, observation.vision_revision)
+             if key == self._key:
+                 if self._error is not None:
+                     raise self._error
+diff --git a/tests/test_integration_units.py b/tests/test_integration_units.py
+index e726925..5b9346f 100644
+--- a/tests/test_integration_units.py
++++ b/tests/test_integration_units.py
+@@ -5,6 +5,9 @@ Evidencia: *probado con fixtures* (datos sintéticos en memoria / temporales).
+ 
+ from __future__ import annotations
+ 
++from concurrent.futures import ThreadPoolExecutor
++from contextlib import contextmanager
++
+ import copy
+ import json
+ from pathlib import Path
+@@ -290,6 +293,48 @@ class VisionObservationPortTest(unittest.TestCase):
+         self.assertEqual(self.builder.calls, 1)
+         self.assertEqual(len({id(p) for p in out}), 1)
+ 
++    def test_waiting_reader_does_not_restore_an_old_frame(self):
++        self.vision.publish(1)
++        waiting = threading.Event()
++        resume = threading.Event()
++        lock = self.port._lock
++        test_thread = threading.current_thread()
++
++        @contextmanager
++        def controlled_lock():
++            if threading.current_thread() is not test_thread:
++                waiting.set()
++                if not resume.wait(3):
++                    raise TimeoutError("Lector de prueba no retomado")
++            with lock:
++                yield
++
++        class LockAtEntry:
++            def __enter__(self):
++                context = controlled_lock()
++                self.contexts.context = context
++                return context.__enter__()
++
++            def __exit__(self, *args):
++                return self.contexts.context.__exit__(*args)
++
++            contexts = threading.local()
++
++        self.port._lock = LockAtEntry()
++        with ThreadPoolExecutor(max_workers=1) as executor:
++            future = executor.submit(self.port.latest_percept)
++            try:
++                self.assertTrue(waiting.wait(2))
++                self.vision.publish(2, seed=1)
++                new = self.port.latest_percept()
++            finally:
++                resume.set()
++            delayed = future.result(2)
++
++        self.assertEqual(new.identity.frame_id, 2)
++        self.assertIs(delayed, new)
++        self.assertEqual(self.builder.calls, 1)
++
+     def test_shape_providers_never_invent(self):
+         self.assertEqual(NoModelShapes()(None), {})
+         self.assertEqual(NoModelShapes().source, "sin_modelo")

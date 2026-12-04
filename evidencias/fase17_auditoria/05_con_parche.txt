@@ -1,0 +1,9 @@
+test_supervisor_distinguishes_worker_lease_and_heartbeat (tests.test_dispatcher.DispatcherSupervisorTests.test_supervisor_distinguishes_worker_lease_and_heartbeat) ... Supervisor solicitó STOP: Trabajador del despachador detenido
+Supervisor solicitó STOP: Controlador sin señal de salud
+Supervisor solicitó STOP: Heartbeat remoto sin confirmación reciente
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+OK

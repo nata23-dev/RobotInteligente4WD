@@ -1,0 +1,14 @@
+test_waiting_reader_does_not_restore_an_old_frame (tests.test_integration_units.VisionObservationPortTest.test_waiting_reader_does_not_restore_an_old_frame) ... FAIL
+
+======================================================================
+FAIL: test_waiting_reader_does_not_restore_an_old_frame (tests.test_integration_units.VisionObservationPortTest.test_waiting_reader_does_not_restore_an_old_frame)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\RobotInteligente4WD_wt\M17-Pruebas\tests\test_integration_units.py", line 335, in test_waiting_reader_does_not_restore_an_old_frame
+    self.assertIs(delayed, new)
+AssertionError: Percept(identity=ObservationIdentity(generation='g1', frame_id=1, vision_revision=0, received_at=5.05, provenance='camara_real', content_digest='c17b8823c58110fa03d9b3b0'), targets=(), markers=(), perception_ms=0.0) is not Percept(identity=ObservationIdentity(generation='g1', frame_id=2, vision_revision=0, received_at=5.1, provenance='camara_real', content_digest='e96bf160a7ae8d27ef27ac47'), targets=(), markers=(), perception_ms=0.0)
+
+----------------------------------------------------------------------
+Ran 1 test in 0.056s
+
+FAILED (failures=1)

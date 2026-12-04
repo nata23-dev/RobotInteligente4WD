@@ -1,0 +1,67 @@
+diff --git a/control/command_dispatcher.py b/control/command_dispatcher.py
+index 8187a94..75cec45 100644
+--- a/control/command_dispatcher.py
++++ b/control/command_dispatcher.py
+@@ -527,6 +527,7 @@ class Dispatcher:
+                     )
+                     continue
+                 self.active = True
++                error = None
+                 try:
+                     if gen != self.safety.generation:
+                         raise PermissionError(
+@@ -537,14 +538,17 @@ class Dispatcher:
+                     start = time.monotonic()
+                     result = self._execute(gen, command)
+                     self.response_ms = (time.monotonic() - start) * 1000
+-                    future.set_result(result)
+-                    log.info("Orden %s completada", command.action)
+                 except Exception as exc:
+                     self._failure(exc)
+-                    future.set_exception(exc)
++                    error = exc
+                 finally:
+                     self.active = False
+                     self.capture_gate.release()
++                if error is not None:
++                    future.set_exception(error)
++                else:
++                    future.set_result(result)
++                    log.info("Orden %s completada", command.action)
+             except PermissionError:
+                 # Lectura cancelada por STOP/cambio de modo/configuración.
+                 continue
+diff --git a/tests/test_dispatcher.py b/tests/test_dispatcher.py
+index b27888a..987de53 100644
+--- a/tests/test_dispatcher.py
++++ b/tests/test_dispatcher.py
+@@ -18,6 +18,29 @@ def until(predicate, timeout=2):
+     raise AssertionError('No se cumplió la condición dentro del plazo')
+ 
+ 
++class DispatcherCompletionTests(unittest.TestCase):
++    def test_completion_callback_can_submit_followup(self):
++        sim = Simulator()
++        dispatcher = Dispatcher(sim, sim, defaults())
++        controller = Controller(dispatcher)
++        controller.change_mode("manual")
++        controller.tick()
++        completed = dispatcher.submit(Command("verify"))
++        followups = []
++        callback_done = threading.Event()
++
++        def follow_up(_):
++            followups.append(dispatcher.submit(Command("verify")))
++            callback_done.set()
++
++        completed.add_done_callback(follow_up)
++        self.addCleanup(dispatcher.close)
++        dispatcher.start()
++        completed.result(2)
++        self.assertTrue(callback_done.wait(2))
++        followups[0].result(2)
++
++
+ class DispatcherTests(unittest.TestCase):
+     def setUp(self):
+         self.sim = Simulator()
