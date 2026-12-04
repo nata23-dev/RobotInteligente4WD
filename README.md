@@ -1,6 +1,6 @@
 # Robot Inteligente 4WD
 
-Proyecto escolar de control y visión para un robot Mecanum con ESP32 principal, ESP32-CAM y brazo de altura fija. La aplicación de escritorio Windows permite supervisión, control manual, calibración HSV y captura/revisión de imágenes. **CNN, lógica difusa, heurística ejecutable y autonomía todavía no están implementadas ni validadas.**
+Proyecto escolar de control, visión e Inteligencia Artificial para un robot Mecanum con ESP32 principal, ESP32-CAM y brazo de 2 GDL. La aplicación de escritorio Windows integra en un solo programa: **heurística y máquina de estados**, **procesamiento de imágenes (HSV y ArUco)**, **redes neuronales convolucionales (CNN de forma y color)**, **lógica difusa (Mamdani + centroide)**, autonomía segura, simulación E2E, calibración y gestión de dataset. Consulte `docs/` para las cifras exactas y el nivel de evidencia (simulación, dataset real o hardware) de cada módulo.
 
 ## Estado y fuente central
 
@@ -70,7 +70,7 @@ La suite conserva las **184 pruebas de referencia** y añade pruebas de polític
 - `docs/prompts/`: instrucciones históricas del operador, no órdenes vigentes para agentes. No comenzar M0/M1 por encontrarlos allí.
 - `docs/recursos/estaciones_aruco.pdf`: marcadores imprimibles; `recursos/visuales/descarga.svg`: recurso visual aportado.
 
-Documentación técnica: [arquitectura](docs/ARQUITECTURA.md), [API](docs/CONTRATO_API.md), [plan de fases](docs/PLAN_FASE03.md), [validación 03.4-R](docs/VALIDACION_FASE03_4R.md). El [README anterior](docs/historico/README_preconsolidacion_2026_11_29.md) queda como archivo histórico, con una política de publicación anterior ya sustituida.
+Documentación técnica: [arquitectura](docs/ARQUITECTURA.md), [API](docs/CONTRATO_API.md), [CNN de forma y color](docs/CNN_FORMA_COLOR.md), [lógica difusa](docs/LOGICA_DIFUSA.md), [heurística y simulación](docs/HEURISTICA_Y_SIMULACION.md), [simulación E2E](docs/SIMULACION_E2E_FINAL.md), [autonomía](docs/AUTONOMIA_RUNNER.md), [calibración física](docs/CALIBRACION_FISICA_2026_12_02.md), [empaquetado de entrega](docs/ENTREGA.md), [plan de fases](docs/PLAN_FASE03.md), [validación 03.4-R](docs/VALIDACION_FASE03_4R.md). El [README anterior](docs/historico/README_preconsolidacion_2026_11_29.md) queda como archivo histórico, con una política de publicación anterior ya sustituida.
 
 ## Colaboración
 
