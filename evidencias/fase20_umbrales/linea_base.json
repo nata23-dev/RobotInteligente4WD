@@ -1,0 +1,46 @@
+{
+  "etapa": 0,
+  "rama": "feat/fase-20-umbrales-cnn",
+  "commit_base": "355fdd1",
+  "worktree": "C:/RobotInteligente4WD_wt/Umbrales",
+  "datos_worktree": "C:/RobotInteligente4WD_wt/Datos",
+  "datos_commit": "42174b08f21adf8316f80ca919d06e598150a36a",
+  "huellas_iniciales_sha256": {
+    "dataset": {
+      "sha256": "c182d6035a8bd889575768bfe8e8e7accdd7afd5a35c210b08838c38a8c5a54b",
+      "files": 2824
+    },
+    "dataset/metadata": {
+      "sha256": "5ab0cd925ffa3f27c712fb70c0c0e9fd98fbbc7d1d47414b13476d9ce61ecd68",
+      "files": 6
+    },
+    "models": {
+      "sha256": "d1f2612684f6110cf82e9714dd9671b48639856c6a6ae1ffa40890c73af79aae",
+      "files": 180
+    }
+  },
+  "suite_linea_base": {
+    "python": "C:/RobotInteligente4WD/.venv/Scripts/python.exe",
+    "comando": "python -m unittest discover -s tests -p \"test_*.py\" -v",
+    "corrida_1": {
+      "ran": 1147,
+      "ok": true,
+      "skipped": 18,
+      "failures": 0,
+      "errors": 0,
+      "duration_s": 465.869
+    },
+    "corrida_2": {
+      "ran": 1147,
+      "ok": true,
+      "skipped": 18,
+      "failures": 0,
+      "errors": 0,
+      "duration_s": 465.986
+    },
+    "inestables_observadas": {
+      "test_window_close_stops_runner": "ok en corrida 1 y corrida 2 (sin reintentos necesarios)",
+      "test_original_survives_perception_failure_and_expires": "ok en corrida 1 y corrida 2 (sin reintentos necesarios)"
+    }
+  }
+}
