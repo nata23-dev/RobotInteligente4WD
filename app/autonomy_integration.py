@@ -315,12 +315,12 @@ class VisionObservationPort:
         return getattr(self._vision, "latest", None)
 
     def latest_percept(self):
-        result = self._result()
-        if result is None:
-            return None
-        frame, observation = result.frame, result.observation
-        key = (frame.generation, frame.id, observation.vision_revision)
         with self._lock:
+            result = self._result()
+            if result is None:
+                return None
+            frame, observation = result.frame, result.observation
+            key = (frame.generation, frame.id, observation.vision_revision)
             if key == self._key:
                 if self._error is not None:
                     raise self._error
