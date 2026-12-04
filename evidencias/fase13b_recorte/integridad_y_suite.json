@@ -1,0 +1,42 @@
+{
+  "origin_start": {
+    "sha256": "9385e86290a29d2bb344071f1edf3453aa1aa7697189eb37abd83a337367331f",
+    "bytes": 160267347,
+    "files": 2834
+  },
+  "origin_end": {
+    "sha256": "9385e86290a29d2bb344071f1edf3453aa1aa7697189eb37abd83a337367331f",
+    "bytes": 160267347,
+    "files": 2834
+  },
+  "snapshot_end": {
+    "sha256": "9385e86290a29d2bb344071f1edf3453aa1aa7697189eb37abd83a337367331f",
+    "bytes": 160267347,
+    "files": 2834
+  },
+  "origin_unchanged": true,
+  "snapshot_matches_origin": true,
+  "suite_before": {
+    "executed": 1146,
+    "passed": 1125,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 21,
+    "elapsed_s": 556.781,
+    "success": true,
+    "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+    "command": "python scripts/check_software.py --output <directorio de evidencias>"
+  },
+  "suite_after": {
+    "executed": 1156,
+    "passed": 1134,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 22,
+    "elapsed_s": 694.563,
+    "success": true,
+    "network_scope": "solo loopback para pruebas HTTP; cámara física bloqueada",
+    "command": "python scripts/check_software.py --output <directorio de evidencias>"
+  },
+  "repetitions_needed": 0
+}

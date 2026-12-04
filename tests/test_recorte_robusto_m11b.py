@@ -296,6 +296,26 @@ class ExportM11bTests(unittest.TestCase):
             self.assertEqual(cell["outputs"], [])
             ast.parse("".join(cell["source"]))
 
+    def test_proposed_hsv_profile_inactive_valid_and_no_overlap(self):
+        from ai.color_robusto import default_prior_calibration, overlap_report
+        from app.vision_config import dataset_defaults, defaults as v_defaults, validate as v_validate
+        from scripts.proponer_perfil_hsv_m11b import build_detector_hsv_from_calibration
+
+        hsv_dict, live_cal = build_detector_hsv_from_calibration(default_prior_calibration())
+        self.assertFalse(overlap_report(live_cal)["has_overlap"])
+        self.assertGreaterEqual(hsv_dict["azul"][0][1], 95)
+
+        profile_path = Path(__file__).resolve().parents[1] / "evidencias" / "fase13b_recorte" / "perfil_hsv_propuesto.json"
+        if profile_path.is_file():
+            data = json.loads(profile_path.read_text(encoding="utf-8"))
+            self.assertIs(data["active"], False)
+            self.assertFalse(data["overlap_export"]["has_overlap"])
+            cfg = v_defaults()
+            for k, v in data["profile_entry"]["tuning"].items():
+                if k in cfg:
+                    cfg[k] = v
+            v_validate(cfg, dataset_defaults())
+
 
 try:
     import keras
