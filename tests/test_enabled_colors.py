@@ -166,6 +166,8 @@ class EnabledColorsUITests(unittest.TestCase):
         except tk.TclError as exc:
             self.skipTest(f"Tk no disponible: {exc}")
 
+        tab = None
+        vp = None
         try:
             app = FakeApp()
             tab = ConfigTab(root, app, lambda fn: fn())
@@ -188,7 +190,14 @@ class EnabledColorsUITests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 vp.read_enabled_colors()
         finally:
+            if tab is not None:
+                tab.destroy()
+            vp = None
+            tab = None
             root.destroy()
+            root = None
+            import gc
+            gc.collect()
 
 
 if __name__ == "__main__":
