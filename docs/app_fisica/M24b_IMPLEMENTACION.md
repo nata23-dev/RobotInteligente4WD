@@ -108,3 +108,15 @@ Los límites del Runner (`limits.max_pulses_per_stage = 20`, `max_ms_per_stage =
   acción, **motivo**, «Alternativa i de k», caducidad y botones Aprobar/Rechazar; **último resultado** del
   ciclo (`completado`, `sin_figuras`, `estacion_no_encontrada`, `abortado` con su motivo); recordatorio
   del procedimiento P0 en el panel y en la confirmación de inicio.
+
+## 4. Registro por ciclo (Etapa 4)
+
+* `app/registro_ciclos.py`: al terminar cada ejecución del Runner (registro final «estado:motivo»)
+  se escribe `logs/ciclos/ciclo_<fecha>_<id>.json` (escritura atómica, nunca sobrescribe; `logs/*`
+  está fuera de Git) con resultado y motivo, forma, duración, pulsos y ms por patrón, órdenes de servo,
+  propuestas rechazadas/caducadas, giros, acercamientos, intentos de agarre, verificaciones y agarres,
+  correcciones de la operadora, descartes, tiempos por etapa y eventos de la máquina. `resumen.json`
+  se recalcula a partir de esos archivos. Un fallo de disco se registra en `robot.log` y no detiene el
+  control.
+* `scripts/resumen_ciclos.py [--dir logs/ciclos] [--json]`: métricas acumuladas y sugerencias de
+  ajuste en texto. **Solo lectura: nunca escribe configuración.**

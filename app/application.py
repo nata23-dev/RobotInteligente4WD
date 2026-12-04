@@ -14,6 +14,7 @@ import time
 from app.config import ROOT, LOCAL, load, save, validate, integer
 from app import autonomy_config
 from ai.comportamiento import BehaviorMachine
+from app.registro_ciclos import DEFAULT_DIR as CYCLES_DIR, CycleLog
 from ai.fuzzy import FuzzyController
 from control.arm_sequence import ArmSequencer, ArmSettings
 from ai.percept import PerceptBuilder
@@ -75,6 +76,10 @@ class Application:
         self.autonomy_path = autonomy_config.LOCAL if autonomy_path is None else Path(autonomy_path)
         self.p0_path = P0_FLAG_PATH if p0_path is None else Path(p0_path)
         self.autonomy_telemetry = JsonlTelemetry(telemetry_path) if telemetry_path else JsonlTelemetry()
+        # M24b (Etapa 4): un JSON por ciclo en logs/ciclos/ (junto a la telemetría
+        # inyectada en las pruebas, que usan directorios temporales).
+        self.cycle_log = CycleLog(Path(telemetry_path).parent / "ciclos" if telemetry_path
+                                  else CYCLES_DIR)
         self.autonomy_lock = threading.RLock()
         self.autonomy_records = collections.deque(maxlen=300)
         self.autonomy_session = None
@@ -786,6 +791,12 @@ class Application:
         session = self.autonomy_session
         if session is not None:
             session.on_record(record)
+        try:
+            machine = getattr(session.decide, "machine", None) if session is not None else None
+            self.cycle_log.on_record(record, machine)
+        except Exception as exc:  # noqa: BLE001 - el registro nunca rompe el control
+            logging.getLogger(__name__).error("Registro de ciclo no disponible (%s)",
+                                              type(exc).__name__)
         self.event("autonomy", record.stage.value)
 
     def autonomy_gate_view(self, mode=None):
