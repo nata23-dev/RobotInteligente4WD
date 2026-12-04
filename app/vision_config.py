@@ -293,6 +293,20 @@ def validate(v, d):
         raise ValueError("Duplicados: booleano requerido")
 
 
+def migrate_vision(v):
+    """Completa claves M14 ausentes en un dict de visión v3 válido sin mutar la entrada."""
+    if not isinstance(v, dict):
+        return v
+    base = defaults()
+    missing = set(base) - set(v)
+    if set(v) <= set(base) and missing and missing <= set(_M14_VISION_DEFAULTS):
+        out = copy.deepcopy(v)
+        for k in missing:
+            out[k] = copy.deepcopy(base[k])
+        return out
+    return v
+
+
 def migrate(config):
     c = copy.deepcopy(config)
     # Solo se migran configuraciones completas del schema previo, nunca campos parciales.
