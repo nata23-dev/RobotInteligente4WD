@@ -5,10 +5,10 @@ test_dispatcher_holding_capture_gate_can_arm (tests.test_autonomy_runner_session
 ERROR: test_dispatcher_holding_capture_gate_can_arm (tests.test_autonomy_runner_session.CaptureGateTests.test_dispatcher_holding_capture_gate_can_arm)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "C:\RobotInteligente4WD_wt\M17-Anterior\tests\test_autonomy_runner_session.py", line 168, in test_dispatcher_holding_capture_gate_can_arm
+  File "C:\RobotInteligente4WD_wt\M17-Anterior\tests\test_autonomy_runner_session.py", line 172, in test_dispatcher_holding_capture_gate_can_arm
     result, _ = self.arm_autonomous()
                 ^^^^^^^^^^^^^^^^^^^^^
-  File "C:\RobotInteligente4WD_wt\M17-Anterior\tests\test_autonomy_runner_session.py", line 143, in arm_autonomous
+  File "C:\RobotInteligente4WD_wt\M17-Anterior\tests\test_autonomy_runner_session.py", line 145, in arm_autonomous
     return self.ctrl.arm_autonomous(auth).result(2), auth
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "C:\Users\PC\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 456, in result
@@ -19,7 +19,7 @@ Traceback (most recent call last):
   File "C:\RobotInteligente4WD_wt\M17-Anterior\control\command_dispatcher.py", line 538, in _run
     result = self._execute(gen, command)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\RobotInteligente4WD_wt\M17-Anterior\tests\test_autonomy_runner_session.py", line 112, in spy
+  File "C:\RobotInteligente4WD_wt\M17-Anterior\tests\test_autonomy_runner_session.py", line 114, in spy
     return original(gen, command)
            ^^^^^^^^^^^^^^^^^^^^^^
   File "C:\RobotInteligente4WD_wt\M17-Anterior\control\command_dispatcher.py", line 376, in _execute
@@ -27,6 +27,6 @@ Traceback (most recent call last):
 PermissionError: Armado autónomo bloqueado por compuertas: captura_de_dataset_activa
 
 ----------------------------------------------------------------------
-Ran 2 tests in 0.076s
+Ran 2 tests in 0.070s
 
 FAILED (errors=1)
