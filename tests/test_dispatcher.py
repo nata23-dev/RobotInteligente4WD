@@ -2,6 +2,7 @@ from concurrent.futures import CancelledError
 import threading
 import time
 import unittest
+from unittest.mock import Mock, patch
 from app.config import defaults
 from app.models import Command
 from control.command_dispatcher import Dispatcher
@@ -16,6 +17,27 @@ def until(predicate, timeout=2):
         if predicate(): return
         time.sleep(.01)
     raise AssertionError('No se cumplió la condición dentro del plazo')
+
+
+class DispatcherSupervisorTests(unittest.TestCase):
+    def test_supervisor_distinguishes_worker_lease_and_heartbeat(self):
+        for alive, controller_age, heartbeat_age, reason in (
+            (False, 0.0, 0.0, "Trabajador del despachador detenido"),
+            (True, 1.0, 0.0, "Controlador sin señal de salud"),
+            (True, 0.0, 1.0, "Heartbeat remoto sin confirmación reciente"),
+        ):
+            with self.subTest(reason=reason):
+                sim = Simulator()
+                dispatcher = Dispatcher(sim, sim, defaults())
+                dispatcher.safety.session = 1
+                dispatcher.safety.controller_at = 10.0 - controller_age
+                dispatcher.last_heartbeat = 10.0 - heartbeat_age
+                dispatcher.closed.wait = Mock(side_effect=[False, True])
+                dispatcher.worker.is_alive = Mock(return_value=alive)
+                dispatcher.stop = Mock()
+                with patch("control.command_dispatcher.time.monotonic", return_value=10.0):
+                    dispatcher._supervise()
+                dispatcher.stop.assert_called_once_with(reason)
 
 
 class DispatcherTests(unittest.TestCase):

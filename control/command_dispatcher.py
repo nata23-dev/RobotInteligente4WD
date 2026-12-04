@@ -564,15 +564,19 @@ class Dispatcher:
     def _supervise(self):
         while not self.closed.wait(0.05):
             with self.safety.lock:
-                unhealthy = bool(self.safety.session) and (
-                    not self.worker.is_alive()
-                    or time.monotonic() - self.safety.controller_at
-                    > self.config["controller_lease_s"]
-                    or time.monotonic() - self.last_heartbeat
-                    > HEARTBEAT_CONFIRMATION_LIMIT_S
-                )
-            if unhealthy:
-                self.stop("Controlador sin señal de salud")
+                if not self.safety.session:
+                    continue
+                now = time.monotonic()
+                reason = None
+                if not self.worker.is_alive():
+                    reason = "Trabajador del despachador detenido"
+                elif now - self.safety.controller_at > self.config["controller_lease_s"]:
+                    reason = "Controlador sin señal de salud"
+                elif now - self.last_heartbeat > HEARTBEAT_CONFIRMATION_LIMIT_S:
+                    reason = "Heartbeat remoto sin confirmación reciente"
+            if reason:
+                self.stop(reason)
+                log.warning("Supervisor solicitó STOP: %s", reason)
 
     def close(self):
         # Primero se señalan los ganchos (cancelar el Runner); no deben bloquear.
