@@ -1,0 +1,86 @@
+{
+  "version": "m2d-20261203-final-forma-color",
+  "rotulo": "modelo final, sin datos retenidos; las métricas de la sección A pertenecen al modelo de evaluación, no a este",
+  "modelo_tipo": "final_sin_datos_retenidos",
+  "clases_forma": [
+    "cubo",
+    "cilindro",
+    "prisma_triangular",
+    "no_objetivo"
+  ],
+  "clases_color": [
+    "rojo",
+    "verde",
+    "azul"
+  ],
+  "entrada": {
+    "alto": 64,
+    "ancho": 64,
+    "canales": 6,
+    "orden_canales": [
+      "R",
+      "G",
+      "B",
+      "luminancia_normalizada_por_recorte",
+      "sobel_x",
+      "sobel_y"
+    ],
+    "layout_keras": "NHWC",
+    "layout_onnx": "NCHW"
+  },
+  "preprocesado": {
+    "size": 64,
+    "channels": "rgb",
+    "pad": "constant",
+    "interpolation": "area",
+    "normalization": "per_crop",
+    "edges": "sobel",
+    "color_stream": "rgb_unit",
+    "preprocessing_id": "pp1-8394c7980a18f567"
+  },
+  "crop_margin": 0.12,
+  "salidas": {
+    "keras": [
+      "forma",
+      "color"
+    ],
+    "onnx": [
+      "probs",
+      "color_probs"
+    ]
+  },
+  "umbrales": {
+    "forma": {
+      "confidence": 0.75,
+      "margin": 0.55
+    },
+    "color": {
+      "confidence": 0.99,
+      "margin": 0.9
+    },
+    "min_crop_px": 28,
+    "origen": "elegidos con validación (experimento A, semilla 42)"
+  },
+  "consenso_recomendado": {
+    "n": 3,
+    "m": 5
+  },
+  "veto_hsv_por_defecto": {
+    "rojo": true,
+    "verde": false,
+    "azul": false
+  },
+  "huella_dataset_sha256": "d43e83dce349b13f8eb53be444d3013cd0d7511f813156db1222705d63fcf652",
+  "huella_datos_entrenamiento": "f93a1725e1101d6b052b0dc337f05e8df87c80c25314150feac6d90f845b2e5e",
+  "split_digest": "1ed40a586850feb6ef238c81cdd434a80f8523600a67fed4f69d795a8926c07e",
+  "semilla": 42,
+  "fecha_utc": "2026-12-03T18:22:56Z",
+  "parametros": 24807,
+  "archivos": {
+    "onnx": "model.onnx",
+    "numpy": "weights.npz",
+    "keras": "modelo.keras",
+    "pesos_h5": "pesos.weights.h5",
+    "keras_h5": "modelo.h5"
+  }
+}

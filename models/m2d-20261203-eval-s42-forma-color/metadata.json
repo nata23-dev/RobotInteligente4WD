@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "version": "m2d-20261203-eval-s42-forma-color",
+  "created_utc": "2026-12-03T18:13:03Z",
+  "classes": [
+    "cubo",
+    "cilindro",
+    "prisma_triangular",
+    "no_objetivo"
+  ],
+  "color_classes": [
+    "rojo",
+    "verde",
+    "azul"
+  ],
+  "compound_confidence": "producto",
+  "preprocessing": {
+    "size": 64,
+    "channels": "rgb",
+    "pad": "constant",
+    "interpolation": "area",
+    "normalization": "per_crop",
+    "edges": "sobel",
+    "color_stream": "rgb_unit",
+    "preprocessing_id": "pp1-8394c7980a18f567"
+  },
+  "input_shape": [
+    64,
+    64,
+    6
+  ],
+  "crop_margin": 0.12,
+  "artifact": {
+    "format": "onnx",
+    "file": "model.onnx",
+    "sha256": "55fdfa8ab3ee15a7e7489309d89b68886f483e6f7eb450be3aa439166b96ff60"
+  },
+  "alternate_artifact": {
+    "format": "npz",
+    "file": "weights.npz",
+    "sha256": "ce85e7671227f2dab03abcb003be843e97ac8aade1673a01b696638859a3f29c"
+  },
+  "thresholds": {
+    "confidence": 0.75,
+    "margin": 0.55
+  },
+  "color_thresholds": {
+    "confidence": 0.99,
+    "margin": 0.9
+  },
+  "min_crop_px": 28,
+  "consensus_recommended": {
+    "n": 3,
+    "m": 5
+  },
+  "color_check": {
+    "veto_default": {
+      "rojo": true,
+      "verde": false,
+      "azul": false
+    },
+    "min_fraction": 0.1,
+    "ambiguity": 0.5,
+    "nota": "segunda opinión HSV con los rangos de la configuración en uso"
+  },
+  "seed": 42,
+  "profile": "final_nueve",
+  "exploratory": false,
+  "final": true,
+  "test_used": true,
+  "data_digest": "257439c712fe67a83175fa902ccd0277b4e2e64bf0d24bd7560c0696e0cc3c4d",
+  "corrections_digest": "830c41988ba575a9e3450339196f5b3354264f28a460da6da1826101f72a5b30",
+  "architecture": {
+    "type": "3×(Conv3x3+BN+ReLU+MaxPool)+GAP+Dropout+[Dense forma, Dense color]",
+    "filters": [
+      16,
+      32,
+      64
+    ],
+    "dropout": 0.3,
+    "params": 24807,
+    "pretrained": false
+  },
+  "parity": {
+    "n_crops": 80,
+    "target": "máx |Δp| ≤ 1e-06",
+    "load_tolerance": 0.001,
+    "onnx": {
+      "forma": {
+        "n": 80,
+        "max_abs_delta": 4.172325134277344e-07,
+        "mean_abs_delta": 7.599195088747734e-08,
+        "argmax_agreement": 1.0
+      },
+      "color": {
+        "n": 80,
+        "max_abs_delta": 7.152557373046875e-07,
+        "mean_abs_delta": 9.595403101991539e-09,
+        "argmax_agreement": 1.0
+      },
+      "max_abs_delta": 7.152557373046875e-07
+    },
+    "npz": {
+      "forma": {
+        "n": 80,
+        "max_abs_delta": 3.1660659560728277e-07,
+        "mean_abs_delta": 5.030961664940204e-08,
+        "argmax_agreement": 1.0
+      },
+      "color": {
+        "n": 80,
+        "max_abs_delta": 2.2339585925568173e-07,
+        "mean_abs_delta": 1.5682376855154506e-08,
+        "argmax_agreement": 1.0
+      },
+      "max_abs_delta": 3.1660659560728277e-07
+    },
+    "target_met": {
+      "onnx": true,
+      "npz": true
+    }
+  },
+  "self_check": {
+    "input": "ai.cnn_classifier.self_check_input(64, 6)",
+    "probs": [
+      1.0672147974148123e-05,
+      0.13905699303334984,
+      4.1342351282890015e-16,
+      0.8609323348186756
+    ],
+    "color_probs": [
+      0.9257247428617502,
+      0.0742453830002994,
+      2.987413795040898e-05
+    ]
+  },
+  "versions": {
+    "python": "3.12.10",
+    "tensorflow": "2.20.0",
+    "keras": "3.15.1",
+    "onnx": "1.23.2",
+    "numpy": "2.2.6",
+    "opencv": "4.12.0",
+    "platform": "Windows-11-10.0.26100-SP0"
+  },
+  "limits": [
+    "Validación por bloques dentro de la MISMA luz y las MISMAS figuras: exploratoria, optimista; no estima el rendimiento en otra luz ni con otras figuras.",
+    "Verde y azul: pocas fotos (decenas por combinación) y una sola sesión por color; los intervalos de confianza son anchos y el color puede aprenderse junto con el fondo/luz.",
+    "Luz fría del dataset: verde (tono ≈ 83–88) y azul (≈ 90–106) muy próximos; el veto HSV de verde/azul está desactivado por defecto hasta calibrar.",
+    "Nada de esto es una prueba física: sin vídeo en vivo ni robot."
+  ],
+  "contains_dataset_images": false,
+  "modelo_tipo": "evaluacion_con_prueba_reservada",
+  "rotulo": "modelo de evaluación (entrenado solo con train; época y umbrales elegidos con validation; prueba reservada evaluada una vez)",
+  "split_digest": "1ed40a586850feb6ef238c81cdd434a80f8523600a67fed4f69d795a8926c07e",
+  "dataset_fingerprint_sha256": "d43e83dce349b13f8eb53be444d3013cd0d7511f813156db1222705d63fcf652",
+  "test_compound": {
+    "total": 164,
+    "positives": 106,
+    "negatives": 58,
+    "accepted_compound": 10,
+    "correct_compound": 5,
+    "false_confirmations": 5,
+    "fc_negative_as_figure": 0,
+    "fc_wrong_shape": 5,
+    "fc_only_color": 0,
+    "fc_rate": 0.03048780487804878,
+    "compound_recall": 0.04716981132075472,
+    "negatives_rejected": 7,
+    "unknown": 147
+  },
+  "lambda": 1.0
+}

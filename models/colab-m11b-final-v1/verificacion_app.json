@@ -1,0 +1,12 @@
+{
+  "nota_carga": "Modelo cargado: CNN colab-m11b-final-v1 (final_nueve) · modelo exploratorio",
+  "proveedor": "CNNShapeProvider",
+  "nivel_de_evidencia": "Carga del proveedor real y textos sin consenso, sin caché, sin cámara, sin robot; no evalúa exactitud ni consenso con video",
+  "sin_modelo": {
+    "cnn_text": "Sin modelo CNN",
+    "target_shape_text": "Sin modelo CNN"
+  },
+  "describe": "CNN colab-m11b-final-v1 (final_nueve) · modelo exploratorio",
+  "cnn_text": "CNN colab-m11b-final-v1 · modelo exploratorio (clasifica durante la autonomía)",
+  "sin_consenso": "Forma sin confirmar (pendiente) · CNN colab-m11b-final-v1 · modelo exploratorio"
+}
