@@ -1,0 +1,7 @@
+test_window_close_stops_runner (tests.test_integration_ui.AutomaticTabIntegrationTest.test_window_close_stops_runner) ... ok
+test_original_survives_perception_failure_and_expires (tests.test_external_review.OriginalIndependenceUITests.test_original_survives_perception_failure_and_expires) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 5.095s
+
+OK
