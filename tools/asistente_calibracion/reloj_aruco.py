@@ -146,3 +146,33 @@ class VentanaRelojAruco:
             self.win.destroy()
         except Exception:
             pass
+
+
+def medir_marcador_aruco(frame_bgr: np.ndarray) -> dict | None:
+    """Marcador ``DICT_4X4_50`` más grande con su tamaño aparente, calculado igual
+    que la aplicación (``ai/perception.py``: lado = perímetro/4;
+    ``ai/percept.py``: ``size_norm = lado / sqrt(W·H)``). ``None`` si no hay."""
+    if frame_bgr is None or frame_bgr.ndim < 2:
+        return None
+    gris = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY) if frame_bgr.ndim == 3 else frame_bgr
+    h_img, w_img = gris.shape[:2]
+    detector = cv2.aruco.ArucoDetector(_diccionario_4x4_50(), cv2.aruco.DetectorParameters())
+    corners, ids, _ = detector.detectMarkers(gris)
+    if ids is None or len(ids) == 0:
+        return None
+    mejor = max(range(len(corners)), key=lambda i: float(
+        cv2.contourArea(corners[i].reshape(-1, 2).astype(np.float32))))
+    pts = corners[mejor].reshape(-1, 2).astype(np.float32)
+    lado = float(cv2.arcLength(pts, True) / 4.0)
+    x, y, w, h = cv2.boundingRect(pts)
+    cx_norm = float(pts[:, 0].mean()) / float(w_img)
+    return {
+        "id": int(ids[mejor][0]),
+        "W": int(w_img),
+        "H": int(h_img),
+        "bbox": [int(x), int(y), int(w), int(h)],
+        "lado_px": round(lado, 3),
+        "cx_norm": round(cx_norm, 6),
+        "size_norm": round(min(1.5, lado / float(np.sqrt(w_img * h_img))), 6),
+        "crop_px": int(round(lado)),
+    }

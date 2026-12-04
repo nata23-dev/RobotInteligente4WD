@@ -120,3 +120,20 @@ Los límites del Runner (`limits.max_pulses_per_stage = 20`, `max_ms_per_stage =
   control.
 * `scripts/resumen_ciclos.py [--dir logs/ciclos] [--json]`: métricas acumuladas y sugerencias de
   ajuste en texto. **Solo lectura: nunca escribe configuración.**
+
+## 5. Asistente de calibración (Etapa 5) — `tools/asistente_calibracion/`
+
+Independiente de la aplicación y **sin mover el robot** (`python tools/asistente_calibracion/asistente.py
+--modo cli`). Menú nuevo:
+
+* **6) Campo de visión (`motion_policy.camera_hfov_deg`)**: la operadora escribe el ancho real de un
+  objeto rojo plano y la distancia lente–objeto medida con regla; se toman 5 capturas con el objeto
+  centrado y se calcula `HFOV = 2·atan(W / (2·f))`, `f = ancho_px · distancia / ancho_real` (mediana
+  robusta; rechazo si está descentrado, con dispersión > 3° o fuera de 20–120°).
+* **7) Tamaño del ArUco (`heuristic.marker_size_norm_far` / `_deposit`)**: con el robot colocado a mano
+  (desarmado) y la base a 35°, 5 capturas en el punto más lejano del área y 5 justo donde debe soltar.
+  El tamaño se mide igual que la aplicación (perímetro/4 dividido por `sqrt(W·H)`); exige el mismo
+  marcador, dispersión ≤ 0,03 y `far < deposit`.
+* **5) Aplicar**: la misma escritura segura de M19 (resumen con incertidumbre y procedencia, confirmación
+  `SI`, respaldo con fecha, validación con `autonomy_config` y con `ai.heuristics.validate_config`,
+  escritura atómica). Nunca cambia `hardware_allowed`, `mode` ni el archivo de P0.

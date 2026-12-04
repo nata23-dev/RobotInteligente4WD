@@ -909,3 +909,193 @@ def calcular_asentamiento(
         incertidumbre=incertidumbre,
         procedencia=procedencia,
     )
+
+
+# ---------------------------------------------------------------------------
+# 5. Campo de visión horizontal (camera_hfov_deg) — M24b, Etapa 5
+# ---------------------------------------------------------------------------
+
+DEFAULT_MIN_CAPTURAS_HFOV = 5
+DEFAULT_MAX_DISPERSION_HFOV_DEG = 3.0
+DEFAULT_MAX_DESCENTRADO_HFOV = 0.15  # |cx_norm − 0,5| máximo (bordes con distorsión)
+HFOV_RANGO_DEG = (20.0, 120.0)  # mismo rango que app/motion_policy.py
+
+
+@dataclass(frozen=True)
+class PropuestaCampoVision:
+    camera_hfov_deg: float
+    incertidumbre: dict[str, Any]
+    procedencia: dict[str, Any]
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def hfov_desde_ancho(ancho_px: float, ancho_imagen_px: float, ancho_objeto_cm: float,
+                     distancia_cm: float) -> float:
+    """HFOV (grados) por el modelo estenopeico: un objeto de ``ancho_objeto_cm`` a
+    ``distancia_cm`` de la cámara ocupa ``ancho_px`` de ``ancho_imagen_px``.
+
+    ``f_px = ancho_px · distancia / ancho_objeto`` y ``HFOV = 2·atan(W / (2·f_px))``.
+    """
+    ancho_px = _finito(ancho_px, "ancho_px")
+    w_img = _finito(ancho_imagen_px, "W")
+    a = _finito(ancho_objeto_cm, "ancho_objeto_cm")
+    d = _finito(distancia_cm, "distancia_cm")
+    if ancho_px <= 0 or w_img <= 0 or a <= 0 or d <= 0:
+        raise ErrorCalibracion("hfov: anchos y distancia deben ser positivos")
+    if ancho_px >= w_img:
+        raise ErrorCalibracion("hfov: el objeto no puede ocupar todo el ancho de la imagen")
+    f_px = ancho_px * d / a
+    return math.degrees(2.0 * math.atan(w_img / (2.0 * f_px)))
+
+
+def calcular_campo_vision(
+    capturas: Sequence[Mapping[str, Any]],
+    *,
+    ancho_objeto_cm: float,
+    distancia_cm: float,
+    min_capturas: int = DEFAULT_MIN_CAPTURAS_HFOV,
+    max_dispersion_deg: float = DEFAULT_MAX_DISPERSION_HFOV_DEG,
+    max_descentrado: float = DEFAULT_MAX_DESCENTRADO_HFOV,
+    k_atipicos: float = DEFAULT_K_ATIPICOS,
+) -> PropuestaCampoVision:
+    """Propone ``camera_hfov_deg`` (mediana robusta de capturas estáticas).
+
+    Cada captura trae ``bbox`` ``[x, y, ancho, alto]`` y ``W``. Se rechazan objetos
+    descentrados, pocas capturas, dispersión alta o un HFOV fuera de 20–120°."""
+    if isinstance(min_capturas, bool) or not isinstance(min_capturas, int) or min_capturas < 3:
+        raise ErrorCalibracion("min_capturas: entero ≥ 3")
+    a = _finito(ancho_objeto_cm, "ancho_objeto_cm")
+    d = _finito(distancia_cm, "distancia_cm")
+    if not 1.0 <= a <= 100.0:
+        raise ErrorCalibracion(f"ancho_objeto_cm fuera de rango razonable [1, 100]: {a}")
+    if not 5.0 <= d <= 500.0:
+        raise ErrorCalibracion(f"distancia_cm fuera de rango razonable [5, 500]: {d}")
+    if not isinstance(capturas, Sequence) or isinstance(capturas, (str, bytes)):
+        raise ErrorCalibracion("capturas: secuencia requerida")
+    if len(capturas) < min_capturas:
+        raise ErrorCalibracion(f"Faltan capturas: {len(capturas)} < {min_capturas}")
+    valores = []
+    for i, raw in enumerate(capturas):
+        if not isinstance(raw, Mapping) or "bbox" not in raw or "W" not in raw:
+            raise ErrorCalibracion(f"capturas[{i}]: requiere 'bbox' y 'W'")
+        box = raw["bbox"]
+        if not isinstance(box, (list, tuple)) or len(box) != 4:
+            raise ErrorCalibracion(f"capturas[{i}].bbox: [x, y, ancho, alto] en px")
+        x, _, bw, _ = (_finito(v, f"capturas[{i}].bbox") for v in box)
+        w_img = _finito(raw["W"], f"capturas[{i}].W")
+        cx = (x + bw / 2.0) / w_img if w_img > 0 else -1.0
+        if abs(cx - 0.5) > max_descentrado:
+            raise ErrorCalibracion(
+                f"capturas[{i}]: objeto descentrado (cx_norm={cx:.3f}); colócalo frente a la "
+                "cámara, en el centro de la imagen")
+        valores.append(hfov_desde_ancho(bw, w_img, a, d))
+    res = _resumen_robusto(valores, k_mad=k_atipicos, decimales=3)
+    if res["n_usados"] < min_capturas:
+        raise ErrorCalibracion(f"camera_hfov_deg: tras excluir atípicos quedan {res['n_usados']}"
+                               f" < {min_capturas} capturas")
+    if res["std"] > max_dispersion_deg or res["iqr"] > max_dispersion_deg:
+        raise ErrorCalibracion(f"camera_hfov_deg: dispersión excesiva (std={res['std']}, "
+                               f"iqr={res['iqr']} > {max_dispersion_deg}°)")
+    hfov = round(res["mediana"], 2)
+    if not HFOV_RANGO_DEG[0] <= hfov <= HFOV_RANGO_DEG[1]:
+        raise ErrorCalibracion(f"camera_hfov_deg={hfov}° fuera de {HFOV_RANGO_DEG}; revisa el "
+                               "ancho y la distancia medidos")
+    return PropuestaCampoVision(
+        camera_hfov_deg=hfov,
+        incertidumbre={k: v for k, v in res.items() if k != "_inliers"},
+        procedencia={
+            "metodo": "modelo_estenopeico_ancho_conocido_mediana_robusta",
+            "ancho_objeto_cm": a,
+            "distancia_cm": d,
+            "min_capturas": min_capturas,
+            "max_dispersion_deg": max_dispersion_deg,
+            "capturas_total": len(capturas),
+            "nota": "ancho y distancia medidos a mano por la operadora",
+        },
+    )
+
+
+# ---------------------------------------------------------------------------
+# 6. Tamaño aparente del marcador ArUco (marker_size_norm_far / _deposit)
+# ---------------------------------------------------------------------------
+
+DEFAULT_MIN_CAPTURAS_MARCADOR = 5
+DEFAULT_MAX_DISPERSION_MARCADOR = 0.03
+
+
+@dataclass(frozen=True)
+class PropuestaMarcadores:
+    marker_size_norm_far: float
+    marker_size_norm_deposit: float
+    incertidumbre: dict[str, Any]
+    procedencia: dict[str, Any]
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def _tamanos_marcador(capturas, etiqueta, min_capturas):
+    if not isinstance(capturas, Sequence) or isinstance(capturas, (str, bytes)):
+        raise ErrorCalibracion(f"{etiqueta}: secuencia requerida")
+    if len(capturas) < min_capturas:
+        raise ErrorCalibracion(f"{etiqueta}: faltan capturas ({len(capturas)} < {min_capturas})")
+    ids, sizes = set(), []
+    for i, raw in enumerate(capturas):
+        if not isinstance(raw, Mapping):
+            raise ErrorCalibracion(f"{etiqueta}[{i}]: se esperaba un objeto")
+        size = _finito(raw.get("size_norm"), f"{etiqueta}[{i}].size_norm")
+        if not 0.0 < size <= 1.5:
+            raise ErrorCalibracion(f"{etiqueta}[{i}].size_norm fuera de (0, 1.5]")
+        ids.add(raw.get("id"))
+        sizes.append(size)
+    if len(ids) != 1:
+        raise ErrorCalibracion(f"{etiqueta}: las capturas mezclan marcadores {sorted(map(str, ids))}")
+    return sizes, ids.pop()
+
+
+def calcular_marcadores(
+    capturas_lejos: Sequence[Mapping[str, Any]],
+    capturas_deposito: Sequence[Mapping[str, Any]],
+    *,
+    min_capturas: int = DEFAULT_MIN_CAPTURAS_MARCADOR,
+    max_dispersion: float = DEFAULT_MAX_DISPERSION_MARCADOR,
+    k_atipicos: float = DEFAULT_K_ATIPICOS,
+) -> PropuestaMarcadores:
+    """Propone ``marker_size_norm_far`` y ``marker_size_norm_deposit`` con la MISMA
+    definición que la aplicación (``ai/percept.py``): lado medio del marcador
+    (perímetro/4) dividido por ``sqrt(W·H)``."""
+    if isinstance(min_capturas, bool) or not isinstance(min_capturas, int) or min_capturas < 3:
+        raise ErrorCalibracion("min_capturas: entero ≥ 3")
+    lejos, id_lejos = _tamanos_marcador(capturas_lejos, "capturas_lejos", min_capturas)
+    dep, id_dep = _tamanos_marcador(capturas_deposito, "capturas_deposito", min_capturas)
+    res_far = _resumen_robusto(lejos, k_mad=k_atipicos, decimales=4)
+    res_dep = _resumen_robusto(dep, k_mad=k_atipicos, decimales=4)
+    for nombre, res in (("marker_size_norm_far", res_far), ("marker_size_norm_deposit", res_dep)):
+        if res["n_usados"] < min_capturas:
+            raise ErrorCalibracion(f"{nombre}: tras excluir atípicos quedan {res['n_usados']} < "
+                                   f"{min_capturas}")
+        if res["std"] > max_dispersion or res["iqr"] > max_dispersion:
+            raise ErrorCalibracion(f"{nombre}: dispersión excesiva (std={res['std']}, "
+                                   f"iqr={res['iqr']} > {max_dispersion})")
+    far, deposit = round(res_far["mediana"], 4), round(res_dep["mediana"], 4)
+    if far >= deposit:
+        raise ErrorCalibracion(f"Inconsistencia: marker_size_norm_far ({far}) debe ser menor que "
+                               f"marker_size_norm_deposit ({deposit})")
+    return PropuestaMarcadores(
+        marker_size_norm_far=far,
+        marker_size_norm_deposit=deposit,
+        incertidumbre={
+            "marker_size_norm_far": {k: v for k, v in res_far.items() if k != "_inliers"},
+            "marker_size_norm_deposit": {k: v for k, v in res_dep.items() if k != "_inliers"},
+        },
+        procedencia={
+            "metodo": "capturas_estaticas_mediana_robusta",
+            "definicion": "lado_medio_px / sqrt(W*H) (ai/percept.py)",
+            "marcador_lejos": id_lejos,
+            "marcador_deposito": id_dep,
+            "min_capturas": min_capturas,
+            "max_dispersion": max_dispersion,
+        },
+    )

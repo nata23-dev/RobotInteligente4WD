@@ -38,15 +38,20 @@ from tools.asistente_calibracion.calculos import (
     DEFAULT_MAX_DISPERSION_X,
     DEFAULT_MAX_LATENCIA_MS,
     DEFAULT_MAX_REST_EPSILON,
+    DEFAULT_MAX_DISPERSION_HFOV_DEG,
+    DEFAULT_MAX_DISPERSION_MARCADOR,
     DEFAULT_MAX_SETTLE_MS,
     ErrorCalibracion,
+    HFOV_RANGO_DEG,
 )
 
 InputFn = Callable[[str], str]
 OutputFn = Callable[[str], None]
 
 SECCIONES_PERMITIDAS = frozenset(
-    {"agarre", "latencia_camara", "reposo_visual", "asentamiento"}
+    {"agarre", "latencia_camara", "reposo_visual", "asentamiento",
+     # M24b (Etapa 5): campo de visión y tamaños del marcador ArUco.
+     "campo_vision", "marcadores"}
 )
 CLAVES_PROHIBIDAS = frozenset({"hardware_allowed", "mode", "api_key", "robot_url", "camera_url"})
 
@@ -287,6 +292,73 @@ def preparar_actualizacion(
                 "procedencia": dict(proc),
             }
         )
+
+    if "campo_vision" in propuestas:
+        cv = propuestas["campo_vision"]
+        if not isinstance(cv, Mapping):
+            raise ErrorCalibracion("campo_vision: objeto requerido")
+        inc, proc = _exigir_evidencia(cv, "campo_vision")
+        hfov = _num_finito(cv.get("camera_hfov_deg"), "campo_vision.camera_hfov_deg")
+        lo, hi = HFOV_RANGO_DEG
+        if not lo <= hfov <= hi:
+            raise ErrorCalibracion(f"campo_vision.camera_hfov_deg fuera de [{lo}, {hi}]: {hfov}")
+        std = _num_finito(inc.get("std"), "campo_vision.incertidumbre.std")
+        r_iqr = _num_finito(inc.get("iqr"), "campo_vision.incertidumbre.iqr")
+        n_usados = _int_en_rango(inc.get("n_usados"), 3, 10000, "campo_vision.n_usados")
+        if std > DEFAULT_MAX_DISPERSION_HFOV_DEG or r_iqr > DEFAULT_MAX_DISPERSION_HFOV_DEG:
+            raise ErrorCalibracion(f"campo_vision: incertidumbre demasiado alta (std={std}°, "
+                                   f"iqr={r_iqr}° > {DEFAULT_MAX_DISPERSION_HFOV_DEG}°)")
+        nueva["motion_policy"]["camera_hfov_deg"] = round(hfov, 2)
+        cambios.append({
+            "seccion": "campo_vision",
+            "valores": {"motion_policy.camera_hfov_deg": (
+                base["motion_policy"]["camera_hfov_deg"], round(hfov, 2))},
+            "incertidumbre": {"std_deg": std, "iqr_deg": r_iqr, "n_usados": n_usados},
+            "procedencia": dict(proc),
+        })
+
+    if "marcadores" in propuestas:
+        from ai.heuristics import validate_config as validar_heuristica
+
+        mk = propuestas["marcadores"]
+        if not isinstance(mk, Mapping):
+            raise ErrorCalibracion("marcadores: objeto requerido")
+        inc, proc = _exigir_evidencia(mk, "marcadores")
+        far = _num_finito(mk.get("marker_size_norm_far"), "marcadores.marker_size_norm_far")
+        dep = _num_finito(mk.get("marker_size_norm_deposit"),
+                          "marcadores.marker_size_norm_deposit")
+        if not 0.0 < far < dep <= 1.5:
+            raise ErrorCalibracion(f"marcadores: requiere 0 < far ({far}) < deposit ({dep}) <= 1.5")
+        for metrica in ("marker_size_norm_far", "marker_size_norm_deposit"):
+            m_inc = inc.get(metrica)
+            if not isinstance(m_inc, Mapping):
+                raise ErrorCalibracion(f"marcadores.incertidumbre.{metrica}: requerida")
+            std = _num_finito(m_inc.get("std"), f"marcadores.{metrica}.std")
+            r_iqr = _num_finito(m_inc.get("iqr"), f"marcadores.{metrica}.iqr")
+            _int_en_rango(m_inc.get("n_usados"), 3, 10000, f"marcadores.{metrica}.n_usados")
+            if std > DEFAULT_MAX_DISPERSION_MARCADOR or r_iqr > DEFAULT_MAX_DISPERSION_MARCADOR:
+                raise ErrorCalibracion(f"marcadores.{metrica}: incertidumbre demasiado alta "
+                                       f"(std={std}, iqr={r_iqr} > "
+                                       f"{DEFAULT_MAX_DISPERSION_MARCADOR})")
+        heur = nueva["heuristic"]
+        antes = (heur.get("marker_size_norm_far"), heur.get("marker_size_norm_deposit"))
+        heur["marker_size_norm_far"] = round(far, 4)
+        heur["marker_size_norm_deposit"] = round(dep, 4)
+        try:
+            validar_heuristica(heur)  # misma validación que la aplicación
+        except ValueError as exc:
+            raise ErrorCalibracion(f"marcadores: {exc}") from exc
+        cambios.append({
+            "seccion": "marcadores",
+            "valores": {
+                "heuristic.marker_size_norm_far": (antes[0], round(far, 4)),
+                "heuristic.marker_size_norm_deposit": (antes[1], round(dep, 4)),
+            },
+            "incertidumbre": {k: {"std": inc[k]["std"], "iqr": inc[k]["iqr"],
+                                  "n_usados": inc[k]["n_usados"]}
+                              for k in ("marker_size_norm_far", "marker_size_norm_deposit")},
+            "procedencia": dict(proc),
+        })
 
     # Validación final oficial contra app/autonomy_config.py
     validada = autonomy_config.validate(nueva)

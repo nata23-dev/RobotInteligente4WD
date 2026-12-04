@@ -30,12 +30,16 @@ from tools.asistente_calibracion.calculos import (
     DEFAULT_MIN_PARES_REPOSO,
     DEFAULT_PERIODO_ARUCO_MS,
     ErrorCalibracion,
+    DEFAULT_MIN_CAPTURAS_HFOV,
+    DEFAULT_MIN_CAPTURAS_MARCADOR,
     GRASP_BASE_DEG,
     calcular_agarre,
+    calcular_campo_vision,
+    calcular_marcadores,
     calcular_latencia_aruco,
     calcular_reposo_visual,
 )
-from tools.asistente_calibracion.reloj_aruco import detectar_marcador_aruco
+from tools.asistente_calibracion.reloj_aruco import detectar_marcador_aruco, medir_marcador_aruco
 from tools.asistente_calibracion.sesion import SesionCalibracion
 from tools.asistente_calibracion.video import (
     DetectorFn,
@@ -101,7 +105,7 @@ def capturar_pasos_estaticos(
             continue
         det = detector(cuadro.frame_bgr)
         if det is None:
-            output_fn("No se detectó la figura roja en el cuadro. Ajusta la luz o la posición y reintenta.")
+            output_fn("No se detectó el objeto buscado (figura roja o marcador ArUco) en el cuadro. Ajusta la luz o la posición y reintenta.")
             continue
 
         registro = dict(det)
@@ -186,6 +190,133 @@ def flujo_agarre_cli(
     output_fn(f"  size_norm_grip = {propuesta['size_norm_grip']}")
     output_fn(f"  size_norm_far  = {propuesta['size_norm_far']}")
     output_fn(f"  min_crop_px    = {propuesta['min_crop_px']}")
+    return propuesta
+
+
+def pedir_numero(
+    pregunta: str,
+    lo: float,
+    hi: float,
+    *,
+    input_fn: InputFn,
+    output_fn: OutputFn,
+) -> float:
+    """Pide un número en ``[lo, hi]`` (acepta coma decimal); 'c' cancela."""
+    while True:
+        resp = input_fn(f"{pregunta} [{lo:g}–{hi:g}] ('c' cancela): ").strip().lower()
+        if resp in ("c", "cancelar", "q"):
+            raise CalibracionCancelada(f"Cancelado en: {pregunta}")
+        try:
+            valor = float(resp.replace(",", "."))
+        except ValueError:
+            output_fn("Escribe un número (por ejemplo 7,5).")
+            continue
+        if lo <= valor <= hi:
+            return valor
+        output_fn(f"Fuera de rango: debe estar entre {lo:g} y {hi:g}.")
+
+
+def flujo_campo_vision_cli(
+    fuente: FuenteVideo,
+    sesion: SesionCalibracion,
+    *,
+    input_fn: InputFn = input,
+    output_fn: OutputFn = print,
+    min_capturas: int = DEFAULT_MIN_CAPTURAS_HFOV,
+    detector: DetectorFn = detectar_figura_roja,
+    guardar_png: bool = True,
+) -> dict[str, Any]:
+    """M24b: ``camera_hfov_deg`` con un objeto rojo de ancho conocido a una
+    distancia medida (modelo estenopeico). El robot NO se mueve."""
+    output_fn("")
+    output_fn("=== Campo de visión horizontal (camera_hfov_deg) ===")
+    output_fn("Necesitas un objeto ROJO plano o la cara de un cubo, de ancho conocido, y una "
+              "regla o cinta métrica.")
+    ancho = pedir_numero("Ancho real del objeto, de lado a lado, en cm", 1.0, 100.0,
+                         input_fn=input_fn, output_fn=output_fn)
+    distancia = pedir_numero("Distancia desde la lente de la cámara hasta la cara del objeto, "
+                             "en cm", 5.0, 500.0, input_fn=input_fn, output_fn=output_fn)
+    capturas = capturar_pasos_estaticos(
+        fuente,
+        sesion,
+        etiqueta="Campo de vision",
+        instruccion=(
+            f"1) Coloca el objeto a {distancia:g} cm, de frente a la cámara y en el CENTRO de "
+            "la imagen.\n"
+            "2) La cara medida debe quedar perpendicular a la cámara; no lo muevas."
+        ),
+        cantidad=min_capturas,
+        input_fn=input_fn,
+        output_fn=output_fn,
+        detector=detector,
+        guardar_png=guardar_png,
+    )
+    sesion.guardar_json("capturas_campo_vision.json", {
+        "ancho_objeto_cm": ancho, "distancia_cm": distancia, "capturas": capturas})
+    propuesta = calcular_campo_vision(capturas, ancho_objeto_cm=ancho, distancia_cm=distancia,
+                                      min_capturas=min_capturas).to_dict()
+    sesion.registrar_propuesta("campo_vision", propuesta)
+    output_fn("")
+    output_fn(f"Propuesta: camera_hfov_deg = {propuesta['camera_hfov_deg']}° "
+              f"(std {propuesta['incertidumbre']['std']}°). Aplícala con la opción 5.")
+    return propuesta
+
+
+def flujo_marcadores_cli(
+    fuente: FuenteVideo,
+    sesion: SesionCalibracion,
+    *,
+    input_fn: InputFn = input,
+    output_fn: OutputFn = print,
+    min_capturas: int = DEFAULT_MIN_CAPTURAS_MARCADOR,
+    detector: DetectorFn = medir_marcador_aruco,
+    guardar_png: bool = True,
+) -> dict[str, Any]:
+    """M24b: ``marker_size_norm_far`` y ``marker_size_norm_deposit``. La operadora
+    coloca el robot A MANO (apagado o desarmado); el asistente no lo mueve."""
+    output_fn("")
+    output_fn("Mueve el robot con la mano, con los motores desarmados. Este asistente no envía "
+              "órdenes.")
+    lejos = capturar_pasos_estaticos(
+        fuente,
+        sesion,
+        etiqueta="Marcador lejos",
+        instruccion=(
+            "1) Base del brazo a 35° (como al buscar la estación).\n"
+            "2) Coloca el robot en el punto MÁS LEJANO del área desde el que debe empezar a "
+            "acercarse a una estación, mirando a su marcador ArUco."
+        ),
+        cantidad=min_capturas,
+        input_fn=input_fn,
+        output_fn=output_fn,
+        detector=detector,
+        guardar_png=guardar_png,
+        base_deg=35,
+    )
+    deposito = capturar_pasos_estaticos(
+        fuente,
+        sesion,
+        etiqueta="Marcador deposito",
+        instruccion=(
+            "1) Base del brazo a 35°, con la pieza en la garra si es posible.\n"
+            "2) Coloca el robot JUSTO donde debe soltar la pieza en la estación, mirando a su "
+            "marcador ArUco (el mismo de antes)."
+        ),
+        cantidad=min_capturas,
+        input_fn=input_fn,
+        output_fn=output_fn,
+        detector=detector,
+        guardar_png=guardar_png,
+        base_deg=35,
+    )
+    sesion.guardar_json("capturas_marcadores.json",
+                        {"capturas_lejos": lejos, "capturas_deposito": deposito})
+    propuesta = calcular_marcadores(lejos, deposito, min_capturas=min_capturas).to_dict()
+    sesion.registrar_propuesta("marcadores", propuesta)
+    output_fn("")
+    output_fn(f"Propuesta: marker_size_norm_far = {propuesta['marker_size_norm_far']}, "
+              f"marker_size_norm_deposit = {propuesta['marker_size_norm_deposit']}. "
+              "Aplícala con la opción 5.")
     return propuesta
 
 
@@ -366,8 +497,10 @@ def ejecutar_cli(
         output_fn("  3) Calibrar reposo visual (rest_epsilon)")
         output_fn("  4) Analizar asentamiento desde grabación (settle_ms)")
         output_fn("  5) Revisar propuestas y aplicar en autonomy.local.json")
+        output_fn("  6) Calibrar campo de visión (camera_hfov_deg)")
+        output_fn("  7) Calibrar tamaño del marcador ArUco (lejos y depósito)")
         output_fn("  0) Salir")
-        opcion = input_fn("Elige una opción [0-5]: ").strip()
+        opcion = input_fn("Elige una opción [0-7]: ").strip()
 
         try:
             if opcion == "1":
@@ -412,11 +545,15 @@ def ejecutar_cli(
                     input_fn=input_fn,
                     output_fn=output_fn,
                 )
+            elif opcion == "6":
+                flujo_campo_vision_cli(fuente, sesion, input_fn=input_fn, output_fn=output_fn)
+            elif opcion == "7":
+                flujo_marcadores_cli(fuente, sesion, input_fn=input_fn, output_fn=output_fn)
             elif opcion in ("0", "salir", "q"):
                 output_fn(f"Sesión guardada en: {sesion.directorio}")
                 break
             else:
-                output_fn("Opción no válida. Elige un número del 0 al 5.")
+                output_fn("Opción no válida. Elige un número del 0 al 7.")
         except CalibracionCancelada as exc:
             output_fn(f"[Cancelado] {exc}")
         except ErrorCalibracion as exc:
@@ -504,7 +641,8 @@ def ejecutar_gui(
                 "Selecciona un asistente:\n"
                 "• Agarre: coloca la figura en la garra y luego lejos.\n"
                 "• Reposo visual: mide el ruido con el robot quieto.\n"
-                "• Latencia: usa la consola (--modo cli) o el reloj ArUco."
+                "• Latencia: usa la consola (--modo cli) o el reloj ArUco.\n"
+                "• Campo de visión y marcador ArUco: usa la consola (--modo cli)."
             )
         )
         limpiar_botones()
