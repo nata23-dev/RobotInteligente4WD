@@ -1,0 +1,2609 @@
+{
+  "created_utc": "20261204T032222Z",
+  "evidence_level": "medido en dataset real (solo lectura); cero validación física",
+  "calibration_sessions": [
+    "sesion_01",
+    "sesion_02",
+    "sesion_03",
+    "sesion_04",
+    "sesion_05",
+    "sesion_06",
+    "sesion_07",
+    "sesion_08",
+    "sesion_12",
+    "sesion_13"
+  ],
+  "calibration_crop_counts": {
+    "azul": 74,
+    "rojo": 394,
+    "verde": 111
+  },
+  "overlap_raw": {
+    "has_overlap": false,
+    "overlaps": [],
+    "verde_azul": {
+      "verde_h_max": 96,
+      "azul_h_min": 99,
+      "hue_gap_units": 2,
+      "overlap_units": 0,
+      "center_distance_hsv": 16.0,
+      "center_distance_lab_deg": 72.9
+    }
+  },
+  "overlap_live": {
+    "has_overlap": false,
+    "overlaps": [],
+    "verde_azul": {
+      "verde_h_max": 96,
+      "azul_h_min": 99,
+      "hue_gap_units": 2,
+      "overlap_units": 0,
+      "center_distance_hsv": 16.0,
+      "center_distance_lab_deg": 72.9
+    }
+  },
+  "hsv_ranges_proposed": {
+    "rojo": [
+      [
+        0,
+        70,
+        53,
+        10,
+        255,
+        255
+      ],
+      [
+        151,
+        70,
+        53,
+        179,
+        255,
+        255
+      ]
+    ],
+    "verde": [
+      [
+        45,
+        62,
+        47,
+        96,
+        255,
+        255
+      ]
+    ],
+    "azul": [
+      [
+        99,
+        95,
+        55,
+        128,
+        255,
+        255
+      ]
+    ]
+  },
+  "eval_counts": {
+    "validation_blocks_positives": 167,
+    "validation_blocks_by_color": {
+      "azul": 21,
+      "rojo": 103,
+      "verde": 43
+    },
+    "external_s11_positives": 84,
+    "external_s11_by_color": {
+      "rojo": 50,
+      "verde": 34
+    },
+    "external_s11_negatives": 0,
+    "negatives_total": 201,
+    "negatives_by_color": {
+      "azul": 39,
+      "rojo": 108,
+      "sin_color": 11,
+      "verde": 43
+    }
+  },
+  "s11_limitation": "sesion_11 contiene 50 rojo, 34 verde, 0 azul y 0 negativos; se midió una sola vez sin ajustar parámetros sobre ella. No evalúa azul ni tasa de falsos positivos.",
+  "profiles": {
+    "original_vigente": {
+      "validation_blocks": {
+        "positives_total": {
+          "n": 167,
+          "dominant_correct": {
+            "k": 62,
+            "n": 167,
+            "p": 0.3712574850299401,
+            "ic95": [
+              0.3016466687043365,
+              0.4466579858167276
+            ]
+          },
+          "any_correct_color": {
+            "k": 90,
+            "n": 167,
+            "p": 0.5389221556886228,
+            "ic95": [
+              0.46329349901932354,
+              0.612800442637099
+            ]
+          },
+          "dominant_iou_ge_020_given_ref": {
+            "k": 62,
+            "n": 62,
+            "p": 1.0,
+            "ic95": [
+              0.9416559278986275,
+              0.9999999999999999
+            ]
+          }
+        },
+        "positives_by_color": {
+          "rojo": {
+            "n": 103,
+            "dominant_correct": {
+              "k": 60,
+              "n": 103,
+              "p": 0.5825242718446602,
+              "ic95": [
+                0.4860016272725327,
+                0.6731126359324475
+              ]
+            },
+            "any_correct_color": {
+              "k": 65,
+              "n": 103,
+              "p": 0.6310679611650486,
+              "ic95": [
+                0.5347408308679622,
+                0.7179700577517127
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 60,
+              "n": 60,
+              "p": 1.0,
+              "ic95": [
+                0.93982814785791,
+                0.9999999999999998
+              ]
+            },
+            "multi_no_dominant": 5,
+            "no_candidate": 38,
+            "has_other_color_fp": {
+              "k": 85,
+              "n": 103,
+              "p": 0.8252427184466019,
+              "ic95": [
+                0.7405963558470099,
+                0.8865010344314423
+              ]
+            }
+          },
+          "verde": {
+            "n": 43,
+            "dominant_correct": {
+              "k": 2,
+              "n": 43,
+              "p": 0.046511627906976744,
+              "ic95": [
+                0.012849260094380227,
+                0.15455498004063967
+              ]
+            },
+            "any_correct_color": {
+              "k": 4,
+              "n": 43,
+              "p": 0.09302325581395349,
+              "ic95": [
+                0.03677164063171276,
+                0.21602703641253587
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 2,
+              "n": 2,
+              "p": 1.0,
+              "ic95": [
+                0.34238022750665303,
+                1.0
+              ]
+            },
+            "multi_no_dominant": 2,
+            "no_candidate": 39,
+            "has_other_color_fp": {
+              "k": 43,
+              "n": 43,
+              "p": 1.0,
+              "ic95": [
+                0.9179901967742088,
+                1.0
+              ]
+            }
+          },
+          "azul": {
+            "n": 21,
+            "dominant_correct": {
+              "k": 0,
+              "n": 21,
+              "p": 0.0,
+              "ic95": [
+                0.0,
+                0.154639018924847
+              ]
+            },
+            "any_correct_color": {
+              "k": 21,
+              "n": 21,
+              "p": 1.0,
+              "ic95": [
+                0.8453609810751531,
+                1.0
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "multi_no_dominant": 21,
+            "no_candidate": 0,
+            "has_other_color_fp": {
+              "k": 0,
+              "n": 21,
+              "p": 0.0,
+              "ic95": [
+                0.0,
+                0.154639018924847
+              ]
+            }
+          }
+        },
+        "negatives": {
+          "all_n": 0,
+          "any_detection": {
+            "k": 0,
+            "n": 0,
+            "p": null,
+            "ic95": [
+              null,
+              null
+            ]
+          },
+          "by_detected_color": {
+            "rojo": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "verde": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "azul": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          },
+          "sin_color_background_only": {
+            "n": 0,
+            "any_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "by_color": {
+              "rojo": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "verde": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "azul": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "colored_distractors_wrong_color_fp": {
+            "n": 0,
+            "any_wrong_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "false_blue_on_non_blue_neg": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        }
+      },
+      "external_s11": {
+        "positives_total": {
+          "n": 84,
+          "dominant_correct": {
+            "k": 43,
+            "n": 84,
+            "p": 0.5119047619047619,
+            "ic95": [
+              0.40685182889998844,
+              0.6159164632806147
+            ]
+          },
+          "any_correct_color": {
+            "k": 47,
+            "n": 84,
+            "p": 0.5595238095238095,
+            "ic95": [
+              0.45307101720468923,
+              0.6607704436983275
+            ]
+          },
+          "dominant_iou_ge_020_given_ref": {
+            "k": 41,
+            "n": 41,
+            "p": 1.0,
+            "ic95": [
+              0.9143324298155681,
+              0.9999999999999999
+            ]
+          }
+        },
+        "positives_by_color": {
+          "rojo": {
+            "n": 50,
+            "dominant_correct": {
+              "k": 39,
+              "n": 50,
+              "p": 0.78,
+              "ic95": [
+                0.6475845041874634,
+                0.8724608402978559
+              ]
+            },
+            "any_correct_color": {
+              "k": 41,
+              "n": 50,
+              "p": 0.82,
+              "ic95": [
+                0.6920394632569922,
+                0.9022980732976582
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 37,
+              "n": 37,
+              "p": 1.0,
+              "ic95": [
+                0.9059421741627975,
+                1.0
+              ]
+            },
+            "multi_no_dominant": 2,
+            "no_candidate": 9,
+            "has_other_color_fp": {
+              "k": 50,
+              "n": 50,
+              "p": 1.0,
+              "ic95": [
+                0.9286524008666414,
+                1.0
+              ]
+            }
+          },
+          "verde": {
+            "n": 34,
+            "dominant_correct": {
+              "k": 4,
+              "n": 34,
+              "p": 0.11764705882352941,
+              "ic95": [
+                0.04671446664882335,
+                0.26620842770371833
+              ]
+            },
+            "any_correct_color": {
+              "k": 6,
+              "n": 34,
+              "p": 0.17647058823529413,
+              "ic95": [
+                0.0834896904537232,
+                0.33513737399842747
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 4,
+              "n": 4,
+              "p": 1.0,
+              "ic95": [
+                0.5101091635454027,
+                1.0
+              ]
+            },
+            "multi_no_dominant": 2,
+            "no_candidate": 28,
+            "has_other_color_fp": {
+              "k": 34,
+              "n": 34,
+              "p": 1.0,
+              "ic95": [
+                0.8984854458466761,
+                0.9999999999999999
+              ]
+            }
+          },
+          "azul": {
+            "n": 0,
+            "dominant_correct": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "any_correct_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "multi_no_dominant": 0,
+            "no_candidate": 0,
+            "has_other_color_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        },
+        "negatives": {
+          "all_n": 0,
+          "any_detection": {
+            "k": 0,
+            "n": 0,
+            "p": null,
+            "ic95": [
+              null,
+              null
+            ]
+          },
+          "by_detected_color": {
+            "rojo": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "verde": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "azul": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          },
+          "sin_color_background_only": {
+            "n": 0,
+            "any_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "by_color": {
+              "rojo": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "verde": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "azul": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "colored_distractors_wrong_color_fp": {
+            "n": 0,
+            "any_wrong_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "false_blue_on_non_blue_neg": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        }
+      },
+      "negatives": {
+        "all_n": 201,
+        "any_detection": {
+          "k": 195,
+          "n": 201,
+          "p": 0.9701492537313433,
+          "ic95": [
+            0.9364159829866472,
+            0.986248799270343
+          ]
+        },
+        "by_detected_color": {
+          "rojo": {
+            "k": 36,
+            "n": 201,
+            "p": 0.1791044776119403,
+            "ic95": [
+              0.13226930939479675,
+              0.23797536303297168
+            ]
+          },
+          "verde": {
+            "k": 11,
+            "n": 201,
+            "p": 0.05472636815920398,
+            "ic95": [
+              0.030829803737275736,
+              0.09532365645319371
+            ]
+          },
+          "azul": {
+            "k": 195,
+            "n": 201,
+            "p": 0.9701492537313433,
+            "ic95": [
+              0.9364159829866472,
+              0.986248799270343
+            ]
+          }
+        },
+        "sin_color_background_only": {
+          "n": 11,
+          "any_fp": {
+            "k": 11,
+            "n": 11,
+            "p": 1.0,
+            "ic95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "by_color": {
+            "rojo": {
+              "k": 0,
+              "n": 11,
+              "p": 0.0,
+              "ic95": [
+                0.0,
+                0.2588329669680317
+              ]
+            },
+            "verde": {
+              "k": 0,
+              "n": 11,
+              "p": 0.0,
+              "ic95": [
+                0.0,
+                0.2588329669680317
+              ]
+            },
+            "azul": {
+              "k": 11,
+              "n": 11,
+              "p": 1.0,
+              "ic95": [
+                0.7411670330319684,
+                1.0
+              ]
+            }
+          }
+        },
+        "colored_distractors_wrong_color_fp": {
+          "n": 190,
+          "any_wrong_color": {
+            "k": 145,
+            "n": 190,
+            "p": 0.7631578947368421,
+            "ic95": [
+              0.6978663460923736,
+              0.8180191647183003
+            ]
+          },
+          "false_blue_on_non_blue_neg": {
+            "k": 145,
+            "n": 190,
+            "p": 0.7631578947368421,
+            "ic95": [
+              0.6978663460923736,
+              0.8180191647183003
+            ]
+          }
+        }
+      }
+    },
+    "propuesto_fase10_s1_s9": {
+      "validation_blocks": {
+        "positives_total": {
+          "n": 167,
+          "dominant_correct": {
+            "k": 123,
+            "n": 167,
+            "p": 0.7365269461077845,
+            "ic95": [
+              0.664938513303507,
+              0.7974785167624451
+            ]
+          },
+          "any_correct_color": {
+            "k": 131,
+            "n": 167,
+            "p": 0.7844311377245509,
+            "ic95": [
+              0.7160421646801927,
+              0.8400289474244329
+            ]
+          },
+          "dominant_iou_ge_020_given_ref": {
+            "k": 93,
+            "n": 123,
+            "p": 0.7560975609756098,
+            "ic95": [
+              0.6732067670872401,
+              0.823476262150528
+            ]
+          }
+        },
+        "positives_by_color": {
+          "rojo": {
+            "n": 103,
+            "dominant_correct": {
+              "k": 76,
+              "n": 103,
+              "p": 0.7378640776699029,
+              "ic95": [
+                0.6454813295611581,
+                0.8131421349708443
+              ]
+            },
+            "any_correct_color": {
+              "k": 78,
+              "n": 103,
+              "p": 0.7572815533980582,
+              "ic95": [
+                0.6662124821896459,
+                0.8298496325082342
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 71,
+              "n": 76,
+              "p": 0.9342105263157895,
+              "ic95": [
+                0.8550647346629656,
+                0.9715734677804679
+              ]
+            },
+            "multi_no_dominant": 2,
+            "no_candidate": 25,
+            "has_other_color_fp": {
+              "k": 103,
+              "n": 103,
+              "p": 1.0,
+              "ic95": [
+                0.964045241771352,
+                1.0
+              ]
+            }
+          },
+          "verde": {
+            "n": 43,
+            "dominant_correct": {
+              "k": 31,
+              "n": 43,
+              "p": 0.7209302325581395,
+              "ic95": [
+                0.5730897131812113,
+                0.8325338621376251
+              ]
+            },
+            "any_correct_color": {
+              "k": 32,
+              "n": 43,
+              "p": 0.7441860465116279,
+              "ic95": [
+                0.5976159650115332,
+                0.8507048287619176
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 22,
+              "n": 31,
+              "p": 0.7096774193548387,
+              "ic95": [
+                0.5340767066925007,
+                0.8390419984369939
+              ]
+            },
+            "multi_no_dominant": 1,
+            "no_candidate": 11,
+            "has_other_color_fp": {
+              "k": 43,
+              "n": 43,
+              "p": 1.0,
+              "ic95": [
+                0.9179901967742088,
+                1.0
+              ]
+            }
+          },
+          "azul": {
+            "n": 21,
+            "dominant_correct": {
+              "k": 16,
+              "n": 21,
+              "p": 0.7619047619047619,
+              "ic95": [
+                0.5490882631704924,
+                0.8937198697736354
+              ]
+            },
+            "any_correct_color": {
+              "k": 21,
+              "n": 21,
+              "p": 1.0,
+              "ic95": [
+                0.8453609810751531,
+                1.0
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 0,
+              "n": 16,
+              "p": 0.0,
+              "ic95": [
+                0.0,
+                0.1936076805344365
+              ]
+            },
+            "multi_no_dominant": 5,
+            "no_candidate": 0,
+            "has_other_color_fp": {
+              "k": 0,
+              "n": 21,
+              "p": 0.0,
+              "ic95": [
+                0.0,
+                0.154639018924847
+              ]
+            }
+          }
+        },
+        "negatives": {
+          "all_n": 0,
+          "any_detection": {
+            "k": 0,
+            "n": 0,
+            "p": null,
+            "ic95": [
+              null,
+              null
+            ]
+          },
+          "by_detected_color": {
+            "rojo": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "verde": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "azul": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          },
+          "sin_color_background_only": {
+            "n": 0,
+            "any_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "by_color": {
+              "rojo": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "verde": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "azul": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "colored_distractors_wrong_color_fp": {
+            "n": 0,
+            "any_wrong_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "false_blue_on_non_blue_neg": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        }
+      },
+      "external_s11": {
+        "positives_total": {
+          "n": 84,
+          "dominant_correct": {
+            "k": 47,
+            "n": 84,
+            "p": 0.5595238095238095,
+            "ic95": [
+              0.45307101720468923,
+              0.6607704436983275
+            ]
+          },
+          "any_correct_color": {
+            "k": 47,
+            "n": 84,
+            "p": 0.5595238095238095,
+            "ic95": [
+              0.45307101720468923,
+              0.6607704436983275
+            ]
+          },
+          "dominant_iou_ge_020_given_ref": {
+            "k": 35,
+            "n": 40,
+            "p": 0.875,
+            "ic95": [
+              0.738878801611489,
+              0.945404997490546
+            ]
+          }
+        },
+        "positives_by_color": {
+          "rojo": {
+            "n": 50,
+            "dominant_correct": {
+              "k": 40,
+              "n": 50,
+              "p": 0.8,
+              "ic95": [
+                0.6696289406777459,
+                0.887562499842239
+              ]
+            },
+            "any_correct_color": {
+              "k": 40,
+              "n": 50,
+              "p": 0.8,
+              "ic95": [
+                0.6696289406777459,
+                0.887562499842239
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 33,
+              "n": 34,
+              "p": 0.9705882352941176,
+              "ic95": [
+                0.8508442670731406,
+                0.9947890937237309
+              ]
+            },
+            "multi_no_dominant": 0,
+            "no_candidate": 10,
+            "has_other_color_fp": {
+              "k": 50,
+              "n": 50,
+              "p": 1.0,
+              "ic95": [
+                0.9286524008666414,
+                1.0
+              ]
+            }
+          },
+          "verde": {
+            "n": 34,
+            "dominant_correct": {
+              "k": 7,
+              "n": 34,
+              "p": 0.20588235294117646,
+              "ic95": [
+                0.10349526899031913,
+                0.36798388051163594
+              ]
+            },
+            "any_correct_color": {
+              "k": 7,
+              "n": 34,
+              "p": 0.20588235294117646,
+              "ic95": [
+                0.10349526899031913,
+                0.36798388051163594
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 2,
+              "n": 6,
+              "p": 0.3333333333333333,
+              "ic95": [
+                0.09677141110578041,
+                0.700006684861608
+              ]
+            },
+            "multi_no_dominant": 0,
+            "no_candidate": 27,
+            "has_other_color_fp": {
+              "k": 34,
+              "n": 34,
+              "p": 1.0,
+              "ic95": [
+                0.8984854458466761,
+                0.9999999999999999
+              ]
+            }
+          },
+          "azul": {
+            "n": 0,
+            "dominant_correct": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "any_correct_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "multi_no_dominant": 0,
+            "no_candidate": 0,
+            "has_other_color_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        },
+        "negatives": {
+          "all_n": 0,
+          "any_detection": {
+            "k": 0,
+            "n": 0,
+            "p": null,
+            "ic95": [
+              null,
+              null
+            ]
+          },
+          "by_detected_color": {
+            "rojo": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "verde": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "azul": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          },
+          "sin_color_background_only": {
+            "n": 0,
+            "any_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "by_color": {
+              "rojo": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "verde": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "azul": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "colored_distractors_wrong_color_fp": {
+            "n": 0,
+            "any_wrong_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "false_blue_on_non_blue_neg": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        }
+      },
+      "negatives": {
+        "all_n": 201,
+        "any_detection": {
+          "k": 201,
+          "n": 201,
+          "p": 1.0,
+          "ic95": [
+            0.9812466731939421,
+            0.9999999999999999
+          ]
+        },
+        "by_detected_color": {
+          "rojo": {
+            "k": 77,
+            "n": 201,
+            "p": 0.38308457711442784,
+            "ic95": [
+              0.31866785376317414,
+              0.4518864067337646
+            ]
+          },
+          "verde": {
+            "k": 61,
+            "n": 201,
+            "p": 0.3034825870646766,
+            "ic95": [
+              0.24409911435881967,
+              0.3702367703062478
+            ]
+          },
+          "azul": {
+            "k": 199,
+            "n": 201,
+            "p": 0.9900497512437811,
+            "ic95": [
+              0.9644523480395629,
+              0.9972670281753954
+            ]
+          }
+        },
+        "sin_color_background_only": {
+          "n": 11,
+          "any_fp": {
+            "k": 11,
+            "n": 11,
+            "p": 1.0,
+            "ic95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "by_color": {
+            "rojo": {
+              "k": 0,
+              "n": 11,
+              "p": 0.0,
+              "ic95": [
+                0.0,
+                0.2588329669680317
+              ]
+            },
+            "verde": {
+              "k": 1,
+              "n": 11,
+              "p": 0.09090909090909091,
+              "ic95": [
+                0.016232172885884855,
+                0.37735843645159567
+              ]
+            },
+            "azul": {
+              "k": 11,
+              "n": 11,
+              "p": 1.0,
+              "ic95": [
+                0.7411670330319684,
+                1.0
+              ]
+            }
+          }
+        },
+        "colored_distractors_wrong_color_fp": {
+          "n": 190,
+          "any_wrong_color": {
+            "k": 149,
+            "n": 190,
+            "p": 0.7842105263157895,
+            "ic95": [
+              0.7203945660916973,
+              0.8367617855838305
+            ]
+          },
+          "false_blue_on_non_blue_neg": {
+            "k": 149,
+            "n": 190,
+            "p": 0.7842105263157895,
+            "ic95": [
+              0.7203945660916973,
+              0.8367617855838305
+            ]
+          }
+        }
+      }
+    },
+    "propuesto_m11b_hsv": {
+      "validation_blocks": {
+        "positives_total": {
+          "n": 167,
+          "dominant_correct": {
+            "k": 127,
+            "n": 167,
+            "p": 0.7604790419161677,
+            "ic95": [
+              0.6903565176086636,
+              0.8188875534766252
+            ]
+          },
+          "any_correct_color": {
+            "k": 151,
+            "n": 167,
+            "p": 0.9041916167664671,
+            "ic95": [
+              0.850042076143469,
+              0.9401642410578412
+            ]
+          },
+          "dominant_iou_ge_020_given_ref": {
+            "k": 110,
+            "n": 127,
+            "p": 0.8661417322834646,
+            "ic95": [
+              0.7960663806533178,
+              0.9147175011394383
+            ]
+          }
+        },
+        "positives_by_color": {
+          "rojo": {
+            "n": 103,
+            "dominant_correct": {
+              "k": 90,
+              "n": 103,
+              "p": 0.8737864077669902,
+              "ic95": [
+                0.7959587945728204,
+                0.9247352211203261
+              ]
+            },
+            "any_correct_color": {
+              "k": 95,
+              "n": 103,
+              "p": 0.9223300970873787,
+              "ic95": [
+                0.8541709980201915,
+                0.9601196430876495
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 86,
+              "n": 90,
+              "p": 0.9555555555555556,
+              "ic95": [
+                0.8912314496718777,
+                0.9825827581472913
+              ]
+            },
+            "multi_no_dominant": 5,
+            "no_candidate": 8,
+            "has_other_color_fp": {
+              "k": 103,
+              "n": 103,
+              "p": 1.0,
+              "ic95": [
+                0.964045241771352,
+                1.0
+              ]
+            }
+          },
+          "verde": {
+            "n": 43,
+            "dominant_correct": {
+              "k": 30,
+              "n": 43,
+              "p": 0.6976744186046512,
+              "ic95": [
+                0.5489463582227039,
+                0.8139799986415182
+              ]
+            },
+            "any_correct_color": {
+              "k": 35,
+              "n": 43,
+              "p": 0.813953488372093,
+              "ic95": [
+                0.6738299634272562,
+                0.9025824857100377
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 17,
+              "n": 30,
+              "p": 0.5666666666666667,
+              "ic95": [
+                0.3919730700081361,
+                0.7262251442353347
+              ]
+            },
+            "multi_no_dominant": 5,
+            "no_candidate": 8,
+            "has_other_color_fp": {
+              "k": 43,
+              "n": 43,
+              "p": 1.0,
+              "ic95": [
+                0.9179901967742088,
+                1.0
+              ]
+            }
+          },
+          "azul": {
+            "n": 21,
+            "dominant_correct": {
+              "k": 7,
+              "n": 21,
+              "p": 0.3333333333333333,
+              "ic95": [
+                0.17194752605083477,
+                0.5462654802574476
+              ]
+            },
+            "any_correct_color": {
+              "k": 21,
+              "n": 21,
+              "p": 1.0,
+              "ic95": [
+                0.8453609810751531,
+                1.0
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 7,
+              "n": 7,
+              "p": 1.0,
+              "ic95": [
+                0.6456695649333126,
+                1.0
+              ]
+            },
+            "multi_no_dominant": 14,
+            "no_candidate": 0,
+            "has_other_color_fp": {
+              "k": 16,
+              "n": 21,
+              "p": 0.7619047619047619,
+              "ic95": [
+                0.5490882631704924,
+                0.8937198697736354
+              ]
+            }
+          }
+        },
+        "negatives": {
+          "all_n": 0,
+          "any_detection": {
+            "k": 0,
+            "n": 0,
+            "p": null,
+            "ic95": [
+              null,
+              null
+            ]
+          },
+          "by_detected_color": {
+            "rojo": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "verde": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "azul": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          },
+          "sin_color_background_only": {
+            "n": 0,
+            "any_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "by_color": {
+              "rojo": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "verde": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "azul": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "colored_distractors_wrong_color_fp": {
+            "n": 0,
+            "any_wrong_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "false_blue_on_non_blue_neg": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        }
+      },
+      "external_s11": {
+        "positives_total": {
+          "n": 84,
+          "dominant_correct": {
+            "k": 65,
+            "n": 84,
+            "p": 0.7738095238095238,
+            "ic95": [
+              0.6735309285283279,
+              0.850139791625549
+            ]
+          },
+          "any_correct_color": {
+            "k": 72,
+            "n": 84,
+            "p": 0.8571428571428571,
+            "ic95": [
+              0.7666989708237691,
+              0.9163497945943307
+            ]
+          },
+          "dominant_iou_ge_020_given_ref": {
+            "k": 48,
+            "n": 49,
+            "p": 0.9795918367346939,
+            "ic95": [
+              0.8930647847660838,
+              0.9963883274101746
+            ]
+          }
+        },
+        "positives_by_color": {
+          "rojo": {
+            "n": 50,
+            "dominant_correct": {
+              "k": 50,
+              "n": 50,
+              "p": 1.0,
+              "ic95": [
+                0.9286524008666414,
+                1.0
+              ]
+            },
+            "any_correct_color": {
+              "k": 50,
+              "n": 50,
+              "p": 1.0,
+              "ic95": [
+                0.9286524008666414,
+                1.0
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 42,
+              "n": 43,
+              "p": 0.9767441860465116,
+              "ic95": [
+                0.8794100655939282,
+                0.9958829127256662
+              ]
+            },
+            "multi_no_dominant": 0,
+            "no_candidate": 0,
+            "has_other_color_fp": {
+              "k": 50,
+              "n": 50,
+              "p": 1.0,
+              "ic95": [
+                0.9286524008666414,
+                1.0
+              ]
+            }
+          },
+          "verde": {
+            "n": 34,
+            "dominant_correct": {
+              "k": 15,
+              "n": 34,
+              "p": 0.4411764705882353,
+              "ic95": [
+                0.2888348224624216,
+                0.6054610074379694
+              ]
+            },
+            "any_correct_color": {
+              "k": 22,
+              "n": 34,
+              "p": 0.6470588235294118,
+              "ic95": [
+                0.47913963119781733,
+                0.785120794051205
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 6,
+              "n": 6,
+              "p": 1.0,
+              "ic95": [
+                0.6096657120978346,
+                1.0
+              ]
+            },
+            "multi_no_dominant": 7,
+            "no_candidate": 12,
+            "has_other_color_fp": {
+              "k": 33,
+              "n": 34,
+              "p": 0.9705882352941176,
+              "ic95": [
+                0.8508442670731406,
+                0.9947890937237309
+              ]
+            }
+          },
+          "azul": {
+            "n": 0,
+            "dominant_correct": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "any_correct_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "multi_no_dominant": 0,
+            "no_candidate": 0,
+            "has_other_color_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        },
+        "negatives": {
+          "all_n": 0,
+          "any_detection": {
+            "k": 0,
+            "n": 0,
+            "p": null,
+            "ic95": [
+              null,
+              null
+            ]
+          },
+          "by_detected_color": {
+            "rojo": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "verde": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "azul": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          },
+          "sin_color_background_only": {
+            "n": 0,
+            "any_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "by_color": {
+              "rojo": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "verde": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "azul": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "colored_distractors_wrong_color_fp": {
+            "n": 0,
+            "any_wrong_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "false_blue_on_non_blue_neg": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        }
+      },
+      "negatives": {
+        "all_n": 201,
+        "any_detection": {
+          "k": 197,
+          "n": 201,
+          "p": 0.9800995024875622,
+          "ic95": [
+            0.9499575439096812,
+            0.9922345353262929
+          ]
+        },
+        "by_detected_color": {
+          "rojo": {
+            "k": 73,
+            "n": 201,
+            "p": 0.36318407960199006,
+            "ic95": [
+              0.29984172417914845,
+              0.4316579423598226
+            ]
+          },
+          "verde": {
+            "k": 83,
+            "n": 201,
+            "p": 0.4129353233830846,
+            "ic95": [
+              0.3471229682016103,
+              0.4820131832322803
+            ]
+          },
+          "azul": {
+            "k": 195,
+            "n": 201,
+            "p": 0.9701492537313433,
+            "ic95": [
+              0.9364159829866472,
+              0.986248799270343
+            ]
+          }
+        },
+        "sin_color_background_only": {
+          "n": 11,
+          "any_fp": {
+            "k": 11,
+            "n": 11,
+            "p": 1.0,
+            "ic95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "by_color": {
+            "rojo": {
+              "k": 0,
+              "n": 11,
+              "p": 0.0,
+              "ic95": [
+                0.0,
+                0.2588329669680317
+              ]
+            },
+            "verde": {
+              "k": 1,
+              "n": 11,
+              "p": 0.09090909090909091,
+              "ic95": [
+                0.016232172885884855,
+                0.37735843645159567
+              ]
+            },
+            "azul": {
+              "k": 11,
+              "n": 11,
+              "p": 1.0,
+              "ic95": [
+                0.7411670330319684,
+                1.0
+              ]
+            }
+          }
+        },
+        "colored_distractors_wrong_color_fp": {
+          "n": 190,
+          "any_wrong_color": {
+            "k": 165,
+            "n": 190,
+            "p": 0.868421052631579,
+            "ic95": [
+              0.8129765730585481,
+              0.9092631420763955
+            ]
+          },
+          "false_blue_on_non_blue_neg": {
+            "k": 145,
+            "n": 190,
+            "p": 0.7631578947368421,
+            "ic95": [
+              0.6978663460923736,
+              0.8180191647183003
+            ]
+          }
+        }
+      }
+    },
+    "propuesto_m11b_hsv_con_roi_suelo": {
+      "validation_blocks": {
+        "positives_total": {
+          "n": 167,
+          "dominant_correct": {
+            "k": 142,
+            "n": 167,
+            "p": 0.8502994011976048,
+            "ic95": [
+              0.7883465789437719,
+              0.8964988959640304
+            ]
+          },
+          "any_correct_color": {
+            "k": 150,
+            "n": 167,
+            "p": 0.8982035928143712,
+            "ic95": [
+              0.8430317145635616,
+              0.9354678423829142
+            ]
+          },
+          "dominant_iou_ge_020_given_ref": {
+            "k": 125,
+            "n": 142,
+            "p": 0.8802816901408451,
+            "ic95": [
+              0.8166349472995467,
+              0.9238952206877431
+            ]
+          }
+        },
+        "positives_by_color": {
+          "rojo": {
+            "n": 103,
+            "dominant_correct": {
+              "k": 93,
+              "n": 103,
+              "p": 0.9029126213592233,
+              "ic95": [
+                0.8304457619814031,
+                0.9464062289605603
+              ]
+            },
+            "any_correct_color": {
+              "k": 94,
+              "n": 103,
+              "p": 0.912621359223301,
+              "ic95": [
+                0.8422225372494128,
+                0.9533487787754893
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 89,
+              "n": 93,
+              "p": 0.956989247311828,
+              "ic95": [
+                0.8945744042948608,
+                0.9831488460062415
+              ]
+            },
+            "multi_no_dominant": 1,
+            "no_candidate": 9,
+            "has_other_color_fp": {
+              "k": 103,
+              "n": 103,
+              "p": 1.0,
+              "ic95": [
+                0.964045241771352,
+                1.0
+              ]
+            }
+          },
+          "verde": {
+            "n": 43,
+            "dominant_correct": {
+              "k": 28,
+              "n": 43,
+              "p": 0.6511627906976745,
+              "ic95": [
+                0.5017178199285205,
+                0.775814100026473
+              ]
+            },
+            "any_correct_color": {
+              "k": 35,
+              "n": 43,
+              "p": 0.813953488372093,
+              "ic95": [
+                0.6738299634272562,
+                0.9025824857100377
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 15,
+              "n": 28,
+              "p": 0.5357142857142857,
+              "ic95": [
+                0.358126892344679,
+                0.7046843001720462
+              ]
+            },
+            "multi_no_dominant": 7,
+            "no_candidate": 8,
+            "has_other_color_fp": {
+              "k": 43,
+              "n": 43,
+              "p": 1.0,
+              "ic95": [
+                0.9179901967742088,
+                1.0
+              ]
+            }
+          },
+          "azul": {
+            "n": 21,
+            "dominant_correct": {
+              "k": 21,
+              "n": 21,
+              "p": 1.0,
+              "ic95": [
+                0.8453609810751531,
+                1.0
+              ]
+            },
+            "any_correct_color": {
+              "k": 21,
+              "n": 21,
+              "p": 1.0,
+              "ic95": [
+                0.8453609810751531,
+                1.0
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 21,
+              "n": 21,
+              "p": 1.0,
+              "ic95": [
+                0.8453609810751531,
+                1.0
+              ]
+            },
+            "multi_no_dominant": 0,
+            "no_candidate": 0,
+            "has_other_color_fp": {
+              "k": 16,
+              "n": 21,
+              "p": 0.7619047619047619,
+              "ic95": [
+                0.5490882631704924,
+                0.8937198697736354
+              ]
+            }
+          }
+        },
+        "negatives": {
+          "all_n": 0,
+          "any_detection": {
+            "k": 0,
+            "n": 0,
+            "p": null,
+            "ic95": [
+              null,
+              null
+            ]
+          },
+          "by_detected_color": {
+            "rojo": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "verde": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "azul": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          },
+          "sin_color_background_only": {
+            "n": 0,
+            "any_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "by_color": {
+              "rojo": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "verde": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "azul": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "colored_distractors_wrong_color_fp": {
+            "n": 0,
+            "any_wrong_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "false_blue_on_non_blue_neg": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        }
+      },
+      "external_s11": {
+        "positives_total": {
+          "n": 84,
+          "dominant_correct": {
+            "k": 68,
+            "n": 84,
+            "p": 0.8095238095238095,
+            "ic95": [
+              0.7127625740629011,
+              0.8792130226327857
+            ]
+          },
+          "any_correct_color": {
+            "k": 72,
+            "n": 84,
+            "p": 0.8571428571428571,
+            "ic95": [
+              0.7666989708237691,
+              0.9163497945943307
+            ]
+          },
+          "dominant_iou_ge_020_given_ref": {
+            "k": 48,
+            "n": 52,
+            "p": 0.9230769230769231,
+            "ic95": [
+              0.8182643761570466,
+              0.9696806548150699
+            ]
+          }
+        },
+        "positives_by_color": {
+          "rojo": {
+            "n": 50,
+            "dominant_correct": {
+              "k": 50,
+              "n": 50,
+              "p": 1.0,
+              "ic95": [
+                0.9286524008666414,
+                1.0
+              ]
+            },
+            "any_correct_color": {
+              "k": 50,
+              "n": 50,
+              "p": 1.0,
+              "ic95": [
+                0.9286524008666414,
+                1.0
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 42,
+              "n": 43,
+              "p": 0.9767441860465116,
+              "ic95": [
+                0.8794100655939282,
+                0.9958829127256662
+              ]
+            },
+            "multi_no_dominant": 0,
+            "no_candidate": 0,
+            "has_other_color_fp": {
+              "k": 45,
+              "n": 50,
+              "p": 0.9,
+              "ic95": [
+                0.7863976856252035,
+                0.9565242350681096
+              ]
+            }
+          },
+          "verde": {
+            "n": 34,
+            "dominant_correct": {
+              "k": 18,
+              "n": 34,
+              "p": 0.5294117647058824,
+              "ic95": [
+                0.3673671298006892,
+                0.6854849552491152
+              ]
+            },
+            "any_correct_color": {
+              "k": 22,
+              "n": 34,
+              "p": 0.6470588235294118,
+              "ic95": [
+                0.47913963119781733,
+                0.785120794051205
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 6,
+              "n": 9,
+              "p": 0.6666666666666666,
+              "ic95": [
+                0.3542021355803963,
+                0.879416181613089
+              ]
+            },
+            "multi_no_dominant": 4,
+            "no_candidate": 12,
+            "has_other_color_fp": {
+              "k": 28,
+              "n": 34,
+              "p": 0.8235294117647058,
+              "ic95": [
+                0.6648626260015724,
+                0.9165103095462768
+              ]
+            }
+          },
+          "azul": {
+            "n": 0,
+            "dominant_correct": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "any_correct_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "dominant_iou_ge_020_given_ref": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "multi_no_dominant": 0,
+            "no_candidate": 0,
+            "has_other_color_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        },
+        "negatives": {
+          "all_n": 0,
+          "any_detection": {
+            "k": 0,
+            "n": 0,
+            "p": null,
+            "ic95": [
+              null,
+              null
+            ]
+          },
+          "by_detected_color": {
+            "rojo": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "verde": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "azul": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          },
+          "sin_color_background_only": {
+            "n": 0,
+            "any_fp": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "by_color": {
+              "rojo": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "verde": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              },
+              "azul": {
+                "k": 0,
+                "n": 0,
+                "p": null,
+                "ic95": [
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "colored_distractors_wrong_color_fp": {
+            "n": 0,
+            "any_wrong_color": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            },
+            "false_blue_on_non_blue_neg": {
+              "k": 0,
+              "n": 0,
+              "p": null,
+              "ic95": [
+                null,
+                null
+              ]
+            }
+          }
+        }
+      },
+      "negatives": {
+        "all_n": 201,
+        "any_detection": {
+          "k": 201,
+          "n": 201,
+          "p": 1.0,
+          "ic95": [
+            0.9812466731939421,
+            0.9999999999999999
+          ]
+        },
+        "by_detected_color": {
+          "rojo": {
+            "k": 80,
+            "n": 201,
+            "p": 0.39800995024875624,
+            "ic95": [
+              0.3328635365225886,
+              0.46698166944282615
+            ]
+          },
+          "verde": {
+            "k": 86,
+            "n": 201,
+            "p": 0.42786069651741293,
+            "ic95": [
+              0.3614450593603682,
+              0.4969820375419982
+            ]
+          },
+          "azul": {
+            "k": 182,
+            "n": 201,
+            "p": 0.9054726368159204,
+            "ic95": [
+              0.8570893446800238,
+              0.938648007213571
+            ]
+          }
+        },
+        "sin_color_background_only": {
+          "n": 11,
+          "any_fp": {
+            "k": 11,
+            "n": 11,
+            "p": 1.0,
+            "ic95": [
+              0.7411670330319684,
+              1.0
+            ]
+          },
+          "by_color": {
+            "rojo": {
+              "k": 0,
+              "n": 11,
+              "p": 0.0,
+              "ic95": [
+                0.0,
+                0.2588329669680317
+              ]
+            },
+            "verde": {
+              "k": 1,
+              "n": 11,
+              "p": 0.09090909090909091,
+              "ic95": [
+                0.016232172885884855,
+                0.37735843645159567
+              ]
+            },
+            "azul": {
+              "k": 11,
+              "n": 11,
+              "p": 1.0,
+              "ic95": [
+                0.7411670330319684,
+                1.0
+              ]
+            }
+          }
+        },
+        "colored_distractors_wrong_color_fp": {
+          "n": 190,
+          "any_wrong_color": {
+            "k": 158,
+            "n": 190,
+            "p": 0.8315789473684211,
+            "ic95": [
+              0.7719161485158881,
+              0.878099595105561
+            ]
+          },
+          "false_blue_on_non_blue_neg": {
+            "k": 137,
+            "n": 190,
+            "p": 0.7210526315789474,
+            "ic95": [
+              0.6533852333417844,
+              0.7799585957391817
+            ]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,643 @@
+{
+  "profile_name": "Calibrado datos S1-S9+S12-S13 (propuesto M11b)",
+  "active": false,
+  "nota": "Perfil HSV propuesto en M11b (INACTIVO). Verde ampliado para luz baja/fría (H 45-96, S>=g_s0, V>=g_v0) y azul endurecido en S/V mínimos (H 99-128, S>=95, V>=55) para reducir falsos positivos en fondos oscuros azulados. NO activado ni escrito en la configuración de la app; requiere validación física bajo luz de demostración.",
+  "calibration_sessions": [
+    "sesion_01",
+    "sesion_02",
+    "sesion_03",
+    "sesion_04",
+    "sesion_05",
+    "sesion_06",
+    "sesion_07",
+    "sesion_08",
+    "sesion_12",
+    "sesion_13"
+  ],
+  "overlap_raw": {
+    "has_overlap": false,
+    "overlaps": [],
+    "verde_azul": {
+      "verde_h_max": 96,
+      "azul_h_min": 99,
+      "hue_gap_units": 2,
+      "overlap_units": 0,
+      "center_distance_hsv": 16.0,
+      "center_distance_lab_deg": 72.9
+    }
+  },
+  "overlap_export": {
+    "has_overlap": false,
+    "overlaps": [],
+    "verde_azul": {
+      "verde_h_max": 96,
+      "azul_h_min": 99,
+      "hue_gap_units": 2,
+      "overlap_units": 0,
+      "center_distance_hsv": 16.0,
+      "center_distance_lab_deg": 72.9
+    }
+  },
+  "robust_prototypes": {
+    "rojo": {
+      "color": "rojo",
+      "hsv_ranges": [
+        [
+          0,
+          70,
+          53,
+          10,
+          255,
+          255
+        ],
+        [
+          151,
+          70,
+          53,
+          179,
+          255,
+          255
+        ]
+      ],
+      "hue_center": 170.0,
+      "hue_half_width": 14.0,
+      "s_p05": 76.0,
+      "s_p95": 162.0,
+      "v_p05": 61.0,
+      "v_p95": 164.0,
+      "lab_angle": 357.27,
+      "lab_half_width": 23.83,
+      "lab_a_med": 22.0,
+      "lab_b_med": -1.0,
+      "lab_chroma_p05": 16.12,
+      "n_samples": 394,
+      "n_pixels": 228539,
+      "source": "calibrado"
+    },
+    "verde": {
+      "color": "verde",
+      "hsv_ranges": [
+        [
+          45,
+          62,
+          47,
+          96,
+          255,
+          255
+        ]
+      ],
+      "hue_center": 90.0,
+      "hue_half_width": 7.5,
+      "s_p05": 76.0,
+      "s_p95": 148.0,
+      "v_p05": 63.0,
+      "v_p95": 127.0,
+      "lab_angle": 197.1,
+      "lab_half_width": 21.79,
+      "lab_a_med": -13.0,
+      "lab_b_med": -4.0,
+      "lab_chroma_p05": 10.3,
+      "n_samples": 111,
+      "n_pixels": 66263,
+      "source": "calibrado"
+    },
+    "azul": {
+      "color": "azul",
+      "hsv_ranges": [
+        [
+          99,
+          95,
+          55,
+          128,
+          255,
+          255
+        ]
+      ],
+      "hue_center": 106.0,
+      "hue_half_width": 9.0,
+      "s_p05": 94.0,
+      "s_p95": 244.0,
+      "v_p05": 53.0,
+      "v_p95": 216.0,
+      "lab_angle": 270.0,
+      "lab_half_width": 22.15,
+      "lab_a_med": 0.0,
+      "lab_b_med": -24.0,
+      "lab_chroma_p05": 17.26,
+      "n_samples": 74,
+      "n_pixels": 43452,
+      "source": "calibrado"
+    }
+  },
+  "profile_entry": {
+    "protected": false,
+    "tuning": {
+      "hsv": {
+        "rojo": [
+          [
+            0,
+            70,
+            53,
+            10,
+            255,
+            255
+          ],
+          [
+            151,
+            70,
+            53,
+            179,
+            255,
+            255
+          ]
+        ],
+        "verde": [
+          [
+            45,
+            62,
+            47,
+            96,
+            255,
+            255
+          ]
+        ],
+        "azul": [
+          [
+            99,
+            95,
+            55,
+            128,
+            255,
+            255
+          ]
+        ]
+      },
+      "interval_meta": {
+        "rojo": [
+          {
+            "name": "Rojo calibrado 1",
+            "enabled": true
+          },
+          {
+            "name": "Rojo calibrado 2",
+            "enabled": true
+          }
+        ],
+        "verde": [
+          {
+            "name": "Verde calibrado 1",
+            "enabled": true
+          }
+        ],
+        "azul": [
+          {
+            "name": "Azul calibrado 1",
+            "enabled": true
+          }
+        ]
+      },
+      "digital": {
+        "brightness": 0,
+        "contrast": 1.0,
+        "saturation": 1.0,
+        "gamma": 1.0,
+        "sharpness": 0.0
+      },
+      "filters": {
+        "min_width": 1,
+        "min_height": 1,
+        "min_area_ratio": 0.0,
+        "aspect_min": 0.05,
+        "aspect_max": 20.0,
+        "solidity_min": 0.0,
+        "extent_min": 0.0,
+        "fill_min": 0.0,
+        "reject_border": false
+      },
+      "search_roi": {
+        "enabled": false,
+        "rect": [
+          0.0,
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "tracking": {
+        "confirm_frames": 3,
+        "size_ratio_max": 3.0,
+        "smoothing": 0.5,
+        "max_gap_s": 0.8
+      },
+      "open_kernel": 3,
+      "close_kernel": 5,
+      "min_area": 80,
+      "max_area_ratio": 0.85,
+      "tracking_radius": 0.2,
+      "lost_frames": 4,
+      "crop_margin": 0.12
+    }
+  },
+  "calibration_scope": "Exclusivamente bloques de entrenamiento de S1-S9 + S12 + S13 (sin bloques de validación, sin s10 consumida y sin s11 externa).",
+  "calibration_crop_counts": {
+    "azul": 74,
+    "rojo": 394,
+    "verde": 111
+  },
+  "recommended_optional_floor_roi": {
+    "enabled": true,
+    "rect": [
+      0.0,
+      0.42,
+      1.0,
+      0.54
+    ],
+    "nota": "ROI opcional de suelo [x=0.0, y=0.42, w=1.0, h=0.54] que elimina techo/sillas/paredes superiores."
+  },
+  "evaluation_summary": {
+    "original_vigente": {
+      "val_dominant": {
+        "k": 62,
+        "n": 167,
+        "p": 0.3712574850299401,
+        "ic95": [
+          0.3016466687043365,
+          0.4466579858167276
+        ]
+      },
+      "val_by_color": {
+        "rojo": {
+          "k": 60,
+          "n": 103,
+          "p": 0.5825242718446602,
+          "ic95": [
+            0.4860016272725327,
+            0.6731126359324475
+          ]
+        },
+        "verde": {
+          "k": 2,
+          "n": 43,
+          "p": 0.046511627906976744,
+          "ic95": [
+            0.012849260094380227,
+            0.15455498004063967
+          ]
+        },
+        "azul": {
+          "k": 0,
+          "n": 21,
+          "p": 0.0,
+          "ic95": [
+            0.0,
+            0.154639018924847
+          ]
+        }
+      },
+      "s11_dominant": {
+        "k": 43,
+        "n": 84,
+        "p": 0.5119047619047619,
+        "ic95": [
+          0.40685182889998844,
+          0.6159164632806147
+        ]
+      },
+      "s11_by_color": {
+        "rojo": {
+          "k": 39,
+          "n": 50,
+          "p": 0.78,
+          "ic95": [
+            0.6475845041874634,
+            0.8724608402978559
+          ]
+        },
+        "verde": {
+          "k": 4,
+          "n": 34,
+          "p": 0.11764705882352941,
+          "ic95": [
+            0.04671446664882335,
+            0.26620842770371833
+          ]
+        },
+        "azul": {
+          "k": 0,
+          "n": 0,
+          "p": null,
+          "ic95": [
+            null,
+            null
+          ]
+        }
+      },
+      "neg_sin_color_fp": {
+        "k": 11,
+        "n": 11,
+        "p": 1.0,
+        "ic95": [
+          0.7411670330319684,
+          1.0
+        ]
+      },
+      "neg_false_blue_non_blue": {
+        "k": 145,
+        "n": 190,
+        "p": 0.7631578947368421,
+        "ic95": [
+          0.6978663460923736,
+          0.8180191647183003
+        ]
+      }
+    },
+    "propuesto_fase10_s1_s9": {
+      "val_dominant": {
+        "k": 123,
+        "n": 167,
+        "p": 0.7365269461077845,
+        "ic95": [
+          0.664938513303507,
+          0.7974785167624451
+        ]
+      },
+      "val_by_color": {
+        "rojo": {
+          "k": 76,
+          "n": 103,
+          "p": 0.7378640776699029,
+          "ic95": [
+            0.6454813295611581,
+            0.8131421349708443
+          ]
+        },
+        "verde": {
+          "k": 31,
+          "n": 43,
+          "p": 0.7209302325581395,
+          "ic95": [
+            0.5730897131812113,
+            0.8325338621376251
+          ]
+        },
+        "azul": {
+          "k": 16,
+          "n": 21,
+          "p": 0.7619047619047619,
+          "ic95": [
+            0.5490882631704924,
+            0.8937198697736354
+          ]
+        }
+      },
+      "s11_dominant": {
+        "k": 47,
+        "n": 84,
+        "p": 0.5595238095238095,
+        "ic95": [
+          0.45307101720468923,
+          0.6607704436983275
+        ]
+      },
+      "s11_by_color": {
+        "rojo": {
+          "k": 40,
+          "n": 50,
+          "p": 0.8,
+          "ic95": [
+            0.6696289406777459,
+            0.887562499842239
+          ]
+        },
+        "verde": {
+          "k": 7,
+          "n": 34,
+          "p": 0.20588235294117646,
+          "ic95": [
+            0.10349526899031913,
+            0.36798388051163594
+          ]
+        },
+        "azul": {
+          "k": 0,
+          "n": 0,
+          "p": null,
+          "ic95": [
+            null,
+            null
+          ]
+        }
+      },
+      "neg_sin_color_fp": {
+        "k": 11,
+        "n": 11,
+        "p": 1.0,
+        "ic95": [
+          0.7411670330319684,
+          1.0
+        ]
+      },
+      "neg_false_blue_non_blue": {
+        "k": 149,
+        "n": 190,
+        "p": 0.7842105263157895,
+        "ic95": [
+          0.7203945660916973,
+          0.8367617855838305
+        ]
+      }
+    },
+    "propuesto_m11b_hsv": {
+      "val_dominant": {
+        "k": 127,
+        "n": 167,
+        "p": 0.7604790419161677,
+        "ic95": [
+          0.6903565176086636,
+          0.8188875534766252
+        ]
+      },
+      "val_by_color": {
+        "rojo": {
+          "k": 90,
+          "n": 103,
+          "p": 0.8737864077669902,
+          "ic95": [
+            0.7959587945728204,
+            0.9247352211203261
+          ]
+        },
+        "verde": {
+          "k": 30,
+          "n": 43,
+          "p": 0.6976744186046512,
+          "ic95": [
+            0.5489463582227039,
+            0.8139799986415182
+          ]
+        },
+        "azul": {
+          "k": 7,
+          "n": 21,
+          "p": 0.3333333333333333,
+          "ic95": [
+            0.17194752605083477,
+            0.5462654802574476
+          ]
+        }
+      },
+      "s11_dominant": {
+        "k": 65,
+        "n": 84,
+        "p": 0.7738095238095238,
+        "ic95": [
+          0.6735309285283279,
+          0.850139791625549
+        ]
+      },
+      "s11_by_color": {
+        "rojo": {
+          "k": 50,
+          "n": 50,
+          "p": 1.0,
+          "ic95": [
+            0.9286524008666414,
+            1.0
+          ]
+        },
+        "verde": {
+          "k": 15,
+          "n": 34,
+          "p": 0.4411764705882353,
+          "ic95": [
+            0.2888348224624216,
+            0.6054610074379694
+          ]
+        },
+        "azul": {
+          "k": 0,
+          "n": 0,
+          "p": null,
+          "ic95": [
+            null,
+            null
+          ]
+        }
+      },
+      "neg_sin_color_fp": {
+        "k": 11,
+        "n": 11,
+        "p": 1.0,
+        "ic95": [
+          0.7411670330319684,
+          1.0
+        ]
+      },
+      "neg_false_blue_non_blue": {
+        "k": 145,
+        "n": 190,
+        "p": 0.7631578947368421,
+        "ic95": [
+          0.6978663460923736,
+          0.8180191647183003
+        ]
+      }
+    },
+    "propuesto_m11b_hsv_con_roi_suelo": {
+      "val_dominant": {
+        "k": 142,
+        "n": 167,
+        "p": 0.8502994011976048,
+        "ic95": [
+          0.7883465789437719,
+          0.8964988959640304
+        ]
+      },
+      "val_by_color": {
+        "rojo": {
+          "k": 93,
+          "n": 103,
+          "p": 0.9029126213592233,
+          "ic95": [
+            0.8304457619814031,
+            0.9464062289605603
+          ]
+        },
+        "verde": {
+          "k": 28,
+          "n": 43,
+          "p": 0.6511627906976745,
+          "ic95": [
+            0.5017178199285205,
+            0.775814100026473
+          ]
+        },
+        "azul": {
+          "k": 21,
+          "n": 21,
+          "p": 1.0,
+          "ic95": [
+            0.8453609810751531,
+            1.0
+          ]
+        }
+      },
+      "s11_dominant": {
+        "k": 68,
+        "n": 84,
+        "p": 0.8095238095238095,
+        "ic95": [
+          0.7127625740629011,
+          0.8792130226327857
+        ]
+      },
+      "s11_by_color": {
+        "rojo": {
+          "k": 50,
+          "n": 50,
+          "p": 1.0,
+          "ic95": [
+            0.9286524008666414,
+            1.0
+          ]
+        },
+        "verde": {
+          "k": 18,
+          "n": 34,
+          "p": 0.5294117647058824,
+          "ic95": [
+            0.3673671298006892,
+            0.6854849552491152
+          ]
+        },
+        "azul": {
+          "k": 0,
+          "n": 0,
+          "p": null,
+          "ic95": [
+            null,
+            null
+          ]
+        }
+      },
+      "neg_sin_color_fp": {
+        "k": 11,
+        "n": 11,
+        "p": 1.0,
+        "ic95": [
+          0.7411670330319684,
+          1.0
+        ]
+      },
+      "neg_false_blue_non_blue": {
+        "k": 137,
+        "n": 190,
+        "p": 0.7210526315789474,
+        "ic95": [
+          0.6533852333417844,
+          0.7799585957391817
+        ]
+      }
+    }
+  }
+}
