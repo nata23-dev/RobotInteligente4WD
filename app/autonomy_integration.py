@@ -400,7 +400,14 @@ def make_runtime_probe(app):
             and 0 <= age <= app.config["frame_max_age_s"]
         )
         burst = getattr(app, "burst", None)
-        capture_free = not app.capture_lock.locked() and not (burst is not None and burst.running)
+        # El despachador retiene ``capture_lock`` (mismo objeto que ``capture_gate``)
+        # mientras ejecuta una orden, incluido el propio armado autónomo que evalúa
+        # estas compuertas. Esa retención NO es una captura de dataset: como la
+        # captura y el despachador se excluyen mutuamente, si el despachador está
+        # activo el candado es suyo. Una captura real sigue bloqueando.
+        dispatcher_active = getattr(app.dispatcher, "active", False) is True
+        lock_is_capture = app.capture_lock.locked() and not dispatcher_active
+        capture_free = not lock_is_capture and not (burst is not None and burst.running)
         return {
             "video_fresco_camara_real": video,
             "sin_captura_dataset": bool(
