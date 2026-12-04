@@ -5,6 +5,7 @@ import time
 import uuid
 import cv2
 from app.models import Frame
+from app.video_diagnostics import VideoDiagnostics
 
 
 class Camera:
@@ -20,6 +21,7 @@ class Camera:
         self.status = 'Desconectada'
         self.errors = 0
         self.generation = uuid.uuid4().hex
+        self.diagnostics = VideoDiagnostics()
 
     def _open(self, url):
         timeout = self.config['camera_timeout_ms']
@@ -59,11 +61,15 @@ class Camera:
                 if not cap.isOpened():
                     raise OSError('No disponible')
                 self.generation = uuid.uuid4().hex
+                self.diagnostics.event('connections')
                 while not self.cancel.is_set():
+                    started = time.perf_counter()
                     ok, image = cap.read()
                     if not ok or image is None:
                         raise OSError('Video perdido')
                     now = time.monotonic()
+                    self.diagnostics.sample('read_decode_ms', (time.perf_counter()-started)*1000)
+                    self.diagnostics.event('decoded')
                     times.append(now)
                     fps = (len(times) - 1) / (times[-1] - times[0]) if len(times) > 1 and times[-1] > times[0] else 0.
                     with self.lock:
@@ -73,19 +79,36 @@ class Camera:
                         self.latest = Frame(self.frame_id, now, image.copy(), fps, self.generation)
                         self.status = 'Conectada'
             except Exception:
+                self.diagnostics.event('camera_errors')
                 with self.lock:
                     self.errors += 1
                     self.latest = None
                     self.status = 'Desconectada / esperando reconexión'
             finally:
                 if cap is not None:
-                    cap.release()
+                    try:
+                        cap.release()
+                    except Exception:
+                        # Un fallo de liberación del backend tampoco debe matar
+                        # silenciosamente al trabajador e impedir reconectar.
+                        with self.lock:
+                            self.errors += 1
+                            self.latest = None
+                            self.status = 'Desconectada / error al liberar backend'
             self.cancel.wait(self.config['camera_retry_s'])
 
     def snapshot(self):
         with self.lock:
             f = self.latest
             age = time.monotonic() - f.received_at if f else None
-            fresh = f is not None and age <= self.config['frame_max_age_s'] and not self.cancel.is_set()
+            alive = self.thread is None or self.thread.is_alive()
+            fresh = (f is not None and 0 <= age <= self.config['frame_max_age_s']
+                     and not self.cancel.is_set()
+                     and alive)
+            status = self.status
+            if f is not None and not fresh:
+                status = ('Trabajador de cámara detenido' if not alive else
+                          'Cámara detenida' if self.cancel.is_set() else 'Video atrasado')
             return {'frame': f, 'fresh': fresh, 'age_s': age,
-                    'status': self.status if fresh or not f else 'Video atrasado', 'errors': self.errors}
+                    'max_age_s': self.config['frame_max_age_s'],
+                    'status': status, 'errors': self.errors}

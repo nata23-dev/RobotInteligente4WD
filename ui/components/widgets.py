@@ -2,6 +2,7 @@
 
 from collections import deque
 from datetime import datetime
+import time
 import tkinter as tk
 from tkinter import ttk, messagebox
 from PIL import Image, ImageTk
@@ -297,6 +298,12 @@ class Video(ttk.Frame):
             self.update_frame(self.last_snapshot)
 
     def update_frame(self, snap):
+        # Un <Configure> puede reutilizar una instantánea tras detenerse la
+        # cámara. Recalcular la edad evita resucitar una imagen ya caducada.
+        f = snap['frame']
+        if f is not None and 'max_age_s' in snap:
+            age = time.monotonic()-f.received_at
+            snap = dict(snap, age_s=age, fresh=snap['fresh'] and 0 <= age <= snap['max_age_s'])
         self.last_snapshot = snap
         f = snap["frame"]
         if self.processed or not snap["fresh"]:
@@ -323,6 +330,8 @@ class Video(ttk.Frame):
             )
             key = (f.generation, f.id, size)
             if key != self.last:
+                diagnostics = getattr(self, 'diagnostics', None)
+                new_identity = self.last is None or self.last[:2] != key[:2]
                 image = Image.fromarray(f.image[:, :, ::-1])
                 target = fit_size(image.width, image.height, size)
                 image = image.resize(
@@ -339,6 +348,9 @@ class Video(ttk.Frame):
                 self.label.place(relx=0.5, rely=0.5, anchor="center")
                 self.last = key
                 self.empty_state = None
+                if diagnostics is not None and new_identity:
+                    diagnostics.event('displayed')
+                    diagnostics.sample('displayed_age_s', time.monotonic()-f.received_at)
             if f.source == 'simulacion':
                 # M6: esquema del mundo simulado; nunca se rotula como video recibido.
                 self.badge.set('Esquema simulado', 'warning')

@@ -600,6 +600,7 @@ class AutomaticTab(ttk.Frame):
 
     def update_video(self, snap):
         from ui.video_source import original_snapshot
+        self.video.diagnostics = getattr(self.app.camera, 'diagnostics', None)
 
         session = self.app.autonomy_session
         if session is not None and session.live is not None and session.live.alive:

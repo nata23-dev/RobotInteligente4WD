@@ -1,0 +1,38 @@
+{
+  "RobotInteligente4WD": {
+    "files": 1758,
+    "errors": 0,
+    "comparison": {
+      "añadidos": [],
+      "ausentes": [],
+      "modificados": [],
+      "solo_mtime": [],
+      "criticas": [],
+      "identicas": true
+    }
+  },
+  "Integracion": {
+    "files": 1758,
+    "errors": 0,
+    "comparison": {
+      "añadidos": [],
+      "ausentes": [],
+      "modificados": [],
+      "solo_mtime": [],
+      "criticas": [],
+      "identicas": true
+    }
+  },
+  "CamaraDataset": {
+    "files": 415,
+    "errors": 0,
+    "comparison": {
+      "añadidos": [],
+      "ausentes": [],
+      "modificados": [],
+      "solo_mtime": [],
+      "criticas": [],
+      "identicas": true
+    }
+  }
+}

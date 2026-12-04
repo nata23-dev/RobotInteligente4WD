@@ -32,7 +32,7 @@ from typing import Any, Protocol
 
 import numpy as np
 
-from app import autonomy_config
+from app import autonomy_config, motion_policy
 from app.contracts import ObservationIdentity, provenance_from_frame_source
 
 log = logging.getLogger(__name__)
@@ -88,12 +88,12 @@ SIMULATION_EXAMPLES: Mapping[str, Any] = {
     # 0,25 × mínimo efectivo (100 ms, tabla placeholder) ⇒ ``zona_muerta`` aunque la
     # heurística aún no esté en rango de agarre ⇒ aborto por difusa sin movimiento.
     "fuzzy.negligible_fraction": 0.05,
-    # Corrección 3.4: el pulso lateral mínimo de la tabla placeholder cambia |ex| en
-    # ≈ 0,12–0,17; la regla de resolución de M3 anula la salida si |ex| ≤ 0,5·Δ, pero
-    # la zona muerta (0,06) ya activa correcciones ⇒ en 0,06 < |ex| < ≈ 0,085 la
-    # difusa responde ``zona_muerta`` aunque falte avanzar ⇒ aborto. Se ensancha la
-    # zona muerta del ejemplo (sigue por debajo de la tolerancia 0,15 de M4).
-    "fuzzy.dead_zone": {"enter": 0.14, "exit": 0.20},
+    # M10: la zona muerta del ejemplo ya no se fija aquí en unidades de ``ex``
+    # (antes 0,14/0,20 por el pulso LATERAL mínimo, que la autonomía ya no usa): sale
+    # de la zona muerta ANGULAR de ``app/motion_policy.py`` (5,5° + 2° de histéresis)
+    # con el campo de visión de la cámara SIMULADA (60°, geometría ficticia de
+    # ``simulation/camera.py``) ⇒ ≈ 0,17/0,23. No es el HFOV de la cámara real.
+    "motion_policy.camera_hfov_deg": 60.0,
     # Corrección 3.4: el sobrepaso (ii) de M3 (cambio de signo de ex con proximidad
     # previa ≥ 0,75) se dispara con una corrección lateral cerca del objeto y
     # deshabilita ``adelante`` ⇒ sin avance posible. Solo en simulación se exige ≥ 0,98.
@@ -124,12 +124,16 @@ def simulation_autonomy_config(mode: str = "simulacion", overrides: Mapping | No
 
     config = autonomy_config.defaults()
     config["mode"] = mode
-    fuzzy = fuzzy_rules.default_config()
-    config["fuzzy"] = fuzzy
+    config["fuzzy"] = fuzzy_rules.default_config()
     for key, value in SIMULATION_EXAMPLES.items():
         _set_path(config, key, value)
     for key, value in (overrides or {}).items():
         _set_path(config, key, value)
+    # M10: la política de movimiento respeta lo fijado por el escenario (``overrides``).
+    explicit = {section: {key.split(".")[1] for key in (overrides or {})
+                          if key.startswith(section + ".") and key.count(".") >= 1}
+                for section in ("fuzzy", "heuristic")}
+    config, _notes = motion_policy.apply(config, explicit["fuzzy"], explicit["heuristic"])
     config = with_physical_defaults(config)
     config = autonomy_config.validate(config, app_simulation=True)
     heuristics.validate_config(config["heuristic"])
@@ -157,10 +161,28 @@ def simulation_grip_overrides(base, overrides=None):
     return result
 
 
+def with_motion_policy(config):
+    """M10: aplica ``app/motion_policy.py`` a una configuración PRIVADA cargada.
+
+    Las claves presentes en sus secciones ``fuzzy``/``heuristic`` son explícitas y
+    mandan; los laterales se retiran siempre de los perfiles automáticos. Las notas
+    van al registro (no cambian el archivo).
+    """
+    explicit_fuzzy = set(config.get("fuzzy") or {})
+    explicit_heuristic = set(config.get("heuristic") or {})
+    result, notes = motion_policy.apply(config, explicit_fuzzy, explicit_heuristic)
+    for note in notes:
+        log.info("Política de movimiento (M10): %s", note)
+    return result
+
+
 def load_autonomy_with_measurements(path, app_simulation):
+    from ai.fuzzy_rules import validate_config as validate_fuzzy
     from ai.heuristics import validate_config
-    result = with_physical_defaults(autonomy_config.load(path, app_simulation=app_simulation))
+    result = with_physical_defaults(with_motion_policy(
+        autonomy_config.load(path, app_simulation=app_simulation)))
     validate_config(result["heuristic"])
+    validate_fuzzy(result["fuzzy"])
     return result
 
 

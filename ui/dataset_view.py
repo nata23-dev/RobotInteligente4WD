@@ -1,6 +1,7 @@
 """Lectura de metadatos para la presentación; no cambia la captura existente."""
 
 import csv
+import io
 from pathlib import Path
 from PIL import Image
 from dataset.capture import SHAPES, COLORS
@@ -10,10 +11,14 @@ def dataset_summary(root):
     from dataset.storage import consistent
 
     with consistent(root):
-        return _dataset_summary(root)
+        manifest = Path(root) / "metadata/manifest.csv"
+        text = manifest.read_text(encoding="utf-8") if manifest.exists() else None
+    # Los originales publicados son inmutables. Recorrer sus rutas y preparar
+    # la miniatura no necesita retener el cerrojo que usa la siguiente captura.
+    return _dataset_summary(root, text)
 
 
-def _dataset_summary(root):
+def _dataset_summary(root, manifest_text):
     root = Path(root).resolve()
     shapes = dict.fromkeys(SHAPES, 0)
     colors = dict.fromkeys(COLORS, 0)
@@ -21,9 +26,8 @@ def _dataset_summary(root):
     seen = set()
     combinations = {s: {c: 0 for c in COLORS} for s in SHAPES}
     negatives = 0
-    manifest = root / "metadata" / "manifest.csv"
-    if manifest.exists():
-        with manifest.open(encoding="utf-8", newline="") as stream:
+    if manifest_text is not None:
+        with io.StringIO(manifest_text, newline="") as stream:
             for row in csv.DictReader(stream):
                 if (
                     row.get("source") == "camara_real"

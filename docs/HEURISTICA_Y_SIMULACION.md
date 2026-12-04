@@ -319,7 +319,7 @@ mediciones**.
 | `on_recognition_exhausted` | `abortar` | o `lista_negra` (I4) |
 | `recognition_approach` | `enabled: true`, `max_pulses: 4`, `max_ms_total: 480` | Solo en simulación |
 | `profiles.<perfil>.max_ms` | reconocimiento 120, alineacion 150, aproximacion 200, final 100, marcador 200 | `final ≤ aproximacion` (validado) |
-| `profiles.<perfil>.patterns` | reconocimiento `[adelante]` (obligatorio); alineacion giros + laterales; aproximacion `adelante` + giros + laterales; final `adelante` + laterales; marcador `adelante` + giros + laterales | ⊆ `CORE_PATTERNS` |
+| `profiles.<perfil>.patterns` | reconocimiento `[adelante]` (obligatorio); alineacion giros + laterales; aproximacion `adelante` + giros + laterales; final `adelante` + laterales; marcador `adelante` + giros + laterales | ⊆ `CORE_PATTERNS` *(Nota M10, 03/12/2026: sin tocar `ai/heuristics.py`, `app/motion_policy.py` retira `izquierda`/`derecha` de todos los perfiles automáticos en tiempo de carga/integración y el Runner aborta si se solicita un lateral; ver [PARAMETROS_GARRA_Y_MOVIMIENTO.md](PARAMETROS_GARRA_Y_MOVIMIENTO.md))* |
 | `marker_size_norm_deposit` | `null` | Rango de depósito: **sin calibrar** |
 | `grip_plan` | `null` | `{abrir, cerrar}` en 35–60°, `cerrar < abrir`: **sin calibrar** |
 | `deposit_plan` | `null` | `{abrir}` en 35–60°: **sin calibrar** |
@@ -446,3 +446,11 @@ decide.reset()   # única forma de salir de ABORTADO/COMPLETADO/PAUSADO (acción
   `error_clasificacion`).
 - **Simulación:** la geometría, la tabla, la garra y el seguimiento simulados son ficticios. Que un
   escenario se complete no predice el comportamiento físico.
+
+## 10. Actualización 03/12/2026 — nota M10 (política de movimiento y secuencia del brazo)
+
+Sin modificar `ai/heuristics.py` ni `ai/percept.py` (propiedad de M4), el módulo M10 (`feat/fase-12-parametros`, ver [PARAMETROS_GARRA_Y_MOVIMIENTO.md](PARAMETROS_GARRA_Y_MOVIMIENTO.md)) añade en la capa de aplicación/control:
+
+- **Sin laterales en automático (`app/motion_policy.py`):** al construir o cargar la configuración de autonomía, `izquierda` y `derecha` se retiran de todos los perfiles (`alineacion`, `aproximacion`, `final`, `marcador`), y el Runner añade defensa en profundidad abortando con `patron_lateral_prohibido_en_automatico`. Como `final` queda solo con `adelante`, `realign_ex` y `grip_ex_tolerance` se ajustan automáticamente (si no fueron fijados explícitamente) respecto al borde de `centrado` para realinear mediante giros.
+- **Secuencia del brazo (`control/arm_sequence.py::ArmSequencer`):** envuelve a `HeuristicMachine` con la misma interfaz `DecidePort` + `NotExecutedListener`, moviendo la base a `35°` (detección) y `75°` (agarre) sin modificar la máquina de estados de M4.
+- **Simulación de alineación (`simulation/alignment.py`):** añade barrido aislado de zona muerta angular (5,5° por defecto) con la tabla medida; sigue siendo evidencia exclusiva de simulación con HFOV ficticio de 60°.

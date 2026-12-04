@@ -1,0 +1,8 @@
+{
+  "raw_auditor_findings": 5,
+  "reviewed_occurrences": 4,
+  "disposition": "Falsos positivos: subcadena dentro del alfabeto hexadecimal estándar de validación de hashes; verificado por AST en versiones históricas y actual. Sin excluir ni cambiar el auditor.",
+  "changed_or_new_files_with_known_secret": [],
+  "gitleaks_findings": 0,
+  "safe_changed_files": true
+}

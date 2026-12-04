@@ -7,6 +7,7 @@ import cv2
 import numpy as np
 from app.models import Observation
 from ai.transforms import normalize, digital
+from app.video_diagnostics import VideoDiagnostics
 
 STATIONS = {0: "Cubos", 1: "Cilindros", 2: "Prismas triangulares"}
 PALETTE = {"rojo": (40, 45, 225), "verde": (60, 175, 55), "azul": (230, 125, 30)}
@@ -161,6 +162,7 @@ class Tracker:
 
 class Perception:
     def __init__(self, config):
+        self.diagnostics = VideoDiagnostics()
         self.config = copy.deepcopy(config)
         self.tracker = Tracker()
         self.generation = None
@@ -277,7 +279,10 @@ class Perception:
             cv2.bitwise_or(masks["rojo"], masks["verde"]), masks["azul"]
         )
         objects.sort(key=lambda o: (o.color, o.box))
+        tracked_at = time.perf_counter()
+        self.diagnostics.sample('hsv_detection_ms', (tracked_at-started)*1000)
         target, state = self.tracker.select(objects, c, frame)
+        self.diagnostics.sample('tracking_ms', (time.perf_counter()-tracked_at)*1000)
         objects = list(self.tracker.current)
         corners, ids, _ = self.detector.detectMarkers(normalized)
         markers = []

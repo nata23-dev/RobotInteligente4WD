@@ -63,8 +63,11 @@ class HappyCycleTest(unittest.TestCase):
         self.assertEqual(destination_for_shape(shape), station_for(shape))
         self.assertEqual(result["deliveries"], {1: station_for(shape)})
         visited = [s for i, s in enumerate(result["stages"]) if s not in result["stages"][:i]]
+        # M10: el ciclo empieza llevando la base a la posición de detección (BUSCAR)
+        # antes de que la heurística observe; después, el orden de etapas no cambia.
+        self.assertEqual(visited[0], "buscar")
         # ``reconocer`` puede no registrarse si el consenso ya existe en la 1.ª decisión.
-        self.assertEqual(tuple(s for s in visited if s != "reconocer"),
+        self.assertEqual(tuple(s for s in visited[1:] if s != "reconocer"),
                          STAGES_OF_A_FULL_CYCLE[1:])
         # STOP propio ÚNICO al terminar (una llamada a Dispatcher.stop; el hilo STOP
         # puede reenviarlo al firmware si la generación cambia mientras confirma), y
@@ -147,9 +150,13 @@ class FailureScenarioTest(unittest.TestCase):
         session = self.run_scenario("forma_incierta")
         self.assertEqual(session.runner.state.value, "abortado")
         self.assertIn("incierta", session.runner.finish_reason)
-        history = self.h.history()
-        self.assertNotIn("servo", history)
-        self.assertNotIn("enable", history)
+        # M10: la ÚNICA actuación de servo admitida es la base hacia la posición de
+        # detección (activar → HOME 75°, después 35°). La garra nunca se activa ni se
+        # mueve con una forma incierta, y la base nunca va a la posición de agarre.
+        orders = [(a, dict(p or {})) for a, p in list(self.h.firmware.history)
+                  if a in ("servo", "enable")]
+        self.assertFalse([o for o in orders if o[1].get("nombre") != "base"], orders)
+        self.assertEqual([o[1].get("grado") for o in orders if o[0] == "servo"], [35])
         self.assert_single_stop_and_nothing_after()
 
     def test_generation_change_aborts_without_resuming(self):

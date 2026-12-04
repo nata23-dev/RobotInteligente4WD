@@ -125,7 +125,7 @@ UI muestra "Sin modelo CNN" y la heurística no recoge). Basta con asignar
 | 3.4a | `rest_epsilon` 0,02 > cambio de `size_norm` de un pulso mínimo lejos del objeto (≈ 0,01) ⇒ `sin_efecto_repetido`. | Ejemplo `visual_feedback.rest_epsilon = 0,005`. | e2e |
 | 3.4b | Cerca del agarre el centroide (≈ 12 ms) < `negligible_fraction` 0,25 × 100 ms ⇒ `magnitud_despreciable` repetida. | Ejemplo `fuzzy.negligible_fraction = 0,05`. | e2e |
 | 3.4c | Regla de sobrepaso (ii) de M3: cambio de signo lateral con proximidad previa ≥ 0,75 deshabilita `adelante` ⇒ atasco del cilindro. | Ejemplo `fuzzy.overshoot.min_proximity = 0,98`. | e2e (cilindro) |
-| 3.4d | Regla de resolución de M3: con 0,06 < \|ex\| < ≈ 0,12 el lateral ganador queda bajo la resolución y la salida entera es `zona_muerta` aunque falte avanzar. | Ejemplo `fuzzy.dead_zone = {enter 0,14, exit 0,20}`. | e2e |
+| 3.4d | Regla de resolución de M3: con 0,06 < \|ex\| < ≈ 0,12 el lateral ganador queda bajo la resolución y la salida entera es `zona_muerta` aunque falte avanzar. | Ejemplo `fuzzy.dead_zone = {enter 0,14, exit 0,20}`. *(Nota M10, 03/12/2026: sustituido al retirarse los laterales en automático; `SIMULATION_EXAMPLES` usa ahora `motion_policy.camera_hfov_deg = 60.0` —ficticio del simulador— para derivar `fuzzy.dead_zone ≈ {0,17, 0,23}` desde la zona muerta angular de 5,5° + 2°.)* | e2e |
 | 3.4e | `en_rango` difuso empieza (grado ≥ 0,5) antes que el umbral heurístico (p = 1) ⇒ espera en p ≈ 0,99. | Ejemplo: términos `cerca`/`en_rango` estrechados. Queda una banda residual mínima, **falla segura** (espera/aborta por presupuesto). | e2e; barrido 33/33 ciclos completados con la aplicación integrada (semillas 0–10 × 3 formas, color rotando; `evidencias/fase08a_M6/simulacion/barrido_33_ciclos.txt`) |
 | 3.4f | Tope por defecto de `alineacion` 150 ms con proximidad desconocida ⇒ reducción difusa a 90 ms < mínimo 100 de la tabla ⇒ `precision_insuficiente`. | Ejemplo: `profiles.alineacion/final.max_ms = 200`. | e2e |
 
@@ -161,3 +161,11 @@ Hallazgos en archivos de otros dueños (no modificados; propuesta para su dueño
   (la heurística no puede corregirla; prueba `error_clasificacion`).
 * Cerrar la garra no confirma agarre (`agarre_no_confirmado`); la verificación final es
   visual y simulada.
+
+## 8. Actualización 03/12/2026 — nota M10 (brazo y política de movimiento)
+
+Desde M10 (`feat/fase-12-parametros`, ver [PARAMETROS_GARRA_Y_MOVIMIENTO.md](PARAMETROS_GARRA_Y_MOVIMIENTO.md)):
+
+* `Application.start_autonomy` (`app/application.py`) envuelve `HeuristicMachine(cfg)` con `control/arm_sequence.py::ArmSequencer` (lógica pura): activa la base y la lleva a detección (`35°`) antes de observar, pasa a agarre (`75°`) antes del perfil `final` o de cualquier orden de garra esperando fotograma posterior a asentamiento + latencia, y bloquea todo cierre de garra sin forma confirmada o con `35°`.
+* `app/autonomy_integration.py` aplica `app/motion_policy.py` tanto en `simulation_autonomy_config()` como en `load_autonomy_with_measurements()`: retira los laterales de todos los perfiles automáticos (además el Runner aborta con `patron_lateral_prohibido_en_automatico`) y sustituye el antiguo `fuzzy.dead_zone` de 3.4d en simulación por `motion_policy.camera_hfov_deg = 60.0` (HFOV ficticio del simulador; en robot real permanece `null` hasta medición física).
+* **Evidencia:** probado en simulación y con fixtures; **nada de M10 está probado físicamente**.

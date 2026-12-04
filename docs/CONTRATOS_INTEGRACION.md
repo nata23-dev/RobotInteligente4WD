@@ -156,7 +156,13 @@ código el 29/11/2026: `camara_real` (por defecto de `Frame`, usado por la cáma
 - `MotionCaps(max_ms ∈ [50, 700], allowed_patterns)`: tupla no vacía, ⊆ `CORE_PATTERNS`, sin repetidos.
   Es un **tope**, no una duración.
 - `ServoIntent(name ∈ {garra, base}, degrees ∈ [0, 180])`: el contrato solo valida el dominio. El rango
-  calibrado (garra 35–60, base 35–115) lo valida el Runner con `config["servos"]`.
+  calibrado (garra 35–60, base 35–115 en firmware) lo valida el Runner con `config["servos"]`. **Nota M10
+  (03/12/2026):** sin cambiar `CONTRACT_VERSION = 1` ni el firmware, la capa de seguridad en Python
+  (`app/config.py::servo_limits`/`check_servo_target`), el despachador y `RunnerSettings` imponen el rango
+  lógico **base 35–90°** y **garra 35–60°** (intersección con `config["servos"]`), rechazando con mensaje
+  claro cualquier objetivo fuera de ese rango. Además, `app/autonomy_config.py` incorpora la sección
+  opcional `motion_policy` (compatibilidad hacia atrás en memoria); ver
+  [PARAMETROS_GARRA_Y_MOVIMIENTO.md](PARAMETROS_GARRA_Y_MOVIMIENTO.md).
 - **Invariantes** (se rechaza todo lo que sobre o falte):
   - `MOVE` ⇒ `profile ∈ PROFILES`, `caps`, y `track_id` o `marker_id`. Solo `MOVE` lleva
     `profile`/`caps`.
