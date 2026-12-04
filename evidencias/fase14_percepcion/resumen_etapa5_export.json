@@ -1,0 +1,121 @@
+{
+  "source_derivados": "C:\\RobotInteligente4WD_wt\\PercepcionRobusta\\derivados_recortes_m14",
+  "source_manifest_sha256": "e7dc4724e63e48d954461b422cd862068ee9f0ed22aec5bd661c72ed6edfa737",
+  "external_session": "sesion_11",
+  "external_folder": "externa_s11",
+  "seed": 42,
+  "min_crop_px": 24,
+  "total_derived_input": 1595,
+  "quality_dropped": {
+    "menor_min_crop_px": 77,
+    "aspecto_invalido": 10
+  },
+  "purged_temporal_margin": 86,
+  "exported_total": 1422,
+  "split_meta": {
+    "fold": 0,
+    "minimum_deficit": 0,
+    "missing_train_classes": 0,
+    "margin_photos": 2
+  },
+  "leakage_audit": {
+    "original_overlap": 0,
+    "sha256_overlap": 0,
+    "block_overlap": 0,
+    "temporal_margin_overlap": 0,
+    "external_overlap": 0,
+    "only_accepted": true
+  },
+  "coverage": {
+    "entrenamiento": {
+      "clase": {
+        "cilindro": 293,
+        "cubo": 265,
+        "no_objetivo": 158,
+        "prisma_triangular": 362
+      },
+      "forma_color": {
+        "cilindro azul": 103,
+        "cilindro rojo": 164,
+        "cilindro verde": 26,
+        "cubo azul": 107,
+        "cubo rojo": 107,
+        "cubo verde": 51,
+        "no_objetivo azul": 28,
+        "no_objetivo rojo": 96,
+        "no_objetivo sin_color": 2,
+        "no_objetivo verde": 32,
+        "prisma_triangular azul": 95,
+        "prisma_triangular rojo": 167,
+        "prisma_triangular verde": 100
+      },
+      "sesion": {
+        "sesion_01": 57,
+        "sesion_02": 82,
+        "sesion_03": 9,
+        "sesion_04": 82,
+        "sesion_05": 46,
+        "sesion_06": 17,
+        "sesion_07": 29,
+        "sesion_08": 28,
+        "sesion_09": 22,
+        "sesion_10": 194,
+        "sesion_12": 256,
+        "sesion_13": 256
+      }
+    },
+    "externa_s11": {
+      "clase": {
+        "cilindro": 24,
+        "cubo": 18,
+        "prisma_triangular": 19
+      },
+      "forma_color": {
+        "cilindro rojo": 14,
+        "cilindro verde": 10,
+        "cubo rojo": 14,
+        "cubo verde": 4,
+        "prisma_triangular rojo": 19
+      },
+      "sesion": {
+        "sesion_11": 61
+      }
+    },
+    "validacion": {
+      "clase": {
+        "cilindro": 83,
+        "cubo": 98,
+        "no_objetivo": 6,
+        "prisma_triangular": 96
+      },
+      "forma_color": {
+        "cilindro azul": 21,
+        "cilindro rojo": 42,
+        "cilindro verde": 20,
+        "cubo azul": 36,
+        "cubo rojo": 54,
+        "cubo verde": 8,
+        "no_objetivo rojo": 1,
+        "no_objetivo verde": 5,
+        "prisma_triangular azul": 26,
+        "prisma_triangular rojo": 54,
+        "prisma_triangular verde": 16
+      },
+      "sesion": {
+        "sesion_01": 12,
+        "sesion_02": 16,
+        "sesion_03": 20,
+        "sesion_04": 24,
+        "sesion_05": 24,
+        "sesion_06": 5,
+        "sesion_08": 8,
+        "sesion_10": 49,
+        "sesion_12": 41,
+        "sesion_13": 84
+      }
+    }
+  },
+  "zip_path": "C:\\RobotInteligente4WD_wt\\PercepcionRobusta\\exportacion_colab_m14\\Data_recortes_m14.zip",
+  "zip_bytes": 9952802,
+  "zip_sha256": "2b0fa9cf3ac0fbdd4c97536cca26d8c594b39efc70f0368f4f5d945d6860f702"
+}
