@@ -1,0 +1,169 @@
+{
+  "detector_version": "m14_robusto_borde_crop_refine_v1",
+  "dataset_root": "C:\\RobotInteligente4WD_wt\\Datos\\dataset",
+  "derivados_root": "C:\\RobotInteligente4WD_wt\\PercepcionRobusta\\derivados_recortes_m14",
+  "derived_crops_count": 1595,
+  "manual_annotations_used": 0,
+  "limits": [
+    "Sin verdad-terreno de cajas (métricas proxy declaradas; listo para leer evidencias/fase18_anotaciones/ cuando exista).",
+    "La CNN actual (models/current) se entrenó con recortes del localizador viejo; activar recortes nuevos en vivo sin reentrenar introduce desajuste de distribución."
+  ],
+  "variants": {
+    "viejo_locate": {
+      "pos_total": 1633,
+      "pos_with_crop": 1042,
+      "pos_crop_rate": 0.6381,
+      "pos_train_crop_rate": 0.651,
+      "pos_by_color": {
+        "rojo": {
+          "with_crop": 697,
+          "total": 725,
+          "rate": 0.9614
+        },
+        "verde": {
+          "with_crop": 68,
+          "total": 445,
+          "rate": 0.1528
+        },
+        "azul": {
+          "with_crop": 277,
+          "total": 463,
+          "rate": 0.5983
+        }
+      },
+      "proxy_completeness_median": 0.9625,
+      "proxy_completeness_mean": 0.6855,
+      "proxy_completeness_p10": 0.0,
+      "border_touch_rate": 0.2716,
+      "aspect_median": 1.185,
+      "aspect_p05": 0.656,
+      "aspect_p95": 1.956,
+      "aspect_bad_rate": 0.0106,
+      "neg_total": 201,
+      "neg_with_crop": 153,
+      "neg_crop_rate": 0.7612,
+      "neg_crops_total": 233
+    },
+    "nuevo_robusto": {
+      "pos_total": 1633,
+      "pos_with_crop": 1399,
+      "pos_crop_rate": 0.8567,
+      "pos_train_crop_rate": 0.8468,
+      "pos_by_color": {
+        "rojo": {
+          "with_crop": 689,
+          "total": 725,
+          "rate": 0.9503
+        },
+        "verde": {
+          "with_crop": 285,
+          "total": 445,
+          "rate": 0.6404
+        },
+        "azul": {
+          "with_crop": 425,
+          "total": 463,
+          "rate": 0.9179
+        }
+      },
+      "proxy_completeness_median": 1.0,
+      "proxy_completeness_mean": 0.9243,
+      "proxy_completeness_p10": 0.9541,
+      "border_touch_rate": 0.0,
+      "aspect_median": 1.053,
+      "aspect_p05": 0.624,
+      "aspect_p95": 1.364,
+      "aspect_bad_rate": 0.0222,
+      "neg_total": 201,
+      "neg_with_crop": 141,
+      "neg_crop_rate": 0.7015,
+      "neg_crops_total": 196
+    },
+    "nuevo_robusto_refinado": {
+      "pos_total": 1633,
+      "pos_with_crop": 1399,
+      "pos_crop_rate": 0.8567,
+      "pos_train_crop_rate": 0.8468,
+      "pos_by_color": {
+        "rojo": {
+          "with_crop": 689,
+          "total": 725,
+          "rate": 0.9503
+        },
+        "verde": {
+          "with_crop": 285,
+          "total": 445,
+          "rate": 0.6404
+        },
+        "azul": {
+          "with_crop": 425,
+          "total": 463,
+          "rate": 0.9179
+        }
+      },
+      "proxy_completeness_median": 1.0,
+      "proxy_completeness_mean": 0.9361,
+      "proxy_completeness_p10": 0.9882,
+      "border_touch_rate": 0.0043,
+      "aspect_median": 1.045,
+      "aspect_p05": 0.704,
+      "aspect_p95": 1.31,
+      "aspect_bad_rate": 0.0036,
+      "neg_total": 201,
+      "neg_with_crop": 141,
+      "neg_crop_rate": 0.7015,
+      "neg_crops_total": 196
+    }
+  },
+  "cnn_consistency": {
+    "available": true,
+    "model_dir": "C:\\RobotInteligente4WD_wt\\Datos\\models\\current",
+    "n_compared": 995,
+    "agreement_rate": 0.5136,
+    "prediction_change_rate": 0.4864,
+    "shape_accuracy_old_crops": 0.6382,
+    "shape_accuracy_new_crops": 0.6844,
+    "accuracy_delta_pp": 4.62,
+    "mean_conf_old": 0.8685,
+    "mean_conf_new": 0.7813,
+    "mean_abs_conf_diff": 0.1779,
+    "by_color": {
+      "rojo": {
+        "n": 674,
+        "agreement": 0.6766,
+        "acc_old": 0.8576,
+        "acc_new": 0.6721
+      },
+      "verde": {
+        "n": 68,
+        "agreement": 0.5735,
+        "acc_old": 0.7941,
+        "acc_new": 0.5882
+      },
+      "azul": {
+        "n": 253,
+        "agreement": 0.0632,
+        "acc_old": 0.0119,
+        "acc_new": 0.7431
+      }
+    },
+    "top_changes": {
+      "no_objetivo -> cilindro": 123,
+      "no_objetivo -> prisma_triangular": 91,
+      "cilindro -> no_objetivo": 65,
+      "no_objetivo -> cubo": 49,
+      "cilindro -> cubo": 44,
+      "prisma_triangular -> cubo": 28,
+      "cubo -> no_objetivo": 25,
+      "cilindro -> prisma_triangular": 22,
+      "cubo -> prisma_triangular": 15,
+      "cubo -> cilindro": 13
+    }
+  },
+  "galleries": {
+    "random_48": "evidencias\\fase14_percepcion\\galeria_recortes_48.jpg",
+    "random_48_bytes": 279668,
+    "worst_30": "evidencias\\fase14_percepcion\\galeria_recortes_peores_30.jpg",
+    "worst_30_bytes": 165168
+  }
+}
