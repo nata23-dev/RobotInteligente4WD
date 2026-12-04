@@ -1,0 +1,4651 @@
+{
+  "dataset_root": "C:\\RobotInteligente4WD_wt\\Datos\\dataset",
+  "total_items": 1834,
+  "heldout_sessions": [
+    "sesion_10",
+    "sesion_11"
+  ],
+  "limits": [
+    "Sin verdad-terreno de cajas (métricas proxy: candidato único o dominante >=3x del color etiquetado).",
+    "sesion_11 (luz de demo) no contiene figuras azules ni negativos.",
+    "Sin validación física sobre el robot real."
+  ],
+  "selected_grid_name": "G0_base",
+  "selected_grid_params": {
+    "s_min": 38,
+    "v_min": 28,
+    "v_spec": 245,
+    "s_spec": 65,
+    "chroma_min": 12.0,
+    "score_floor": 58,
+    "otsu_weight": 0.65,
+    "otsu_cap": 125,
+    "color_space": "lab",
+    "color_seg_mode": "lab_kmeans",
+    "color_min_score": 0.2,
+    "color_min_margin": 0.12,
+    "max_crop_side": 96,
+    "crop_pad": 0.1
+  },
+  "grid_train_only": {
+    "G0_base": {
+      "params": {
+        "s_min": 38,
+        "v_min": 28,
+        "v_spec": 245,
+        "s_spec": 65,
+        "chroma_min": 12.0,
+        "score_floor": 58,
+        "otsu_weight": 0.65,
+        "otsu_cap": 125,
+        "color_space": "lab",
+        "color_seg_mode": "lab_kmeans",
+        "color_min_score": 0.2,
+        "color_min_margin": 0.12,
+        "max_crop_side": 96,
+        "crop_pad": 0.1
+      },
+      "positives": {
+        "total": 1358,
+        "correcto_dominante": 1051,
+        "tasa_correcto": 0.7739,
+        "color_equivocado": 138,
+        "varios_sin_dominante": 169,
+        "ninguno": 0
+      },
+      "by_color": {
+        "azul": {
+          "total": 399,
+          "correcto_dominante": 251,
+          "tasa_correcto": 0.6291,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 148,
+          "ninguno": 0
+        },
+        "rojo": {
+          "total": 624,
+          "correcto_dominante": 603,
+          "tasa_correcto": 0.9663,
+          "color_equivocado": 2,
+          "varios_sin_dominante": 19,
+          "ninguno": 0
+        },
+        "verde": {
+          "total": 335,
+          "correcto_dominante": 197,
+          "tasa_correcto": 0.5881,
+          "color_equivocado": 136,
+          "varios_sin_dominante": 2,
+          "ninguno": 0
+        }
+      },
+      "negatives": {
+        "total": 147,
+        "any_fp": 147,
+        "any_fp_rate": 1.0,
+        "by_color": {
+          "rojo": 82,
+          "verde": 31,
+          "azul": 127
+        },
+        "by_color_rate": {
+          "rojo": 0.5578,
+          "verde": 0.2109,
+          "azul": 0.8639
+        },
+        "by_session": {
+          "sesion_03": {
+            "total": 1,
+            "any": 1,
+            "rojo": 1
+          },
+          "sesion_04": {
+            "total": 30,
+            "any": 30,
+            "rojo": 22,
+            "azul": 30,
+            "verde": 5
+          },
+          "sesion_05": {
+            "total": 20,
+            "any": 20,
+            "rojo": 20,
+            "azul": 17
+          },
+          "sesion_06": {
+            "total": 1,
+            "any": 1,
+            "azul": 1,
+            "verde": 1
+          },
+          "sesion_09": {
+            "total": 18,
+            "any": 18,
+            "rojo": 16,
+            "verde": 3,
+            "azul": 2
+          },
+          "sesion_12": {
+            "total": 44,
+            "any": 44,
+            "rojo": 14,
+            "azul": 44,
+            "verde": 11
+          },
+          "sesion_13": {
+            "total": 33,
+            "any": 33,
+            "azul": 33,
+            "verde": 11,
+            "rojo": 9
+          }
+        }
+      },
+      "timing_ms": {
+        "median": 16.49,
+        "p95": 33.42,
+        "mean": 18.17
+      }
+    },
+    "G1_sensible": {
+      "params": {
+        "s_min": 30,
+        "v_min": 22,
+        "v_spec": 245,
+        "s_spec": 65,
+        "chroma_min": 10.0,
+        "score_floor": 48,
+        "otsu_weight": 0.5,
+        "otsu_cap": 110,
+        "color_space": "lab",
+        "color_seg_mode": "lab_kmeans",
+        "color_min_score": 0.2,
+        "color_min_margin": 0.12,
+        "max_crop_side": 96,
+        "crop_pad": 0.1
+      },
+      "positives": {
+        "total": 1358,
+        "correcto_dominante": 938,
+        "tasa_correcto": 0.6907,
+        "color_equivocado": 105,
+        "varios_sin_dominante": 315,
+        "ninguno": 0
+      },
+      "by_color": {
+        "azul": {
+          "total": 399,
+          "correcto_dominante": 108,
+          "tasa_correcto": 0.2707,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 291,
+          "ninguno": 0
+        },
+        "rojo": {
+          "total": 624,
+          "correcto_dominante": 604,
+          "tasa_correcto": 0.9679,
+          "color_equivocado": 6,
+          "varios_sin_dominante": 14,
+          "ninguno": 0
+        },
+        "verde": {
+          "total": 335,
+          "correcto_dominante": 226,
+          "tasa_correcto": 0.6746,
+          "color_equivocado": 99,
+          "varios_sin_dominante": 10,
+          "ninguno": 0
+        }
+      },
+      "negatives": {
+        "total": 147,
+        "any_fp": 147,
+        "any_fp_rate": 1.0,
+        "by_color": {
+          "rojo": 77,
+          "verde": 47,
+          "azul": 136
+        },
+        "by_color_rate": {
+          "rojo": 0.5238,
+          "verde": 0.3197,
+          "azul": 0.9252
+        },
+        "by_session": {
+          "sesion_03": {
+            "total": 1,
+            "any": 1,
+            "rojo": 1,
+            "azul": 1
+          },
+          "sesion_04": {
+            "total": 30,
+            "any": 30,
+            "azul": 30,
+            "rojo": 18,
+            "verde": 3
+          },
+          "sesion_05": {
+            "total": 20,
+            "any": 20,
+            "rojo": 20,
+            "azul": 19
+          },
+          "sesion_06": {
+            "total": 1,
+            "any": 1,
+            "azul": 1,
+            "verde": 1
+          },
+          "sesion_09": {
+            "total": 18,
+            "any": 18,
+            "rojo": 16,
+            "azul": 8,
+            "verde": 10
+          },
+          "sesion_12": {
+            "total": 44,
+            "any": 44,
+            "rojo": 14,
+            "azul": 44,
+            "verde": 11
+          },
+          "sesion_13": {
+            "total": 33,
+            "any": 33,
+            "azul": 33,
+            "verde": 22,
+            "rojo": 8
+          }
+        }
+      },
+      "timing_ms": {
+        "median": 24.87,
+        "p95": 43.78,
+        "mean": 26.98
+      }
+    },
+    "G2_estricto": {
+      "params": {
+        "s_min": 45,
+        "v_min": 35,
+        "v_spec": 245,
+        "s_spec": 65,
+        "chroma_min": 15.0,
+        "score_floor": 68,
+        "otsu_weight": 0.7,
+        "otsu_cap": 135,
+        "color_space": "lab",
+        "color_seg_mode": "lab_kmeans",
+        "color_min_score": 0.2,
+        "color_min_margin": 0.12,
+        "max_crop_side": 96,
+        "crop_pad": 0.1
+      },
+      "positives": {
+        "total": 1358,
+        "correcto_dominante": 1019,
+        "tasa_correcto": 0.7504,
+        "color_equivocado": 226,
+        "varios_sin_dominante": 86,
+        "ninguno": 27
+      },
+      "by_color": {
+        "azul": {
+          "total": 399,
+          "correcto_dominante": 313,
+          "tasa_correcto": 0.7845,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 65,
+          "ninguno": 21
+        },
+        "rojo": {
+          "total": 624,
+          "correcto_dominante": 606,
+          "tasa_correcto": 0.9712,
+          "color_equivocado": 1,
+          "varios_sin_dominante": 17,
+          "ninguno": 0
+        },
+        "verde": {
+          "total": 335,
+          "correcto_dominante": 100,
+          "tasa_correcto": 0.2985,
+          "color_equivocado": 225,
+          "varios_sin_dominante": 4,
+          "ninguno": 6
+        }
+      },
+      "negatives": {
+        "total": 147,
+        "any_fp": 147,
+        "any_fp_rate": 1.0,
+        "by_color": {
+          "rojo": 87,
+          "verde": 31,
+          "azul": 120
+        },
+        "by_color_rate": {
+          "rojo": 0.5918,
+          "verde": 0.2109,
+          "azul": 0.8163
+        },
+        "by_session": {
+          "sesion_03": {
+            "total": 1,
+            "any": 1,
+            "rojo": 1
+          },
+          "sesion_04": {
+            "total": 30,
+            "any": 30,
+            "rojo": 27,
+            "azul": 30,
+            "verde": 8
+          },
+          "sesion_05": {
+            "total": 20,
+            "any": 20,
+            "rojo": 20,
+            "azul": 12
+          },
+          "sesion_06": {
+            "total": 1,
+            "any": 1,
+            "azul": 1
+          },
+          "sesion_09": {
+            "total": 18,
+            "any": 18,
+            "rojo": 16,
+            "azul": 1,
+            "verde": 2
+          },
+          "sesion_12": {
+            "total": 44,
+            "any": 44,
+            "rojo": 14,
+            "azul": 43,
+            "verde": 11
+          },
+          "sesion_13": {
+            "total": 33,
+            "any": 33,
+            "azul": 33,
+            "verde": 10,
+            "rojo": 9
+          }
+        }
+      },
+      "timing_ms": {
+        "median": 11.52,
+        "p95": 28.6,
+        "mean": 12.85
+      }
+    },
+    "G3_combinado": {
+      "params": {
+        "s_min": 35,
+        "v_min": 25,
+        "v_spec": 245,
+        "s_spec": 65,
+        "chroma_min": 12.0,
+        "score_floor": 55,
+        "otsu_weight": 0.55,
+        "otsu_cap": 115,
+        "color_space": "combinado",
+        "color_seg_mode": "lab_kmeans",
+        "color_min_score": 0.2,
+        "color_min_margin": 0.12,
+        "max_crop_side": 96,
+        "crop_pad": 0.1
+      },
+      "positives": {
+        "total": 1358,
+        "correcto_dominante": 996,
+        "tasa_correcto": 0.7334,
+        "color_equivocado": 194,
+        "varios_sin_dominante": 168,
+        "ninguno": 0
+      },
+      "by_color": {
+        "azul": {
+          "total": 399,
+          "correcto_dominante": 249,
+          "tasa_correcto": 0.6241,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 150,
+          "ninguno": 0
+        },
+        "rojo": {
+          "total": 624,
+          "correcto_dominante": 603,
+          "tasa_correcto": 0.9663,
+          "color_equivocado": 6,
+          "varios_sin_dominante": 15,
+          "ninguno": 0
+        },
+        "verde": {
+          "total": 335,
+          "correcto_dominante": 144,
+          "tasa_correcto": 0.4299,
+          "color_equivocado": 188,
+          "varios_sin_dominante": 3,
+          "ninguno": 0
+        }
+      },
+      "negatives": {
+        "total": 147,
+        "any_fp": 147,
+        "any_fp_rate": 1.0,
+        "by_color": {
+          "rojo": 79,
+          "verde": 37,
+          "azul": 130
+        },
+        "by_color_rate": {
+          "rojo": 0.5374,
+          "verde": 0.2517,
+          "azul": 0.8844
+        },
+        "by_session": {
+          "sesion_03": {
+            "total": 1,
+            "any": 1,
+            "rojo": 1
+          },
+          "sesion_04": {
+            "total": 30,
+            "any": 30,
+            "azul": 30,
+            "rojo": 19,
+            "verde": 5
+          },
+          "sesion_05": {
+            "total": 20,
+            "any": 20,
+            "rojo": 20,
+            "azul": 17
+          },
+          "sesion_06": {
+            "total": 1,
+            "any": 1,
+            "azul": 1,
+            "verde": 1
+          },
+          "sesion_09": {
+            "total": 18,
+            "any": 18,
+            "rojo": 16,
+            "azul": 5,
+            "verde": 4
+          },
+          "sesion_12": {
+            "total": 44,
+            "any": 44,
+            "rojo": 14,
+            "azul": 44,
+            "verde": 11
+          },
+          "sesion_13": {
+            "total": 33,
+            "any": 33,
+            "azul": 33,
+            "verde": 16,
+            "rojo": 9
+          }
+        }
+      },
+      "timing_ms": {
+        "median": 17.03,
+        "p95": 35.54,
+        "mean": 18.7
+      }
+    },
+    "G4_chroma_alto": {
+      "params": {
+        "s_min": 40,
+        "v_min": 30,
+        "v_spec": 245,
+        "s_spec": 65,
+        "chroma_min": 16.0,
+        "score_floor": 62,
+        "otsu_weight": 0.6,
+        "otsu_cap": 120,
+        "color_space": "lab",
+        "color_seg_mode": "lab_kmeans",
+        "color_min_score": 0.2,
+        "color_min_margin": 0.12,
+        "max_crop_side": 96,
+        "crop_pad": 0.1
+      },
+      "positives": {
+        "total": 1358,
+        "correcto_dominante": 1000,
+        "tasa_correcto": 0.7364,
+        "color_equivocado": 230,
+        "varios_sin_dominante": 77,
+        "ninguno": 51
+      },
+      "by_color": {
+        "azul": {
+          "total": 399,
+          "correcto_dominante": 316,
+          "tasa_correcto": 0.792,
+          "color_equivocado": 3,
+          "varios_sin_dominante": 51,
+          "ninguno": 29
+        },
+        "rojo": {
+          "total": 624,
+          "correcto_dominante": 604,
+          "tasa_correcto": 0.9679,
+          "color_equivocado": 1,
+          "varios_sin_dominante": 19,
+          "ninguno": 0
+        },
+        "verde": {
+          "total": 335,
+          "correcto_dominante": 80,
+          "tasa_correcto": 0.2388,
+          "color_equivocado": 226,
+          "varios_sin_dominante": 7,
+          "ninguno": 22
+        }
+      },
+      "negatives": {
+        "total": 147,
+        "any_fp": 147,
+        "any_fp_rate": 1.0,
+        "by_color": {
+          "rojo": 87,
+          "verde": 30,
+          "azul": 115
+        },
+        "by_color_rate": {
+          "rojo": 0.5918,
+          "verde": 0.2041,
+          "azul": 0.7823
+        },
+        "by_session": {
+          "sesion_03": {
+            "total": 1,
+            "any": 1,
+            "rojo": 1
+          },
+          "sesion_04": {
+            "total": 30,
+            "any": 30,
+            "rojo": 27,
+            "azul": 30,
+            "verde": 6
+          },
+          "sesion_05": {
+            "total": 20,
+            "any": 20,
+            "rojo": 20,
+            "azul": 9
+          },
+          "sesion_06": {
+            "total": 1,
+            "any": 1,
+            "azul": 1,
+            "verde": 1
+          },
+          "sesion_09": {
+            "total": 18,
+            "any": 18,
+            "rojo": 16,
+            "azul": 1,
+            "verde": 2
+          },
+          "sesion_12": {
+            "total": 44,
+            "any": 44,
+            "rojo": 14,
+            "azul": 41,
+            "verde": 11
+          },
+          "sesion_13": {
+            "total": 33,
+            "any": 33,
+            "azul": 33,
+            "verde": 10,
+            "rojo": 9
+          }
+        }
+      },
+      "timing_ms": {
+        "median": 11.74,
+        "p95": 25.86,
+        "mean": 12.85
+      }
+    },
+    "G5_balanceado": {
+      "params": {
+        "s_min": 35,
+        "v_min": 25,
+        "v_spec": 245,
+        "s_spec": 65,
+        "chroma_min": 14.0,
+        "score_floor": 56,
+        "otsu_weight": 0.5,
+        "otsu_cap": 115,
+        "color_space": "lab",
+        "color_seg_mode": "lab_kmeans",
+        "color_min_score": 0.2,
+        "color_min_margin": 0.12,
+        "max_crop_side": 96,
+        "crop_pad": 0.1
+      },
+      "positives": {
+        "total": 1358,
+        "correcto_dominante": 1024,
+        "tasa_correcto": 0.7541,
+        "color_equivocado": 193,
+        "varios_sin_dominante": 133,
+        "ninguno": 8
+      },
+      "by_color": {
+        "azul": {
+          "total": 399,
+          "correcto_dominante": 282,
+          "tasa_correcto": 0.7068,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 110,
+          "ninguno": 7
+        },
+        "rojo": {
+          "total": 624,
+          "correcto_dominante": 602,
+          "tasa_correcto": 0.9647,
+          "color_equivocado": 3,
+          "varios_sin_dominante": 19,
+          "ninguno": 0
+        },
+        "verde": {
+          "total": 335,
+          "correcto_dominante": 140,
+          "tasa_correcto": 0.4179,
+          "color_equivocado": 190,
+          "varios_sin_dominante": 4,
+          "ninguno": 1
+        }
+      },
+      "negatives": {
+        "total": 147,
+        "any_fp": 147,
+        "any_fp_rate": 1.0,
+        "by_color": {
+          "rojo": 83,
+          "verde": 33,
+          "azul": 125
+        },
+        "by_color_rate": {
+          "rojo": 0.5646,
+          "verde": 0.2245,
+          "azul": 0.8503
+        },
+        "by_session": {
+          "sesion_03": {
+            "total": 1,
+            "any": 1,
+            "rojo": 1
+          },
+          "sesion_04": {
+            "total": 30,
+            "any": 30,
+            "azul": 30,
+            "rojo": 23,
+            "verde": 5
+          },
+          "sesion_05": {
+            "total": 20,
+            "any": 20,
+            "rojo": 20,
+            "azul": 15
+          },
+          "sesion_06": {
+            "total": 1,
+            "any": 1,
+            "azul": 1,
+            "verde": 1
+          },
+          "sesion_09": {
+            "total": 18,
+            "any": 18,
+            "rojo": 16,
+            "azul": 2,
+            "verde": 2
+          },
+          "sesion_12": {
+            "total": 44,
+            "any": 44,
+            "rojo": 14,
+            "azul": 44,
+            "verde": 11
+          },
+          "sesion_13": {
+            "total": 33,
+            "any": 33,
+            "azul": 33,
+            "verde": 14,
+            "rojo": 9
+          }
+        }
+      },
+      "timing_ms": {
+        "median": 12.91,
+        "p95": 29.5,
+        "mean": 14.42
+      }
+    }
+  },
+  "eval_full": {
+    "hsv_rangos": {
+      "sin_filtros": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 792,
+          "tasa_correcto": 0.485,
+          "color_equivocado": 568,
+          "varios_sin_dominante": 215,
+          "ninguno": 58
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 277,
+            "tasa_correcto": 0.5983,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 186,
+            "ninguno": 0
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 447,
+            "tasa_correcto": 0.6166,
+            "color_equivocado": 200,
+            "varios_sin_dominante": 20,
+            "ninguno": 58
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 68,
+            "tasa_correcto": 0.1528,
+            "color_equivocado": 368,
+            "varios_sin_dominante": 9,
+            "ninguno": 0
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 50,
+            "tasa_correcto": 0.4762,
+            "color_equivocado": 5,
+            "varios_sin_dominante": 50,
+            "ninguno": 0
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 100,
+            "tasa_correcto": 0.9009,
+            "color_equivocado": 10,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 1,
+            "tasa_correcto": 0.0333,
+            "color_equivocado": 29,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 38,
+            "tasa_correcto": 0.3689,
+            "color_equivocado": 65,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 0,
+            "tasa_correcto": 0.0,
+            "color_equivocado": 19,
+            "varios_sin_dominante": 0,
+            "ninguno": 58
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 19,
+            "tasa_correcto": 0.8261,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 39,
+            "tasa_correcto": 0.8298,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 8,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 26,
+            "tasa_correcto": 0.6667,
+            "color_equivocado": 9,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 105,
+            "tasa_correcto": 0.5497,
+            "color_equivocado": 37,
+            "varios_sin_dominante": 49,
+            "ninguno": 0
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 43,
+            "tasa_correcto": 0.5119,
+            "color_equivocado": 37,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 206,
+            "tasa_correcto": 0.5202,
+            "color_equivocado": 153,
+            "varios_sin_dominante": 37,
+            "ninguno": 0
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 165,
+            "tasa_correcto": 0.3864,
+            "color_equivocado": 204,
+            "varios_sin_dominante": 58,
+            "ninguno": 0
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 3,
+            "tasa_correcto": 0.2308,
+            "color_equivocado": 10,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 45,
+            "tasa_correcto": 0.3719,
+            "color_equivocado": 65,
+            "varios_sin_dominante": 11,
+            "ninguno": 0
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 162,
+            "tasa_correcto": 0.7265,
+            "color_equivocado": 17,
+            "varios_sin_dominante": 44,
+            "ninguno": 0
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 582,
+            "tasa_correcto": 0.4561,
+            "color_equivocado": 476,
+            "varios_sin_dominante": 160,
+            "ninguno": 58
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 195,
+          "any_fp_rate": 0.9701,
+          "by_color": {
+            "rojo": 36,
+            "verde": 11,
+            "azul": 195
+          },
+          "by_color_rate": {
+            "rojo": 0.1791,
+            "verde": 0.0547,
+            "azul": 0.9701
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 7,
+              "azul": 30,
+              "verde": 4
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 16,
+              "rojo": 2,
+              "azul": 16
+            },
+            "sesion_06": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "azul": 18,
+              "verde": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 54,
+              "azul": 54,
+              "verde": 4
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 42,
+              "azul": 42,
+              "rojo": 4
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 33,
+              "azul": 33,
+              "verde": 1,
+              "rojo": 7
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 3.59,
+          "p95": 4.92,
+          "mean": 3.66
+        },
+        "top_reject_reasons": {
+          "Área fuera del perfil": 15627,
+          "Color ambiguo entre categorías": 184,
+          "Relación de aspecto": 2
+        }
+      },
+      "solo_sv_floor": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 803,
+          "tasa_correcto": 0.4917,
+          "color_equivocado": 516,
+          "varios_sin_dominante": 167,
+          "ninguno": 147
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 288,
+            "tasa_correcto": 0.622,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 138,
+            "ninguno": 37
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 447,
+            "tasa_correcto": 0.6166,
+            "color_equivocado": 181,
+            "varios_sin_dominante": 20,
+            "ninguno": 77
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 68,
+            "tasa_correcto": 0.1528,
+            "color_equivocado": 335,
+            "varios_sin_dominante": 9,
+            "ninguno": 33
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 65,
+            "tasa_correcto": 0.619,
+            "color_equivocado": 3,
+            "varios_sin_dominante": 32,
+            "ninguno": 5
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 100,
+            "tasa_correcto": 0.9009,
+            "color_equivocado": 9,
+            "varios_sin_dominante": 1,
+            "ninguno": 1
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 1,
+            "tasa_correcto": 0.0333,
+            "color_equivocado": 29,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 38,
+            "tasa_correcto": 0.3689,
+            "color_equivocado": 65,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 0,
+            "tasa_correcto": 0.0,
+            "color_equivocado": 3,
+            "varios_sin_dominante": 0,
+            "ninguno": 74
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 19,
+            "tasa_correcto": 0.8261,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 2,
+            "tasa_correcto": 0.0426,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 45,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 26,
+            "tasa_correcto": 0.6667,
+            "color_equivocado": 9,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 138,
+            "tasa_correcto": 0.7225,
+            "color_equivocado": 37,
+            "varios_sin_dominante": 16,
+            "ninguno": 0
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 43,
+            "tasa_correcto": 0.5119,
+            "color_equivocado": 27,
+            "varios_sin_dominante": 4,
+            "ninguno": 10
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 185,
+            "tasa_correcto": 0.4672,
+            "color_equivocado": 130,
+            "varios_sin_dominante": 24,
+            "ninguno": 57
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 186,
+            "tasa_correcto": 0.4356,
+            "color_equivocado": 204,
+            "varios_sin_dominante": 37,
+            "ninguno": 0
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 3,
+            "tasa_correcto": 0.2308,
+            "color_equivocado": 10,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 45,
+            "tasa_correcto": 0.3719,
+            "color_equivocado": 65,
+            "varios_sin_dominante": 11,
+            "ninguno": 0
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 143,
+            "tasa_correcto": 0.6413,
+            "color_equivocado": 17,
+            "varios_sin_dominante": 61,
+            "ninguno": 2
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 612,
+            "tasa_correcto": 0.4796,
+            "color_equivocado": 424,
+            "varios_sin_dominante": 95,
+            "ninguno": 145
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 185,
+          "any_fp_rate": 0.9204,
+          "by_color": {
+            "rojo": 36,
+            "verde": 11,
+            "azul": 185
+          },
+          "by_color_rate": {
+            "rojo": 0.1791,
+            "verde": 0.0547,
+            "azul": 0.9204
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 7,
+              "azul": 30,
+              "verde": 4
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 15,
+              "rojo": 2,
+              "azul": 15
+            },
+            "sesion_06": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "azul": 18,
+              "verde": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 54,
+              "azul": 54,
+              "verde": 4
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 36,
+              "azul": 36,
+              "rojo": 4
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 30,
+              "azul": 30,
+              "verde": 1,
+              "rojo": 7
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 5.35,
+          "p95": 7.7,
+          "mean": 5.53
+        },
+        "top_reject_reasons": {
+          "Piso S/V insuficiente": 18115,
+          "Área fuera del perfil": 15627,
+          "Color ambiguo entre categorías": 184,
+          "Relación de aspecto": 2
+        }
+      },
+      "solo_contraste_local": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 692,
+          "tasa_correcto": 0.4238,
+          "color_equivocado": 688,
+          "varios_sin_dominante": 177,
+          "ninguno": 76
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 301,
+            "tasa_correcto": 0.6501,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 162,
+            "ninguno": 0
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 355,
+            "tasa_correcto": 0.4897,
+            "color_equivocado": 280,
+            "varios_sin_dominante": 14,
+            "ninguno": 76
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 36,
+            "tasa_correcto": 0.0809,
+            "color_equivocado": 408,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 55,
+            "tasa_correcto": 0.5238,
+            "color_equivocado": 4,
+            "varios_sin_dominante": 45,
+            "ninguno": 1
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 94,
+            "tasa_correcto": 0.8468,
+            "color_equivocado": 16,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 1,
+            "tasa_correcto": 0.0333,
+            "color_equivocado": 29,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 34,
+            "tasa_correcto": 0.3301,
+            "color_equivocado": 69,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 0,
+            "tasa_correcto": 0.0,
+            "color_equivocado": 2,
+            "varios_sin_dominante": 0,
+            "ninguno": 75
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 19,
+            "tasa_correcto": 0.8261,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 38,
+            "tasa_correcto": 0.8085,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 9,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 17,
+            "tasa_correcto": 0.4359,
+            "color_equivocado": 21,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 96,
+            "tasa_correcto": 0.5026,
+            "color_equivocado": 58,
+            "varios_sin_dominante": 37,
+            "ninguno": 0
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 36,
+            "tasa_correcto": 0.4286,
+            "color_equivocado": 48,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 182,
+            "tasa_correcto": 0.4596,
+            "color_equivocado": 185,
+            "varios_sin_dominante": 29,
+            "ninguno": 0
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 120,
+            "tasa_correcto": 0.281,
+            "color_equivocado": 256,
+            "varios_sin_dominante": 51,
+            "ninguno": 0
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 3,
+            "tasa_correcto": 0.2308,
+            "color_equivocado": 10,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 41,
+            "tasa_correcto": 0.3388,
+            "color_equivocado": 69,
+            "varios_sin_dominante": 11,
+            "ninguno": 0
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 152,
+            "tasa_correcto": 0.6816,
+            "color_equivocado": 33,
+            "varios_sin_dominante": 38,
+            "ninguno": 0
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 496,
+            "tasa_correcto": 0.3887,
+            "color_equivocado": 576,
+            "varios_sin_dominante": 128,
+            "ninguno": 76
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 184,
+          "any_fp_rate": 0.9154,
+          "by_color": {
+            "rojo": 26,
+            "verde": 7,
+            "azul": 184
+          },
+          "by_color_rate": {
+            "rojo": 0.1294,
+            "verde": 0.0348,
+            "azul": 0.9154
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 4,
+              "azul": 30,
+              "verde": 4
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 14,
+              "rojo": 2,
+              "azul": 14
+            },
+            "sesion_06": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "azul": 18,
+              "verde": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 54,
+              "azul": 54
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 38,
+              "azul": 38
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 28,
+              "azul": 28,
+              "verde": 1,
+              "rojo": 4
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 7.73,
+          "p95": 10.59,
+          "mean": 7.8
+        },
+        "top_reject_reasons": {
+          "Contraste local insuficiente": 15630,
+          "Área fuera del perfil": 15627,
+          "Color ambiguo entre categorías": 184,
+          "Relación de aspecto": 2
+        }
+      },
+      "solo_borde_o_grande": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 833,
+          "tasa_correcto": 0.5101,
+          "color_equivocado": 501,
+          "varios_sin_dominante": 166,
+          "ninguno": 133
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 318,
+            "tasa_correcto": 0.6868,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 138,
+            "ninguno": 7
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 446,
+            "tasa_correcto": 0.6152,
+            "color_equivocado": 135,
+            "varios_sin_dominante": 20,
+            "ninguno": 124
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 69,
+            "tasa_correcto": 0.1551,
+            "color_equivocado": 366,
+            "varios_sin_dominante": 8,
+            "ninguno": 2
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 74,
+            "tasa_correcto": 0.7048,
+            "color_equivocado": 4,
+            "varios_sin_dominante": 20,
+            "ninguno": 7
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 99,
+            "tasa_correcto": 0.8919,
+            "color_equivocado": 11,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 1,
+            "tasa_correcto": 0.0333,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 0,
+            "ninguno": 28
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 38,
+            "tasa_correcto": 0.3689,
+            "color_equivocado": 49,
+            "varios_sin_dominante": 0,
+            "ninguno": 16
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 0,
+            "tasa_correcto": 0.0,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 0,
+            "ninguno": 76
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 19,
+            "tasa_correcto": 0.8261,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 45,
+            "tasa_correcto": 0.9574,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 26,
+            "tasa_correcto": 0.6667,
+            "color_equivocado": 9,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 138,
+            "tasa_correcto": 0.7225,
+            "color_equivocado": 36,
+            "varios_sin_dominante": 16,
+            "ninguno": 1
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 43,
+            "tasa_correcto": 0.5119,
+            "color_equivocado": 34,
+            "varios_sin_dominante": 4,
+            "ninguno": 3
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 201,
+            "tasa_correcto": 0.5076,
+            "color_equivocado": 152,
+            "varios_sin_dominante": 41,
+            "ninguno": 2
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 149,
+            "tasa_correcto": 0.3489,
+            "color_equivocado": 204,
+            "varios_sin_dominante": 74,
+            "ninguno": 0
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 3,
+            "tasa_correcto": 0.2308,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 10
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 52,
+            "tasa_correcto": 0.4298,
+            "color_equivocado": 49,
+            "varios_sin_dominante": 3,
+            "ninguno": 17
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 189,
+            "tasa_correcto": 0.8475,
+            "color_equivocado": 16,
+            "varios_sin_dominante": 14,
+            "ninguno": 4
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 589,
+            "tasa_correcto": 0.4616,
+            "color_equivocado": 436,
+            "varios_sin_dominante": 149,
+            "ninguno": 102
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 172,
+          "any_fp_rate": 0.8557,
+          "by_color": {
+            "rojo": 36,
+            "verde": 11,
+            "azul": 167
+          },
+          "by_color_rate": {
+            "rojo": 0.1791,
+            "verde": 0.0547,
+            "azul": 0.8308
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 7,
+              "azul": 27,
+              "verde": 4
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 14,
+              "rojo": 2,
+              "azul": 13
+            },
+            "sesion_06": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "azul": 18,
+              "verde": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 53,
+              "azul": 53,
+              "verde": 4
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 28,
+              "azul": 27,
+              "rojo": 4
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 28,
+              "azul": 28,
+              "verde": 1,
+              "rojo": 7
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 4.37,
+          "p95": 5.53,
+          "mean": 4.24
+        },
+        "top_reject_reasons": {
+          "Área fuera del perfil": 15627,
+          "Contacto con borde": 9224,
+          "Área excesiva en cuadro": 253,
+          "Color ambiguo entre categorías": 184,
+          "Relación de aspecto": 2
+        }
+      },
+      "solo_exclude_roi": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 773,
+          "tasa_correcto": 0.4734,
+          "color_equivocado": 568,
+          "varios_sin_dominante": 234,
+          "ninguno": 58
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 258,
+            "tasa_correcto": 0.5572,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 205,
+            "ninguno": 0
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 447,
+            "tasa_correcto": 0.6166,
+            "color_equivocado": 200,
+            "varios_sin_dominante": 20,
+            "ninguno": 58
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 68,
+            "tasa_correcto": 0.1528,
+            "color_equivocado": 368,
+            "varios_sin_dominante": 9,
+            "ninguno": 0
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 50,
+            "tasa_correcto": 0.4762,
+            "color_equivocado": 5,
+            "varios_sin_dominante": 50,
+            "ninguno": 0
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 100,
+            "tasa_correcto": 0.9009,
+            "color_equivocado": 10,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 1,
+            "tasa_correcto": 0.0333,
+            "color_equivocado": 29,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 38,
+            "tasa_correcto": 0.3689,
+            "color_equivocado": 65,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 0,
+            "tasa_correcto": 0.0,
+            "color_equivocado": 19,
+            "varios_sin_dominante": 0,
+            "ninguno": 58
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 19,
+            "tasa_correcto": 0.8261,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 2,
+            "tasa_correcto": 0.0426,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 45,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 26,
+            "tasa_correcto": 0.6667,
+            "color_equivocado": 9,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 123,
+            "tasa_correcto": 0.644,
+            "color_equivocado": 37,
+            "varios_sin_dominante": 31,
+            "ninguno": 0
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 43,
+            "tasa_correcto": 0.5119,
+            "color_equivocado": 37,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 206,
+            "tasa_correcto": 0.5202,
+            "color_equivocado": 153,
+            "varios_sin_dominante": 37,
+            "ninguno": 0
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 165,
+            "tasa_correcto": 0.3864,
+            "color_equivocado": 204,
+            "varios_sin_dominante": 58,
+            "ninguno": 0
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 3,
+            "tasa_correcto": 0.2308,
+            "color_equivocado": 10,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 45,
+            "tasa_correcto": 0.3719,
+            "color_equivocado": 65,
+            "varios_sin_dominante": 11,
+            "ninguno": 0
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 120,
+            "tasa_correcto": 0.5381,
+            "color_equivocado": 17,
+            "varios_sin_dominante": 86,
+            "ninguno": 0
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 605,
+            "tasa_correcto": 0.4741,
+            "color_equivocado": 476,
+            "varios_sin_dominante": 137,
+            "ninguno": 58
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 194,
+          "any_fp_rate": 0.9652,
+          "by_color": {
+            "rojo": 36,
+            "verde": 11,
+            "azul": 194
+          },
+          "by_color_rate": {
+            "rojo": 0.1791,
+            "verde": 0.0547,
+            "azul": 0.9652
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 7,
+              "azul": 30,
+              "verde": 4
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 16,
+              "rojo": 2,
+              "azul": 16
+            },
+            "sesion_06": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "azul": 18,
+              "verde": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 54,
+              "azul": 54,
+              "verde": 4
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 42,
+              "azul": 42,
+              "rojo": 4
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 32,
+              "azul": 32,
+              "verde": 1,
+              "rojo": 7
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 4.25,
+          "p95": 5.68,
+          "mean": 4.25
+        },
+        "top_reject_reasons": {
+          "Área fuera del perfil": 15627,
+          "Zona excluida del robot": 2394,
+          "Color ambiguo entre categorías": 184,
+          "Relación de aspecto": 2
+        }
+      },
+      "sv_mas_contraste": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 696,
+          "tasa_correcto": 0.4262,
+          "color_equivocado": 619,
+          "varios_sin_dominante": 131,
+          "ninguno": 187
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 305,
+            "tasa_correcto": 0.6587,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 116,
+            "ninguno": 42
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 355,
+            "tasa_correcto": 0.4897,
+            "color_equivocado": 263,
+            "varios_sin_dominante": 14,
+            "ninguno": 93
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 36,
+            "tasa_correcto": 0.0809,
+            "color_equivocado": 356,
+            "varios_sin_dominante": 1,
+            "ninguno": 52
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 65,
+            "tasa_correcto": 0.619,
+            "color_equivocado": 3,
+            "varios_sin_dominante": 30,
+            "ninguno": 7
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 94,
+            "tasa_correcto": 0.8468,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 1,
+            "ninguno": 15
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 1,
+            "tasa_correcto": 0.0333,
+            "color_equivocado": 29,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 34,
+            "tasa_correcto": 0.3301,
+            "color_equivocado": 69,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 0,
+            "tasa_correcto": 0.0,
+            "color_equivocado": 2,
+            "varios_sin_dominante": 0,
+            "ninguno": 75
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 19,
+            "tasa_correcto": 0.8261,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 19,
+            "tasa_correcto": 0.4043,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 28,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 17,
+            "tasa_correcto": 0.4359,
+            "color_equivocado": 12,
+            "varios_sin_dominante": 1,
+            "ninguno": 9
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 122,
+            "tasa_correcto": 0.6387,
+            "color_equivocado": 58,
+            "varios_sin_dominante": 11,
+            "ninguno": 0
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 36,
+            "tasa_correcto": 0.4286,
+            "color_equivocado": 30,
+            "varios_sin_dominante": 0,
+            "ninguno": 18
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 155,
+            "tasa_correcto": 0.3914,
+            "color_equivocado": 159,
+            "varios_sin_dominante": 19,
+            "ninguno": 63
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 134,
+            "tasa_correcto": 0.3138,
+            "color_equivocado": 256,
+            "varios_sin_dominante": 37,
+            "ninguno": 0
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 3,
+            "tasa_correcto": 0.2308,
+            "color_equivocado": 10,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 41,
+            "tasa_correcto": 0.3388,
+            "color_equivocado": 69,
+            "varios_sin_dominante": 11,
+            "ninguno": 0
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 148,
+            "tasa_correcto": 0.6637,
+            "color_equivocado": 24,
+            "varios_sin_dominante": 40,
+            "ninguno": 11
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 504,
+            "tasa_correcto": 0.395,
+            "color_equivocado": 516,
+            "varios_sin_dominante": 80,
+            "ninguno": 176
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 181,
+          "any_fp_rate": 0.9005,
+          "by_color": {
+            "rojo": 26,
+            "verde": 7,
+            "azul": 173
+          },
+          "by_color_rate": {
+            "rojo": 0.1294,
+            "verde": 0.0348,
+            "azul": 0.8607
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 4,
+              "azul": 30,
+              "verde": 4
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 14,
+              "rojo": 2,
+              "azul": 14
+            },
+            "sesion_06": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "azul": 11,
+              "verde": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 54,
+              "azul": 54
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 36,
+              "azul": 36
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 27,
+              "azul": 26,
+              "verde": 1,
+              "rojo": 4
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 10.17,
+          "p95": 14.03,
+          "mean": 10.26
+        },
+        "top_reject_reasons": {
+          "Piso S/V insuficiente": 18115,
+          "Contraste local insuficiente": 15630,
+          "Área fuera del perfil": 15627,
+          "Color ambiguo entre categorías": 184,
+          "Relación de aspecto": 2
+        }
+      },
+      "todos_filtros": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 673,
+          "tasa_correcto": 0.4121,
+          "color_equivocado": 289,
+          "varios_sin_dominante": 18,
+          "ninguno": 653
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 283,
+            "tasa_correcto": 0.6112,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 3,
+            "ninguno": 177
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 354,
+            "tasa_correcto": 0.4883,
+            "color_equivocado": 108,
+            "varios_sin_dominante": 14,
+            "ninguno": 249
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 36,
+            "tasa_correcto": 0.0809,
+            "color_equivocado": 181,
+            "varios_sin_dominante": 1,
+            "ninguno": 227
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 63,
+            "tasa_correcto": 0.6,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 5,
+            "ninguno": 36
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 93,
+            "tasa_correcto": 0.8378,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 1,
+            "ninguno": 16
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 1,
+            "tasa_correcto": 0.0333,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 29
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 34,
+            "tasa_correcto": 0.3301,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 0,
+            "ninguno": 68
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 0,
+            "tasa_correcto": 0.0,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 77
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 19,
+            "tasa_correcto": 0.8261,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 43,
+            "tasa_correcto": 0.9149,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 2
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 17,
+            "tasa_correcto": 0.4359,
+            "color_equivocado": 5,
+            "varios_sin_dominante": 1,
+            "ninguno": 16
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 105,
+            "tasa_correcto": 0.5497,
+            "color_equivocado": 4,
+            "varios_sin_dominante": 3,
+            "ninguno": 79
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 36,
+            "tasa_correcto": 0.4286,
+            "color_equivocado": 9,
+            "varios_sin_dominante": 0,
+            "ninguno": 39
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 91,
+            "tasa_correcto": 0.2298,
+            "color_equivocado": 12,
+            "varios_sin_dominante": 2,
+            "ninguno": 291
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 171,
+            "tasa_correcto": 0.4005,
+            "color_equivocado": 256,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 3,
+            "tasa_correcto": 0.2308,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 10
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 44,
+            "tasa_correcto": 0.3636,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 2,
+            "ninguno": 74
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 169,
+            "tasa_correcto": 0.7578,
+            "color_equivocado": 6,
+            "varios_sin_dominante": 11,
+            "ninguno": 37
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 457,
+            "tasa_correcto": 0.3582,
+            "color_equivocado": 282,
+            "varios_sin_dominante": 5,
+            "ninguno": 532
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 91,
+          "any_fp_rate": 0.4527,
+          "by_color": {
+            "rojo": 26,
+            "verde": 7,
+            "azul": 68
+          },
+          "by_color_rate": {
+            "rojo": 0.1294,
+            "verde": 0.0348,
+            "azul": 0.3383
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 18,
+              "rojo": 4,
+              "azul": 14,
+              "verde": 4
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 7,
+              "rojo": 2,
+              "azul": 5
+            },
+            "sesion_06": {
+              "total": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "azul": 2,
+              "verde": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 23,
+              "azul": 23
+            },
+            "sesion_12": {
+              "total": 44
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 25,
+              "azul": 24,
+              "verde": 1,
+              "rojo": 4
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 9.9,
+          "p95": 14.05,
+          "mean": 10.01
+        },
+        "top_reject_reasons": {
+          "Piso S/V insuficiente": 18115,
+          "Contraste local insuficiente": 15630,
+          "Área fuera del perfil": 15627,
+          "Contacto con borde": 9224,
+          "Zona excluida del robot": 2394,
+          "Área excesiva en cuadro": 253,
+          "Color ambiguo entre categorías": 184,
+          "Relación de aspecto": 2
+        }
+      }
+    },
+    "robusto": {
+      "sin_filtros": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 1276,
+          "tasa_correcto": 0.7814,
+          "color_equivocado": 159,
+          "varios_sin_dominante": 198,
+          "ninguno": 0
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 287,
+            "tasa_correcto": 0.6199,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 176,
+            "ninguno": 0
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 704,
+            "tasa_correcto": 0.971,
+            "color_equivocado": 2,
+            "varios_sin_dominante": 19,
+            "ninguno": 0
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 285,
+            "tasa_correcto": 0.6404,
+            "color_equivocado": 157,
+            "varios_sin_dominante": 3,
+            "ninguno": 0
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 58,
+            "tasa_correcto": 0.5524,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 46,
+            "ninguno": 0
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 108,
+            "tasa_correcto": 0.973,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 3,
+            "ninguno": 0
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 30,
+            "tasa_correcto": 1.0,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 99,
+            "tasa_correcto": 0.9612,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 73,
+            "tasa_correcto": 0.9481,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 3,
+            "ninguno": 0
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 21,
+            "tasa_correcto": 0.913,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 24,
+            "tasa_correcto": 0.5106,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 23,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 38,
+            "tasa_correcto": 0.9744,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 161,
+            "tasa_correcto": 0.8429,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 29,
+            "ninguno": 0
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 64,
+            "tasa_correcto": 0.7619,
+            "color_equivocado": 20,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 285,
+            "tasa_correcto": 0.7197,
+            "color_equivocado": 83,
+            "varios_sin_dominante": 28,
+            "ninguno": 0
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 315,
+            "tasa_correcto": 0.7377,
+            "color_equivocado": 53,
+            "varios_sin_dominante": 59,
+            "ninguno": 0
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 13,
+            "tasa_correcto": 1.0,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 107,
+            "tasa_correcto": 0.8843,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 14,
+            "ninguno": 0
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 191,
+            "tasa_correcto": 0.8565,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 32,
+            "ninguno": 0
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 965,
+            "tasa_correcto": 0.7563,
+            "color_equivocado": 159,
+            "varios_sin_dominante": 152,
+            "ninguno": 0
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 201,
+          "any_fp_rate": 1.0,
+          "by_color": {
+            "rojo": 97,
+            "verde": 47,
+            "azul": 181
+          },
+          "by_color_rate": {
+            "rojo": 0.4826,
+            "verde": 0.2338,
+            "azul": 0.9005
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "rojo": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 22,
+              "azul": 30,
+              "verde": 5
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 20,
+              "rojo": 20,
+              "azul": 17
+            },
+            "sesion_06": {
+              "total": 1,
+              "any": 1,
+              "azul": 1,
+              "verde": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "verde": 3,
+              "azul": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 54,
+              "azul": 54,
+              "verde": 16,
+              "rojo": 15
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 44,
+              "rojo": 14,
+              "azul": 44,
+              "verde": 11
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 33,
+              "azul": 33,
+              "verde": 11,
+              "rojo": 9
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 13.03,
+          "p95": 29.04,
+          "mean": 14.78
+        },
+        "top_reject_reasons": {
+          "Área fuera del perfil": 6158,
+          "Color ambiguo entre categorías": 132,
+          "Sin opinión de color": 18
+        }
+      },
+      "solo_sv_floor": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 1323,
+          "tasa_correcto": 0.8102,
+          "color_equivocado": 165,
+          "varios_sin_dominante": 104,
+          "ninguno": 41
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 355,
+            "tasa_correcto": 0.7667,
+            "color_equivocado": 2,
+            "varios_sin_dominante": 83,
+            "ninguno": 23
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 698,
+            "tasa_correcto": 0.9628,
+            "color_equivocado": 4,
+            "varios_sin_dominante": 19,
+            "ninguno": 4
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 270,
+            "tasa_correcto": 0.6067,
+            "color_equivocado": 159,
+            "varios_sin_dominante": 2,
+            "ninguno": 14
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 76,
+            "tasa_correcto": 0.7238,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 27,
+            "ninguno": 1
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 108,
+            "tasa_correcto": 0.973,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 3,
+            "ninguno": 0
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 27,
+            "tasa_correcto": 0.9,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 3
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 99,
+            "tasa_correcto": 0.9612,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 73,
+            "tasa_correcto": 0.9481,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 3,
+            "ninguno": 0
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 21,
+            "tasa_correcto": 0.913,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 28,
+            "tasa_correcto": 0.5957,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 18,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 38,
+            "tasa_correcto": 0.9744,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 151,
+            "tasa_correcto": 0.7906,
+            "color_equivocado": 2,
+            "varios_sin_dominante": 2,
+            "ninguno": 36
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 61,
+            "tasa_correcto": 0.7262,
+            "color_equivocado": 22,
+            "varios_sin_dominante": 0,
+            "ninguno": 1
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 306,
+            "tasa_correcto": 0.7727,
+            "color_equivocado": 83,
+            "varios_sin_dominante": 7,
+            "ninguno": 0
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 335,
+            "tasa_correcto": 0.7845,
+            "color_equivocado": 55,
+            "varios_sin_dominante": 37,
+            "ninguno": 0
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 11,
+            "tasa_correcto": 0.8462,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 2
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 109,
+            "tasa_correcto": 0.9008,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 12,
+            "ninguno": 0
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 194,
+            "tasa_correcto": 0.87,
+            "color_equivocado": 2,
+            "varios_sin_dominante": 27,
+            "ninguno": 0
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 1009,
+            "tasa_correcto": 0.7908,
+            "color_equivocado": 163,
+            "varios_sin_dominante": 65,
+            "ninguno": 39
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 181,
+          "any_fp_rate": 0.9005,
+          "by_color": {
+            "rojo": 82,
+            "verde": 42,
+            "azul": 141
+          },
+          "by_color_rate": {
+            "rojo": 0.408,
+            "verde": 0.209,
+            "azul": 0.7015
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "rojo": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 22,
+              "azul": 30,
+              "verde": 5
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 20,
+              "rojo": 20,
+              "azul": 17
+            },
+            "sesion_06": {
+              "total": 1,
+              "any": 1,
+              "verde": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "verde": 3,
+              "azul": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 34,
+              "azul": 23,
+              "verde": 11
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 44,
+              "rojo": 14,
+              "azul": 36,
+              "verde": 11
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 33,
+              "azul": 33,
+              "verde": 11,
+              "rojo": 9
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 11.88,
+          "p95": 25.57,
+          "mean": 13.39
+        },
+        "top_reject_reasons": {
+          "Área fuera del perfil": 6158,
+          "Piso S/V insuficiente": 2475,
+          "Color ambiguo entre categorías": 132,
+          "Sin opinión de color": 18
+        }
+      },
+      "solo_contraste_local": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 1209,
+          "tasa_correcto": 0.7404,
+          "color_equivocado": 176,
+          "varios_sin_dominante": 76,
+          "ninguno": 172
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 398,
+            "tasa_correcto": 0.8596,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 56,
+            "ninguno": 9
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 697,
+            "tasa_correcto": 0.9614,
+            "color_equivocado": 3,
+            "varios_sin_dominante": 19,
+            "ninguno": 6
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 114,
+            "tasa_correcto": 0.2562,
+            "color_equivocado": 173,
+            "varios_sin_dominante": 1,
+            "ninguno": 157
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 76,
+            "tasa_correcto": 0.7238,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 21,
+            "ninguno": 7
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 108,
+            "tasa_correcto": 0.973,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 3,
+            "ninguno": 0
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 30,
+            "tasa_correcto": 1.0,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 99,
+            "tasa_correcto": 0.9612,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 71,
+            "tasa_correcto": 0.9221,
+            "color_equivocado": 2,
+            "varios_sin_dominante": 3,
+            "ninguno": 1
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 21,
+            "tasa_correcto": 0.913,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 30,
+            "tasa_correcto": 0.6383,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 17,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 38,
+            "tasa_correcto": 0.9744,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 178,
+            "tasa_correcto": 0.9319,
+            "color_equivocado": 7,
+            "varios_sin_dominante": 0,
+            "ninguno": 6
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 60,
+            "tasa_correcto": 0.7143,
+            "color_equivocado": 24,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 229,
+            "tasa_correcto": 0.5783,
+            "color_equivocado": 142,
+            "varios_sin_dominante": 25,
+            "ninguno": 0
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 269,
+            "tasa_correcto": 0.63,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 158
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 13,
+            "tasa_correcto": 1.0,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 108,
+            "tasa_correcto": 0.8926,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 13,
+            "ninguno": 0
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 197,
+            "tasa_correcto": 0.8834,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 26,
+            "ninguno": 0
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 891,
+            "tasa_correcto": 0.6983,
+            "color_equivocado": 176,
+            "varios_sin_dominante": 37,
+            "ninguno": 172
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 165,
+          "any_fp_rate": 0.8209,
+          "by_color": {
+            "rojo": 93,
+            "verde": 30,
+            "azul": 105
+          },
+          "by_color_rate": {
+            "rojo": 0.4627,
+            "verde": 0.1493,
+            "azul": 0.5224
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "rojo": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 22,
+              "azul": 30,
+              "verde": 5
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 20,
+              "rojo": 20,
+              "azul": 11
+            },
+            "sesion_06": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "azul": 2,
+              "verde": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 29,
+              "azul": 12,
+              "verde": 5,
+              "rojo": 12
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 41,
+              "azul": 39,
+              "verde": 8,
+              "rojo": 13
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 25,
+              "azul": 10,
+              "verde": 10,
+              "rojo": 9
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 14.29,
+          "p95": 26.14,
+          "mean": 15.28
+        },
+        "top_reject_reasons": {
+          "Contraste local insuficiente": 7277,
+          "Área fuera del perfil": 6158,
+          "Color ambiguo entre categorías": 132,
+          "Sin opinión de color": 18
+        }
+      },
+      "solo_borde_o_grande": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 1399,
+          "tasa_correcto": 0.8567,
+          "color_equivocado": 91,
+          "varios_sin_dominante": 46,
+          "ninguno": 97
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 425,
+            "tasa_correcto": 0.9179,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 28,
+            "ninguno": 10
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 689,
+            "tasa_correcto": 0.9503,
+            "color_equivocado": 12,
+            "varios_sin_dominante": 15,
+            "ninguno": 9
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 285,
+            "tasa_correcto": 0.6404,
+            "color_equivocado": 79,
+            "varios_sin_dominante": 3,
+            "ninguno": 78
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 87,
+            "tasa_correcto": 0.8286,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 11,
+            "ninguno": 6
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 107,
+            "tasa_correcto": 0.964,
+            "color_equivocado": 2,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 28,
+            "tasa_correcto": 0.9333,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 2
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 98,
+            "tasa_correcto": 0.9515,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 64,
+            "tasa_correcto": 0.8312,
+            "color_equivocado": 8,
+            "varios_sin_dominante": 3,
+            "ninguno": 2
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 21,
+            "tasa_correcto": 0.913,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 29,
+            "tasa_correcto": 0.617,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 18,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 38,
+            "tasa_correcto": 0.9744,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 188,
+            "tasa_correcto": 0.9843,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 1,
+            "ninguno": 2
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 61,
+            "tasa_correcto": 0.7262,
+            "color_equivocado": 8,
+            "varios_sin_dominante": 0,
+            "ninguno": 15
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 309,
+            "tasa_correcto": 0.7803,
+            "color_equivocado": 36,
+            "varios_sin_dominante": 3,
+            "ninguno": 48
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 369,
+            "tasa_correcto": 0.8642,
+            "color_equivocado": 35,
+            "varios_sin_dominante": 1,
+            "ninguno": 22
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 13,
+            "tasa_correcto": 1.0,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 112,
+            "tasa_correcto": 0.9256,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 8,
+            "ninguno": 0
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 200,
+            "tasa_correcto": 0.8969,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 23,
+            "ninguno": 0
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 1074,
+            "tasa_correcto": 0.8417,
+            "color_equivocado": 90,
+            "varios_sin_dominante": 15,
+            "ninguno": 97
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 164,
+          "any_fp_rate": 0.8159,
+          "by_color": {
+            "rojo": 83,
+            "verde": 32,
+            "azul": 99
+          },
+          "by_color_rate": {
+            "rojo": 0.4129,
+            "verde": 0.1592,
+            "azul": 0.4925
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "rojo": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 19,
+              "azul": 28,
+              "verde": 5
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 15,
+              "rojo": 14,
+              "azul": 12
+            },
+            "sesion_06": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "verde": 3,
+              "azul": 1
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 46,
+              "azul": 18,
+              "verde": 16,
+              "rojo": 14
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 23,
+              "rojo": 12,
+              "azul": 13,
+              "verde": 3
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 30,
+              "azul": 26,
+              "verde": 5,
+              "rojo": 7
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 14.53,
+          "p95": 30.29,
+          "mean": 16.19
+        },
+        "top_reject_reasons": {
+          "Área fuera del perfil": 6158,
+          "Contacto con borde": 5533,
+          "Color ambiguo entre categorías": 132,
+          "Sin opinión de color": 18
+        }
+      },
+      "solo_exclude_roi": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 1289,
+          "tasa_correcto": 0.7893,
+          "color_equivocado": 175,
+          "varios_sin_dominante": 169,
+          "ninguno": 0
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 317,
+            "tasa_correcto": 0.6847,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 146,
+            "ninguno": 0
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 703,
+            "tasa_correcto": 0.9697,
+            "color_equivocado": 5,
+            "varios_sin_dominante": 17,
+            "ninguno": 0
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 269,
+            "tasa_correcto": 0.6045,
+            "color_equivocado": 170,
+            "varios_sin_dominante": 6,
+            "ninguno": 0
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 58,
+            "tasa_correcto": 0.5524,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 46,
+            "ninguno": 0
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 109,
+            "tasa_correcto": 0.982,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 30,
+            "tasa_correcto": 1.0,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 95,
+            "tasa_correcto": 0.9223,
+            "color_equivocado": 4,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 74,
+            "tasa_correcto": 0.961,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 3,
+            "ninguno": 0
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 21,
+            "tasa_correcto": 0.913,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 26,
+            "tasa_correcto": 0.5532,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 21,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 37,
+            "tasa_correcto": 0.9487,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 188,
+            "tasa_correcto": 0.9843,
+            "color_equivocado": 2,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 70,
+            "tasa_correcto": 0.8333,
+            "color_equivocado": 14,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 283,
+            "tasa_correcto": 0.7146,
+            "color_equivocado": 83,
+            "varios_sin_dominante": 30,
+            "ninguno": 0
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 298,
+            "tasa_correcto": 0.6979,
+            "color_equivocado": 71,
+            "varios_sin_dominante": 58,
+            "ninguno": 0
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 13,
+            "tasa_correcto": 1.0,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 0
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 104,
+            "tasa_correcto": 0.8595,
+            "color_equivocado": 4,
+            "varios_sin_dominante": 13,
+            "ninguno": 0
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 191,
+            "tasa_correcto": 0.8565,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 32,
+            "ninguno": 0
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 981,
+            "tasa_correcto": 0.7688,
+            "color_equivocado": 171,
+            "varios_sin_dominante": 124,
+            "ninguno": 0
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 200,
+          "any_fp_rate": 0.995,
+          "by_color": {
+            "rojo": 100,
+            "verde": 48,
+            "azul": 161
+          },
+          "by_color_rate": {
+            "rojo": 0.4975,
+            "verde": 0.2388,
+            "azul": 0.801
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "rojo": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 26,
+              "azul": 30,
+              "verde": 7
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 20,
+              "rojo": 20,
+              "azul": 17
+            },
+            "sesion_06": {
+              "total": 1,
+              "any": 1,
+              "azul": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "azul": 5,
+              "verde": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 53,
+              "azul": 32,
+              "verde": 16,
+              "rojo": 15
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 44,
+              "rojo": 14,
+              "azul": 43,
+              "verde": 11
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 33,
+              "azul": 33,
+              "verde": 12,
+              "rojo": 8
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 13.9,
+          "p95": 30.52,
+          "mean": 15.36
+        },
+        "top_reject_reasons": {
+          "Área fuera del perfil": 6783,
+          "Color ambiguo entre categorías": 84,
+          "Sin opinión de color": 10,
+          "Relación de aspecto": 3
+        }
+      },
+      "sv_mas_contraste": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 1120,
+          "tasa_correcto": 0.6859,
+          "color_equivocado": 147,
+          "varios_sin_dominante": 52,
+          "ninguno": 314
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 331,
+            "tasa_correcto": 0.7149,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 32,
+            "ninguno": 99
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 692,
+            "tasa_correcto": 0.9545,
+            "color_equivocado": 3,
+            "varios_sin_dominante": 19,
+            "ninguno": 11
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 97,
+            "tasa_correcto": 0.218,
+            "color_equivocado": 143,
+            "varios_sin_dominante": 1,
+            "ninguno": 204
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 70,
+            "tasa_correcto": 0.6667,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 19,
+            "ninguno": 15
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 108,
+            "tasa_correcto": 0.973,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 3,
+            "ninguno": 0
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 27,
+            "tasa_correcto": 0.9,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 3
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 99,
+            "tasa_correcto": 0.9612,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 4,
+            "ninguno": 0
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 71,
+            "tasa_correcto": 0.9221,
+            "color_equivocado": 2,
+            "varios_sin_dominante": 3,
+            "ninguno": 1
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 21,
+            "tasa_correcto": 0.913,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 32,
+            "tasa_correcto": 0.6809,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 14,
+            "ninguno": 0
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 38,
+            "tasa_correcto": 0.9744,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 1,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 134,
+            "tasa_correcto": 0.7016,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 0,
+            "ninguno": 56
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 57,
+            "tasa_correcto": 0.6786,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 0,
+            "ninguno": 26
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 248,
+            "tasa_correcto": 0.6263,
+            "color_equivocado": 141,
+            "varios_sin_dominante": 6,
+            "ninguno": 1
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 215,
+            "tasa_correcto": 0.5035,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 212
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 11,
+            "tasa_correcto": 0.8462,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 2
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 108,
+            "tasa_correcto": 0.8926,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 13,
+            "ninguno": 0
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 197,
+            "tasa_correcto": 0.8834,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 23,
+            "ninguno": 2
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 804,
+            "tasa_correcto": 0.6301,
+            "color_equivocado": 146,
+            "varios_sin_dominante": 16,
+            "ninguno": 310
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 146,
+          "any_fp_rate": 0.7264,
+          "by_color": {
+            "rojo": 81,
+            "verde": 27,
+            "azul": 93
+          },
+          "by_color_rate": {
+            "rojo": 0.403,
+            "verde": 0.1343,
+            "azul": 0.4627
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "rojo": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 30,
+              "rojo": 22,
+              "azul": 30,
+              "verde": 5
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 20,
+              "rojo": 20,
+              "azul": 11
+            },
+            "sesion_06": {
+              "total": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "azul": 2,
+              "verde": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 13,
+              "azul": 11,
+              "verde": 2
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 41,
+              "azul": 34,
+              "verde": 8,
+              "rojo": 13
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 23,
+              "verde": 10,
+              "azul": 5,
+              "rojo": 9
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 13.09,
+          "p95": 33.33,
+          "mean": 15.38
+        },
+        "top_reject_reasons": {
+          "Contraste local insuficiente": 7277,
+          "Área fuera del perfil": 6158,
+          "Piso S/V insuficiente": 2475,
+          "Color ambiguo entre categorías": 132,
+          "Sin opinión de color": 18
+        }
+      },
+      "todos_filtros": {
+        "positives": {
+          "total": 1633,
+          "correcto_dominante": 1001,
+          "tasa_correcto": 0.613,
+          "color_equivocado": 7,
+          "varios_sin_dominante": 23,
+          "ninguno": 602
+        },
+        "by_color": {
+          "azul": {
+            "total": 463,
+            "correcto_dominante": 234,
+            "tasa_correcto": 0.5054,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 7,
+            "ninguno": 222
+          },
+          "rojo": {
+            "total": 725,
+            "correcto_dominante": 677,
+            "tasa_correcto": 0.9338,
+            "color_equivocado": 7,
+            "varios_sin_dominante": 14,
+            "ninguno": 27
+          },
+          "verde": {
+            "total": 445,
+            "correcto_dominante": 90,
+            "tasa_correcto": 0.2022,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 353
+          }
+        },
+        "by_session": {
+          "sesion_01": {
+            "total": 105,
+            "correcto_dominante": 80,
+            "tasa_correcto": 0.7619,
+            "color_equivocado": 1,
+            "varios_sin_dominante": 3,
+            "ninguno": 21
+          },
+          "sesion_02": {
+            "total": 111,
+            "correcto_dominante": 107,
+            "tasa_correcto": 0.964,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 2
+          },
+          "sesion_03": {
+            "total": 30,
+            "correcto_dominante": 25,
+            "tasa_correcto": 0.8333,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 5
+          },
+          "sesion_04": {
+            "total": 103,
+            "correcto_dominante": 93,
+            "tasa_correcto": 0.9029,
+            "color_equivocado": 4,
+            "varios_sin_dominante": 4,
+            "ninguno": 2
+          },
+          "sesion_05": {
+            "total": 77,
+            "correcto_dominante": 67,
+            "tasa_correcto": 0.8701,
+            "color_equivocado": 2,
+            "varios_sin_dominante": 3,
+            "ninguno": 5
+          },
+          "sesion_06": {
+            "total": 23,
+            "correcto_dominante": 21,
+            "tasa_correcto": 0.913,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_07": {
+            "total": 47,
+            "correcto_dominante": 39,
+            "tasa_correcto": 0.8298,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 7,
+            "ninguno": 1
+          },
+          "sesion_08": {
+            "total": 39,
+            "correcto_dominante": 37,
+            "tasa_correcto": 0.9487,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 2,
+            "ninguno": 0
+          },
+          "sesion_10": {
+            "total": 191,
+            "correcto_dominante": 129,
+            "tasa_correcto": 0.6754,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 62
+          },
+          "sesion_11": {
+            "total": 84,
+            "correcto_dominante": 52,
+            "tasa_correcto": 0.619,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 32
+          },
+          "sesion_12": {
+            "total": 396,
+            "correcto_dominante": 143,
+            "tasa_correcto": 0.3611,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 253
+          },
+          "sesion_13": {
+            "total": 427,
+            "correcto_dominante": 208,
+            "tasa_correcto": 0.4871,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 219
+          }
+        },
+        "by_brightness": {
+          "0-59": {
+            "total": 13,
+            "correcto_dominante": 11,
+            "tasa_correcto": 0.8462,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 0,
+            "ninguno": 2
+          },
+          "100-139": {
+            "total": 121,
+            "correcto_dominante": 110,
+            "tasa_correcto": 0.9091,
+            "color_equivocado": 4,
+            "varios_sin_dominante": 5,
+            "ninguno": 2
+          },
+          "140-255": {
+            "total": 223,
+            "correcto_dominante": 205,
+            "tasa_correcto": 0.9193,
+            "color_equivocado": 0,
+            "varios_sin_dominante": 13,
+            "ninguno": 5
+          },
+          "60-99": {
+            "total": 1276,
+            "correcto_dominante": 675,
+            "tasa_correcto": 0.529,
+            "color_equivocado": 3,
+            "varios_sin_dominante": 5,
+            "ninguno": 593
+          }
+        },
+        "negatives": {
+          "total": 201,
+          "any_fp": 96,
+          "any_fp_rate": 0.4776,
+          "by_color": {
+            "rojo": 68,
+            "verde": 17,
+            "azul": 32
+          },
+          "by_color_rate": {
+            "rojo": 0.3383,
+            "verde": 0.0846,
+            "azul": 0.1592
+          },
+          "by_session": {
+            "sesion_03": {
+              "total": 1,
+              "any": 1,
+              "rojo": 1
+            },
+            "sesion_04": {
+              "total": 30,
+              "any": 26,
+              "rojo": 21,
+              "azul": 12,
+              "verde": 7
+            },
+            "sesion_05": {
+              "total": 20,
+              "any": 14,
+              "rojo": 14,
+              "azul": 5
+            },
+            "sesion_06": {
+              "total": 1
+            },
+            "sesion_09": {
+              "total": 18,
+              "any": 18,
+              "rojo": 16,
+              "azul": 2,
+              "verde": 2
+            },
+            "sesion_10": {
+              "total": 54,
+              "any": 8,
+              "azul": 8
+            },
+            "sesion_12": {
+              "total": 44,
+              "any": 14,
+              "verde": 3,
+              "rojo": 9,
+              "azul": 2
+            },
+            "sesion_13": {
+              "total": 33,
+              "any": 15,
+              "verde": 5,
+              "rojo": 7,
+              "azul": 3
+            }
+          }
+        },
+        "timing_ms": {
+          "median": 11.62,
+          "p95": 29.64,
+          "mean": 13.32
+        },
+        "top_reject_reasons": {
+          "Contraste local insuficiente": 6992,
+          "Área fuera del perfil": 6783,
+          "Contacto con borde": 5175,
+          "Piso S/V insuficiente": 1926,
+          "Color ambiguo entre categorías": 84,
+          "Sin opinión de color": 10,
+          "Relación de aspecto": 3
+        }
+      }
+    }
+  },
+  "enabled_colors_rojo": {
+    "hsv_rangos": {
+      "positives": {
+        "total": 1633,
+        "correcto_dominante": 492,
+        "tasa_correcto": 0.3013,
+        "color_equivocado": 1,
+        "varios_sin_dominante": 20,
+        "ninguno": 1120
+      },
+      "by_color": {
+        "azul": {
+          "total": 463,
+          "correcto_dominante": 0,
+          "tasa_correcto": 0.0,
+          "color_equivocado": 1,
+          "varios_sin_dominante": 0,
+          "ninguno": 462
+        },
+        "rojo": {
+          "total": 725,
+          "correcto_dominante": 492,
+          "tasa_correcto": 0.6786,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 20,
+          "ninguno": 213
+        },
+        "verde": {
+          "total": 445,
+          "correcto_dominante": 0,
+          "tasa_correcto": 0.0,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 445
+        }
+      },
+      "by_session": {
+        "sesion_01": {
+          "total": 105,
+          "correcto_dominante": 45,
+          "tasa_correcto": 0.4286,
+          "color_equivocado": 1,
+          "varios_sin_dominante": 5,
+          "ninguno": 54
+        },
+        "sesion_02": {
+          "total": 111,
+          "correcto_dominante": 102,
+          "tasa_correcto": 0.9189,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 1,
+          "ninguno": 8
+        },
+        "sesion_03": {
+          "total": 30,
+          "correcto_dominante": 16,
+          "tasa_correcto": 0.5333,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 14
+        },
+        "sesion_04": {
+          "total": 103,
+          "correcto_dominante": 58,
+          "tasa_correcto": 0.5631,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 45
+        },
+        "sesion_05": {
+          "total": 77,
+          "correcto_dominante": 7,
+          "tasa_correcto": 0.0909,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 70
+        },
+        "sesion_06": {
+          "total": 23,
+          "correcto_dominante": 19,
+          "tasa_correcto": 0.8261,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 4,
+          "ninguno": 0
+        },
+        "sesion_07": {
+          "total": 47,
+          "correcto_dominante": 0,
+          "tasa_correcto": 0.0,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 47
+        },
+        "sesion_08": {
+          "total": 39,
+          "correcto_dominante": 0,
+          "tasa_correcto": 0.0,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 39
+        },
+        "sesion_10": {
+          "total": 191,
+          "correcto_dominante": 48,
+          "tasa_correcto": 0.2513,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 2,
+          "ninguno": 141
+        },
+        "sesion_11": {
+          "total": 84,
+          "correcto_dominante": 39,
+          "tasa_correcto": 0.4643,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 2,
+          "ninguno": 43
+        },
+        "sesion_12": {
+          "total": 396,
+          "correcto_dominante": 79,
+          "tasa_correcto": 0.1995,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 6,
+          "ninguno": 311
+        },
+        "sesion_13": {
+          "total": 427,
+          "correcto_dominante": 79,
+          "tasa_correcto": 0.185,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 348
+        }
+      },
+      "by_brightness": {
+        "0-59": {
+          "total": 13,
+          "correcto_dominante": 10,
+          "tasa_correcto": 0.7692,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 3
+        },
+        "100-139": {
+          "total": 121,
+          "correcto_dominante": 65,
+          "tasa_correcto": 0.5372,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 2,
+          "ninguno": 54
+        },
+        "140-255": {
+          "total": 223,
+          "correcto_dominante": 73,
+          "tasa_correcto": 0.3274,
+          "color_equivocado": 1,
+          "varios_sin_dominante": 8,
+          "ninguno": 141
+        },
+        "60-99": {
+          "total": 1276,
+          "correcto_dominante": 344,
+          "tasa_correcto": 0.2696,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 10,
+          "ninguno": 922
+        }
+      },
+      "negatives": {
+        "total": 201,
+        "any_fp": 37,
+        "any_fp_rate": 0.1841,
+        "by_color": {
+          "rojo": 37,
+          "verde": 0,
+          "azul": 0
+        },
+        "by_color_rate": {
+          "rojo": 0.1841,
+          "verde": 0.0,
+          "azul": 0.0
+        },
+        "by_session": {
+          "sesion_03": {
+            "total": 1
+          },
+          "sesion_04": {
+            "total": 30,
+            "any": 7,
+            "rojo": 7
+          },
+          "sesion_05": {
+            "total": 20,
+            "any": 3,
+            "rojo": 3
+          },
+          "sesion_06": {
+            "total": 1
+          },
+          "sesion_09": {
+            "total": 18,
+            "any": 16,
+            "rojo": 16
+          },
+          "sesion_10": {
+            "total": 54
+          },
+          "sesion_12": {
+            "total": 44,
+            "any": 4,
+            "rojo": 4
+          },
+          "sesion_13": {
+            "total": 33,
+            "any": 7,
+            "rojo": 7
+          }
+        }
+      },
+      "timing_ms": {
+        "median": 1.65,
+        "p95": 2.36,
+        "mean": 1.72
+      },
+      "top_reject_reasons": {
+        "Área fuera del perfil": 149
+      }
+    },
+    "robusto": {
+      "positives": {
+        "total": 1633,
+        "correcto_dominante": 704,
+        "tasa_correcto": 0.4311,
+        "color_equivocado": 2,
+        "varios_sin_dominante": 19,
+        "ninguno": 908
+      },
+      "by_color": {
+        "azul": {
+          "total": 463,
+          "correcto_dominante": 0,
+          "tasa_correcto": 0.0,
+          "color_equivocado": 2,
+          "varios_sin_dominante": 0,
+          "ninguno": 461
+        },
+        "rojo": {
+          "total": 725,
+          "correcto_dominante": 704,
+          "tasa_correcto": 0.971,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 19,
+          "ninguno": 2
+        },
+        "verde": {
+          "total": 445,
+          "correcto_dominante": 0,
+          "tasa_correcto": 0.0,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 445
+        }
+      },
+      "by_session": {
+        "sesion_01": {
+          "total": 105,
+          "correcto_dominante": 48,
+          "tasa_correcto": 0.4571,
+          "color_equivocado": 2,
+          "varios_sin_dominante": 6,
+          "ninguno": 49
+        },
+        "sesion_02": {
+          "total": 111,
+          "correcto_dominante": 108,
+          "tasa_correcto": 0.973,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 3,
+          "ninguno": 0
+        },
+        "sesion_03": {
+          "total": 30,
+          "correcto_dominante": 30,
+          "tasa_correcto": 1.0,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 0
+        },
+        "sesion_04": {
+          "total": 103,
+          "correcto_dominante": 99,
+          "tasa_correcto": 0.9612,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 4,
+          "ninguno": 0
+        },
+        "sesion_05": {
+          "total": 77,
+          "correcto_dominante": 73,
+          "tasa_correcto": 0.9481,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 3,
+          "ninguno": 1
+        },
+        "sesion_06": {
+          "total": 23,
+          "correcto_dominante": 21,
+          "tasa_correcto": 0.913,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 2,
+          "ninguno": 0
+        },
+        "sesion_07": {
+          "total": 47,
+          "correcto_dominante": 0,
+          "tasa_correcto": 0.0,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 47
+        },
+        "sesion_08": {
+          "total": 39,
+          "correcto_dominante": 0,
+          "tasa_correcto": 0.0,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 39
+        },
+        "sesion_10": {
+          "total": 191,
+          "correcto_dominante": 51,
+          "tasa_correcto": 0.267,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 140
+        },
+        "sesion_11": {
+          "total": 84,
+          "correcto_dominante": 50,
+          "tasa_correcto": 0.5952,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 34
+        },
+        "sesion_12": {
+          "total": 396,
+          "correcto_dominante": 94,
+          "tasa_correcto": 0.2374,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 1,
+          "ninguno": 301
+        },
+        "sesion_13": {
+          "total": 427,
+          "correcto_dominante": 130,
+          "tasa_correcto": 0.3044,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 297
+        }
+      },
+      "by_brightness": {
+        "0-59": {
+          "total": 13,
+          "correcto_dominante": 13,
+          "tasa_correcto": 1.0,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 0,
+          "ninguno": 0
+        },
+        "100-139": {
+          "total": 121,
+          "correcto_dominante": 107,
+          "tasa_correcto": 0.8843,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 5,
+          "ninguno": 9
+        },
+        "140-255": {
+          "total": 223,
+          "correcto_dominante": 74,
+          "tasa_correcto": 0.3318,
+          "color_equivocado": 2,
+          "varios_sin_dominante": 7,
+          "ninguno": 140
+        },
+        "60-99": {
+          "total": 1276,
+          "correcto_dominante": 510,
+          "tasa_correcto": 0.3997,
+          "color_equivocado": 0,
+          "varios_sin_dominante": 7,
+          "ninguno": 759
+        }
+      },
+      "negatives": {
+        "total": 201,
+        "any_fp": 97,
+        "any_fp_rate": 0.4826,
+        "by_color": {
+          "rojo": 97,
+          "verde": 0,
+          "azul": 0
+        },
+        "by_color_rate": {
+          "rojo": 0.4826,
+          "verde": 0.0,
+          "azul": 0.0
+        },
+        "by_session": {
+          "sesion_03": {
+            "total": 1,
+            "any": 1,
+            "rojo": 1
+          },
+          "sesion_04": {
+            "total": 30,
+            "any": 22,
+            "rojo": 22
+          },
+          "sesion_05": {
+            "total": 20,
+            "any": 20,
+            "rojo": 20
+          },
+          "sesion_06": {
+            "total": 1
+          },
+          "sesion_09": {
+            "total": 18,
+            "any": 16,
+            "rojo": 16
+          },
+          "sesion_10": {
+            "total": 54,
+            "any": 15,
+            "rojo": 15
+          },
+          "sesion_12": {
+            "total": 44,
+            "any": 14,
+            "rojo": 14
+          },
+          "sesion_13": {
+            "total": 33,
+            "any": 9,
+            "rojo": 9
+          }
+        }
+      },
+      "timing_ms": {
+        "median": 11.22,
+        "p95": 22.25,
+        "mean": 12.11
+      },
+      "top_reject_reasons": {
+        "Área fuera del perfil": 6158,
+        "Color ambiguo entre categorías": 132,
+        "Sin opinión de color": 18
+      }
+    }
+  },
+  "contact_sheets": {
+    "random_64": "evidencias\\fase14_percepcion\\hoja_contacto_aleatorios_64.jpg",
+    "random_64_bytes": 918117,
+    "worst_30": "evidencias\\fase14_percepcion\\hoja_contacto_peores_30.jpg",
+    "worst_30_bytes": 441989
+  }
+}
