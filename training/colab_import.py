@@ -73,6 +73,27 @@ def import_model(source, models, name, zip_path, verifier=True):
         check = model(self_check_input(64,6)[None],training=False)
         config = report['export_config']
         sessions = config['counts']
+        no_holdout = bool(report.get('no_holdout') or report.get('training_mode') == 'entrenamiento_final_sin_datos_retenidos')
+        train_sessions = (
+            sorted(report['included_sessions'])
+            if no_holdout and report.get('included_sessions')
+            else sorted(sessions['entrenamiento']['sesion'])
+        )
+        limits = [
+            'Sin validación física en hardware real. s10 consumida.',
+            'Los umbrales por recorte no validan falsas confirmaciones temporales.',
+        ]
+        if no_holdout:
+            limits.insert(
+                0,
+                'SIN DATOS RETENIDOS: entrenado con todas las sesiones (incluida externa_s11 tras evaluar el modelo previo); '
+                'no tiene evaluación independiente adicional.',
+            )
+        else:
+            limits.insert(
+                0,
+                'Prueba externa externa_s11 sin azul ni negativos (no evalúa azul ni falsos positivos).',
+            )
         meta = {'schema_version':1,'version':name,'created_utc':datetime.now(timezone.utc).isoformat(),
                 'classes':classes,'preprocessing':FC_SPEC.to_jsonable(),'input_shape':[64,64,6],
                 'crop_margin':config['crop_margin'],'min_crop_px':config['min_crop_px'],
@@ -80,17 +101,19 @@ def import_model(source, models, name, zip_path, verifier=True):
                 'alternate_artifact':{'format':'npz','file':'weights.npz','sha256':sha256_file(folder/'weights.npz')},
                 'thresholds':{k:report['thresholds'][k] for k in ('confidence','margin')},
                 'profile':'final_nueve','exploratory':True,'final':False,'test_used':False,
+                'no_holdout':no_holdout,
+                'training_mode':report.get('training_mode','cuadricula_validacion_bloques'),
                 'self_check':{'probs':np.asarray(check['forma'])[0].tolist()},
                 'provenance':{'source':'Google Colab','seed':report['seed'],'data_zip_sha256':report['data_zip_sha256'],
-                              'splits':report['splits'],'config':report['config'],'consumed_s10':True},
+                              'splits':report['splits'],'config':report['config'],'consumed_s10':True,
+                              'no_holdout':no_holdout},
                 'parity':parity,'consensus_recommended':{'n':3,'m':5},
-                'sesiones_entrenamiento':sorted(sessions['entrenamiento']['sesion']),
+                'sesiones_entrenamiento':train_sessions,
                 'sesiones_seleccion':sorted(sessions['validacion']['sesion']),
                 'sesiones_consumidas':['sesion_10'],
                 'architecture':{'filters':[model.get_layer(f'conv{i}').filters for i in range(3)],
                                 'pretrained':False,'params':int(model.count_params())},
-                'limits':['Sin prueba externa A ni validación física. s10 consumida.',
-                          'Los umbrales por recorte no validan falsas confirmaciones temporales.']}
+                'limits':limits}
         if with_color:
             meta.update(color_classes=list(COLORS),compound_confidence=COMPOUND_CONFIDENCE,
                         color_thresholds=report['color_thresholds'])

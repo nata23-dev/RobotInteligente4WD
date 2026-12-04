@@ -7,32 +7,43 @@ forma; el estimador de color de la aplicación mantiene su configuración vigent
 
 ## 1. Preparar Data en Windows
 
+### Flujo M11b (recomendado — con recuperación robusta de recortes y prueba externa `sesion_11`)
+
 Desde PowerShell, situado en `C:\RobotInteligente4WD_wt\Colab`:
 
 ```powershell
-& 'C:\RobotInteligente4WD\.venv\Scripts\python.exe' scripts/exportar_data_carpetas.py
+& 'C:\RobotInteligente4WD\.venv\Scripts\python.exe' scripts/exportar_data_carpetas.py `
+  --dataset-root 'C:\RobotInteligente4WD_wt\Integracion\dataset' `
+  --snapshot '.tools\snapshot_m11b' `
+  --salida 'exportacion_colab\m11b' `
+  --evidencia 'evidencias\fase13b_recorte' `
+  --recuperar-robusto `
+  --externa sesion_11
 ```
 
-La primera ejecución copia el dataset de Integracion a `.tools/snapshot_m11`,
-verifica su SHA-256 y marca los archivos de la copia como solo lectura. Las
-ejecuciones siguientes solo reutilizan una instantánea si coincide con el origen.
-El programa nunca recupera, repara ni guarda etiquetas en el dataset. No se
-sobrescribe una exportación existente: para una nueva captura utiliza nuevas
-rutas `--snapshot` y `--salida`. Los archivos creados no pueden superar 1 GB; el
-ZIP tiene un máximo de 60 MB. No se instalan dependencias en la aplicación.
-
-El resultado local es `exportacion_colab/Data_colab.zip`. Dentro encontrarás:
+Este comando:
+1. Verifica la huella SHA-256 del dataset real de origen (solo lectura) y crea/verifica `.tools\snapshot_m11b` con permisos de solo lectura.
+2. Conserva íntegro el localizador original (`training.data.locate` → `Perception`, perfil «Original») marcando esos recortes con `origen_recorte = localizador_original`.
+3. Activa `--recuperar-robusto` (opt-in, `training/recorte_robusto.py`): para fotos positivas aceptadas donde el localizador original no encontró caja (`sin_candidato` o `varios_candidatos_sin_dominante`), aplica segmentación robusta CIELAB/k-means (`ai/color_robusto.py`, `lab_seg_kmeans`) restringida a la zona de suelo (`y ∈ [0.45, 0.94]`, base `y1 ≥ 0.54`), excluye estructura fija/garra oscura y fondos azulados, exige componente dominante claro (en empate o ambigüedad deja `sin_recorte`) y verifica que `estimate_color(..., space="lab", seg_mode="lab_kmeans")` confirme exactamente el color etiquetado. Estos recortes llevan `origen_recorte = recuperado_robusto` y generan una hoja de contacto aleatoria (`evidencias/fase13b_recorte/hoja_contacto_recuperados.png`, 90 muestras, semilla 42) para validación visual.
+4. Aplica los mismos filtros de calidad M11 sin relajar umbrales (borde de caja/recorte, aspecto 0,35–2,85, relleno geométrico ≥ 0,18, tamaño ≥ 24 px, duplicados exactos).
+5. Aparta `--externa sesion_11` en `Data/externa_s11/` **antes** de dividir bloques, verificando `external_overlap == 0` (jamás entra en entrenamiento, validación ni selección).
+6. Empaqueta `exportacion_colab\m11b\Data_colab.zip` (límite ≤ 80 MB; resultado real: **5,50 MB**).
 
 ```text
 Data/
   entrenamiento/<clase>/*.png
   validacion/<clase>/*.png
   referencia_s10/<clase>/*.png
-  manifiesto.csv
+  externa_s11/<clase>/*.png
+  manifiesto.csv             (incluye columna origen_recorte)
   exportacion.json
   preproceso_compartido.py
   colab_runtime.py
 ```
+
+**Riesgo de sesgo declarado:** los recortes con `origen_recorte = recuperado_robusto` se generaron offline con segmentación CIELAB/k-means y prior de etiqueta humana; sus encuadres o condiciones de luz podrían diferir de los que produzca el detector HSV en vivo durante la demostración. Por ello el cuaderno reporta métricas desglosadas por `origen_recorte`.
+
+*(El comando legado de M11 sin `--recuperar-robusto` ni `--externa` sigue funcionando para reproducibilidad histórica).*
 
 Las clases y su orden son `cubo`, `cilindro`, `prisma_triangular`, `no_objetivo`.
 El manifiesto contiene las rutas originales, caja, sesión, bloque, etiquetas,
@@ -70,7 +81,7 @@ externa; no está disponible en esta entrega.
 ## 2. Subir los dos archivos
 
 1. En Google Drive crea `Mi unidad/RobotInteligente`.
-2. Sube `exportacion_colab/Data_colab.zip` a esa carpeta.
+2. Sube `exportacion_colab\m11b\Data_colab.zip` a esa carpeta (conservando el nombre `Data_colab.zip`).
 3. Abre Google Colab y usa **Archivo → Subir cuaderno** para abrir
    `colab/entrenar_cnn_forma_color.ipynb` de este repositorio.
 4. En **Entorno de ejecución → Cambiar tipo de entorno de ejecución** elige GPU.
@@ -80,20 +91,12 @@ usa `/content/drive/MyDrive/RobotInteligente/Data_colab.zip`.
 
 ## 3. Ejecutar las celdas en orden
 
-1. **Drive y rutas:** autoriza tu cuenta. Revisa ZIP y SALIDA. Usa una carpeta de
-   salida nueva si ya guardaste otro resultado.
-2. **Extraer y comprobar:** debe mostrar una GPU, conteos y una entrada de seis
-   canales. Si no aparece GPU, cambia el entorno antes de seguir. El ZIP lleva
-   código autónomo NumPy/OpenCV; no necesitas clonar el repositorio.
-3. **Humo:** ejecuta solo dos épocas con una porción pequeña. Sirve para detectar
-   errores; no selecciona el modelo ni demuestra calidad.
-4. **Experimentos:** la cuadrícula predeterminada son 72 ajustes: capacidades
-   ×1/×2/×3, máximos de 60/120 épocas, aumentos desactivados/activados, con/sin
-   cabeza de color y tres semillas (42, 43, 44). Se guardan las filas terminadas
-   en `cuadricula.json`. Interrumpir no permite reanudar automáticamente el ajuste
-   en curso; conserva otra SALIDA para no mezclar resultados.
-5. **Revisar y descargar:** mira curvas, matriz, macro-F1 y sus desgloses. Descarga
-   la carpeta completa `resultado_colab` desde Drive a Windows.
+1. **Drive y rutas:** autoriza tu cuenta. Revisa `ZIP`, `SALIDA` (`resultado_colab_m11b`) y `SALIDA_FINAL` (`resultado_colab_m11b_final_sin_retenidos`). Usa carpetas nuevas si ya guardaste otro resultado.
+2. **Extraer y comprobar:** debe mostrar una GPU, conteos de entrenamiento/validación, conteos por `origen_recorte`, la partición apartada `externa_s11` (`external_overlap == 0`) y una entrada de seis canales. El ZIP lleva código autónomo NumPy/OpenCV; no necesitas clonar el repositorio.
+3. **Humo:** ejecuta solo dos épocas con una porción pequeña (incluyendo aumentos rompe-color). Sirve para detectar errores; no selecciona el modelo ni demuestra calidad.
+4. **Experimentos, selección y evaluación final en `externa_s11`:** la cuadrícula predeterminada son 72 ajustes: capacidades ×1/×2/×3, máximos de 60/120 épocas, aumentos desactivados/activados, con/sin cabeza de color y tres semillas (42, 43, 44). Con aumentos activados, una fracción de muestras recibe transformaciones **rompe-color** (permutación aleatoria de canales BGR, rotación de tono HSV o conversión a grises) para independizar la cabeza de forma del color; cuando hay cabeza de color, esas muestras llevan peso 0 en la cabeza de color para no introducir etiquetas cromáticas falsas. Solo al final, tras guardar el modelo ganador, se evalúa una sola vez en `externa_s11` con IC de Wilson (limitación declarada: **0 azul y 0 negativos**, por lo que no evalúa azul ni falsos positivos) y se corre la comparación aleatoria rotulada **«OPTIMISTA, con fuga; no se usa para elegir»**.
+5. **Revisar gráficas y descargar:** revisa curvas, matriz, desglose por `origen_recorte` y evaluación externa `externa_s11`.
+6. **Entrenamiento final «sin datos retenidos» (para la demostración):** ejecutable **solo después** de completar la Sección 4. Reentrena la configuración elegida usando **todas las sesiones** (`entrenamiento` + `validacion` + `externa_s11`), con el número de épocas hallado por parada temprana y heredando los umbrales de validación. Queda rotulado **«SIN DATOS RETENIDOS»** en `SALIDA_FINAL` (no aporta una nueva estimación independiente ni validación física). Descarga la carpeta elegida (`resultado_colab_m11b` o `resultado_colab_m11b_final_sin_retenidos`) desde Drive a Windows.
 
 La CNN usa tres bloques Conv3×3+BN+ReLU+MaxPool, GAP, dropout y cabeza de forma;
 la cabeza opcional de color usa el mismo vector. No hay preentrenados. La entrada
