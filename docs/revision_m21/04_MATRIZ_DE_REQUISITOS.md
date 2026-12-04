@@ -1,0 +1,57 @@
+# 04 — Matriz de trazabilidad y brecha frente a la rúbrica de la maestra (Anexo A + §1)
+
+**Agente:** M21 · **Fecha:** 2026-12-04 · **Base auditada:** `origin/feat/fase-09-integracion` @ `355fdd1` + ramas M09/M14/M17/M18/M19/M20 + `Datos` @ `61c17b2`
+
+> **Criterio estricto aplicado:** «implementado» o «probado en simulación» **NO** equivale a «cumplido y demostrado físicamente».
+> Estados posibles: **Cumplido y demostrado físicamente** · **Cumplido solo en simulación** · **Parcial** · **Ausente**.
+> Niveles de evidencia: **[verificado ejecutando]**, **[verificado leyendo código]**, **[reportado por otro agente sin verificar]**, **[hipótesis]**.
+
+---
+
+## 1. Requisitos funcionales del prototipo (§1 y Consideraciones generales del Anexo A)
+
+| # | Requisito (Anexo A / §1) | Dónde se implementa | Evidencia actual | Estado | Qué falta para cumplir |
+|---|---|---|---|---|---|
+| R1 | Plataforma física 4WD Mecanum (ESP32 + ESP32-CAM + garra 2 servos) operativa y segura | `firmware/Robot4WD_Firmware_V1/Robot4WD_Firmware_V1.ino`, `hardware/bridge.py`, `hardware/camera.py` | Firmware instalado y probado manualmente por operadora (**[reportado por otro agente sin verificar]**); **P0 abierto** (rueda gira al energizar). | **Parcial** | Diagnosticar/contener **P0**; validar alimentación, STOP bajo movimiento y recuperación Wi-Fi en hardware. |
+| R2 | Toda la IA y control de alto nivel en **una única aplicación Python**; ESP32 = actuadores/seguridad; ESP32-CAM = video | `main.py`, `app/application.py`, `ui/main_window.py` | **[verificado leyendo código]** arquitectura unificada y probada con simulador/fixtures. | **Cumplido solo en simulación** | Demostrar ejecución completa conectada al ESP32 y ESP32-CAM reales. |
+| R3 | **Primer parcial — Heurística** participando de verdad en el funcionamiento | `ai/heuristics.py`, `control/arm_sequence.py` | 126/126 corridas E2E en simulación M15 (**[verificado leyendo código]**); 0 corridas físicas. | **Cumplido solo en simulación** | Calibrar geometría (`grip.*`, `marker_size_norm_*`) y demostrar transiciones reales en físico; reforzar explicación de función heurística. |
+| R4 | **Segundo parcial — Procesamiento de imágenes** (HSV, morfología, contornos, centroides, ArUco, recortes) | `ai/perception.py`, `ai/transforms.py`, `ai/color_robusto.py` (+ M14 sin integrar) | Offline sobre 1 834 fotos reales (**[reportado por otro agente sin verificar]**, M14); sin calibración ni ArUco impresos en físico. | **Parcial** | Integrar M14; calibrar HSV/orientación/`grip_roi` bajo luz real; imprimir y validar carteles ArUco IDs 0/1/2. |
+| R5 | **Tercer parcial — CNN entrenada desde cero con fotos propias** (sin redes preentrenadas) clasificando forma | `ai/cnn_classifier.py`, `ai/cnn_provider.py`, `training/fc_model.py`, `Datos/models/current` | CNN desde cero (`pretrained: false`, 212k params) **[verificado leyendo código]**; pero **`thresholds=1.0/1.0`** bloquea confirmación en vivo y `no_holdout=true` impide evaluación independiente. | **Parcial** | Reentrenar con recortes consistentes (M14) + sesión independiente retenida; fijar umbrales operativos; probar inferencia en vivo. |
+| R6 | **Cuarto parcial — Lógica difusa** participando de verdad en alineación/aproximación | `ai/fuzzy.py`, `ai/fuzzy_rules.py` | Mamdani + centroide probado numéricamente y en simulación M15 (**[verificado leyendo código]**); `calibrated=False`; 0 pruebas físicas en lazo cerrado. | **Cumplido solo en simulación** | Medir `camera_hfov_deg` y parámetros M19; calibrar membresías/topes contra tabla medida; grabar lazo cerrado físico. |
+| R7 | **Integración funcional de los 4 parciales** en ciclo autónomo completo (buscar → clasificar → alinear → aproximar → recoger → transportar → depositar → verificar) | `control/autonomy.py`, `app/autonomy_integration.py`, `app/application.py` | Solo en simulación (126 corridas M15). En físico todas las compuertas (`p0_contenido`, `settle`, `camera_latency`, `rest_epsilon`, `grip.*`, `min_crop_px`) están bloqueadas. | **Cumplido solo en simulación** | Superar todas las compuertas físicas; ejecutar pruebas físicas escalonadas hasta lograr ciclos completos autónomos verificados. |
+| R8 | **Seguridad prioritaria** (STOP, sesión, heartbeat, watchdog, sin rearme automático) | `control/safety.py`, `control/command_dispatcher.py`, `Robot4WD_Firmware_V1.ino` | **[verificado leyendo código]** y pruebas de software; STOP bajo movimiento físico y caducidad en hardware pendientes. | **Parcial** | Aplicar parches M17 (#2 y #5); ejecutar pruebas físicas de STOP en movimiento, corte Wi-Fi y P0. |
+| R9 | **Demostración física presencial obligatoria** («El video no sustituye la demostración presencial») | Prototipo físico + app en laptop | Sin demostración física aún (**[verificado leyendo código]**). | **Ausente** | Ejecutar y ensayar la demostración física en vivo con los criterios de la Etapa 6. |
+
+---
+
+## 2. Documento final del proyecto (Anexo A §1 — Formato PDF)
+
+Búsqueda automática de `*.pdf`, `*.docx` en el repositorio: **0 borradores del documento final encontrados** (**[verificado ejecutando]**). Solo existe documentación técnica dispersa en `docs/*.md`.
+
+| Apartado exigido (Anexo A §1) | Extensión / Regla literal | Estado | Qué existe reutilizable en el repo | Qué falta |
+|---|---|---|---|---|
+| **Portada** (institución, asignatura, nombre proyecto, integrantes, docente, fecha) | Obligatoria | **Ausente** | Nombres provisionales en bitácora §6.1 (por confirmar) | Redactar portada oficial con datos confirmados del equipo y docente. |
+| **Índice** (únicamente de temas, con número de página) | Solo temas + páginas | **Ausente** | — | Generar índice automático en el editor final (Word/LaTeX) solo de temas. |
+| **Introducción** (contexto, problema, objetivo, justificación, solución general) | **1 cuartilla** | **Ausente** | Base conceptual en `ESTADO_PROYECTO_ROBOT_INTELIGENTE.md` §1 | Redactar versión académica limpia en 1 cuartilla exacta. |
+| **Materiales y métodos** (componentes electrónicos/mecánicos, software/librerías, arquitectura, esquemáticos, arquitectura CNN, protocolos, metodología) | **2 cuartillas** | **Ausente** | `docs/ARQUITECTURA.md`, `docs/CONTRATO_API.md`, `docs/CNN.md`, `requirements.txt` | Consolidar en 2 cuartillas + insertar diagrama de arquitectura y esquemáticos reales. |
+| **Desarrollo** (manual técnico con imágenes, diagramas y código representativo: **Heurística, Procesamiento de imágenes, Redes neuronales, Lógica difusa, Integración, Construcción física/conexiones, Comunicación, Interfaz**) | **5 cuartillas** | **Ausente** | `docs/HEURISTICA_Y_SIMULACION.md`, `docs/VISION_Y_DATASET_FASE03.md`, `docs/CNN_FORMA_COLOR.md`, `docs/LOGICA_DIFUSA.md`, `docs/INTEGRACION_AUTONOMIA.md` | Sintetizar en 5 cuartillas con fragmentos de código reales, fotos del armado físico y diagramas actualizados. |
+| **Resultados** (evidencias físicas, pruebas, procesamiento de imágenes, métricas CNN, difusa/heurística, integración de los 4 elementos, análisis de éxitos/errores/limitaciones) | **2 cuartillas** | **Ausente** | Evidencias de simulación (M15), curvas difusas (M3), offline (M14/M20) | **Faltan resultados físicos reales** y métricas reproducibles de la CNN final; redactar análisis honesto en 2 cuartillas. |
+| **Mejoras** (modificaciones/optimizaciones futuras) | **½ a 1 cuartilla** | **Ausente** | Limitaciones conocidas (sin PWM, sin encoder, sin sensor de agarre, 2 GDL) | Redactar propuestas concretas basadas en limitaciones reales. |
+| **Conclusiones** | **½ a 1 cuartilla · UN ÚNICO PÁRRAFO por equipo** | **Ausente** | — | Redactar **un solo párrafo** en primera persona plural integrando a todos los integrantes. |
+| **Referencias bibliográficas** | **Formato IEEE** | **Ausente** | Algunas URLs en bitácora §11.6 y §12 | Compilar referencias reales consultadas (OpenCV, Keras/TensorFlow, ESP32, ArUco, Mamdani) en formato IEEE estricto. |
+
+---
+
+## 3. Códigos fuente, diagramas, evidencias, presentación, video y ZIP (Anexo A §§2–5)
+
+| Requisito (Anexo A §§2–5) | Estado | Evidencia / Ubicación actual | Qué falta |
+|---|---|---|---|
+| Códigos fuente completos y ejecutables (`.py`, `.ino`, heurística, visión, CNN, difusa, comunicación, interfaz) | **Parcial** | Todo el código Python + `Robot4WD_Firmware_V1.ino` existe (**[verificado ejecutando]**); **no se ha recuperado el código fuente `.ino` de la ESP32-CAM** (bitácora §17). | Integrar ramas M14/M17/M18/M19/M20/M16; documentar procedencia o recuperar sketch de ESP32-CAM; verificar ejecución limpia tras extraer ZIP. |
+| Dataset de entrenamiento y evaluación + modelo entrenado y sus pesos (`.keras`, `.h5`, `.onnx`, `.npz`) | **Parcial** | Rama `data/dataset-2026-12-04` tiene 1 834 fotos aceptadas + `models/current` (`modelo.keras`, `model.onnx`, `weights.npz`), pero sin `.h5` en `current` (nota: `build_delivery.py` exige `.keras` y `.h5`) y `current` no es evaluable (`no_holdout=true`). | Reentrenar modelo final con partición independiente, exportar `.keras` + `.h5` + `.onnx` + `.npz` + `metadata.json` válido. |
+| **Diagramas esquemáticos de conexión** en formato **editable** Y en **imagen/PDF** | **Ausente** | 0 archivos `.drawio`/`.fzz`/`.sch`/PDF de esquemáticos en el repo (**[verificado ejecutando]**). | Dibujar esquemático eléctrico real (ESP32, 2×L298N, 4 motores, 2 servos GPIO21/18, ESP32-CAM, alimentación y GND común) en formato editable (ej. Fritzing/KiCad/Draw.io) + exportar PNG/PDF. |
+| Evidencias fotográficas y capturas de pruebas | **Parcial** | Existen capturas de UI simulada, curvas difusas SVG y hojas de contacto offline (M14), pero **0 fotos/capturas de pruebas físicas autónomas completas**. | Capturar fotos del prototipo, montaje, pruebas físicas por etapa y pantallas reales con detección/CNN/difusa activas. |
+| **Presentación final** para la exposición | **Ausente** | 0 archivos `.pptx`/`.pdf` de presentación (**[verificado ejecutando]**). | Crear presentación (8–10 diapositivas) y ensayar reparto entre todos los integrantes. |
+| **README** con instalación, configuración, ejecución y dependencias | **Parcial** | `README.md` y `entrega/README_plantilla.txt` (en `feat/fase-09-entrega`, **[verificado leyendo código]**). | Integrar `feat/fase-09-entrega`, actualizar `README_plantilla.txt` con instrucciones finales y enlace al video. |
+| **Video demostrativo en Google Drive** (enlace público en Classroom; mostrando prototipo, problema, los 4 parciales, sensores/actuadores e integración real) | **Ausente** | Sin video grabado ni enlace Drive (**[verificado ejecutando]**). | Grabar demostración física real (robot + pantalla sincronizados), subir a Drive con permiso «cualquier persona con el enlace puede ver» y verificar en ventana incógnito. |
+| **Organización exacta del ZIP** (`01_Documentacion`..`06_Presentacion` + `README.txt`, sin contraseñas ni credenciales) | **Parcial** | Empaquetador `scripts/build_delivery.py` implementado y probado en `feat/fase-09-entrega` (**[verificado leyendo código]**), con escáner anti-secretos fail-closed. | Integrar `feat/fase-09-entrega`, aportar `documentacion/`, `diagramas/`, `presentacion/`, `evidencias/` físicas y `LINK_VIDEO.txt`, generar `NombreProyecto.zip` y probar extracción limpia. |
+| **Sin contraseñas reales, credenciales ni claves privadas** | **Cumplido en software** | `scripts/audit_publication.py` + `scripts/build_delivery.py` saneando `.ino` y bloqueando `*.local.*` (**[verificado leyendo código]**). | Re-ejecutar auditoría sobre el ZIP final antes de subir a Classroom. |
