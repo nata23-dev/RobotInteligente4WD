@@ -1,0 +1,261 @@
+{
+  "rotulo": "SIMULACION_SINTETICA (NO es evidencia fisica)",
+  "sesion_dir": "evidencias/fase19_calibracion/simulacion_e2e/sesion_20261204_1200",
+  "propuestas": {
+    "agarre": {
+      "x_target": 0.4906,
+      "size_norm_grip": 0.3067,
+      "size_norm_far": 0.1371,
+      "min_crop_px": 33,
+      "incertidumbre": {
+        "x_target": {
+          "mediana": 0.4906,
+          "mad": 0.0,
+          "sigma_robusta": 0.0,
+          "iqr": 0.0031,
+          "std": 0.0015,
+          "min": 0.4875,
+          "max": 0.4906,
+          "n_total": 5,
+          "n_usados": 5,
+          "n_atipicos": 0,
+          "metodo_atipicos": "iqr_1.5(mad=0)"
+        },
+        "size_norm_grip": {
+          "mediana": 0.3067,
+          "mad": 0.0,
+          "sigma_robusta": 0.0,
+          "iqr": 0.0,
+          "std": 0.0,
+          "min": 0.3067,
+          "max": 0.3067,
+          "n_total": 5,
+          "n_usados": 5,
+          "n_atipicos": 0,
+          "metodo_atipicos": "sin_dispersion"
+        },
+        "size_norm_far": {
+          "mediana": 0.1371,
+          "mad": 0.0,
+          "sigma_robusta": 0.0,
+          "iqr": 0.0,
+          "std": 0.0,
+          "min": 0.1371,
+          "max": 0.1371,
+          "n_total": 5,
+          "n_usados": 5,
+          "n_atipicos": 0,
+          "metodo_atipicos": "sin_dispersion"
+        },
+        "min_crop_px": {
+          "mediana": 39.0,
+          "mad": 0.0,
+          "sigma_robusta": 0.0,
+          "iqr": 0.0,
+          "std": 0.0,
+          "min": 39.0,
+          "max": 39.0,
+          "n_total": 5,
+          "n_usados": 5,
+          "n_atipicos": 0,
+          "metodo_atipicos": "sin_dispersion",
+          "factor_seguridad": 0.85
+        }
+      },
+      "procedencia": {
+        "metodo": "capturas_estaticas_mediana_robusta",
+        "base_agarre_deg": 75,
+        "min_capturas_por_posicion": 5,
+        "max_dispersion_x": 0.05,
+        "max_dispersion_size": 0.05,
+        "k_atipicos": 3.5,
+        "capturas_agarre_total": 5,
+        "capturas_lejos_total": 5
+      }
+    },
+    "latencia_camara": {
+      "camera_latency_ms": 200,
+      "mediana_ms": 200.0,
+      "p95_ms": 200.0,
+      "n_cuadros": 13,
+      "n_repetidos_descartados": 1,
+      "n_desfases_descartados": 0,
+      "n_atipicos_descartados": 1,
+      "incertidumbre": {
+        "mediana": 200.0,
+        "mad": 0.0,
+        "sigma_robusta": 0.0,
+        "iqr": 0.0,
+        "std": 0.0,
+        "min": 200.0,
+        "max": 200.0,
+        "n_total": 14,
+        "n_usados": 13,
+        "n_atipicos": 1,
+        "metodo_atipicos": "constante_exacta(mad=0,iqr=0)",
+        "p95_ms": 200.0,
+        "p95_menos_mediana_ms": 0.0
+      },
+      "procedencia": {
+        "metodo": "reloj_aruco_DICT_4X4_50",
+        "criterio_propuesta": "ceil(p95)",
+        "periodo_ms": 100.0,
+        "modulo": 50,
+        "min_cuadros": 10,
+        "max_latencia_valida_ms": 2000.0,
+        "max_dispersion_ms": 250.0,
+        "observaciones_totales": 15
+      }
+    },
+    "reposo_visual": {
+      "rest_epsilon": 0.02406,
+      "percentil_usado": 95.0,
+      "factor_k": 2.0,
+      "valor_percentil": 0.012031,
+      "mediana_ruido": 0.004929,
+      "n_pares": 24,
+      "incertidumbre": {
+        "mediana": 0.004929,
+        "mad": 0.001321,
+        "sigma_robusta": 0.001959,
+        "iqr": 0.003608,
+        "std": 0.003539,
+        "min": 0.0,
+        "max": 0.0125,
+        "n_total": 24,
+        "n_usados": 24,
+        "n_atipicos": 0,
+        "metodo_atipicos": "mad_z_modificada(k=5.0)",
+        "valor_percentil": 0.012031,
+        "n_repetidos_descartados": 0
+      },
+      "procedencia": {
+        "metodo": "ruido_estatico_entre_cuadros_consecutivos",
+        "formula": "2.0 * P95(max(|Δex|, |Δsize_norm|))",
+        "percentil": 95.0,
+        "factor_k": 2.0,
+        "min_pares": 20,
+        "max_rest_epsilon": 0.15,
+        "muestras_totales": 25
+      }
+    },
+    "asentamiento": {
+      "settle_ms": 230,
+      "mediana_ms": 200.0,
+      "percentil_usado": 90.0,
+      "valor_percentil_ms": 230.0,
+      "n_pulsos_total": 6,
+      "n_asentados": 6,
+      "n_no_asentados": 0,
+      "n_atipicos_descartados": 0,
+      "detalle_por_pulso": [
+        {
+          "pulso_id": 1,
+          "asentado": true,
+          "motivo": "ok",
+          "tiempo_visual_ms": 380.0,
+          "settle_ms": 180.0
+        },
+        {
+          "pulso_id": 2,
+          "asentado": true,
+          "motivo": "ok",
+          "tiempo_visual_ms": 400.0,
+          "settle_ms": 200.0
+        },
+        {
+          "pulso_id": 3,
+          "asentado": true,
+          "motivo": "ok",
+          "tiempo_visual_ms": 400.0,
+          "settle_ms": 200.0
+        },
+        {
+          "pulso_id": 4,
+          "asentado": true,
+          "motivo": "ok",
+          "tiempo_visual_ms": 420.0,
+          "settle_ms": 220.0
+        },
+        {
+          "pulso_id": 5,
+          "asentado": true,
+          "motivo": "ok",
+          "tiempo_visual_ms": 440.0,
+          "settle_ms": 240.0
+        },
+        {
+          "pulso_id": 6,
+          "asentado": true,
+          "motivo": "ok",
+          "tiempo_visual_ms": 400.0,
+          "settle_ms": 200.0
+        }
+      ],
+      "incertidumbre": {
+        "mediana": 200.0,
+        "mad": 10.0,
+        "sigma_robusta": 14.83,
+        "iqr": 15.0,
+        "std": 18.86,
+        "min": 180.0,
+        "max": 240.0,
+        "n_total": 6,
+        "n_usados": 6,
+        "n_atipicos": 0,
+        "metodo_atipicos": "mad_z_modificada(k=3.5)",
+        "valor_percentil_ms": 230.0
+      },
+      "procedencia": {
+        "metodo": "tiempo_hasta_reposo_visual_por_pulso",
+        "criterio_propuesta": "ceil(P90)",
+        "rest_epsilon_usado": 0.02406,
+        "camera_latency_ms_descontada": 200.0,
+        "transiciones_quietas": 2,
+        "min_pulsos": 5,
+        "max_dispersion_ms": 300.0,
+        "pulsos_totales": 6
+      }
+    }
+  },
+  "compuertas_antes": {
+    "modo_actual": "off",
+    "hardware_allowed_actual": false,
+    "bloqueos_modo_actual": [
+      "modo_off"
+    ],
+    "calibraciones_resueltas": [],
+    "calibraciones_pendientes": [
+      "settle_sin_calibrar",
+      "latencia_camara_sin_calibrar",
+      "reposo_visual_sin_calibrar",
+      "x_objetivo_nulo",
+      "agarre_sin_calibrar",
+      "min_crop_px_nulo"
+    ],
+    "otros_bloqueos_hardware": [
+      "estado_de_ejecucion_no_evaluado"
+    ]
+  },
+  "compuertas_despues": {
+    "modo_actual": "off",
+    "hardware_allowed_actual": false,
+    "bloqueos_modo_actual": [
+      "modo_off"
+    ],
+    "calibraciones_resueltas": [
+      "settle_sin_calibrar",
+      "latencia_camara_sin_calibrar",
+      "reposo_visual_sin_calibrar",
+      "x_objetivo_nulo",
+      "agarre_sin_calibrar",
+      "min_crop_px_nulo"
+    ],
+    "calibraciones_pendientes": [],
+    "otros_bloqueos_hardware": [
+      "estado_de_ejecucion_no_evaluado"
+    ]
+  },
+  "respaldo_creado": "autonomy.demo.json.bak_20261204_120100",
+  "hardware_allowed_final": false
+}
