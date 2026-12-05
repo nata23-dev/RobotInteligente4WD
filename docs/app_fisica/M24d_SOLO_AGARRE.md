@@ -27,3 +27,19 @@ de esa sección conservan sus valores por defecto.
 - La verificación visual es una **estimación**, con umbrales sin calibrar. En «Paso a
   paso» la operadora puede corregirla con las alternativas.
 - Al terminar, el robot queda con la pieza en la garra. Se abre desde «Control manual».
+
+## M24d.1 · La base no barre la pieza y el objetivo se reengancha
+Problema observado en la prueba física del 04/12: cuando la pieza ya estaba cerca, el robot
+volvía a la detección y giraba la base a 35°. El brazo golpeaba la figura, la arrastraba
+y el robot la perdía de vista.
+
+- **Base:** en las etapas de búsqueda y reconocimiento, la base **ya no vuelve a 35°**
+  si la última pieza perseguida estaba cerca (tamaño ≥ `grip.size_norm_far`). Se queda en
+  75°. Con la pieza lejos, o después de descartarla, el comportamiento no cambia.
+- **Reenganche:** si el `track_id` del objetivo desaparece (el rastreador cambia el id
+  cuando la pieza salta en la imagen), la máquina sigue con la pieza **del mismo color**
+  más parecida a la última estimación: |Δex| ≤ 0,6, tamaño entre 0,5 y 2 veces y sin forma
+  confirmada distinta. Se registra el evento `reenganche`. Así no vuelve a buscar cada vez.
+
+Pruebas: `ReengancheTest` y `BaseNoBarreLaPiezaTest` en `tests/test_m24d_solo_agarre.py`
+(dobles sintéticos). Sin prueba física todavía.

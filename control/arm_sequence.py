@@ -75,6 +75,9 @@ GRASP_STAGES = (S.RECOGER, S.DEPOSITAR, S.VERIFICAR)
 # sujeta (la cámara debe quedar libre).
 DETECT_STAGES = (S.INACTIVO, S.BUSCAR, S.RECONOCER, S.BUSCAR_ESTACION, S.TRANSPORTAR)
 TERMINAL_STAGES = (S.ABORTADO, S.COMPLETADO, S.PAUSADO)
+# M24d: etapas de detección en las que la base NO vuelve a 35° si la pieza estaba cerca
+# (búsqueda y estación no cambian: con la pieza sujeta se sigue liberando la cámara).
+NEAR_KEEP_STAGES = (S.BUSCAR, S.RECONOCER)
 # Plazo para recibir el resultado de una orden propia (el Runner lo entrega en
 # la llamada siguiente; si no llega, algo va mal: se aborta sin reintentar).
 OUTCOME_TIMEOUT_S = 10.0
@@ -223,8 +226,21 @@ class ArmSequencer:
         self.last_decision = decision
         return decision
 
+    def _piece_near(self) -> bool:
+        """M24d: la última pieza perseguida estaba cerca (tamaño ≥ ``size_norm_far``).
+
+        Con la pieza tan cerca, girar la base a detección (35°) haría que el brazo la
+        golpeara y la arrastrara, así que la base se queda en agarre."""
+        size = getattr(self.state, "target_size", None)
+        far = getattr(getattr(self.params, "h", None), "size_norm_far", None)
+        return (isinstance(size, (int, float)) and isinstance(far, (int, float))
+                and far > 0 and size >= far)
+
+    def _keep_grasp(self, stage) -> bool:
+        return stage in NEAR_KEEP_STAGES and self._piece_near()
+
     def _desired(self, stage) -> int:
-        if stage in DETECT_STAGES:
+        if stage in DETECT_STAGES and not (self._committed and self._keep_grasp(stage)):
             self._committed = False
         if stage in GRASP_STAGES:
             self._committed = True
@@ -297,7 +313,7 @@ class ArmSequencer:
     def _required_base(self, decision) -> int:
         """Posición de base que exigiría ``decision`` (sin cambiar el estado)."""
         committed = self._committed or self._needs_grasp(decision)
-        if decision.stage in DETECT_STAGES:
+        if decision.stage in DETECT_STAGES and not (committed and self._keep_grasp(decision.stage)):
             committed = False
         if decision.stage in GRASP_STAGES:
             committed = True

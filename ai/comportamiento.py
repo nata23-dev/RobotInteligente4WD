@@ -756,9 +756,11 @@ class BehaviorMachine:
             return replace(st, stage=S.ALINEAR, phase="acercar", before=None, lost=0)
         if tag == "abrir_descartar":
             st = self._discard(st, now, "agarre_agotado", st.grip_attempts)
+            # target_size=None: tras descartar, la base vuelve a 35° (especificación),
+            # aunque la pieza descartada siga cerca.
             return replace(st, stage=S.BUSCAR, phase="observar", turns=0, turn_step=0,
                            target_track=None, target_label=None, target_model=None,
-                           grip_attempts=0, before=None)
+                           target_size=None, grip_attempts=0, before=None)
         if tag == "abrir_soltar":
             return replace(st, phase="retroceder")
         if tag == "retro_soltar":
@@ -961,6 +963,43 @@ class BehaviorMachine:
     def _target(self, st, percept):
         return percept.target(st.target_track) if st.target_track is not None else None
 
+    # Límites del reenganche (M24d): misma pieza si el color coincide, el error
+    # horizontal cambió poco y el tamaño no cambió más del doble.
+    REACQUIRE_EX_TOL = 0.6
+    REACQUIRE_SIZE_RATIO = (0.5, 2.0)
+
+    def _reacquire(self, st, percept, now):
+        """Objetivo actual o, si su ``track_id`` desapareció, la pieza del mismo color
+        más parecida a la última estimación (el rastreador cambia el id cuando la pieza
+        salta en la imagen: giro, base del brazo, oclusión de la garra).
+
+        Devuelve ``(st, target)``; ``target`` es ``None`` si no hay una candidata clara.
+        """
+        target = self._target(st, percept)
+        if target is not None or st.target_color is None or not st.target_size:
+            return st, target
+        ex0, size0 = st.target_ex or 0.0, st.target_size
+        low, high = self.REACQUIRE_SIZE_RATIO
+        candidates = []
+        for t in percept.targets:
+            if t.color != st.target_color or t.size_norm <= 0:
+                continue
+            if abs(t.ex - ex0) > self.REACQUIRE_EX_TOL or not low <= t.size_norm / size0 <= high:
+                continue
+            if t.shape.state == "rechazada":
+                continue
+            if t.shape.state == "confirmada" and st.target_label is not None \
+                    and t.shape.label != st.target_label:
+                continue
+            candidates.append(t)
+        if not candidates:
+            return st, None
+        best = min(candidates, key=lambda t: (abs(t.ex - ex0) + abs(t.size_norm - size0) / size0,
+                                              t.track_id))
+        self._event(now, "reenganche", de=st.target_track, a=best.track_id,
+                    size_norm=round(best.size_norm, 3))
+        return replace(st, target_track=best.track_id), best
+
     def _lost(self, st, now, back_stage=S.BUSCAR):
         lost = st.lost + 1
         if lost <= self.params.h.max_lost_frames:
@@ -976,7 +1015,7 @@ class BehaviorMachine:
         missing = self._missing_grip()
         if missing:
             return self._wait_missing(st, missing)
-        target = self._target(st, percept)
+        st, target = self._reacquire(st, percept, now)
         if target is None:
             return self._lost(st, now)
         st = replace(st, lost=0, target_ex=target.ex, target_size=target.size_norm,
@@ -1072,7 +1111,7 @@ class BehaviorMachine:
             # Se espera ANTES de cerrar: nunca se sujeta una pieza sin poder depositarla
             # (en modo «solo agarre» basta con poder cerrar y verificar).
             return self._wait_missing(st, missing)
-        target = self._target(st, percept)
+        st, target = self._reacquire(st, percept, now)
         ready, why = heuristics.grip_ready(st, percept, target, now, self.params.h)
         if not ready:
             if st.wait_frames > c["max_wait_frames"] // 4:
