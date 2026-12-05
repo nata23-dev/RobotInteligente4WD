@@ -6,6 +6,7 @@ locales ignorados. No obtiene tokens de Git/GitHub ni consulta servicios de red.
 
 import argparse
 import base64
+import functools
 import json
 from pathlib import Path
 import re
@@ -30,7 +31,27 @@ SECRET_NAME = re.compile(r"password|passwd|api_?key|secret|token", re.I)
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT)
+    # M24c: la app vive en una subcarpeta; las rutas de Git se interpretan siempre desde
+    # la raíz del repositorio (``toplevel``) para auditar TODA la entrega.
+    return subprocess.check_output(["git", *args], cwd=toplevel())
+
+
+def toplevel():
+    """Raíz del repositorio que contiene ``ROOT`` (la carpeta de la app o, en las
+    pruebas, el repositorio temporal que la sustituye)."""
+    return _toplevel(str(ROOT))
+
+
+@functools.lru_cache(maxsize=8)
+def _toplevel(root):
+    # En caché: la auditoría llama a Git miles de veces (una por objeto).
+    out = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], cwd=root)
+    return Path(out.decode("utf-8").strip())
+
+
+# M24c: Data_colab.zip contiene los recortes EXACTOS con que se entrenó la CNN en uso;
+# se publica a propósito, solo en esta carpeta de la entrega (fue revisado: imágenes PNG).
+TRAINING_DATA_ZIP = "04_Dataset_y_Modelo_Entrenado/datos_entrenamiento_cnn/"
 
 
 def private_path(name, *, policy="legacy"):
@@ -61,6 +82,8 @@ def private_path(name, *, policy="legacy"):
         ".env.template",
     ):
         return True
+    if path.suffix.lower() == ".zip" and path.as_posix().startswith(TRAINING_DATA_ZIP):
+        return False
     return path.suffix.lower() in (
         ".zip",
         ".pem",
@@ -207,8 +230,9 @@ def audit(refs=None):
         .decode("utf-8")
         .split("\0")
     )
+    top = toplevel()
     for name in filter(None, files):
-        path = ROOT / name
+        path = top / name
         if path.is_file():
             inspect(path.read_bytes(), name, "árbol de trabajo")
             if private_path(name, policy='collaborative'):

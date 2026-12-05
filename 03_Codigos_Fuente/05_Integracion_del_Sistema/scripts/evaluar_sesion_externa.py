@@ -21,6 +21,9 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -29,9 +32,9 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--sesion", required=True, help="p. ej. sesion_12")
     parser.add_argument("--modelo", required=True, type=Path, help="carpeta del modelo")
-    parser.add_argument("--dataset-root", type=Path, default=ROOT / "dataset")
+    parser.add_argument("--dataset-root", type=Path, default=REPO_ROOT / "04_Dataset_y_Modelo_Entrenado" / "dataset")
     parser.add_argument("--cache-dir", type=Path, default=ROOT / "models" / "_cache_recortes")
-    parser.add_argument("--salida", type=Path, default=ROOT / "evidencias" / "fase05e")
+    parser.add_argument("--salida", type=Path, default=REPO_ROOT / "05_Evidencias" / "fase05e")
     parser.add_argument("--permitir-no-externa", action="store_true",
                         help="solo para comprobar la herramienta: rotula el informe como NO prueba")
     parser.add_argument("--hilos", type=int, default=3)

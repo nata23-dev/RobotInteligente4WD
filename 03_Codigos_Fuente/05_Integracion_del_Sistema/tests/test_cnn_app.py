@@ -14,6 +14,7 @@ import unittest
 
 from ai.cnn_provider import CNNShapeProvider
 from app.application import Application
+from app.autonomy_config import defaults as autonomy_defaults
 from app.autonomy_integration import NoModelShapes, describe_shape
 from app.config import defaults
 from app.contracts import ObservationIdentity, TrackShape
@@ -29,7 +30,8 @@ class ApplicationModelLoadingTest(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         work = Path(temp.name)
         if model is not None:
-            target = work / "models" / "current"
+            # M24c: donde apunta el valor por defecto de classifier.model_dir.
+            target = work / autonomy_defaults()["classifier"]["model_dir"]
             shutil.copytree(FIXTURE, target)
             model(target)
         config = defaults()

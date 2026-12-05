@@ -156,7 +156,8 @@ class LoadFromConfigTest(unittest.TestCase):
         self.root = Path(self.temp.name)
 
     def install(self):
-        target = self.root / "models" / "current"
+        # M24c: donde apunta el valor por defecto de classifier.model_dir.
+        target = self.root / autonomy_config.defaults()["classifier"]["model_dir"]
         shutil.copytree(FIXTURE, target)
         return target
 

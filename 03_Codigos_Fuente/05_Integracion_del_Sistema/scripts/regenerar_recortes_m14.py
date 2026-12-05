@@ -22,6 +22,9 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -171,8 +174,8 @@ def main(argv=None):
     ap.add_argument("--dataset", type=Path, default=Path(r"C:\RobotInteligente4WD_wt\Datos\dataset"))
     ap.add_argument("--modelo", type=Path, default=Path(r"C:\RobotInteligente4WD_wt\Datos\models\current"))
     ap.add_argument("--derivados", type=Path, default=ROOT / "derivados_recortes_m14")
-    ap.add_argument("--evidencia", type=Path, default=ROOT / "evidencias" / "fase14_percepcion")
-    ap.add_argument("--anotaciones", type=Path, default=ROOT / "evidencias" / "fase18_anotaciones")
+    ap.add_argument("--evidencia", type=Path, default=REPO_ROOT / "05_Evidencias" / "fase14_percepcion")
+    ap.add_argument("--anotaciones", type=Path, default=REPO_ROOT / "05_Evidencias" / "fase18_anotaciones")
     ap.add_argument("--seed", type=int, default=42)
     args = ap.parse_args(argv)
 

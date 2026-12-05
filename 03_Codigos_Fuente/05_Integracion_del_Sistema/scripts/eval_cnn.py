@@ -20,12 +20,15 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 sys.path.insert(0, str(ROOT))
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Evaluación offline de la CNN (diagnóstico)")
-    parser.add_argument("--model-dir", type=Path, default=ROOT / "models" / "current")
+    parser.add_argument("--model-dir", type=Path, default=REPO_ROOT / "04_Dataset_y_Modelo_Entrenado" / "modelo_en_uso")
     parser.add_argument("--dataset-root", type=Path, required=True)
     parser.add_argument("--sessions", nargs="*", default=None)
     parser.add_argument("--out-of-profile", action="store_true",

@@ -26,6 +26,9 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -44,7 +47,7 @@ def main(argv=None) -> int:
                         choices=("diagnostico", "loso", "resumen", "umbrales", "final"))
     parser.add_argument("--dataset-root", type=Path, default=SNAPSHOT)
     parser.add_argument("--models-dir", type=Path, default=ROOT / "models")
-    parser.add_argument("--evidence-dir", type=Path, default=ROOT / "evidencias" / "fase05e")
+    parser.add_argument("--evidence-dir", type=Path, default=REPO_ROOT / "05_Evidencias" / "fase05e")
     parser.add_argument("--cache-dir", type=Path, default=None)
     parser.add_argument("--config", nargs="+", default=["base"])
     parser.add_argument("--semillas", type=int, nargs="+", default=None)
@@ -52,7 +55,7 @@ def main(argv=None) -> int:
     parser.add_argument("--epoca", type=int, default=None, help="resumen/umbrales: checkpoint")
     parser.add_argument("--hilos", type=int, default=3)
     parser.add_argument("--modelo-eval", type=Path,
-                        default=ROOT / "models" / "m2d-20261203-eval-s42-forma-color")
+                        default=REPO_ROOT / "04_Dataset_y_Modelo_Entrenado" / "modelos_anteriores" / "m2d-20261203-eval-s42-forma-color")
     parser.add_argument("--nombre", default=None, help="final: prefijo del modelo")
     parser.add_argument("--sin-current", action="store_true")
     args = parser.parse_args(argv)

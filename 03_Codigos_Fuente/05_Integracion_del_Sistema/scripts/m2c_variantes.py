@@ -27,9 +27,12 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 sys.path.insert(0, str(ROOT))
 
-BASE_RUN = ROOT / "evidencias" / "fase05_M2" / "cnn-inicial_rojo-explo-20261130-1938" / "informe.json"
+BASE_RUN = REPO_ROOT / "05_Evidencias" / "fase05_M2" / "cnn-inicial_rojo-explo-20261130-1938" / "informe.json"
 
 
 def base_reference(path=BASE_RUN):
@@ -52,7 +55,7 @@ def main(argv=None) -> int:
         p = sub.add_parser(name)
         p.add_argument("--dataset-root", type=Path, required=True)
         p.add_argument("--models-dir", type=Path, default=ROOT / "models")
-        p.add_argument("--evidence-dir", type=Path, default=ROOT / "evidencias" / "fase05c_M2")
+        p.add_argument("--evidence-dir", type=Path, default=REPO_ROOT / "05_Evidencias" / "fase05c_M2")
         p.add_argument("--corrida", default="m2c-variantes-20261130")
         if name == "run":
             p.add_argument("variant", choices=("V0", "V1", "V2", "V3", "V4"))

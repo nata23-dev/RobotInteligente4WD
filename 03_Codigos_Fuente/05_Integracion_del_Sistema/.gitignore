@@ -1,0 +1,44 @@
+# Reglas de la carpeta de la aplicación (M24c). Las rutas con «/» se leen desde
+# ESTA carpeta; las demás valen en cualquier subcarpeta. La raíz del repositorio
+# tiene su propio .gitignore con las reglas generales.
+
+# Entornos, referencias y respaldos locales (nunca se publican).
+.venv/
+.venv-train/
+.runtime/
+.tools/
+referencias_locales/
+Robot4WD_Firmware_V1.ino
+Robot4WD_Firmware_V1.zip
+# Compressed source backups may embed credentials; reviewed sources are extracted.
+*.zip
+
+# Configuración privada de esta laptop (vive junto a main.py).
+config.local.json
+ui.local.json
+vision_profiles.local.json
+config.local.*
+# M1: configuración privada de autonomía (modo, autorizaciones, calibraciones locales).
+autonomy.local.json
+autonomy.local.*
+
+__pycache__/
+*.py[cod]
+logs/*
+!logs/.gitkeep
+*.tmp
+
+# M2: los modelos CNN EXPLORATORIOS y la copia de trabajo models/current/ nunca se
+# versionan. El modelo entregado está en 04_Dataset_y_Modelo_Entrenado/modelo_en_uso.
+models/*-explo-*/
+models/current/
+models/_reanudacion/
+# M2c: caché local de recortes del dataset (contiene píxeles del dataset; nunca se publica).
+models/_cache_recortes/
+# M2d fase 2 / M2e: modelos de trabajo, respaldos y resultados LOSO locales.
+models/*-forma-color/
+models/current_respaldo_*/
+models/_m2d_fase2/
+models/_m2e/
+models/current_prev_m2d/
+

@@ -12,6 +12,8 @@ import time
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: raíz del repositorio (carpetas de entrega 01–06), dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 sys.path.insert(0, str(ROOT))
 from app.config import load, url
 from hardware.bridge import HTTPBridge
@@ -133,8 +135,8 @@ def main():
     parser.add_argument(
         "--output",
         type=Path,
-        default=ROOT
-        / "evidencias"
+        default=REPO_ROOT
+        / "05_Evidencias"
         / ("comunicaciones_" + datetime.now().strftime("%Y%m%d_%H%M%S") + ".json"),
     )
     args = parser.parse_args()

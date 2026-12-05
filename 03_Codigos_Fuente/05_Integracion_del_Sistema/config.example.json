@@ -96,7 +96,7 @@
     "cilindro": 1,
     "prisma_triangular": 2
   },
-  "dataset_dir": "dataset",
+  "dataset_dir": "../../04_Dataset_y_Modelo_Entrenado/dataset",
   "schema_version": 3,
   "vision": {
     "rotation": 0,

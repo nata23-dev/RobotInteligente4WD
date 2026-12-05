@@ -6,9 +6,12 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 
 
-def generate(target=ROOT / "docs" / "recursos" / "estaciones_aruco.pdf"):
+def generate(target=REPO_ROOT / "01_Documentacion" / "docs_tecnicos" / "recursos" / "estaciones_aruco.pdf"):
     from reportlab.pdfgen import canvas
     from reportlab.lib.units import mm
 

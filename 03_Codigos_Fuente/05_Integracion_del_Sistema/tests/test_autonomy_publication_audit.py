@@ -8,9 +8,12 @@ import unittest
 from scripts import audit_publication
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; el .git está en la
+# raíz del repositorio, dos niveles arriba. Las rutas se siguen comprobando desde ROOT.
+REPO_ROOT = ROOT.parents[1]
 
 
-@unittest.skipUnless(shutil.which("git") and (ROOT / ".git").exists(), "requiere git")
+@unittest.skipUnless(shutil.which("git") and (REPO_ROOT / ".git").exists(), "requiere git")
 class GitIgnoreTest(unittest.TestCase):
     def check_ignore(self, name):
         return subprocess.run(["git", "check-ignore", "-q", "--no-index", name], cwd=ROOT,
@@ -24,7 +27,8 @@ class GitIgnoreTest(unittest.TestCase):
 
     def test_new_sources_are_not_ignored(self):
         for name in ("app/autonomy_config.py", "app/contracts.py", "app/pulse_table.py",
-                     "ai/preprocess.py", "docs/CONTRATOS_INTEGRACION.md"):
+                     "ai/preprocess.py",
+                     "../../01_Documentacion/docs_tecnicos/CONTRATOS_INTEGRACION.md"):
             with self.subTest(name=name):
                 self.assertEqual(self.check_ignore(name), 1)
 

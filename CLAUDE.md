@@ -6,6 +6,25 @@ Lee este archivo completo antes de tocar código. Responde y comenta **en españ
 
 Robot móvil Mecanum 4WD (ESP32 + ESP32-CAM, brazo de 2 GDL: garra GPIO21 35–60°, base GPIO18 35–115°) que debe **buscar, detectar, clasificar (CNN), alinearse, aproximarse, recoger, transportar, depositar y verificar** figuras (cubo, cilindro, prisma triangular). Es el proyecto de la materia de Inteligencia Artificial y debe integrar de forma funcional **heurística, procesamiento de imágenes, redes neuronales y lógica difusa** en **una sola aplicación Python**. **Entrega: 2/12/2026** (antes figuraba 30/11). Prioriza una versión funcional, segura, demostrable y justificable sobre mejoras secundarias.
 
+## Estructura de entrega (M24c, 04/12/2026) — léelo antes de abrir rutas
+
+La rama `feat/app-fisica` tiene la estructura oficial de la rúbrica. Las rutas de este
+archivo que empiezan por `docs/`, `ai/`, `app/`, `tests/`, `scripts/`… son **relativas a su
+carpeta nueva**:
+
+| Antes (raíz) | Ahora |
+|---|---|
+| `main.py`, `ai/`, `app/`, `control/`, `hardware/`, `ui/`, `tools/`, `training/`, `scripts/`, `tests/`, `calibration/`, `firmware/`, `recursos/`, `dataset/*.py`, `requirements*.txt`, `config.example.json`, `logs/` | `03_Codigos_Fuente/05_Integracion_del_Sistema/` (directorio de trabajo de la app y de las pruebas) |
+| `docs/` | `01_Documentacion/docs_tecnicos/` |
+| `ESTADO_PROYECTO_ROBOT_INTELIGENTE.md` | `01_Documentacion/` |
+| `evidencias/` | `05_Evidencias/` |
+| `dataset/{images,derived,metadata}` | `04_Dataset_y_Modelo_Entrenado/dataset/` |
+| `models/current` | `04_Dataset_y_Modelo_Entrenado/modelo_en_uso/` (`classifier.model_dir` es relativo a la **raíz del repositorio**) |
+
+Los archivos privados (`config.local.json`, `autonomy.local*.json`, `logs/`) viven junto a
+`main.py`. `.venv` sigue en la raíz. Las carpetas `01…04` de `03_Codigos_Fuente` solo tienen
+un `LEEME.md` que señala el código real (no se duplica código).
+
 ## Dónde está la verdad
 
 1. `ESTADO_PROYECTO_ROBOT_INTELIGENTE.md`: bitácora maestra (historia, hardware, decisiones, pruebas). Es una fotografía a su fecha: contrástala con el código y los commits posteriores. No des por implementado lo que solo está planificado.

@@ -13,7 +13,8 @@ import numpy as np
 from tools.asistente_calibracion.video import sanitizar_url
 
 ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_BASE_DIR = ROOT / "evidencias" / "fase19_calibracion"
+# M24c: las evidencias viven en 05_Evidencias, en la raíz del repositorio (dos niveles arriba).
+DEFAULT_BASE_DIR = ROOT.parents[1] / "05_Evidencias" / "fase19_calibracion"
 
 
 def crear_directorio_sesion(

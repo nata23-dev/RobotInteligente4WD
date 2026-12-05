@@ -13,6 +13,9 @@ from unittest.mock import patch
 from PIL import ImageGrab
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 sys.path.insert(0, str(ROOT))
 from app.application import Application
 from app.config import defaults
@@ -27,7 +30,7 @@ from tests.test_ui_redesign import pump, layout_problems
 
 
 def main():
-    out = ROOT / "evidencias/fase03_4R/ui"
+    out = REPO_ROOT / "05_Evidencias/fase03_4R/ui"
     out.mkdir(parents=True, exist_ok=True)
     report = {"source": "fixture_prueba", "layouts": [], "screenshots": []}
     cancel = threading.Event()

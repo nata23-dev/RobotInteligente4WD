@@ -11,7 +11,7 @@ from pathlib import Path
 import queue
 import threading
 import time
-from app.config import ROOT, LOCAL, load, save, validate, integer
+from app.config import ROOT, REPO_ROOT, EVIDENCIAS_DIR, LOCAL, load, save, validate, integer
 from app import autonomy_config
 from ai.comportamiento import BehaviorMachine
 from app.registro_ciclos import DEFAULT_DIR as CYCLES_DIR, CycleLog
@@ -88,7 +88,9 @@ class Application:
         # que M2 exista, ``NoModelShapes`` (todo ``sin_modelo``; no se inventa nada).
         self.shape_provider = NoModelShapes()
         # M2 (E3): raíz contra la que se resuelve ``classifier.model_dir`` (inyectable).
-        self.model_root = ROOT if model_root is None else Path(model_root)
+        # M24c: ``model_dir`` es relativo a la RAÍZ DEL REPOSITORIO (el modelo en uso
+        # vive en 04_Dataset_y_Modelo_Entrenado/modelo_en_uso, fuera de la carpeta de la app).
+        self.model_root = REPO_ROOT if model_root is None else Path(model_root)
         self.shape_provider_note = "Sin modelo CNN"
         self.events = queue.Queue(maxsize=100)
         self.jobs = queue.Queue(maxsize=8)
@@ -525,8 +527,7 @@ class Application:
             import shutil
 
             target = (
-                ROOT
-                / "evidencias"
+                EVIDENCIAS_DIR
                 / ("registros_" + datetime.now().strftime("%Y%m%d_%H%M%S"))
             )
             target.mkdir(parents=True, exist_ok=True)

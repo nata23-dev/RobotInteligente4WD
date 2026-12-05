@@ -581,9 +581,11 @@ class ApplicationRecoveryTests(unittest.TestCase):
         with patch("app.application.load", return_value=c):
             app = Application(bridge_factory=lambda _c: (s := Simulator(), s, s, s))
         try:
+            # M24c: la exportación va a 05_Evidencias (EVIDENCIAS_DIR); se redirige igual
+            # que ROOT para no escribir nunca en el repositorio.
             with tempfile.TemporaryDirectory() as directory, patch(
                 "app.application.ROOT", Path(directory)
-            ):
+            ), patch("app.application.EVIDENCIAS_DIR", Path(directory)):
                 app.export_logs()
                 until(lambda: bool(list(Path(directory).rglob("comunicaciones.json"))))
                 target = next(Path(directory).rglob("comunicaciones.json"))

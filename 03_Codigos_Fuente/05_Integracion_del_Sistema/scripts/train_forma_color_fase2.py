@@ -34,6 +34,9 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -47,9 +50,9 @@ def _log(message) -> None:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--etapa", choices=("A", "B", "D", "acuerdo-A", "informe"), required=True)
-    parser.add_argument("--dataset-root", type=Path, default=ROOT / "dataset")
+    parser.add_argument("--dataset-root", type=Path, default=REPO_ROOT / "04_Dataset_y_Modelo_Entrenado" / "dataset")
     parser.add_argument("--models-dir", type=Path, default=ROOT / "models")
-    parser.add_argument("--evidence-dir", type=Path, default=ROOT / "evidencias" / "fase05d")
+    parser.add_argument("--evidence-dir", type=Path, default=REPO_ROOT / "05_Evidencias" / "fase05d")
     parser.add_argument("--nombre", default=None,
                         help="prefijo de los modelos (por defecto m2d-AAAAMMDD)")
     parser.add_argument("--semilla", type=int, default=42, help="A y B: semilla principal")

@@ -12,6 +12,9 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 sys.path.insert(0, str(ROOT))
 from app.application import Application
 from app.config import defaults
@@ -60,7 +63,7 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "--output", type=Path, default=ROOT / "evidencias/fase03/validacion"
+        "--output", type=Path, default=REPO_ROOT / "05_Evidencias/fase03/validacion"
     )
     out = parser.parse_args().output
     out.mkdir(parents=True, exist_ok=True)

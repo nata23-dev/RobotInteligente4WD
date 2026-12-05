@@ -32,6 +32,9 @@ import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 MAIN = Path(r"C:\RobotInteligente4WD")
 VENV = MAIN / ".venv-train"
 RUNTIME = MAIN / ".runtime" / "python.exe"
@@ -174,7 +177,7 @@ def main(argv=None) -> int:
     parser.add_argument("--make-fixture", action="store_true",
                         help="regenera tests/fixtures/cnn_fixture (sintético)")
     parser.add_argument("--output", type=Path,
-                        default=ROOT / "evidencias" / "fase05_M2" / "sondeo_entorno.json")
+                        default=REPO_ROOT / "05_Evidencias" / "fase05_M2" / "sondeo_entorno.json")
     parser.add_argument("--inner", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--outer-elapsed", default=None, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)

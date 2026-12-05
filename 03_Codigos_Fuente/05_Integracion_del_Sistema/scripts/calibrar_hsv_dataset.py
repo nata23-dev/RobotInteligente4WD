@@ -30,6 +30,9 @@ import cv2
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -759,7 +762,7 @@ def main(argv=None) -> int:
     parser.add_argument(
         "--evidence-dir",
         type=Path,
-        default=ROOT / "evidencias" / "fase10_hsv",
+        default=REPO_ROOT / "05_Evidencias" / "fase10_hsv",
     )
     parser.add_argument("--profiles-file", type=Path, default=None)
     args = parser.parse_args(argv)

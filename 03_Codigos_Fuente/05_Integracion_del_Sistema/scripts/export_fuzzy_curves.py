@@ -35,6 +35,9 @@ import sys
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -44,7 +47,7 @@ from ai import fuzzy_rules as fr  # noqa: E402
 from ai.fuzzy import FuzzyController  # noqa: E402
 from app.contracts import CORE_PATTERNS, PROFILES, FuzzyInput, MotionCaps  # noqa: E402
 
-DEFAULT_OUTPUT = ROOT / "evidencias" / "fase06_M3" / "curvas"
+DEFAULT_OUTPUT = REPO_ROOT / "05_Evidencias" / "fase06_M3" / "curvas"
 EX_GRID = np.round(np.linspace(-2.0, 2.0, 81), 6)
 PROXIMITY_GRID = np.round(np.linspace(0.0, 1.0, 41), 6)
 CURVE_POINTS = 401

@@ -18,6 +18,9 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -145,7 +148,7 @@ def main(argv=None) -> int:
     parser.add_argument(
         "--salida",
         type=Path,
-        default=ROOT / "evidencias" / "fase19_calibracion" / "simulacion_e2e",
+        default=REPO_ROOT / "05_Evidencias" / "fase19_calibracion" / "simulacion_e2e",
     )
     args = parser.parse_args(argv)
     resumen = ejecutar_demo(args.salida)

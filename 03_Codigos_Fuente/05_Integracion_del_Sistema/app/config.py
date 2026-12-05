@@ -9,6 +9,11 @@ from urllib.parse import urlsplit
 from app import vision_config
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la aplicación vive en 03_Codigos_Fuente/05_Integracion_del_Sistema. La raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles arriba; ahí están el dataset y
+# el modelo (04_Dataset_y_Modelo_Entrenado) y las evidencias (05_Evidencias).
+REPO_ROOT = ROOT.parents[1]
+EVIDENCIAS_DIR = REPO_ROOT / "05_Evidencias"
 LOCAL = ROOT / "config.local.json"
 log = logging.getLogger(__name__)
 # Ángulos ordenados observados por el operador el 02/12/2026.
@@ -73,7 +78,8 @@ def defaults():
             "cilindro": 1,
             "prisma_triangular": 2,
         },
-        "dataset_dir": "dataset",
+        # M24c: relativo a la carpeta de la app (como siempre); apunta al dataset versionado.
+        "dataset_dir": "../../04_Dataset_y_Modelo_Entrenado/dataset",
         "schema_version": 3,
         "vision": vision_config.defaults(),
         "dataset_options": vision_config.dataset_defaults(),

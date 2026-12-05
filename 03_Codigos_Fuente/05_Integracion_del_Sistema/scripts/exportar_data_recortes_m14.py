@@ -21,6 +21,9 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -150,7 +153,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--derivados", type=Path, default=ROOT / "derivados_recortes_m14")
     ap.add_argument("--salida", type=Path, default=ROOT / "exportacion_colab_m14")
-    ap.add_argument("--evidencia", type=Path, default=ROOT / "evidencias" / "fase14_percepcion")
+    ap.add_argument("--evidencia", type=Path, default=REPO_ROOT / "05_Evidencias" / "fase14_percepcion")
     ap.add_argument("--externa", type=str, default="sesion_11")
     ap.add_argument("--min-crop-px", type=int, default=24)
     ap.add_argument("--semilla", type=int, default=42)

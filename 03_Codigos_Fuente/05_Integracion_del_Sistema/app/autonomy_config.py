@@ -108,7 +108,8 @@ def defaults() -> dict:
             "frozen_frames": 3,
         },
         "classifier": {
-            "model_dir": "models/current",
+            # M24c: relativo a la RAÍZ DEL REPOSITORIO (sin «..»; lo valida _relative_path).
+            "model_dir": "04_Dataset_y_Modelo_Entrenado/modelo_en_uso",
             "min_crop_px": None,
             "consensus_n": 3,
             "consensus_m": 5,

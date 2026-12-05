@@ -24,6 +24,9 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+# M24c: la app vive en 03_Codigos_Fuente/05_Integracion_del_Sistema; la raíz del
+# repositorio (carpetas de entrega 01–06) está dos niveles más arriba.
+REPO_ROOT = ROOT.parents[1]
 sys.path.insert(0, str(ROOT))
 
 
@@ -33,7 +36,7 @@ def main(argv=None) -> int:
                         choices=("exploratorio", "final", "forma_color"), required=True)
     parser.add_argument("--dataset-root", type=Path, required=True)
     parser.add_argument("--models-dir", type=Path, default=ROOT / "models")
-    parser.add_argument("--evidence-dir", type=Path, default=ROOT / "evidencias" / "fase05_M2")
+    parser.add_argument("--evidence-dir", type=Path, default=REPO_ROOT / "05_Evidencias" / "fase05_M2")
     parser.add_argument("--ledger", type=Path, default=None,
                         help="registro de usos del conjunto de prueba (modo final)")
     parser.add_argument("--seed", type=int, default=42)
@@ -77,8 +80,8 @@ def main(argv=None) -> int:
         print(f"TensorFlow no disponible: {exc}", file=sys.stderr)
         return 3
     root = args.dataset_root.resolve()
-    if args.mode == "forma_color" and args.evidence_dir == ROOT / "evidencias" / "fase05_M2":
-        args.evidence_dir = ROOT / "evidencias" / "fase05d_M2"
+    if args.mode == "forma_color" and args.evidence_dir == REPO_ROOT / "05_Evidencias" / "fase05_M2":
+        args.evidence_dir = REPO_ROOT / "05_Evidencias" / "fase05d_M2"
     if args.models_dir.resolve().is_relative_to(root) or args.evidence_dir.resolve().is_relative_to(root):
         print("Las salidas no pueden ir dentro del dataset (solo lectura).", file=sys.stderr)
         return 2

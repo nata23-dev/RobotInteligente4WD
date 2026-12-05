@@ -1,6 +1,11 @@
-﻿# Shared academic materials; raw secrets, environments and redundant archives stay local.
+﻿# Robot Inteligente 4WD · reglas de la raíz de la entrega (M24c).
+# Las reglas sin «/» al inicio valen en CUALQUIER carpeta. La carpeta de la app
+# (03_Codigos_Fuente/05_Integracion_del_Sistema) tiene además su propio .gitignore.
+
+# Entornos y herramientas locales (nunca se publican).
 .venv/
 .venv-train/
+.venv*/
 .runtime/
 .tools/
 referencias_locales/
@@ -9,17 +14,24 @@ referencias_locales/
 /Robot4WD_Firmware_V1.zip
 # Compressed source backups may embed credentials; reviewed sources are extracted.
 *.zip
+
+# Configuración privada de cada laptop (claves, autorizaciones, calibraciones locales).
 config.local.json
 ui.local.json
 vision_profiles.local.json
 config.local.*
-# M1: configuración privada de autonomía (modo, autorizaciones, calibraciones locales).
 autonomy.local.json
 autonomy.local.*
+*.local.json
+*.local.*.json
+*.local.bak
+
+# Registros de ejecución, en cualquier nivel (se conserva solo el .gitkeep).
+**/logs/*
+!**/logs/.gitkeep
+
 __pycache__/
 *.py[cod]
-logs/*
-!logs/.gitkeep
 *.tmp
 .pytest_cache/
 .mypy_cache/
@@ -48,21 +60,37 @@ dist/
 .coverage
 htmlcov/
 .vscode/
+
+# Modelos de trabajo del entrenamiento (en la carpeta de la app); nunca en Git.
+**/models/*-explo-*/
+**/models/current/
+**/models/_reanudacion/
+**/models/_cache_recortes/
+**/models/*-forma-color/
+**/models/current_respaldo_*/
+**/models/_m2d_fase2/
+**/models/_m2e/
+**/models/current_prev_m2d/
+
 # Validation output is generated locally; reviewed evidence elsewhere is shared.
-evidencias/consolidacion_2026_11_29/ejecuciones_locales/
-# M2: los modelos CNN EXPLORATORIOS y la copia de trabajo models/current/ nunca se
-# versionan. Solo se versiona, tras revisión, la carpeta de un modelo con "final": true.
-models/*-explo-*/
-models/current/
-models/_reanudacion/
-# M2c: caché local de recortes del dataset (contiene píxeles del dataset; nunca se publica).
-models/_cache_recortes/
-# M2d fase 2: modelos de evaluación y final de forma+color, respaldos de current y
-# predicciones por foto: locales, nunca en Git (la entrega se hace fuera del repositorio).
-models/*-forma-color/
-models/current_respaldo_*/
-models/_m2d_fase2/
-# M2e: resultados LOSO por pliegue (probabilidades por recorte), registros y respaldos
-# del modelo operativo: locales, nunca en Git. La instantánea del dataset vive en .tools/.
-models/_m2e/
-models/current_prev_m2d/
+/05_Evidencias/consolidacion_2026_11_29/ejecuciones_locales/
+
+# ---------------------------------------------------------------------------
+# M24c · 04_Dataset_y_Modelo_Entrenado: el dataset (fotos originales), los recortes
+# de entrenamiento (Data_colab.zip) y los pesos del modelo SÍ se versionan, pero
+# SOLO dentro de esta carpeta. Esta excepción va después de las reglas generales.
+!/04_Dataset_y_Modelo_Entrenado/**
+# ...y las reglas privadas vuelven a aplicar también aquí dentro.
+/04_Dataset_y_Modelo_Entrenado/**/*.local*
+/04_Dataset_y_Modelo_Entrenado/**/.env
+/04_Dataset_y_Modelo_Entrenado/**/.env.*
+/04_Dataset_y_Modelo_Entrenado/**/secrets.*
+/04_Dataset_y_Modelo_Entrenado/**/*secrets.h
+/04_Dataset_y_Modelo_Entrenado/**/credentials.*
+/04_Dataset_y_Modelo_Entrenado/**/*.pem
+/04_Dataset_y_Modelo_Entrenado/**/*.key
+/04_Dataset_y_Modelo_Entrenado/**/*.p12
+/04_Dataset_y_Modelo_Entrenado/**/*.pfx
+/04_Dataset_y_Modelo_Entrenado/**/__pycache__/
+/04_Dataset_y_Modelo_Entrenado/**/*.py[cod]
+/04_Dataset_y_Modelo_Entrenado/**/*.tmp
