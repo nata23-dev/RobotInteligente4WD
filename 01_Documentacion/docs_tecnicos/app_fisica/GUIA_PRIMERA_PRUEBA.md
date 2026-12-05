@@ -1,5 +1,10 @@
 # Guía de la primera prueba física (M24b)
 
+> **Rutas desde M24c (04/12/2026):** ejecute los comandos de esta guía desde
+> `03_Codigos_Fuente\05_Integracion_del_Sistema` (con `..\..\.venv\Scripts\python.exe`);
+> `docs/` ahora es `01_Documentacion/docs_tecnicos/`. Ver
+> [M24c_ESTRUCTURA_ENTREGA.md](M24c_ESTRUCTURA_ENTREGA.md).
+
 Guía corta para hacer el primer ciclo completo con el robot real: buscar, agarrar, llevar y soltar
 una figura roja. Los tiempos son **estimaciones** (no se han cronometrado). Nada de lo que hace la
 aplicación está **validado físicamente** todavía: esta prueba es la que empieza a validarlo.

@@ -1,0 +1,26 @@
+%% Ciclo de control del Runner (M5): observar, decidir, UN pulso, detener, imagen nueva.
+%% Copiado sin cambios de 01_Documentacion/docs_tecnicos/AUTONOMIA_RUNNER.md (sección 3).
+%% Formato Mermaid (texto editable): se ve en GitHub o en https://mermaid.live
+flowchart TD
+    P[Percept nuevo y fresco<br/>misma generación/revisión/procedencia] --> D[decide inyectado: Decision]
+    D -->|WAIT| P
+    D -->|ABORT| AB[Aborto terminal + STOP propio]
+    D -->|DONE| OK[Completado + STOP propio]
+    D -->|MOVE| F[fuzzy inyectado: FuzzyOutput]
+    F -->|zona_muerta / en_rango /<br/>precision_insuficiente / sin_datos| NE[No se mueve;<br/>on_not_executed] --> P
+    F -->|mover| V[Validar patrón y ms contra caps,<br/>global_max_ms, tabla y presupuestos]
+    D -->|SERVO / ENABLE_SERVO| VS[Validar contra config servos]
+    V --> PR{propuesta?}
+    VS --> PR
+    PR -->|sí| AP[Publicar propuesta;<br/>esperar UNA aprobación;<br/>revalidar escena]
+    PR -->|no| RV
+    AP --> RV[Revalidar antes de enviar:<br/>sesión propia, STOP, compuertas, frescura]
+    RV --> S[submit por MotionPort<br/>owner=autonomo]
+    S --> A[ACK ≤ 1 s, sin reintentos]
+    A -->|rechazo / timeout / cancelada| O
+    A -->|drive| W[Esperar: ACK + ms + settle + L_cam]
+    W --> OBS[Fotograma válido + reposo visual]
+    A -->|servo| ST[Asentamiento del firmware<br/>solo tiempo]
+    OBS --> O[ActuationOutcome<br/>entregado una vez a decide]
+    ST --> O
+    O --> P
