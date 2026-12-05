@@ -68,6 +68,8 @@ GRIPPER_OPEN_DEG = 60  # garra abierta (Anexo A)
 TERMINAL_RESULTS = ("completado", "sin_figuras", "estacion_no_encontrada", "abortado")
 LATERALS = motion_policy.AUTONOMOUS_FORBIDDEN_PATTERNS
 VISUAL_NOTE = "estimación visual, no medición física"
+_SOLO_FIN = ("modo solo agarre: pieza sujeta según la verificación visual; robot detenido con "
+             "la garra cerrada (no se buscan estaciones)")
 
 # ---------------------------------------------------------------------------
 # Configuración (sección opcional ``comportamiento`` de autonomy.local.json)
@@ -80,6 +82,10 @@ def default_config() -> dict:
         # Umbrales de la verificación de agarre sin calibrar: en «Paso a paso» la
         # operadora puede corregir la clasificación visual.
         "calibrated": False,
+        # M24d · Modo «solo agarre» (demostración): reconocer, acercarse, cerrar,
+        # retroceder para verificar y TERMINAR con la pieza sujeta. No exige ni usa
+        # las estaciones ArUco. Desactivado por defecto: el ciclo completo no cambia.
+        "solo_agarre": False,
         "observe_frames": 3,
         "pending_wait_frames": 8,
         "search_turn_deg": 45.0,
@@ -144,8 +150,9 @@ def validate_config(section) -> dict:
         raise ValueError(f"comportamiento: claves desconocidas {unknown}")
     c = copy.deepcopy(reference)
     c.update(copy.deepcopy(dict(section)))
-    if type(c["calibrated"]) is not bool:
-        raise ValueError("comportamiento.calibrated: booleano")
+    for key in ("calibrated", "solo_agarre"):
+        if type(c[key]) is not bool:
+            raise ValueError(f"comportamiento.{key}: booleano")
     for key, (low, high) in _INT.items():
         if type(c[key]) is not int or not low <= c[key] <= high:
             raise ValueError(f"comportamiento.{key}: entero entre {low} y {high}")
@@ -606,6 +613,8 @@ class BehaviorMachine:
             if isinstance(result, tuple):
                 return result
             st = result
+            if st.result is not None:  # p. ej. «solo agarre» terminado al confirmar
+                return st, self._done(st)
         if st.pending is not None:
             pending = st.pending
             if now - pending.issued_at > self.params.c["outcome_timeout_s"]:
@@ -733,6 +742,10 @@ class BehaviorMachine:
             return replace(st, phase="verificar")
         if tag == "confirmar_sujeta":
             self._event(now, "agarre", clasificacion="sujeta", intento=st.grip_attempts)
+            if self.params.c["solo_agarre"]:
+                self._event(now, "fin", resultado="agarre_completado", motivo=_SOLO_FIN[:120])
+                return replace(st, result="agarre_completado", result_reason=_text(_SOLO_FIN),
+                               pending=None, stage=S.COMPLETADO, before=None)
             return replace(st, stage=S.BUSCAR_ESTACION, phase="observar", station_turns=0,
                            turn_step=0, before=None)
         if tag == "abrir_cerca":
@@ -1044,15 +1057,20 @@ class BehaviorMachine:
 
     def _cerrar(self, st, percept, now):
         c = self.params.c
-        missing = self._missing_station()
+        solo = c["solo_agarre"]
+        # Modo «solo agarre»: el ciclo termina con la pieza sujeta, así que no se exigen
+        # las calibraciones de estación, de soltar ni de giro de búsqueda de estación.
+        missing = [] if solo else self._missing_station()
         angle = self._close_angle(st)
         if angle is None:
             missing.append(f"ángulo de cierre de {st.target_label}")
         missing += self._missing_pulse("atras", c["verify_back_ms"])
-        missing += self._missing_pulse("atras", c["release_back_ms"])
-        missing += self._missing_turn()
+        if not solo:
+            missing += self._missing_pulse("atras", c["release_back_ms"])
+            missing += self._missing_turn()
         if missing:
-            # Se espera ANTES de cerrar: nunca se sujeta una pieza sin poder depositarla.
+            # Se espera ANTES de cerrar: nunca se sujeta una pieza sin poder depositarla
+            # (en modo «solo agarre» basta con poder cerrar y verificar).
             return self._wait_missing(st, missing)
         target = self._target(st, percept)
         ready, why = heuristics.grip_ready(st, percept, target, now, self.params.h)
@@ -1129,8 +1147,11 @@ class BehaviorMachine:
                     intento=st.grip_attempts)
         angle = self._close_angle(st)
         exhausted = st.grip_attempts >= c["grip_max_attempts"]
-        held = self._servo(S.RECOGER, angle, prefix + f"SUJETA ({detail}) → mantener cerrada "
-                           "y buscar la estación", "confirmar_sujeta")
+        if c["solo_agarre"]:
+            held_text = f"SUJETA → mantener cerrada y terminar (modo solo agarre); {detail}"
+        else:
+            held_text = f"SUJETA ({detail}) → mantener cerrada y buscar la estación"
+        held = self._servo(S.RECOGER, angle, prefix + held_text, "confirmar_sujeta")
         near = self._servo(S.RECOGER, GRIPPER_OPEN_DEG, prefix + "NO sujeta, cerca → abrir y "
                            "volver a cerrar", "abrir_cerca")
         far = self._servo(S.RECOGER, GRIPPER_OPEN_DEG, prefix + "NO sujeta, lejos → abrir y "
@@ -1141,6 +1162,8 @@ class BehaviorMachine:
         if klass == "sujeta":
             if c["calibrated"]:
                 self._event(now, "agarre", clasificacion="sujeta", intento=st.grip_attempts)
+                if c["solo_agarre"]:
+                    return self._finish(st, now, "agarre_completado", _SOLO_FIN)
                 return self._goto(st, S.BUSCAR_ESTACION, "observar", now, "pieza sujeta",
                                   station_turns=0, turn_step=0, before=None)
             # Sin calibrar: la clasificación se propone (orden inocua: mismo ángulo).

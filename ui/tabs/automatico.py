@@ -43,6 +43,8 @@ RESULT_TEXT = {
                   "físicamente)",
     "sin_figuras": "Sin figuras: 360° sin encontrar piezas no descartadas",
     "estacion_no_encontrada": "Estación no encontrada: detenido sujetando la pieza",
+    "agarre_completado": "Agarre completado (modo solo agarre): pieza sujeta según la "
+                         "verificación visual; garra cerrada",
     "abortado": "Abortado",
 }
 TERMINAL_RUNNER_STATES = ("completado", "abortado", "cancelado", "error")
