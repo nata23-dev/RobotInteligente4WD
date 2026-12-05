@@ -1,0 +1,95 @@
+CNN forma+color m2d-20261203-eval-s42-forma-color
+=================================================
+
+## model.summary()
+
+Model: "cnn_forma_color"
++------------------------------------------------------------------------------
+| Layer (type)                   | Output Shape              |          Param #
+|--------------------------------+---------------------------+-----------------
+| entrada (InputLayer)           | (None, 64, 64, 6)         |                0
+|--------------------------------+---------------------------+-----------------
+| conv0 (Conv2D)                 | (None, 64, 64, 16)        |              864
+|--------------------------------+---------------------------+-----------------
+| bn0 (BatchNormalization)       | (None, 64, 64, 16)        |               64
+|--------------------------------+---------------------------+-----------------
+| relu0 (ReLU)                   | (None, 64, 64, 16)        |                0
+|--------------------------------+---------------------------+-----------------
+| pool0 (MaxPooling2D)           | (None, 32, 32, 16)        |                0
+|--------------------------------+---------------------------+-----------------
+| conv1 (Conv2D)                 | (None, 32, 32, 32)        |            4,608
+|--------------------------------+---------------------------+-----------------
+| bn1 (BatchNormalization)       | (None, 32, 32, 32)        |              128
+|--------------------------------+---------------------------+-----------------
+| relu1 (ReLU)                   | (None, 32, 32, 32)        |                0
+|--------------------------------+---------------------------+-----------------
+| pool1 (MaxPooling2D)           | (None, 16, 16, 32)        |                0
+|--------------------------------+---------------------------+-----------------
+| conv2 (Conv2D)                 | (None, 16, 16, 64)        |           18,432
+|--------------------------------+---------------------------+-----------------
+| bn2 (BatchNormalization)       | (None, 16, 16, 64)        |              256
+|--------------------------------+---------------------------+-----------------
+| relu2 (ReLU)                   | (None, 16, 16, 64)        |                0
+|--------------------------------+---------------------------+-----------------
+| pool2 (MaxPooling2D)           | (None, 8, 8, 64)          |                0
+|--------------------------------+---------------------------+-----------------
+| gap (GlobalAveragePooling2D)   | (None, 64)                |                0
+|--------------------------------+---------------------------+-----------------
+| dropout (Dropout)              | (None, 64)                |                0
+|--------------------------------+---------------------------+-----------------
+| color_dense (Dense)            | (None, 3)                 |              195
+|--------------------------------+---------------------------+-----------------
+| dense (Dense)                  | (None, 4)                 |              260
+|--------------------------------+---------------------------+-----------------
+| color (Identity)               | (None, 3)                 |                0
+|--------------------------------+---------------------------+-----------------
+| forma (Identity)               | (None, 4)                 |                0
++------------------------------------------------------------------------------
+ Total params: 73,975 (288.97 KB)
+ Trainable params: 24,583 (96.03 KB)
+ Non-trainable params: 224 (896.00 B)
+ Optimizer params: 49,168 (192.07 KB)
+
+
+Parámetros totales: 24807
+Parámetros entrenables: 24583
+Parámetros no entrenables (medias/varianzas móviles de BN): 224
+Nota: el «Total params» de model.summary() suma además los estados del optimizador Adam (momentos), que no forman parte del modelo desplegado.
+Pesos preentrenados: ninguno (inicialización aleatoria con semilla).
+
+## Capas (nombre | tipo | forma de salida | parámetros)
+
+entrada      | InputLayer           | (N, 64, 64, 6)         | 0
+conv0        | Conv2D               | (N, 64, 64, 16)        | 864
+bn0          | BatchNormalization   | (N, 64, 64, 16)        | 64
+relu0        | ReLU                 | (N, 64, 64, 16)        | 0
+pool0        | MaxPooling2D         | (N, 32, 32, 16)        | 0
+conv1        | Conv2D               | (N, 32, 32, 32)        | 4608
+bn1          | BatchNormalization   | (N, 32, 32, 32)        | 128
+relu1        | ReLU                 | (N, 32, 32, 32)        | 0
+pool1        | MaxPooling2D         | (N, 16, 16, 32)        | 0
+conv2        | Conv2D               | (N, 16, 16, 64)        | 18432
+bn2          | BatchNormalization   | (N, 16, 16, 64)        | 256
+relu2        | ReLU                 | (N, 16, 16, 64)        | 0
+pool2        | MaxPooling2D         | (N, 8, 8, 64)          | 0
+gap          | GlobalAveragePooling2D | (N, 64)                | 0
+dropout      | Dropout              | (N, 64)                | 0
+color_dense  | Dense                | (N, 3)                 | 195
+dense        | Dense                | (N, 4)                 | 260
+color        | Identity             | (N, 3)                 | 0
+forma        | Identity             | (N, 4)                 | 0
+
+## Diagrama
+
+entrada 64x64x6 [R,G,B en 0-1 | luminancia normalizada por recorte | Sobel-x | Sobel-y]
+   |
+   +-- conv0 3x3 (16, sin sesgo) -> bn0 -> relu0 -> pool0 2x2   => 32x32x16
+   +-- conv1 3x3 (32, sin sesgo) -> bn1 -> relu1 -> pool1 2x2   => 16x16x32
+   +-- conv2 3x3 (64, sin sesgo) -> bn2 -> relu2 -> pool2 2x2   =>  8x8x64
+   +-- gap (promedio global) => 64 -> dropout 0,3
+          |                                   |
+   dense: Dense(4, softmax)          color_dense: Dense(3, softmax)
+   'forma' (cubo, cilindro,          'color' (rojo, verde, azul)
+    prisma_triangular, no_objetivo)   enmascarada (peso 0) en no_objetivo
+
+Pérdida = CE(forma) + lambda * CE(color), lambda = 1; pesos de clase por cabeza.

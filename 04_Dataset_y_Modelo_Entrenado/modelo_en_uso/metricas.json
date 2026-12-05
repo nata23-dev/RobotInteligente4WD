@@ -1,0 +1,1374 @@
+{
+  "source": "Google Colab",
+  "training_mode": "entrenamiento_final_sin_datos_retenidos",
+  "no_holdout": true,
+  "label": "SIN DATOS RETENIDOS — entrenado con todas las sesiones tras evaluar el modelo previo",
+  "seed": 42,
+  "data_zip_sha256": "e6fa22bc0bbccaf0ed050bc6b6bf2ca7ae547a11b56978775104cc17514ce045",
+  "config": {
+    "capacity": 3,
+    "epochs": 42,
+    "augmentation": false,
+    "with_color": false,
+    "color_break_augmentation": false
+  },
+  "splits": "SIN DATOS RETENIDOS: entrenamiento+validacion+externa_s11 (n=1025, sesiones=['sesion_01', 'sesion_02', 'sesion_03', 'sesion_04', 'sesion_05', 'sesion_06', 'sesion_07', 'sesion_08', 'sesion_09', 'sesion_10', 'sesion_11', 'sesion_12', 'sesion_13'])",
+  "included_sessions": [
+    "sesion_01",
+    "sesion_02",
+    "sesion_03",
+    "sesion_04",
+    "sesion_05",
+    "sesion_06",
+    "sesion_07",
+    "sesion_08",
+    "sesion_09",
+    "sesion_10",
+    "sesion_11",
+    "sesion_12",
+    "sesion_13"
+  ],
+  "included_external": true,
+  "n_samples_total": 1025,
+  "export_config": {
+    "counts": {
+      "entrenamiento": {
+        "clase": {
+          "cilindro": 193,
+          "cubo": 225,
+          "no_objetivo": 70,
+          "prisma_triangular": 281
+        },
+        "forma_color": {
+          "cilindro azul": 20,
+          "cilindro rojo": 140,
+          "cilindro verde": 33,
+          "cubo azul": 64,
+          "cubo rojo": 123,
+          "cubo verde": 38,
+          "no_objetivo azul": 14,
+          "no_objetivo rojo": 53,
+          "no_objetivo verde": 3,
+          "prisma_triangular azul": 25,
+          "prisma_triangular rojo": 169,
+          "prisma_triangular verde": 87
+        },
+        "sesion": {
+          "sesion_01": 54,
+          "sesion_02": 65,
+          "sesion_03": 28,
+          "sesion_04": 93,
+          "sesion_05": 59,
+          "sesion_06": 22,
+          "sesion_07": 6,
+          "sesion_08": 24,
+          "sesion_09": 9,
+          "sesion_10": 131,
+          "sesion_12": 119,
+          "sesion_13": 159
+        },
+        "origen_recorte": {
+          "localizador_original": 523,
+          "recuperado_robusto": 246
+        },
+        "color_por_origen": {
+          "azul|localizador_original": 14,
+          "azul|recuperado_robusto": 109,
+          "rojo|localizador_original": 473,
+          "rojo|recuperado_robusto": 12,
+          "verde|localizador_original": 36,
+          "verde|recuperado_robusto": 125
+        }
+      },
+      "validacion": {
+        "clase": {
+          "cilindro": 65,
+          "cubo": 52,
+          "no_objetivo": 10,
+          "prisma_triangular": 73
+        },
+        "forma_color": {
+          "cilindro azul": 8,
+          "cilindro rojo": 40,
+          "cilindro verde": 17,
+          "cubo rojo": 37,
+          "cubo verde": 15,
+          "no_objetivo rojo": 10,
+          "prisma_triangular azul": 13,
+          "prisma_triangular rojo": 34,
+          "prisma_triangular verde": 26
+        },
+        "sesion": {
+          "sesion_01": 16,
+          "sesion_02": 16,
+          "sesion_04": 8,
+          "sesion_05": 21,
+          "sesion_08": 8,
+          "sesion_09": 10,
+          "sesion_10": 23,
+          "sesion_12": 37,
+          "sesion_13": 61
+        },
+        "origen_recorte": {
+          "localizador_original": 132,
+          "recuperado_robusto": 68
+        },
+        "color_por_origen": {
+          "azul|recuperado_robusto": 21,
+          "rojo|localizador_original": 116,
+          "rojo|recuperado_robusto": 5,
+          "verde|localizador_original": 16,
+          "verde|recuperado_robusto": 42
+        }
+      },
+      "referencia_s10": {
+        "clase": {
+          "cilindro": 45,
+          "cubo": 46,
+          "no_objetivo": 11,
+          "prisma_triangular": 58
+        },
+        "forma_color": {
+          "cilindro azul": 8,
+          "cilindro rojo": 14,
+          "cilindro verde": 23,
+          "cubo azul": 7,
+          "cubo rojo": 18,
+          "cubo verde": 21,
+          "no_objetivo azul": 11,
+          "prisma_triangular azul": 20,
+          "prisma_triangular rojo": 16,
+          "prisma_triangular verde": 22
+        },
+        "sesion": {
+          "sesion_10": 160
+        },
+        "origen_recorte": {
+          "localizador_original": 87,
+          "recuperado_robusto": 73
+        },
+        "color_por_origen": {
+          "azul|localizador_original": 11,
+          "azul|recuperado_robusto": 35,
+          "rojo|localizador_original": 46,
+          "rojo|recuperado_robusto": 2,
+          "verde|localizador_original": 30,
+          "verde|recuperado_robusto": 36
+        }
+      },
+      "externa_s11": {
+        "clase": {
+          "cilindro": 22,
+          "cubo": 18,
+          "prisma_triangular": 16
+        },
+        "forma_color": {
+          "cilindro rojo": 14,
+          "cilindro verde": 8,
+          "cubo rojo": 13,
+          "cubo verde": 5,
+          "prisma_triangular rojo": 16
+        },
+        "sesion": {
+          "sesion_11": 56
+        },
+        "origen_recorte": {
+          "localizador_original": 46,
+          "recuperado_robusto": 10
+        },
+        "color_por_origen": {
+          "rojo|localizador_original": 42,
+          "rojo|recuperado_robusto": 1,
+          "verde|localizador_original": 4,
+          "verde|recuperado_robusto": 9
+        }
+      }
+    },
+    "scarce_combos": {
+      "cubo azul": {
+        "entrenamiento": 64,
+        "validacion": 0
+      },
+      "cilindro azul": {
+        "entrenamiento": 20,
+        "validacion": 8
+      },
+      "prisma_triangular azul": {
+        "entrenamiento": 25,
+        "validacion": 13
+      }
+    },
+    "exclusions": {
+      "aspecto_invalido": 38,
+      "caja_toca_borde": 379,
+      "margen_temporal": 58,
+      "menor_min_crop_px": 125,
+      "rechazada": 317,
+      "recorte_toca_borde": 28,
+      "sin_recorte:sin_candidato": 48,
+      "sin_recorte:sin_candidato|robusto:color_robusto_abstenido:ambiguo": 103,
+      "sin_recorte:sin_candidato|robusto:color_robusto_no_coincide:azul": 2,
+      "sin_recorte:sin_candidato|robusto:sin_candidato_robusto": 51,
+      "sin_recorte:sin_candidato|robusto:varios_candidatos_ambiguos": 12,
+      "sin_recorte:varios_candidatos_sin_dominante|robusto:sin_candidato_robusto": 34,
+      "sin_recorte:varios_candidatos_sin_dominante|robusto:varios_candidatos_ambiguos": 11
+    },
+    "split": {
+      "fold": 2,
+      "minimum_deficit": 0,
+      "missing_train_classes": 0,
+      "margin_photos": 2,
+      "source": "bloques_m2d",
+      "split_sessions_not_used_reasons": [
+        "training_ready no es true",
+        "modo None ≠ 'bloques' (división por sesión: no sirve para color)",
+        "sin asignación por foto en items"
+      ]
+    },
+    "audit": {
+      "original_overlap": 0,
+      "sha256_overlap": 0,
+      "block_overlap": 0,
+      "temporal_margin_overlap": 0,
+      "external_overlap": 0,
+      "only_accepted": true
+    },
+    "seed": 42,
+    "min_crop_px": 24,
+    "crop_margin": 0.12,
+    "preprocessing": {
+      "size": 64,
+      "channels": "rgb",
+      "pad": "constant",
+      "interpolation": "area",
+      "normalization": "per_crop",
+      "edges": "sobel",
+      "color_stream": "rgb_unit",
+      "preprocessing_id": "pp1-8394c7980a18f567"
+    },
+    "dataset_before": {
+      "sha256": "9385e86290a29d2bb344071f1edf3453aa1aa7697189eb37abd83a337367331f",
+      "bytes": 160267347,
+      "files": 2834
+    },
+    "parity": {
+      "n": 50,
+      "max_abs_delta": 0.0
+    },
+    "recovery": {
+      "enabled": true,
+      "calibration_source": "perfil_s1_s9:perfil_propuesto.json",
+      "attempted": 591,
+      "recovered_raw": 378,
+      "recovered_quality_ok": 342,
+      "still_missing": 213,
+      "attempted_by_color": {
+        "azul": 186,
+        "rojo": 28,
+        "verde": 377
+      },
+      "attempted_by_session": {
+        "sesion_01": 51,
+        "sesion_02": 1,
+        "sesion_03": 1,
+        "sesion_04": 5,
+        "sesion_05": 1,
+        "sesion_06": 4,
+        "sesion_07": 8,
+        "sesion_08": 13,
+        "sesion_10": 85,
+        "sesion_11": 32,
+        "sesion_12": 180,
+        "sesion_13": 210
+      },
+      "attempted_by_prev_reason": {
+        "sin_candidato": 369,
+        "varios_candidatos_sin_dominante": 222
+      },
+      "recovered_raw_by_color": {
+        "azul": 149,
+        "rojo": 19,
+        "verde": 210
+      },
+      "recovered_raw_by_session": {
+        "sesion_01": 43,
+        "sesion_03": 1,
+        "sesion_04": 2,
+        "sesion_06": 3,
+        "sesion_07": 6,
+        "sesion_08": 13,
+        "sesion_10": 81,
+        "sesion_11": 11,
+        "sesion_12": 82,
+        "sesion_13": 136
+      },
+      "recovered_raw_by_prev_reason": {
+        "sin_candidato": 201,
+        "varios_candidatos_sin_dominante": 177
+      },
+      "recovered_quality_ok_by_color": {
+        "azul": 134,
+        "rojo": 19,
+        "verde": 189
+      },
+      "recovered_quality_ok_by_session": {
+        "sesion_01": 41,
+        "sesion_03": 1,
+        "sesion_04": 2,
+        "sesion_06": 3,
+        "sesion_07": 6,
+        "sesion_08": 12,
+        "sesion_10": 73,
+        "sesion_11": 10,
+        "sesion_12": 73,
+        "sesion_13": 121
+      },
+      "still_missing_by_reason": {
+        "color_robusto_abstenido:ambiguo": 103,
+        "color_robusto_no_coincide:azul": 2,
+        "sin_candidato_robusto": 85,
+        "varios_candidatos_ambiguos": 23
+      },
+      "still_missing_by_color_reason": {
+        "azul:sin_candidato_robusto": 32,
+        "azul:varios_candidatos_ambiguos": 5,
+        "rojo:sin_candidato_robusto": 3,
+        "rojo:varios_candidatos_ambiguos": 6,
+        "verde:color_robusto_abstenido:ambiguo": 103,
+        "verde:color_robusto_no_coincide:azul": 2,
+        "verde:sin_candidato_robusto": 50,
+        "verde:varios_candidatos_ambiguos": 12
+      },
+      "quality_by_origin": {
+        "localizador_original": {
+          "aceptado": 741,
+          "aspecto_invalido": 26,
+          "caja_toca_borde": 379,
+          "menor_min_crop_px": 110,
+          "recorte_toca_borde": 19
+        },
+        "recuperado_robusto": {
+          "aceptado": 342,
+          "aspecto_invalido": 12,
+          "menor_min_crop_px": 15,
+          "recorte_toca_borde": 9
+        }
+      },
+      "contact_sheet": {
+        "file": "hoja_contacto_recuperados.png",
+        "bytes": 772770,
+        "seed": 42,
+        "total": 90,
+        "by_color": {
+          "rojo": 19,
+          "verde": 36,
+          "azul": 35
+        }
+      },
+      "bias_risk": "Los recortes con origen_recorte=recuperado_robusto se obtuvieron con segmentación CIELAB/k-means y prior de etiqueta humana; sus encuadres o iluminación podrían diferir de los que produzca el detector HSV en vivo durante la demostración."
+    },
+    "external_test": {
+      "session": "sesion_11",
+      "folder": "externa_s11",
+      "n_crops": 56,
+      "by_class": {
+        "cilindro": 22,
+        "cubo": 18,
+        "prisma_triangular": 16
+      },
+      "by_color_positives": {
+        "rojo": 43,
+        "verde": 13,
+        "azul": 0
+      },
+      "n_negatives": 0,
+      "by_origin": {
+        "localizador_original": 46,
+        "recuperado_robusto": 10
+      },
+      "missing_colors": [
+        "azul"
+      ],
+      "cannot_evaluate_blue": true,
+      "cannot_evaluate_false_positives": true,
+      "note": "Prueba externa (sesion_11) apartada de entrenamiento, validación y selección. Limitación honesta: faltan colores ['azul'] y negativos=0; no evalúa azul ni tasa de falsos positivos."
+    },
+    "random_leakage": {
+      "label": "OPTIMISTA, con fuga; no se usa para elegir",
+      "validation_originals": 193,
+      "validation_originals_sharing_training_block": 189,
+      "fraction": 0.9792746113989638,
+      "training_metrics": "pendiente de Colab"
+    },
+    "reference": "s10 consumida, incluida también en el pool; NO independiente",
+    "quality_policy": {
+      "aspect": [
+        0.35,
+        2.85
+      ],
+      "min_geometric_fill": 0.18,
+      "reject_border": true
+    },
+    "future_external_test": "sesion_11 apartada en Data/externa_s11/ (sin azul ni negativos)",
+    "dataset_after": {
+      "sha256": "9385e86290a29d2bb344071f1edf3453aa1aa7697189eb37abd83a337367331f",
+      "bytes": 160267347,
+      "files": 2834
+    }
+  },
+  "thresholds": {
+    "confidence": 1.0,
+    "margin": 1.0,
+    "target_met": false,
+    "confirmed": 0,
+    "false_confirmations": 0,
+    "wilson95": [
+      0.0,
+      1.0
+    ],
+    "rate": null,
+    "target": 0.02
+  },
+  "color_thresholds": null,
+  "thresholds_note": "Heredados de la validación de la cuadrícula previa (sin datos retenidos para re-calibrar).",
+  "previous_model_validation": {
+    "accuracy": 0.745,
+    "macro_f1": 0.7126375416697996,
+    "per_class": {
+      "cubo": {
+        "precision": 0.5846153846153846,
+        "recall": 0.7307692307692307,
+        "f1": 0.6495726495726495,
+        "n": 52,
+        "recall_wilson95": [
+          0.5974778016637287,
+          0.8323103970483349
+        ]
+      },
+      "cilindro": {
+        "precision": 0.7555555555555555,
+        "recall": 0.5230769230769231,
+        "f1": 0.6181818181818183,
+        "n": 65,
+        "recall_wilson95": [
+          0.40379629614730184,
+          0.6397820947147201
+        ]
+      },
+      "prisma_triangular": {
+        "precision": 0.8658536585365854,
+        "recall": 0.9726027397260274,
+        "f1": 0.9161290322580644,
+        "n": 73,
+        "recall_wilson95": [
+          0.9054985182830946,
+          0.9924542413203923
+        ]
+      },
+      "no_objetivo": {
+        "precision": 0.75,
+        "recall": 0.6,
+        "f1": 0.6666666666666665,
+        "n": 10,
+        "recall_wilson95": [
+          0.31267376973365824,
+          0.8318196702937638
+        ]
+      }
+    },
+    "confusion": [
+      [
+        38,
+        7,
+        6,
+        1
+      ],
+      [
+        26,
+        34,
+        5,
+        0
+      ],
+      [
+        1,
+        0,
+        71,
+        1
+      ],
+      [
+        0,
+        4,
+        0,
+        6
+      ]
+    ],
+    "n": 200,
+    "accuracy_wilson95": [
+      0.6803707417954529,
+      0.8003950482796865
+    ]
+  },
+  "previous_model_external_s11": {
+    "session": "sesion_11",
+    "folder": "externa_s11",
+    "n": 56,
+    "metrics": {
+      "accuracy": 0.7857142857142857,
+      "macro_f1": 0.5908496732026144,
+      "per_class": {
+        "cubo": {
+          "precision": 0.6296296296296297,
+          "recall": 0.9444444444444444,
+          "f1": 0.7555555555555556,
+          "n": 18,
+          "recall_wilson95": [
+            0.7424269921812741,
+            0.990124809021697
+          ]
+        },
+        "cilindro": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666,
+          "n": 22,
+          "recall_wilson95": [
+            0.3072210627372502,
+            0.6927789372627497
+          ]
+        },
+        "prisma_triangular": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1": 0.9411764705882353,
+          "n": 16,
+          "recall_wilson95": [
+            0.8063923194655637,
+            1.0000000000000002
+          ]
+        },
+        "no_objetivo": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "n": 0,
+          "recall_wilson95": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "confusion": [
+        [
+          17,
+          0,
+          1,
+          0
+        ],
+        [
+          10,
+          11,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "n": 56,
+      "accuracy_wilson95": [
+        0.6618053643659488,
+        0.8729409575090435
+      ]
+    },
+    "breakdown": {
+      "sesion": {
+        "sesion_11": {
+          "accuracy": 0.7857142857142857,
+          "macro_f1": 0.5908496732026144,
+          "per_class": {
+            "cubo": {
+              "precision": 0.6296296296296297,
+              "recall": 0.9444444444444444,
+              "f1": 0.7555555555555556,
+              "n": 18,
+              "recall_wilson95": [
+                0.7424269921812741,
+                0.990124809021697
+              ]
+            },
+            "cilindro": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "n": 22,
+              "recall_wilson95": [
+                0.3072210627372502,
+                0.6927789372627497
+              ]
+            },
+            "prisma_triangular": {
+              "precision": 0.8888888888888888,
+              "recall": 1.0,
+              "f1": 0.9411764705882353,
+              "n": 16,
+              "recall_wilson95": [
+                0.8063923194655637,
+                1.0000000000000002
+              ]
+            },
+            "no_objetivo": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "n": 0,
+              "recall_wilson95": [
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "confusion": [
+            [
+              17,
+              0,
+              1,
+              0
+            ],
+            [
+              10,
+              11,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "n": 56,
+          "accuracy_wilson95": [
+            0.6618053643659488,
+            0.8729409575090435
+          ]
+        }
+      },
+      "color": {
+        "rojo": {
+          "accuracy": 0.8837209302325582,
+          "macro_f1": 0.6553295932678822,
+          "per_class": {
+            "cubo": {
+              "precision": 0.7222222222222222,
+              "recall": 1.0,
+              "f1": 0.8387096774193548,
+              "n": 13,
+              "recall_wilson95": [
+                0.7719046276458016,
+                0.9999999999999999
+              ]
+            },
+            "cilindro": {
+              "precision": 1.0,
+              "recall": 0.6428571428571429,
+              "f1": 0.782608695652174,
+              "n": 14,
+              "recall_wilson95": [
+                0.38764423103907397,
+                0.8365526824644587
+              ]
+            },
+            "prisma_triangular": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "n": 16,
+              "recall_wilson95": [
+                0.8063923194655637,
+                1.0000000000000002
+              ]
+            },
+            "no_objetivo": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "n": 0,
+              "recall_wilson95": [
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "confusion": [
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              9,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              16,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "n": 43,
+          "accuracy_wilson95": [
+            0.7552083818991787,
+            0.9492957226019584
+          ]
+        },
+        "verde": {
+          "accuracy": 0.46153846153846156,
+          "macro_f1": 0.24285714285714285,
+          "per_class": {
+            "cubo": {
+              "precision": 0.4444444444444444,
+              "recall": 0.8,
+              "f1": 0.5714285714285714,
+              "n": 5,
+              "recall_wilson95": [
+                0.37553462976252533,
+                0.9637758913675698
+              ]
+            },
+            "cilindro": {
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4,
+              "n": 8,
+              "recall_wilson95": [
+                0.071479212752109,
+                0.5907245696898311
+              ]
+            },
+            "prisma_triangular": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "n": 0,
+              "recall_wilson95": [
+                0.0,
+                1.0
+              ]
+            },
+            "no_objetivo": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "n": 0,
+              "recall_wilson95": [
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "confusion": [
+            [
+              4,
+              0,
+              1,
+              0
+            ],
+            [
+              5,
+              2,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "n": 13,
+          "accuracy_wilson95": [
+            0.23206067809538303,
+            0.7085620428549398
+          ]
+        }
+      },
+      "tamano": {
+        "48-96": {
+          "accuracy": 0.813953488372093,
+          "macro_f1": 0.6081780538302277,
+          "per_class": {
+            "cubo": {
+              "precision": 0.7083333333333334,
+              "recall": 0.9444444444444444,
+              "f1": 0.8095238095238096,
+              "n": 18,
+              "recall_wilson95": [
+                0.7424269921812741,
+                0.990124809021697
+              ]
+            },
+            "cilindro": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "n": 14,
+              "recall_wilson95": [
+                0.26799202452413634,
+                0.7320079754758637
+              ]
+            },
+            "prisma_triangular": {
+              "precision": 0.9166666666666666,
+              "recall": 1.0,
+              "f1": 0.9565217391304348,
+              "n": 11,
+              "recall_wilson95": [
+                0.7411670330319684,
+                1.0
+              ]
+            },
+            "no_objetivo": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "n": 0,
+              "recall_wilson95": [
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "confusion": [
+            [
+              17,
+              0,
+              1,
+              0
+            ],
+            [
+              7,
+              7,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              11,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "n": 43,
+          "accuracy_wilson95": [
+            0.6738299634272562,
+            0.9025824857100377
+          ]
+        },
+        "<48": {
+          "accuracy": 0.6923076923076923,
+          "macro_f1": 0.3939393939393939,
+          "per_class": {
+            "cubo": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "n": 0,
+              "recall_wilson95": [
+                0.0,
+                1.0
+              ]
+            },
+            "cilindro": {
+              "precision": 1.0,
+              "recall": 0.5,
+              "f1": 0.6666666666666666,
+              "n": 8,
+              "recall_wilson95": [
+                0.21521606221387757,
+                0.7847839377861224
+              ]
+            },
+            "prisma_triangular": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091,
+              "n": 5,
+              "recall_wilson95": [
+                0.5655175352168251,
+                1.0
+              ]
+            },
+            "no_objetivo": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "n": 0,
+              "recall_wilson95": [
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              4,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "n": 13,
+          "accuracy_wilson95": [
+            0.42369343180549035,
+            0.8731929634428948
+          ]
+        }
+      },
+      "origen_recorte": {
+        "localizador_original": {
+          "accuracy": 0.8478260869565217,
+          "macro_f1": 0.6347156562847609,
+          "per_class": {
+            "cubo": {
+              "precision": 0.6842105263157895,
+              "recall": 1.0,
+              "f1": 0.8125000000000001,
+              "n": 13,
+              "recall_wilson95": [
+                0.7719046276458016,
+                0.9999999999999999
+              ]
+            },
+            "cilindro": {
+              "precision": 1.0,
+              "recall": 0.6111111111111112,
+              "f1": 0.7586206896551725,
+              "n": 18,
+              "recall_wilson95": [
+                0.3861904160223791,
+                0.7969475342783638
+              ]
+            },
+            "prisma_triangular": {
+              "precision": 0.9375,
+              "recall": 1.0,
+              "f1": 0.967741935483871,
+              "n": 15,
+              "recall_wilson95": [
+                0.7961166989641515,
+                1.0
+              ]
+            },
+            "no_objetivo": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "n": 0,
+              "recall_wilson95": [
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "confusion": [
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              11,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              15,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "n": 46,
+          "accuracy_wilson95": [
+            0.71775860447939,
+            0.9242771777219454
+          ]
+        },
+        "recuperado_robusto": {
+          "accuracy": 0.5,
+          "macro_f1": 0.3205128205128205,
+          "per_class": {
+            "cubo": {
+              "precision": 0.5,
+              "recall": 0.8,
+              "f1": 0.6153846153846154,
+              "n": 5,
+              "recall_wilson95": [
+                0.37553462976252533,
+                0.9637758913675698
+              ]
+            },
+            "cilindro": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "n": 4,
+              "recall_wilson95": [
+                0.0,
+                0.4898908364545973
+              ]
+            },
+            "prisma_triangular": {
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666,
+              "n": 1,
+              "recall_wilson95": [
+                0.20654931437723745,
+                1.0
+              ]
+            },
+            "no_objetivo": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "n": 0,
+              "recall_wilson95": [
+                0.0,
+                1.0
+              ]
+            }
+          },
+          "confusion": [
+            [
+              4,
+              0,
+              1,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "n": 10,
+          "accuracy_wilson95": [
+            0.236593090512564,
+            0.7634069094874361
+          ]
+        }
+      }
+    },
+    "at_validation_thresholds": {
+      "confidence": 1.0,
+      "margin": 1.0,
+      "confirmed": 0,
+      "false_confirmations": 0,
+      "rate": null,
+      "wilson95": [
+        0.0,
+        1.0
+      ],
+      "positive_coverage": 0.0,
+      "positive_coverage_wilson95": [
+        6.938893903907228e-18,
+        0.06419393671876342
+      ]
+    },
+    "limitations": "Prueba externa (sesion_11) apartada de entrenamiento, validación y selección. Limitación honesta: faltan colores ['azul'] y negativos=0; no evalúa azul ni tasa de falsos positivos.",
+    "cannot_evaluate_blue": true,
+    "cannot_evaluate_false_positives": true
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.2339580059051514,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 2,
+      "loss": 0.8823471665382385,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 3,
+      "loss": 0.7882001996040344,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 4,
+      "loss": 0.770147979259491,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 5,
+      "loss": 0.7420857548713684,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 6,
+      "loss": 0.6335143446922302,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 7,
+      "loss": 0.5872345566749573,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 8,
+      "loss": 0.5811853408813477,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 9,
+      "loss": 0.5882419347763062,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 10,
+      "loss": 0.5573906302452087,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 11,
+      "loss": 0.47777560353279114,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 12,
+      "loss": 0.45843014121055603,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 13,
+      "loss": 0.4462606608867645,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 14,
+      "loss": 0.43642839789390564,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 15,
+      "loss": 0.4248148202896118,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 16,
+      "loss": 0.4461424648761749,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 17,
+      "loss": 0.3856928050518036,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 18,
+      "loss": 0.34632012248039246,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 19,
+      "loss": 0.3679051697254181,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 20,
+      "loss": 0.43329522013664246,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 21,
+      "loss": 0.33709433674812317,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 22,
+      "loss": 0.3251303732395172,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 23,
+      "loss": 0.3104272782802582,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 24,
+      "loss": 0.3329784572124481,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 25,
+      "loss": 0.3363775908946991,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 26,
+      "loss": 0.2870737910270691,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 27,
+      "loss": 0.267267107963562,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 28,
+      "loss": 0.2853415608406067,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 29,
+      "loss": 0.23075801134109497,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 30,
+      "loss": 0.23368240892887115,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 31,
+      "loss": 0.33636659383773804,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 32,
+      "loss": 0.26475730538368225,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 33,
+      "loss": 0.33730006217956543,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 34,
+      "loss": 0.2995794415473938,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 35,
+      "loss": 0.2809223234653473,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 36,
+      "loss": 0.28682735562324524,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 37,
+      "loss": 0.22971868515014648,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 38,
+      "loss": 0.23035883903503418,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 39,
+      "loss": 0.24521154165267944,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 40,
+      "loss": 0.21538856625556946,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 41,
+      "loss": 0.21352660655975342,
+      "val_forma_loss": null
+    },
+    {
+      "epoch": 42,
+      "loss": 0.1911131590604782,
+      "val_forma_loss": null
+    }
+  ],
+  "status": "sin_datos_retenidos; sin evaluación independiente adicional; métricas de referencia corresponden al modelo previo antes de incluir validación y externa_s11; cero validación física"
+}

@@ -2,17 +2,18 @@
 *.py text eol=lf
 *.md text eol=lf
 *.bat text eol=crlf
-firmware/** -text
-ESTADO_PROYECTO_ROBOT_INTELIGENTE.md -text
+03_Codigos_Fuente/05_Integracion_del_Sistema/firmware/** -text
+01_Documentacion/ESTADO_PROYECTO_ROBOT_INTELIGENTE.md -text
 *.pdf binary
 # Preserve raw academic records and image/evidence bytes across Windows clones.
-dataset/images/** -text
-dataset/derived/** -text
-dataset/metadata/** -text whitespace=cr-at-eol
+# M24c: la carpeta de entrega del dataset y los modelos se guarda byte a byte
+# (fotos originales, recortes, metadatos, modelos, métricas y Data_colab.zip).
+04_Dataset_y_Modelo_Entrenado/** -text
+04_Dataset_y_Modelo_Entrenado/dataset/metadata/** -text whitespace=cr-at-eol
 # Archival snapshots retain their original whitespace as evidence.
-evidencias/** -text -whitespace
-recursos/** -text -whitespace
-docs/prompts/** -text -whitespace
-firmware/historico_recuperado/** -text -whitespace
-calibration/*.json text eol=lf
-docs/consolidacion/*.json text eol=lf
+05_Evidencias/** -text -whitespace
+03_Codigos_Fuente/05_Integracion_del_Sistema/recursos/** -text -whitespace
+01_Documentacion/docs_tecnicos/prompts/** -text -whitespace
+03_Codigos_Fuente/05_Integracion_del_Sistema/firmware/historico_recuperado/** -text -whitespace
+03_Codigos_Fuente/05_Integracion_del_Sistema/calibration/*.json text eol=lf
+01_Documentacion/docs_tecnicos/consolidacion/*.json text eol=lf

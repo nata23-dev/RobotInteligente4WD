@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "version": "colab-m11b-final-v1",
+  "created_utc": "2026-12-04T05:03:09.816561+00:00",
+  "classes": [
+    "cubo",
+    "cilindro",
+    "prisma_triangular",
+    "no_objetivo"
+  ],
+  "preprocessing": {
+    "size": 64,
+    "channels": "rgb",
+    "pad": "constant",
+    "interpolation": "area",
+    "normalization": "per_crop",
+    "edges": "sobel",
+    "color_stream": "rgb_unit",
+    "preprocessing_id": "pp1-8394c7980a18f567"
+  },
+  "input_shape": [
+    64,
+    64,
+    6
+  ],
+  "crop_margin": 0.12,
+  "min_crop_px": 24,
+  "artifact": {
+    "format": "onnx",
+    "file": "model.onnx",
+    "sha256": "802a0f53de1b06938ab1670958fc9598ac591fa68db169893150a5e776f58b81"
+  },
+  "alternate_artifact": {
+    "format": "npz",
+    "file": "weights.npz",
+    "sha256": "48321bd7a74cf1bbd720cdf32bb55709b6b93688506dddb380d34074dc08a8fb"
+  },
+  "thresholds": {
+    "confidence": 1.0,
+    "margin": 1.0
+  },
+  "profile": "final_nueve",
+  "exploratory": true,
+  "final": false,
+  "test_used": false,
+  "no_holdout": true,
+  "training_mode": "entrenamiento_final_sin_datos_retenidos",
+  "self_check": {
+    "probs": [
+      6.477175684693748e-09,
+      0.9946311712265015,
+      4.2585865389632716e-12,
+      0.0053688473999500275
+    ]
+  },
+  "provenance": {
+    "source": "Google Colab",
+    "seed": 42,
+    "data_zip_sha256": "e6fa22bc0bbccaf0ed050bc6b6bf2ca7ae547a11b56978775104cc17514ce045",
+    "splits": "SIN DATOS RETENIDOS: entrenamiento+validacion+externa_s11 (n=1025, sesiones=['sesion_01', 'sesion_02', 'sesion_03', 'sesion_04', 'sesion_05', 'sesion_06', 'sesion_07', 'sesion_08', 'sesion_09', 'sesion_10', 'sesion_11', 'sesion_12', 'sesion_13'])",
+    "config": {
+      "capacity": 3,
+      "epochs": 42,
+      "augmentation": false,
+      "with_color": false,
+      "color_break_augmentation": false
+    },
+    "consumed_s10": true,
+    "no_holdout": true
+  },
+  "parity": {
+    "npz": 2.2751523365283077e-07,
+    "onnx": 5.066394805908203e-07
+  },
+  "consensus_recommended": {
+    "n": 3,
+    "m": 5
+  },
+  "sesiones_entrenamiento": [
+    "sesion_01",
+    "sesion_02",
+    "sesion_03",
+    "sesion_04",
+    "sesion_05",
+    "sesion_06",
+    "sesion_07",
+    "sesion_08",
+    "sesion_09",
+    "sesion_10",
+    "sesion_11",
+    "sesion_12",
+    "sesion_13"
+  ],
+  "sesiones_seleccion": [
+    "sesion_01",
+    "sesion_02",
+    "sesion_04",
+    "sesion_05",
+    "sesion_08",
+    "sesion_09",
+    "sesion_10",
+    "sesion_12",
+    "sesion_13"
+  ],
+  "sesiones_consumidas": [
+    "sesion_10"
+  ],
+  "architecture": {
+    "filters": [
+      48,
+      96,
+      192
+    ],
+    "pretrained": false,
+    "params": 212068
+  },
+  "limits": [
+    "SIN DATOS RETENIDOS: entrenado con todas las sesiones (incluida externa_s11 tras evaluar el modelo previo); no tiene evaluación independiente adicional.",
+    "Sin validación física en hardware real. s10 consumida.",
+    "Los umbrales por recorte no validan falsas confirmaciones temporales."
+  ]
+}

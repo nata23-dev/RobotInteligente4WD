@@ -1,0 +1,63 @@
+{
+ "config": {
+  "name": "b_aumentos",
+  "size": 64,
+  "entrada": "6c",
+  "clahe": false,
+  "aumentos": "amplio",
+  "muestreo": "pesos",
+  "dropout": 0.3,
+  "weight_decay": 0.0,
+  "label_smoothing": 0.0,
+  "filters": [
+   16,
+   32,
+   64
+  ],
+  "crop_margin": 0.12,
+  "epochs": 60,
+  "checkpoints": [
+   30,
+   45,
+   60
+  ],
+  "preprocessing_id": "pp1-8394c7980a18f567",
+  "aumentos_params": {
+   "box_shift": 0.15,
+   "box_scale": [
+    0.8,
+    1.2
+   ],
+   "rotation_deg": 15.0,
+   "hflip_p": 0.5,
+   "brightness": 0.25,
+   "contrast": [
+    0.5,
+    1.6
+   ],
+   "gamma": [
+    0.5,
+    2.0
+   ],
+   "blur_p": 0.5,
+   "blur_sigma": [
+    0.3,
+    1.5
+   ],
+   "blur_kernel": 5,
+   "noise_p": 0.5,
+   "noise_sigma": 0.08,
+   "erase_p": 0.3,
+   "erase_area": [
+    0.02,
+    0.1
+   ],
+   "ganancia_rama_forma": [
+    0.75,
+    1.25
+   ]
+  }
+ },
+ "key": "5ccd76874cbfecf3611d468f437a77cc4e651dfcaf3959e374c79bc695346f1a",
+ "data_digest": "1d78f39d6573a8093da86218d1006ca45869a90cb306b5343587775d26326794"
+}
